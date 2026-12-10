@@ -1,0 +1,71 @@
+/* Rasa Kit · market.css — quote tape, order book and sector heat for stock screens. MIT.
+   Load after tokens.css + kit.css; structure is built by market.js. */
+
+/* ---------- quote tape ---------- */
+.mk-tape{
+  position:relative;overflow:hidden;border:1px solid var(--line);border-radius:var(--r-in);
+  background:var(--card);height:40px;display:flex;align-items:center;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)
+}
+.mk-tape-track{display:flex;align-items:center;gap:22px;width:max-content;min-width:200%;padding-inline:18px;animation:mk-scroll 44s linear infinite}
+.mk-tape:hover .mk-tape-track{animation-play-state:paused}
+.mk-tape-i{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;white-space:nowrap;color:var(--mute)}
+.mk-tape-i b{color:var(--ink);font-weight:800}
+.mk-tape-i span{font-variant-numeric:tabular-nums;color:var(--ink)}
+.mk-tape-i em{font-style:normal;font-weight:800;font-variant-numeric:tabular-nums;color:var(--mute)}
+.mk-tape-i.up em{color:var(--ok)}
+.mk-tape-i.down em{color:var(--bad)}
+@keyframes mk-scroll{to{transform:translateX(-50%)}}
+html[dir=rtl] .mk-tape-track{animation-name:mk-scroll-rtl}
+@keyframes mk-scroll-rtl{to{transform:translateX(50%)}}
+
+/* ---------- order book ---------- */
+.mk-book{display:grid;gap:2px;font-size:12.5px;min-width:0}
+.mk-book-head,.mk-book-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:8px;align-items:center}
+.mk-book-head{font-size:11px;color:var(--mute);padding-block:0 4px}
+.mk-book-head span:last-child{text-align:end}
+.mk-book-side{display:grid;gap:2px}
+.mk-book-row{position:relative;padding:4px 6px;border-radius:7px;cursor:pointer;isolation:isolate}
+.mk-book-row:hover{background:var(--bg-2)}
+.mk-book-row .p{font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink)}
+.mk-book-row .q{text-align:end;color:var(--mute);font-variant-numeric:tabular-nums}
+.mk-book-row .bar{position:absolute;inset-block:0;inset-inline-start:0;width:var(--w,0);border-radius:7px;z-index:-1;opacity:.5}
+.mk-book-row.bid .bar{background:color-mix(in oklch,var(--ok) 34%,transparent)}
+.mk-book-row.ask .bar{background:color-mix(in oklch,var(--bad) 34%,transparent)}
+.mk-book-row.bid .p{color:var(--ok)}
+.mk-book-row.ask .p{color:var(--bad)}
+.mk-book-mid{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin-block:5px;padding:7px 9px;border-radius:9px;background:var(--bg-2);border:1px solid var(--line)
+}
+.mk-book-mid b{font-size:16px;font-weight:900;font-variant-numeric:tabular-nums}
+.mk-book-mid small{font-size:10.5px;color:var(--mute)}
+.mk-empty{margin:0;padding:6px;color:var(--mute);font-size:11.5px;text-align:center}
+
+/* ---------- sector heat ---------- */
+.mk-heat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.mk-heat-cell{
+  position:relative;display:grid;gap:2px;padding:10px 8px;border-radius:10px;text-align:center;
+  border:1px solid color-mix(in oklch,var(--line) 70%,transparent);
+  background:color-mix(in oklch,var(--pri) var(--a,0.1),var(--card));
+  color:var(--ink);min-width:0
+}
+.mk-heat-cell.up{background:color-mix(in oklch,var(--ok) calc(var(--a,0.1) * 42%),var(--card))}
+.mk-heat-cell.down{background:color-mix(in oklch,var(--bad) calc(var(--a,0.1) * 42%),var(--card))}
+.mk-heat-cell b{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk-heat-cell em{font-style:normal;font-size:12px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--mute)}
+.mk-heat-cell.up em{color:var(--ok)}
+.mk-heat-cell.down em{color:var(--bad)}
+.mk-heat .mk-heat-cell:first-child{grid-column:span 2}
+.mk-heat .mk-heat-cell:first-child b{font-size:13px}
+
+@media (max-width:520px){
+  .mk-heat{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .mk-heat .mk-heat-cell:first-child{grid-column:span 1}
+  .mk-tape{height:36px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .mk-tape-track{animation:none}
+}

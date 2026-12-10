@@ -24,6 +24,7 @@ import { register, t, num, setLang, initLang, lang, conf, applyI18n, LANGS } fro
 import { commandPalette } from "./palette.js";
 import { themeReveal, pop as popNum } from "./motion.js";
 import "./islimi.js";
+import "./theme.js"; // one global colour engine: applies the saved theme before the shell paints
 
 const html = document.documentElement;
 const BRAND = new URL("../brand/", import.meta.url).href;
@@ -56,6 +57,7 @@ export const ICONS = {
   menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
   panel: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/>',
   x: '<path d="M18 6L6 18M6 6l12 12"/>',
+  play: '<path d="M8 5l11 7-11 7z"/>',
   chev: '<path d="M9 6l6 6-6 6"/>',
   chevDown: '<path d="M6 9l6 6 6-6"/>',
   logout: '<path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/>',
@@ -308,8 +310,8 @@ export const NAV = [
 const label = (it) => it.key || "rk.nav." + it.id;
 const flat = (nav) => nav.flatMap((g) => g.items);
 
-/** «<Made with={♥} by="Maysam Tashakori" />» in editor syntax colours */
-export const credit = () => `<code class="rk-credit" dir="ltr" lang="en"><span class="t">&lt;Made</span> <span class="a">with</span>=<span class="b">{♥}</span> <span class="a">by</span>=<span class="s">"Maysam Tashakori"</span> <span class="t">/&gt;</span></code>`;
+/** «<Made with={♥} by="Maysam Tashakori" />» — a designed signature, not raw code */
+export const credit = () => `<span class="rk-credit" dir="ltr" lang="en" title="Made with ♥ by Maysam Tashakori"><span class="rk-credit-in"><span class="t">&lt;Made</span><span class="a"> with</span><span class="e">=</span><span class="b">{<i aria-hidden="true">♥</i>}</span><span class="a"> by</span><span class="e">=</span><span class="s">"Maysam Tashakori"</span><span class="t"> /&gt;</span></span><span class="sr">Made with love by Maysam Tashakori</span></span>`;
 const logo = () => `<img class="rk-logo-l" src="${BRAND}rasa-symbol-light.svg" alt=""><img class="rk-logo-d" src="${BRAND}rasa-symbol-dark.svg" alt="">`;
 
 let palette;

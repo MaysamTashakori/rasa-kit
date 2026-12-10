@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light" data-palette="firouzeh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>فرم‌ها · قالب کامل | رسا کیت</title>
+<meta name="description" content="همهٔ فرم‌های آمادهٔ رسا کیت: ورود، ثبت‌نام، تسویه، نظرسنجی، ویزارد و تنظیمات؛ با اعتبارسنجی فارسی و کنترل‌های طراحی‌شده.">
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../kit/ui.css">
+<link rel="stylesheet" href="../kit/layout.css">
+<link rel="stylesheet" href="../kit/branding.css">
+<style>
+  .fm-wrap{max-width:1180px;margin-inline:auto;padding:20px 16px 70px;display:grid;gap:14px}
+  .fm-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .fm-top h1{margin:0;font-size:clamp(24px,3.6vw,34px);letter-spacing:-.02em}
+  .fm-top p{margin:4px 0 0;color:var(--mute);font-size:13px}
+  .fm-top .acts{display:flex;gap:8px;flex-wrap:wrap}
+
+  .fm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+  .fm-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:18px;display:grid;gap:12px;min-width:0}
+  .fm-card>.h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .fm-card>.h b{font-size:14px;display:flex;align-items:center;gap:8px}
+  .fm-card>.h b::before{content:"";width:16px;height:2px;border-radius:2px;background:var(--accent)}
+  .fm-card>.h small{color:var(--mute);font-size:11px}
+  .fm-card .note{margin:0;color:var(--mute);font-size:11.5px;line-height:1.9}
+
+  .fm-form{display:grid;gap:10px}
+  .fm-form .rk-field{padding:7px 11px}
+  .fm-form .rk-field .ic{width:36px;height:36px;border-radius:10px}
+  .fm-form .rk-field input{height:32px;font-size:14px;font-weight:700}
+  .fm-form .rk-field small{font-size:10.5px}
+  .fm-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .fm-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:2px}
+  .fm-actions .rk-btn{height:44px;flex:1;min-width:120px}
+  .rk-field .unit .rk-link{font-size:10.5px;white-space:nowrap}
+  .rk-field select{width:100%;min-width:0;height:32px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:14px;font-weight:700;outline:none}
+  .rk-field select:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+  .fm-link{font-size:11.5px;color:var(--pri);font-weight:800}
+  .fm-hint{font-size:10.5px;color:var(--mute);line-height:1.8}
+
+  .fm-sep{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:10.5px}
+  .fm-sep::before,.fm-sep::after{content:"";height:1px;flex:1;background:var(--line)}
+  .fm-social{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .fm-social .rk-btn{height:38px;font-size:12px;justify-content:center}
+
+  .fm-meter{display:grid;gap:4px}
+  .fm-meter .track{height:6px;border-radius:99px;background:var(--bg-2);overflow:hidden}
+  .fm-meter .track i{display:block;height:100%;width:0;border-radius:99px;background:var(--bad-fill);transition:width var(--t) var(--ease),background var(--t) var(--ease)}
+  .fm-meter small{font-size:10.5px;color:var(--mute)}
+
+  .fm-plans{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .fm-plan{position:relative;border:1px solid var(--line);border-radius:var(--r-in);background:var(--card);padding:10px;display:grid;gap:2px;cursor:pointer;font-size:12px}
+  .fm-plan input{position:absolute;opacity:0;pointer-events:none}
+  .fm-plan b{font-size:12.5px}
+  .fm-plan small{color:var(--mute);font-size:10.5px}
+  .fm-plan .p{font-weight:900;font-variant-numeric:tabular-nums;margin-top:2px}
+  .fm-plan:has(input:checked){border-color:var(--pri);box-shadow:inset 0 0 0 1px var(--pri);background:color-mix(in oklch,var(--pri) 6%,var(--card))}
+  .fm-plan:has(input:focus-visible){outline:2px solid var(--pri);outline-offset:2px}
+
+  .fm-summary{border:1px solid var(--line);border-radius:var(--r-in);background:var(--bg-2);padding:10px 12px;display:grid;gap:6px;font-size:12px}
+  .fm-summary .r{display:flex;justify-content:space-between;gap:8px}
+  .fm-summary .r span{color:var(--mute)}
+  .fm-summary .r.total{border-block-start:1px dashed var(--line);padding-block-start:6px;font-weight:900}
+  .fm-summary .r.total b{font-size:15px}
+
+  .fm-stars{display:flex;justify-content:center;padding-block:4px}
+  .fm-survey{display:grid;gap:8px}
+  .fm-survey .q{font-size:12.5px;font-weight:700}
+
+  .fm-wizard{grid-column:1/-1}
+  .fm-steps{display:flex;gap:0;align-items:center;margin-bottom:4px}
+  .fm-step{display:flex;align-items:center;gap:7px;flex:1;font-size:11.5px;color:var(--mute);font-weight:700;min-width:0}
+  .fm-step i{width:24px;height:24px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--bg-2);font-style:normal;font-size:11px;font-weight:900}
+  .fm-step.on{color:var(--pri)}
+  .fm-step.on i{background:var(--grad-live);color:var(--on-live)}
+  .fm-step.done i{background:color-mix(in oklch,var(--pri) 16%,transparent);color:var(--pri)}
+  .fm-step::after{content:"";height:1px;flex:1;background:var(--line);margin-inline:4px}
+  .fm-step:last-child::after{display:none}
+  .fm-step span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fm-pane{display:none;gap:10px}
+  .fm-pane.on{display:grid}
+  .fm-nav{display:flex;gap:8px;justify-content:space-between;margin-top:2px}
+  .fm-nav .rk-btn{min-width:110px}
+
+  .fm-controls{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .fm-ctl{display:grid;gap:8px}
+  .fm-ctl>b{font-size:12.5px}
+  .fm-checks{display:grid;gap:7px;font-size:12.5px}
+  .fm-checks label{display:flex;align-items:center;gap:8px;cursor:pointer}
+  .fm-chips{display:flex;gap:6px;flex-wrap:wrap}
+  .fm-chip{display:inline-flex;align-items:center;gap:5px;height:28px;padding-inline:10px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:11.5px;color:var(--mute);cursor:pointer}
+  .fm-chip:has(input:checked){background:var(--grad-live);color:var(--on-live);border-color:transparent}
+  .fm-chip input{position:absolute;opacity:0;pointer-events:none}
+
+  @media (max-width:900px){.fm-grid{grid-template-columns:1fr}.fm-wizard{grid-column:auto}}
+  @media (max-width:640px){
+    .fm-top .acts{width:100%}
+    .fm-top .acts .rk-btn{flex:1;min-width:0;padding-inline:10px;font-size:12px}
+  }
+  @media (max-width:520px){.fm-row{grid-template-columns:1fr}.fm-social{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="fm-wrap">
+  <header class="fm-top">
+    <div>
+      <h1>فرم‌های <span class="rk-grad">آماده</span></h1>
+      <p>شش فرم واقعی با اعتبارسنجی فارسی، حالت‌های خطا و کنترل‌های طراحی‌شدهٔ کیت.</p>
+    </div>
+    <div class="acts">
+      <a class="rk-btn" href="site.html"><i data-ic="globe"></i><span>قالب سایت</span></a>
+      <a class="rk-btn" href="report.html"><i data-ic="chart"></i><span>گزارش</span></a>
+      <button type="button" class="rk-btn primary" id="openDock"><i data-ic="palette"></i><span>کنترل برند</span></button>
+    </div>
+  </header>
+
+  <div class="fm-grid">
+
+    <!-- ورود -->
+    <section class="fm-card">
+      <div class="h"><b>ورود</b><small>auth</small></div>
+      <form class="fm-form" data-rk-validate id="loginForm">
+        <label class="rk-field"><span class="ic"><i data-ic="mail"></i></span><span class="body"><small>ایمیل</small><input type="email" name="email" required placeholder="name@example.com" dir="ltr" autocomplete="email"></span></label>
+        <label class="rk-field"><span class="ic"><i data-ic="lock"></i></span><span class="body"><small>رمز</small><input type="password" name="password" required minlength="6" placeholder="••••••••" autocomplete="current-password"></span><span class="unit"><button type="button" class="rk-link" data-eye aria-label="نمایش رمز">نمایش</button></span></label>
+        <label class="fm-checks"><span><input class="rk-check" type="checkbox" name="remember"> مرا به خاطر بسپار</span></label>
+        <div class="fm-actions"><button class="rk-btn primary" type="submit">ورود</button><a class="fm-link" href="#">فراموشی رمز</a></div>
+      </form>
+      <div class="fm-sep">یا</div>
+      <div class="fm-social">
+        <button class="rk-btn" type="button"><i data-ic="globe"></i> گوگل</button>
+        <button class="rk-btn" type="button"><i data-ic="phone"></i> موبایل</button>
+      </div>
+      <p class="note">ارقام و ایمیل با <code class="latin">form.js</code> بررسی می‌شوند؛ خطا زیر همان فیلد می‌آید.</p>
+    </section>
+
+    <!-- ثبت‌نام -->
+    <section class="fm-card">
+      <div class="h"><b>ثبت‌نام</b><small>signup</small></div>
+      <form class="fm-form" data-rk-validate id="signForm">
+        <div class="fm-row">
+          <label class="rk-field"><span class="ic"><i data-ic="user"></i></span><span class="body"><small>نام</small><input name="first" required minlength="2" placeholder="مریم" autocomplete="given-name"></span></label>
+          <label class="rk-field"><span class="ic"><i data-ic="user"></i></span><span class="body"><small>نام خانوادگی</small><input name="last" required minlength="2" placeholder="رضایی" autocomplete="family-name"></span></label>
+        </div>
+        <label class="rk-field"><span class="ic"><i data-ic="phone"></i></span><span class="body"><small>موبایل</small><input name="mobile" data-rule="mobile" inputmode="numeric" required placeholder="۰۹۱۲ ۱۲۳ ۴۵۶۷" dir="ltr"></span></label>
+        <label class="rk-field"><span class="ic"><i data-ic="mail"></i></span><span class="body"><small>ایمیل</small><input type="email" name="email" required placeholder="name@example.com" dir="ltr"></span></label>
+        <label class="rk-field"><span class="ic"><i data-ic="lock"></i></span><span class="body"><small>رمز</small><input type="password" name="pass" required minlength="8" placeholder="حداقل ۸ نویسه" autocomplete="new-password" data-strength></span></label>
+        <div class="fm-meter"><span class="track"><i id="strengthBar"></i></span><small id="strengthTxt">قدرت رمز: …</small></div>
+        <label class="fm-checks"><span><input class="rk-check" type="checkbox" name="terms" required> <span>قوانین را می‌پذیرم</span></span></label>
+        <div class="fm-actions"><button class="rk-btn primary" type="submit">ساخت حساب</button></div>
+      </form>
+    </section>
+
+    <!-- تسویه -->
+    <section class="fm-card">
+      <div class="h"><b>تسویه</b><small>checkout</small></div>
+      <form class="fm-form" data-rk-validate id="payForm">
+        <label class="rk-field"><span class="ic"><i data-ic="pin"></i></span><span class="body"><small>نشانی</small><input name="addr" required minlength="8" placeholder="خیابان، پلاک، واحد"></span></label>
+        <div class="fm-row">
+          <label class="rk-field"><span class="ic"><i data-ic="globe"></i></span><span class="body"><small>شهر</small><select name="city" required><option value="">انتخاب</option><option>تهران</option><option>اصفهان</option><option>مشهد</option></select></span></label>
+          <label class="rk-field"><span class="ic"><i data-ic="mail"></i></span><span class="body"><small>کد پستی</small><input name="zip" data-rule="ncode" inputmode="numeric" required placeholder="۱۰ رقم" dir="ltr"></span></label>
+        </div>
+        <div class="fm-plans">
+          <label class="fm-plan"><input type="radio" name="ship" value="0" checked><b>پست عادی</b><small>۳ تا ۵ روز</small><span class="p">رایگان</span></label>
+          <label class="fm-plan"><input type="radio" name="ship" value="85000"><b>پست پیشتاز</b><small>۱ تا ۲ روز</small><span class="p">۸۵٬۰۰۰</span></label>
+        </div>
+        <div class="fm-summary">
+          <div class="r"><span>کالا</span><b>۱٬۲۵۰٬۰۰۰</b></div>
+          <div class="r"><span>ارسال</span><b id="shipCost">رایگان</b></div>
+          <div class="r total"><span>جمع</span><b id="total">۱٬۲۵۰٬۰۰۰</b></div>
+        </div>
+        <div class="fm-actions"><button class="rk-btn primary" type="submit">پرداخت</button></div>
+      </form>
+    </section>
+
+    <!-- نظرسنجی -->
+    <section class="fm-card">
+      <div class="h"><b>نظرسنجی</b><small>survey</small></div>
+      <form class="fm-form fm-survey" id="surveyForm">
+        <p class="q">چقدر از تجربهٔ خود راضی بودی؟</p>
+        <div class="fm-stars"><rasa-rating value="4" max="5" label="رضایت"></rasa-rating></div>
+        <p class="q">کدام بخش بیشتر به کارت آمد؟</p>
+        <div class="fm-chips">
+          <label class="fm-chip"><input type="radio" name="part" value="speed" checked> سرعت</label>
+          <label class="fm-chip"><input type="radio" name="part" value="design"> طراحی</label>
+          <label class="fm-chip"><input type="radio" name="part" value="support"> پشتیبانی</label>
+          <label class="fm-chip"><input type="radio" name="part" value="price"> قیمت</label>
+        </div>
+        <label class="rk-field"><span class="ic"><i data-ic="chat"></i></span><span class="body"><small>یک جمله برای ما</small><input name="note" placeholder="اختیاری"></span></label>
+        <div class="fm-actions"><button class="rk-btn primary" type="submit">ثبت نظر</button><span class="fm-hint">بدون ارسال به سرور</span></div>
+      </form>
+    </section>
+
+    <!-- ویزارد -->
+    <section class="fm-card fm-wizard">
+      <div class="h"><b>ویزارد سه‌مرحله‌ای</b><small>wizard</small></div>
+      <div class="fm-steps" aria-hidden="true">
+        <div class="fm-step on"><i>۱</i><span>حساب</span></div>
+        <div class="fm-step"><i>۲</i><span>فضای کاری</span></div>
+        <div class="fm-step"><i>۳</i><span>تأیید</span></div>
+      </div>
+      <form id="wizForm" class="fm-form">
+        <div class="fm-pane on" data-pane="0">
+          <label class="rk-field"><span class="ic"><i data-ic="mail"></i></span><span class="body"><small>ایمیل کاری</small><input type="email" name="wemail" required placeholder="you@company.com" dir="ltr"></span></label>
+          <label class="rk-field"><span class="ic"><i data-ic="lock"></i></span><span class="body"><small>رمز</small><input type="password" name="wpass" required minlength="8" placeholder="حداقل ۸ نویسه"></span></label>
+        </div>
+        <div class="fm-pane" data-pane="1">
+          <label class="rk-field"><span class="ic"><i data-ic="briefcase"></i></span><span class="body"><small>نام فضای کاری</small><input name="wname" required minlength="3" placeholder="تیم طراحی"></span></label>
+          <p class="q" style="font-size:12px">اندازهٔ تیم</p>
+          <div class="fm-plans">
+            <label class="fm-plan"><input type="radio" name="size" value="s" checked><b>۱ تا ۵</b><small>کوچک</small></label>
+            <label class="fm-plan"><input type="radio" name="size" value="m"><b>۶ تا ۲۰</b><small>میانه</small></label>
+          </div>
+        </div>
+        <div class="fm-pane" data-pane="2">
+          <div class="fm-summary" id="wizSummary"></div>
+          <label class="fm-checks"><span><input class="rk-check" type="checkbox" name="confirm" required> اطلاعات درست است</span></label>
+        </div>
+        <div class="fm-nav">
+          <button class="rk-btn" type="button" id="wizBack" disabled>قبلی</button>
+          <button class="rk-btn primary" type="button" id="wizNext">بعدی</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- کنترل‌ها -->
+    <section class="fm-card fm-controls">
+      <div class="fm-ctl">
+        <b>چک‌باکس و سوییچ</b>
+        <div class="fm-checks">
+          <label><input class="rk-check" type="checkbox" checked> انتخاب‌شده</label>
+          <label><input class="rk-check" type="checkbox" indeterminate> نیمه</label>
+          <label class="rk-switch" style="gap:8px"><span style="font-size:12px">اعلان زنده</span><input type="checkbox" checked><i></i></label>
+        </div>
+      </div>
+      <div class="fm-ctl">
+        <b>انتخاب تکی</b>
+        <div class="fm-chips">
+          <label class="fm-chip"><input type="radio" name="seg" checked> روز</label>
+          <label class="fm-chip"><input type="radio" name="seg"> شب</label>
+          <label class="fm-chip"><input type="radio" name="seg"> خودکار</label>
+        </div>
+        <div class="rk-seg" style="margin-top:4px">
+          <label><input type="radio" name="seg2" checked><span>ماهانه</span></label>
+          <label><input type="radio" name="seg2"><span>سالانه</span></label>
+        </div>
+      </div>
+      <div class="fm-ctl">
+        <b>تاریخ و کد</b>
+        <rasa-datefield name="date" label="تاریخ"></rasa-datefield>
+        <rasa-otp length="6" aria-label="کد تأیید"></rasa-otp>
+      </div>
+      <div class="fm-ctl">
+        <b>بارگذاری</b>
+        <rasa-upload accept="image/*" max="3" label="عکس را بکش یا انتخاب کن"></rasa-upload>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<script type="module">
+import { register, t, num } from "../kit/i18n.js";
+import "../kit/form.js";
+import "../kit/ui.js";
+import { hydrateIcons } from "../kit/layout.js";
+import { reveal, toast } from "../kit/motion.js";
+import { superAdmin } from "../kit/branding.js";
+
+register({
+  fa: { fmWelcome: "خوش آمدی", fmBad: "رمز کوتاه است", fmOk: "ثبت شد", fmOkSub: "این فرم نمونه است؛ جایی ارسال نشد.", fmWeak: "ضعیف", fmFair: "متوسط", fmGood: "خوب", fmStrong: "قوی", fmStep: "مرحله {n}", fmNeed: "فیلدهای لازم را پر کن", fmThanks: "ممنون از نظرت", fmDone: "حساب ساخته شد (نمونه)" },
+  ar: { fmWelcome: "أهلًا", fmBad: "كلمة المرور قصيرة", fmOk: "تم", fmOkSub: "نموذج تجريبي؛ لم يُرسل شيء.", fmWeak: "ضعيف", fmFair: "متوسط", fmGood: "جيد", fmStrong: "قوي", fmStep: "الخطوة {n}", fmNeed: "أكمل الحقول المطلوبة", fmThanks: "شكرًا لرأيك", fmDone: "أُنشئ الحساب (تجريبي)" },
+  en: { fmWelcome: "Welcome", fmBad: "Password is short", fmOk: "Saved", fmOkSub: "Demo form; nothing was sent.", fmWeak: "Weak", fmFair: "Fair", fmGood: "Good", fmStrong: "Strong", fmStep: "Step {n}", fmNeed: "Fill the required fields", fmThanks: "Thanks for your feedback", fmDone: "Account created (demo)" },
+});
+
+const $ = (s) => document.querySelector(s);
+const admin = superAdmin({ page: "forms" });
+$("#openDock").addEventListener("click", () => admin.open());
+
+/* password show */
+document.querySelectorAll("[data-eye]").forEach((b) => b.addEventListener("click", () => {
+  const inp = b.closest(".rk-field").querySelector("input");
+  const show = inp.type === "password";
+  inp.type = show ? "text" : "password";
+  b.textContent = show ? "پنهان" : "نمایش";
+}));
+
+/* strength */
+const bar = $("#strengthBar"), txt = $("#strengthTxt");
+document.querySelector("[data-strength]").addEventListener("input", (e) => {
+  const v = e.target.value;
+  let s = 0;
+  if (v.length >= 8) s++;
+  if (/[A-Z]/.test(v) || /[آ-ی]/.test(v)) s++;
+  if (/[0-9۰-۹]/.test(v)) s++;
+  if (/[^A-Za-z0-9۰-۹آ-ی]/.test(v)) s++;
+  const pct = [0, 25, 50, 75, 100][s], colors = ["var(--bad-fill)", "var(--bad-fill)", "var(--warn)", "var(--pri)", "var(--ok)"];
+  bar.style.width = pct + "%"; bar.style.background = colors[s];
+  txt.textContent = "قدرت رمز: " + [t("fmWeak"), t("fmWeak"), t("fmFair"), t("fmGood"), t("fmStrong")][s];
+});
+
+/* checkout total */
+const shipCost = $("#shipCost"), total = $("#total");
+const base = 1250000;
+document.querySelectorAll('input[name="ship"]').forEach((r) => r.addEventListener("change", () => {
+  const add = +r.value;
+  shipCost.textContent = add ? num(add) : "رایگان";
+  total.textContent = num(base + add);
+}));
+
+/* wizard */
+let step = 0;
+const panes = [...document.querySelectorAll("[data-pane]")], steps = [...document.querySelectorAll(".fm-step")];
+const show = () => {
+  panes.forEach((p, i) => p.classList.toggle("on", i === step));
+  steps.forEach((s, i) => { s.classList.toggle("on", i === step); s.classList.toggle("done", i < step); });
+  $("#wizBack").disabled = step === 0;
+  $("#wizNext").textContent = step === 2 ? "تمام" : "بعدی";
+  if (step === 2) {
+    const f = $("#wizForm");
+    $("#wizSummary").innerHTML = `<div class="r"><span>ایمیل</span><b dir="ltr">${f.wemail.value || "…"}</b></div>
+      <div class="r"><span>فضا</span><b>${f.wname.value || "…"}</b></div>
+      <div class="r total"><span>اندازه</span><b>${f.size.value === "m" ? "۶ تا ۲۰" : "۱ تا ۵"}</b></div>`;
+  }
+};
+$("#wizNext").addEventListener("click", () => {
+  const pane = panes[step], bad = [...pane.querySelectorAll("[required]")].filter((x) => !x.checkValidity());
+  if (bad.length) { bad[0].reportValidity(); toast(t("fmNeed")); return; }
+  if (step === 2) { toast(t("fmDone")); return; }
+  step++; show();
+});
+$("#wizBack").addEventListener("click", () => { step = Math.max(0, step - 1); show(); });
+show();
+
+/* demo submits */
+["loginForm", "signForm", "payForm"].forEach((id) => document.getElementById(id).addEventListener("submit", (e) => {
+  e.preventDefault();
+  toast(t("fmOk"), { text: t("fmOkSub") });
+}));
+$("#surveyForm").addEventListener("submit", (e) => { e.preventDefault(); toast(t("fmThanks")); });
+document.getElementById("surveyForm").reset();
+
+hydrateIcons();
+reveal();
+</script>
+</body>
+</html>

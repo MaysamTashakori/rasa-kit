@@ -1,0 +1,206 @@
+/* Rasa Kit · gantt.css — Jalali timeline that fits the width, never scrolls sideways. MIT.
+   Works with tokens.css; load after kit.css. Structure is built by gantt.js.
+   Alive: bars grow in once, live bars carry one breathing dot, today's line pulses, rows answer the pointer. */
+
+.rk-gantt{
+  --g-label:34%;
+  --g-row:46px;
+  --g-bar:18px;
+  position:relative;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--r-card);
+  overflow:clip;
+  font-size:13.5px;
+}
+.rk-gantt *{box-sizing:border-box}
+
+.rk-gantt .g-head,
+.rk-gantt .g-row{display:grid;grid-template-columns:var(--g-label) minmax(0,1fr)}
+
+.rk-gantt .g-head{
+  position:sticky;inset-block-start:0;z-index:3;
+  background:color-mix(in oklch,var(--card) 88%,var(--pri));
+  border-block-end:1px solid var(--line);
+  font-size:12px;color:var(--mute)
+}
+.rk-gantt .g-head > .g-label{padding:10px 14px;font-weight:700;color:var(--ink)}
+.rk-gantt .g-months{display:flex;min-width:0}
+.rk-gantt .g-months > span{
+  flex:var(--n) 1 0;min-width:0;
+  padding:10px 8px;text-align:center;
+  border-inline-start:1px solid var(--line);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+}
+.rk-gantt .g-months > span:first-child{border-inline-start:0}
+.rk-gantt .g-months b{font-weight:800;color:var(--ink);margin-inline-end:4px}
+
+.rk-gantt .g-body{position:relative}
+.rk-gantt .g-lines{
+  position:absolute;inset-block:0;inset-inline-start:var(--g-label);inset-inline-end:0;
+  display:flex;pointer-events:none;z-index:0
+}
+.rk-gantt .g-lines > i{
+  flex:var(--n) 1 0;
+  border-inline-start:1px solid color-mix(in oklch,var(--line) 55%,transparent);
+  background:linear-gradient(180deg,transparent,color-mix(in oklch,var(--pri) 2%,transparent))
+}
+.rk-gantt .g-lines > i:nth-child(even){background:color-mix(in oklch,var(--pri) 2.6%,transparent)}
+
+.rk-gantt .g-row{position:relative;min-height:var(--g-row);z-index:1;transition:background var(--t-fast) var(--ease)}
+.rk-gantt .g-row + .g-row{border-block-start:1px solid color-mix(in oklch,var(--line) 42%,transparent)}
+.rk-gantt .g-row:not(.sec):hover{background:color-mix(in oklch,var(--pri) 5%,transparent)}
+.rk-gantt .g-row.sec{
+  min-height:34px;background:color-mix(in oklch,var(--pri) 5%,transparent);
+  border-block-start:1px solid var(--line)
+}
+.rk-gantt .g-row.sec .g-label{
+  grid-column:1/-1;padding:8px 14px;font-weight:800;font-size:12.5px;letter-spacing:.01em;color:var(--ink)
+}
+.rk-gantt .g-row.sec .g-label small{font-weight:600;color:var(--mute);margin-inline-start:6px}
+
+.rk-gantt .g-label{
+  padding:9px 14px;min-width:0;align-self:center;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap
+}
+.rk-gantt .g-label b{font-weight:700;color:var(--ink)}
+.rk-gantt .g-label small{display:block;color:var(--mute);font-size:11.5px;overflow:hidden;text-overflow:ellipsis}
+
+.rk-gantt .g-track{position:relative;min-height:var(--g-row);min-width:0}
+.rk-gantt .g-bar{
+  position:absolute;top:calc((var(--g-row) - var(--g-bar)) / 2);
+  inset-inline-start:calc(var(--s, 0) * 1%);
+  width:max(2.2%, calc(var(--w, 1) * 1%));
+  height:var(--g-bar);border-radius:7px;
+  background:linear-gradient(90deg,var(--pri),color-mix(in oklch,var(--pri) 72%,var(--live-2)));
+  box-shadow:inset 0 0 0 1px color-mix(in oklch,var(--pri-ink) 12%,transparent),0 6px 14px -10px var(--glow);
+  cursor:pointer;overflow:hidden;display:flex;align-items:center;justify-content:center;
+  transform-origin:inline-start;
+  animation:g-grow .72s var(--ease) both;
+  transition:transform var(--t-fast) var(--ease),box-shadow var(--t) var(--ease)
+}
+html[dir=ltr] .rk-gantt .g-bar{transform-origin:left}
+.rk-gantt .g-bar:hover{transform:translateY(-1px);box-shadow:inset 0 0 0 1px color-mix(in oklch,var(--pri-ink) 16%,transparent),0 10px 22px -12px var(--glow)}
+@keyframes g-grow{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+html[dir=ltr] .rk-gantt .g-bar{animation-name:g-grow-ltr}
+@keyframes g-grow-ltr{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+
+.rk-gantt .g-bar .g-fill{
+  position:absolute;inset-block:0;inset-inline-start:0;width:calc(var(--p, 0) * 1%);
+  background:color-mix(in oklch,var(--pri-ink) 24%,transparent);
+  pointer-events:none
+}
+.rk-gantt .g-bar .g-pct{
+  position:relative;z-index:1;font-style:normal;font-size:10.5px;font-weight:800;color:var(--pri-ink);
+  opacity:.9;letter-spacing:.01em;white-space:nowrap;pointer-events:none
+}
+.rk-gantt .g-bar.ok{background:linear-gradient(90deg,var(--ok),color-mix(in oklch,var(--ok) 70%,var(--pri)))}
+.rk-gantt .g-bar.live{background:linear-gradient(90deg,var(--pri),var(--live-2))}
+.rk-gantt .g-bar.warn{background:linear-gradient(90deg,var(--warn),color-mix(in oklch,var(--warn) 65%,var(--pri)))}
+.rk-gantt .g-bar.bad{background:linear-gradient(90deg,var(--bad-fill),color-mix(in oklch,var(--bad-fill) 60%,var(--pri)))}
+.rk-gantt .g-bar.muted{background:color-mix(in oklch,var(--mute) 45%,var(--line))}
+.rk-gantt .g-bar.muted .g-fill{background:rgba(255,255,255,.18)}
+.rk-gantt .g-bar:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+
+/* the living dot: one per in-progress bar */
+.rk-gantt .g-bar .g-beat{
+  position:absolute;inset-block-start:calc(50% - 3px);inset-inline-end:5px;
+  width:6px;height:6px;border-radius:50%;background:#fff;opacity:.9;
+  box-shadow:0 0 0 0 rgba(255,255,255,.55);animation:g-beat 2.2s var(--ease) infinite
+}
+@keyframes g-beat{0%{box-shadow:0 0 0 0 rgba(255,255,255,.5)}70%{box-shadow:0 0 0 7px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+
+.rk-gantt .g-mile{
+  position:absolute;top:50%;inset-inline-start:calc(var(--s, 0) * 1%);
+  width:14px;height:14px;transform:translate(50%, -50%) rotate(45deg);
+  margin-inline-start:6px;border-radius:3px;
+  background:var(--accent);border:1px solid color-mix(in oklch,var(--accent) 55%,#000);
+  cursor:pointer;z-index:2;
+  animation:g-pop .6s var(--ease) both .15s
+}
+@keyframes g-pop{from{opacity:0;transform:translate(50%,-50%) rotate(45deg) scale(.4)}}
+.rk-gantt .g-mile::after{
+  content:"";position:absolute;inset:-5px;border-radius:5px;border:1px solid var(--accent);
+  opacity:0;animation:g-ring 3.4s var(--ease) infinite
+}
+@keyframes g-ring{0%,70%{opacity:0;transform:scale(.7)}80%{opacity:.55}100%{opacity:0;transform:scale(1.35)}}
+.rk-gantt .g-mile:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.rk-gantt[dir=ltr] .g-mile{transform:translate(-50%, -50%) rotate(45deg)}
+@keyframes g-pop-ltr{from{opacity:0;transform:translate(-50%,-50%) rotate(45deg) scale(.4)}}
+.rk-gantt[dir=ltr] .g-mile{animation-name:g-pop-ltr}
+
+/* one today line for the whole board, not one per row */
+.rk-gantt .g-nowlayer{position:absolute;inset-block:0;inset-inline-start:var(--g-label);inset-inline-end:0;pointer-events:none;z-index:2}
+.rk-gantt .g-now{
+  position:absolute;inset-block:0;inset-inline-start:calc(var(--s, 0) * 1%);
+  width:2px;background:var(--bad-fill);opacity:.6
+}
+.rk-gantt .g-now::before{
+  content:"";position:absolute;inset-block-start:0;inset-inline-start:50%;
+  width:7px;height:7px;transform:translate(-50%, -3px);border-radius:50%;background:var(--bad-fill);
+  box-shadow:0 0 0 0 color-mix(in oklch,var(--bad-fill) 50%,transparent);animation:g-today 2.6s infinite
+}
+@keyframes g-today{0%{box-shadow:0 0 0 0 color-mix(in oklch,var(--bad-fill) 45%,transparent)}70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.rk-gantt .g-now b{
+  position:absolute;inset-block-start:6px;inset-inline-start:50%;transform:translateX(-50%);
+  background:var(--bad-fill);color:#fff;font-size:9.5px;font-weight:800;line-height:1;
+  padding:3px 6px;border-radius:6px;white-space:nowrap
+}
+
+/* cursor tooltip */
+.rk-gantt .g-tip{
+  position:absolute;top:var(--y, 60px);inset-inline-start:var(--x, 50%);z-index:9;
+  transform:translate(-50%, 12px);pointer-events:none;width:min(230px,70vw);
+  display:grid;gap:3px;padding:10px 11px;border-radius:12px;
+  background:var(--card);border:1px solid var(--line);
+  box-shadow:0 22px 50px -26px rgba(0,0,0,.6);font-size:11.5px;color:var(--mute)
+}
+.rk-gantt .g-tip[hidden]{display:none}
+.rk-gantt .g-tip b{font-size:12.5px;color:var(--ink)}
+.rk-gantt .g-tip span{white-space:nowrap}
+.rk-gantt .g-tip .bar{display:block;height:5px;border-radius:99px;background:var(--bg-2);overflow:hidden}
+.rk-gantt .g-tip .bar i{display:block;height:100%;width:var(--v,0);border-radius:99px;background:var(--grad-live)}
+.rk-gantt .g-tip small{font-size:10.5px}
+
+.rk-gantt .g-foot{
+  display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;
+  padding:10px 14px;border-block-start:1px solid var(--line);
+  color:var(--mute);font-size:12px
+}
+.rk-gantt .g-key{display:inline-flex;align-items:center;gap:6px}
+.rk-gantt .g-key i{width:16px;height:8px;border-radius:4px;background:var(--pri)}
+.rk-gantt .g-key.mile i{width:9px;height:9px;border-radius:2px;transform:rotate(45deg);background:var(--accent)}
+.rk-gantt .g-key i.now{width:2px;height:12px;border-radius:2px;background:var(--bad-fill)}
+
+@media (max-width:560px){
+  .rk-gantt{--g-label:0px;--g-row:56px}
+  .rk-gantt .g-head > .g-label{display:none}
+  .rk-gantt .g-head{grid-template-columns:1fr}
+  .rk-gantt .g-row{grid-template-columns:1fr;padding-block:8px}
+  .rk-gantt .g-row.sec{padding-block:0}
+  .rk-gantt .g-label{
+    padding:0 12px 6px;white-space:normal;
+    font-size:12.5px;line-height:1.4;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap
+  }
+  .rk-gantt .g-label small{display:inline;font-size:11px}
+  .rk-gantt .g-track{min-height:26px}
+  .rk-gantt .g-bar{top:4px;height:18px}
+  .rk-gantt .g-lines{inset-inline-start:0}
+  .rk-gantt .g-nowlayer{inset-inline-start:0}
+  .rk-gantt .g-months > span{font-size:11px;padding:8px 4px}
+  .rk-gantt .g-months > span:nth-child(even){visibility:hidden}
+  .rk-gantt .g-tip{display:none}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .rk-gantt .g-bar,.rk-gantt .g-mile{animation:none}
+  .rk-gantt .g-beat,.rk-gantt .g-now::before,.rk-gantt .g-mile::after{animation:none;display:none}
+}
+
+@media print{
+  .rk-gantt{break-inside:avoid;border-color:#ccc}
+  .rk-gantt .g-head{position:static}
+  .rk-gantt .g-lines > i{border-color:#e2e2e2}
+  .rk-gantt .g-tip{display:none}
+  .rk-gantt .g-bar,.rk-gantt .g-mile{animation:none}
+}

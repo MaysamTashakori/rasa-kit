@@ -1,9 +1,11 @@
 /* Rasa Kit · tokens.css — type, shape, motion, palettes and the light/dark surfaces. MIT.
    The ONLY file you edit to rebrand.
-   <html data-theme="light|dark" data-palette="rasa|isfahan|kerman|night|men|women|lapis">  (firouzeh and nil live in dash.css)
+   <html data-theme="light|dark" data-palette="rasa|isfahan|kerman|night|men|women|lapis|firouzeh|zaferan|anar|pesteh|yazd|gol">  (firouzeh and nil live in dash.css)
    Contrast: --ink and --mute keep 4.5:1 on --bg, --bg-2 and --card; --pri-ink on --pri and --on-live on --live-1..3 keep 4.5:1.
    Measure before changing a colour (docs/ACCESSIBILITY.md). */
 @import url("palettes-extra.css"); /* lapis */
+@import url("palettes-iran.css"); /* firouzeh, zaferan, anar, pesteh, yazd, gol */
+@import url("palettes-business.css"); /* jahesh, sepah */
 
 :root{
   /* type */

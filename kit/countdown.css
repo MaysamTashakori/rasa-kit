@@ -1,0 +1,42 @@
+/* Rasa Kit · countdown.css — روزشمار, four symmetric units, one breathing tick. MIT. */
+
+.rk-cd-host{display:grid;gap:10px;justify-items:center}
+.rk-cd-host .cd-label{font-size:12.5px;color:var(--mute)}
+
+.rk-cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%;max-width:440px}
+
+.rk-cd .unit{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r-tile);
+  padding:12px 6px 10px;text-align:center;display:grid;gap:2px;justify-items:center;
+  position:relative;overflow:hidden
+}
+.rk-cd .unit::before{
+  content:"";position:absolute;inset-block-start:0;inset-inline:22%;
+  height:2px;border-radius:2px;background:var(--accent);opacity:.55
+}
+.rk-cd .unit b{
+  font-size:clamp(22px,4.4vw,32px);font-weight:900;line-height:1.1;
+  font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:var(--ink)
+}
+.rk-cd .unit small{font-size:11px;color:var(--mute)}
+.rk-cd .unit.tick b{color:var(--pri)}
+.rk-cd .unit.tick::after{
+  content:"";width:5px;height:5px;border-radius:50%;background:var(--pri);
+  position:absolute;inset-block-end:6px;inset-inline-end:6px;animation:rk-cd-blink 2s var(--ease) infinite
+}
+@keyframes rk-cd-blink{0%,100%{opacity:.25}50%{opacity:1}}
+
+.rk-cd.done{padding:14px;border:1px solid var(--line);border-radius:var(--r-tile);background:var(--card);text-align:center;max-width:440px;width:100%}
+.rk-cd.done b{color:var(--pri);font-size:15px}
+
+.rk-cd.compact .unit{padding:8px 4px;border-radius:10px}
+.rk-cd.compact .unit b{font-size:18px}
+
+@media (prefers-reduced-motion:reduce){
+  .rk-cd .unit.tick::after{animation:none;opacity:.6}
+}
+@media (max-width:400px){
+  .rk-cd{gap:5px}
+  .rk-cd .unit{padding:9px 3px 8px}
+  .rk-cd .unit small{font-size:10px}
+}

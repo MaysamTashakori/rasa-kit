@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light" data-palette="anar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بلوک‌ها · رسا کیت</title>
+<meta name="description" content="بلوک‌های آمادهٔ رسا کیت: لوگو، نوبار، هیرو، خدمات، آمار، قیمت، پرسش، CTA و فوتر؛ همراه مودال‌های پیشرفته و خروجی PDF و اکسل.">
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../kit/ui.css">
+<link rel="stylesheet" href="../kit/layout.css">
+<link rel="stylesheet" href="../kit/sections.css">
+<link rel="stylesheet" href="../kit/branding.css">
+<style>
+  .bl-wrap{max-width:1180px;margin-inline:auto;padding:18px 16px 64px;display:grid;gap:14px}
+  .bl-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .bl-top h1{margin:0;font-size:clamp(24px,3.6vw,34px);letter-spacing:-.02em}
+  .bl-top p{margin:4px 0 0;color:var(--mute);font-size:13px}
+  .bl-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:16px;display:grid;gap:10px}
+  .bl-card>.h{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .bl-card>.h b{font-size:13.5px;display:flex;align-items:center;gap:8px}
+  .bl-card>.h b::before{content:"";width:16px;height:2px;border-radius:2px;background:var(--accent)}
+  .bl-card>.h small{color:var(--mute);font-size:11px}
+  .bl-rows{display:grid;gap:6px;font-size:12.5px}
+  .bl-row{display:flex;justify-content:space-between;gap:10px;padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:var(--bg-2)}
+  .bl-row code{font-family:var(--font-mono);font-size:10.5px;color:var(--mute);direction:ltr}
+  .bl-row b{font-variant-numeric:tabular-nums}
+  .bl-split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .bl-logos{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .bl-actions{display:flex;flex-wrap:wrap;gap:8px}
+  .bl-actions .rk-btn{height:40px;font-size:12.5px}
+  .bl-note{color:var(--mute);font-size:11.5px;line-height:1.9;margin:0}
+  .bl-patterns{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .bl-sidewrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start}
+  @media (max-width:700px){.bl-sidewrap{grid-template-columns:1fr}.bl-sidewrap .rs-side{width:100%}}
+  .bl-pat{aspect-ratio:1;border:1px solid var(--line);border-radius:12px;background:var(--grad-night);color:var(--motif-1);display:grid;place-items:center;overflow:clip}
+  .bl-pat rasa-motif{width:80%;height:80%}
+  @media (max-width:760px){.bl-split{grid-template-columns:1fr}.bl-patterns{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<main class="bl-wrap">
+  <header class="bl-top">
+    <div>
+      <h1>بلوک‌های <span class="rk-grad">آماده</span></h1>
+      <p>هر بلوک یک تابع است؛ بده به صفحه و تمام. پایین‌تر: قالب‌بندی عدد و تاریخ، مودال‌ها و خروجی‌ها.</p>
+    </div>
+    <div class="bl-actions">
+      <a class="rk-btn" href="site.html">قالب سایت</a>
+      <button type="button" class="rk-btn primary" id="openDock">کنترل برند</button>
+    </div>
+  </header>
+
+  <div class="bl-split">
+    <section class="bl-card">
+      <div class="h"><b>عدد، پول و تاریخ</b><small>format.js</small></div>
+      <div class="bl-rows" id="fmt"></div>
+    </section>
+    <section class="bl-card">
+      <div class="h"><b>مودال‌ها</b><small>modal.js</small></div>
+      <p class="bl-note">همه با <code class="latin">&lt;dialog&gt;</code>، تلهٔ فوکوس و Esc؛ نتیجه به‌صورت Promise برمی‌گردد.</p>
+      <div class="bl-actions">
+        <button class="rk-btn primary" type="button" id="mInfo">مودال اطلاعات</button>
+        <button class="rk-btn" type="button" id="mConfirm">تأیید حذف</button>
+        <button class="rk-btn" type="button" id="mForm">فرم در مودال</button>
+        <button class="rk-btn" type="button" id="mDrawer">کشوی کنار</button>
+      </div>
+      <div class="bl-actions">
+        <button class="rk-btn" type="button" id="xPdf">خروجی PDF</button>
+        <button class="rk-btn" type="button" id="xXlsx">خروجی اکسل</button>
+        <button class="rk-btn" type="button" id="xCsv">CSV</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="bl-card">
+    <div class="h"><b>لوگو و نشان</b><small>sections.js · logo()</small></div>
+    <div class="bl-logos" id="logos"></div>
+  </section>
+
+  <section class="bl-card">
+    <div class="h"><b>پترن‌ها</b><small>islimi.js</small></div>
+    <div class="bl-patterns" id="pats"></div>
+  </section>
+
+  <section class="bl-card">
+    <div class="h"><b>سایدبار و سرصفحه</b><small>sections.js · sidebar() · pageHead()</small></div>
+    <div class="bl-sidewrap">
+      <div id="sideDemo"></div>
+      <div style="display:grid;gap:10px;min-width:0">
+        <div id="phDemo"></div>
+        <div class="rk-card" style="padding:14px;display:grid;gap:4px"><b style="font-size:13px">محتوای صفحه</b><p class="bl-note">سایدبار در پنل‌ها کنار محتوا می‌نشیند؛ در موبایل به شیت پایین تبدیل می‌شود (پوستهٔ shell).</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bl-card">
+    <div class="h"><b>بلوک‌های صفحه</b><small>hero · features · stats · steps · pricing · faq · cta · footer</small></div>
+    <p class="bl-note">در همین صفحه رندر شده‌اند؛ برای دیدن خروجی، پایین برو.</p>
+  </section>
+</main>
+
+<div id="pdfArea">
+  <div id="pageBlocks"></div>
+</div>
+
+<script type="module">
+import { register, num } from "../kit/i18n.js";
+import "../kit/islimi.js";
+import { reveal, toast } from "../kit/motion.js";
+import { superAdmin } from "../kit/branding.js";
+import { navbar, hero, stats, features, steps, pricing, testimonials, faq, cta, footer, logo, band, sidebar, pageHead } from "../kit/sections.js";
+import { group, moneySmart, jalali, fromJalali, relative } from "../kit/format.js";
+import { modal, confirmModal, formModal, drawer } from "../kit/modal.js";
+import { exportXLSX, exportCSV, exportPDF } from "../kit/export.js";
+import { hydrateIcons } from "../kit/layout.js";
+
+register({
+  fa: { blSaved: "ذخیره شد", blConfirmed: "تأیید شد", blCanceled: "لغو شد", blPdf: "پنجرهٔ چاپ باز شد؛ «ذخیره به PDF» را بزن.", blThanks: "ممنون", blFormDone: "فرم دریافت شد" },
+  ar: { blSaved: "تم الحفظ", blConfirmed: "تم التأكيد", blCanceled: "أُلغي", blPdf: "افتحت نافذة الطباعة؛ اختر «حفظ PDF».", blThanks: "شكرًا", blFormDone: "تم استلام النموذج" },
+  en: { blSaved: "Saved", blConfirmed: "Confirmed", blCanceled: "Cancelled", blPdf: "Print opened; choose «Save as PDF».", blThanks: "Thanks", blFormDone: "Form received" },
+});
+
+const $ = (s) => document.querySelector(s);
+const admin = superAdmin({ page: "blocks" });
+$("#openDock").addEventListener("click", () => admin.open());
+
+/* ---------- page blocks ---------- */
+document.getElementById("pageBlocks").innerHTML = [
+  navbar({ name: "رسا استودیو", tagline: "طراحی زندهٔ ایرانی", mark: "ر", links: [
+    { label: "خانه", href: "#", active: true }, { label: "خدمات", href: "#" }, { label: "نمونه‌ها", href: "#" }, { label: "قیمت", href: "#" },
+  ], cta: { label: "شروع", href: "#" } }),
+  hero({
+    kicker: "نسخهٔ ۰٫۳ · پایهٔ محصولات رسا",
+    title: "یک کیت، <em>همهٔ</em> محصولات",
+    lead: "لوگو، نوبار، سایدبار، سکشن‌ها و فوتر از یک زبان طراحی می‌آیند؛ با تم سراسری و کنترل کامل.",
+    primary: { label: "شروع کن", href: "#" }, secondary: { label: "دیدن بلوک‌ها", href: "#" },
+    stats: [{ n: "۱۵", label: "پالت ایرانی" }, { n: "۵۰+", label: "کامپوننت" }, { n: "۳", label: "زبان" }],
+  }),
+  stats([{ n: "۹۸", label: "سرعت" }, { n: "۱۶", label: "فونت" }, { n: "۲۴", label: "ماژول" }, { n: "MIT", label: "مجوز" }]),
+  features({ kicker: "چه داریم", title: "سه لایهٔ روشن", items: [
+    { icon: "flower", name: "هویت ایرانی", text: "ترنج، شمسه و گره، کشیده با کد و تیز در هر اندازه." },
+    { icon: "chart", name: "دادهٔ زنده", text: "شمعی، گانت، ماتریس و اکسل؛ راست‌به‌چپ و آفلاین." },
+    { icon: "bolt", name: "حرکت معنادار", text: "ظهور و بازخورد کوتاه، با احترام به کاهش حرکت." },
+  ] }),
+  band("border"),
+  steps([{ name: "پالت", text: "یک رنگ بده" }, { name: "بلوک", text: "بچین" }, { name: "داده", text: "وصل کن" }, { name: "انتشار", text: "تک‌فایل" }]),
+  pricing([
+    { name: "شروع", price: "۰", unit: "تومان", items: ["کل کیت", "۱۶ فونت", "MIT"], cta: "دریافت" },
+    { name: "برند", price: "۱۸", unit: "میلیون", items: ["پالت اختصاصی", "صفحه‌ها", "آموزش"], hot: true, cta: "گفت‌وگو" },
+    { name: "گزارش", price: "۲۴", unit: "میلیون", items: ["تعاملی", "A4", "اکسل"], cta: "دیدن" },
+  ]),
+  testimonials([{ name: "مریم", role: "مدیر مالی", text: "گزارش هیئت‌مدیره در یک فایل، بدون اکسل دستی." }]),
+  faq([{ q: "بدون build؟", a: "بله؛ CSS و ماژول ES مستقیم." }, { q: "با React؟", a: "توکن‌ها را import کن؛ ماژول‌ها وانیلا هستند." }, { q: "آفلاین؟", a: "با build-offline یک فایل رمزدار." }]),
+  cta({ title: "آماده‌ای بسازی؟", text: "از یک بلوک شروع کن و با برند خودت منتشرش کن.", primary: { label: "شروع", href: "#" }, secondary: { label: "گیت‌هاب", href: "https://github.com/MaysamTashakori/rasa-kit" } }),
+  footer({ name: "رسا استودیو", tagline: "طراحی زندهٔ ایرانی", mark: "ر", note: "MIT · ساخته‌شده با رسا کیت", cols: [
+    { title: "کیت", links: [{ label: "قالب‌ها", href: "index.html" }, { label: "فرم‌ها", href: "forms.html" }, { label: "گزارش", href: "report.html" }] },
+    { title: "محصول", links: [{ label: "رسا سنج", href: "../pages/market.html" }, { label: "داشبورد", href: "../dashboards/index.html" }, { label: "ارائه", href: "../pages/deck.html" }] },
+    { title: "بیشتر", links: [{ label: "گیت‌هاب", href: "https://github.com/MaysamTashakori/rasa-kit" }, { label: "نصب", href: "../docs/INSTALL.md" }, { label: "کامپوننت‌ها", href: "../docs/COMPONENTS.md" }] },
+  ] }),
+].join("");
+
+/* ---------- logo variants ---------- */
+$("#logos").innerHTML = logo({ name: "رسا استودیو", tagline: "Rasa Studio", mark: "ر" }) + logo({ name: "رسا سنج", tagline: "تحلیل بازار", mark: "س" }) + logo({ name: "الماس", tagline: "سالن", mark: "ا" });
+
+/* ---------- sidebar + page head ---------- */
+$("#sideDemo").innerHTML = sidebar({ name: "رسا استودیو", tagline: "پنل", mark: "ر", active: "dash", groups: [
+  { title: "بازار", items: [{ id: "dash", label: "داشبورد", icon: "grid", href: "#" }, { id: "market", label: "رسا سنج", icon: "chart", href: "#", badge: "۳" }] },
+  { title: "محتوا", items: [{ id: "forms", label: "فرم‌ها", icon: "pen", href: "#" }, { id: "report", label: "گزارش", icon: "book", href: "#" }, { id: "users", label: "کاربران", icon: "users", href: "#" }] },
+  { title: "تنظیمات", items: [{ id: "brand", label: "برند", icon: "palette", href: "#", badge: "جدید" }, { id: "lang", label: "زبان", icon: "globe", href: "#" }] },
+], foot: "نسخهٔ ۰٫۳٫۰" });
+$("#phDemo").innerHTML = pageHead({ crumb: "خانه / داشبورد", title: "داشبورد <span class=\"rk-grad\">زنده</span>", sub: "آخرین به‌روزرسانی: همین حالا", actions: [{ label: "خروجی", href: "#" }, { label: "تازه", href: "#", primary: true }] });
+
+/* ---------- patterns ---------- */
+$("#pats").innerHTML = ["toranj", "shamseh", "boteh", "girih"].map((k) => `<div class="bl-pat"><rasa-motif kind="${k}" draw></rasa-motif></div>`).join("");
+
+/* ---------- formatting demo ---------- */
+const now = new Date();
+const j = jalali(now), j2 = fromJalali("۱۴۰۵/۰۹/۱۹");
+const rows = [
+  ["group(1250000)", group(1250000)],
+  ["moneySmart(850)", moneySmart(850).text],
+  ["moneySmart(1250000)", moneySmart(1250000).text],
+  ["moneySmart(3400000000)", moneySmart(3400000000).text],
+  ["jalali(today).long", j.long],
+  ["jalali(today).iso", j.iso],
+  ["fromJalali(۱۴۰۵/۰۹/۱۹)", jalali(j2).long],
+  ["relative(3 days ago)", relative(new Date(Date.now() - 3 * 86400000))],
+];
+$("#fmt").innerHTML = rows.map(([k, v]) => `<div class="bl-row"><code>${k}</code><b>${v}</b></div>`).join("");
+
+/* ---------- modals ---------- */
+$("#mInfo").addEventListener("click", () => modal({
+  title: "دربارهٔ رسا کیت", icon: "spark",
+  body: `<p class="bl-note" style="font-size:13px;line-height:2">یک کیت بدون build برای ساخت سایت، پنل و گزارش فارسی. همه‌چیز محلی است و با یک رنگ، برند خودت می‌شود.</p>
+    <div class="bl-row" style="margin-top:8px"><span>نسخه</span><b>۰٫۳٫۰</b></div>`,
+  actions: [{ label: "بستن" }, { label: "دیدن قالب‌ها", value: "templates", primary: true }],
+}).then((v) => { if (v === "templates") location.href = "index.html"; }));
+
+$("#mConfirm").addEventListener("click", async () => {
+  const ok = await confirmModal({ title: "حذف ردیف؟", text: "این کار برگشت‌پذیر نیست.", ok: "حذف", tone: "danger", icon: "trash" });
+  toast(ok ? t("blConfirmed") : t("blCanceled"));
+});
+
+$("#mForm").addEventListener("click", async () => {
+  const data = await formModal({ title: "مشتری تازه", icon: "user", fields: [
+    { name: "name", label: "نام", required: true, placeholder: "مریم" },
+    { name: "mobile", label: "موبایل", required: true, dir: "ltr", placeholder: "09121234567" },
+    { name: "plan", label: "پلن", type: "select", options: ["شروع", "برند", "گزارش"] },
+    { name: "note", label: "یادداشت", type: "textarea" },
+  ] });
+  if (data) toast(t("blFormDone"), { text: `${data.name} · ${data.plan}` });
+});
+
+$("#mDrawer").addEventListener("click", () => drawer({
+  title: "جزئیات",
+  body: `<p class="bl-note">کشوی کنار برای فیلترها، جزئیات و فرم‌های بلند. در موبایل شیت پایین می‌شود.</p>
+    <div class="bl-row" style="margin-top:10px"><span>وضعیت</span><b>فعال</b></div>
+    <div class="bl-row" style="margin-top:6px"><span>مالک</span><b>تیم رسا</b></div>`,
+  actions: [{ label: "بستن" }],
+}));
+
+/* ---------- exports ---------- */
+const cols = [{ key: "name", label: "نام" }, { key: "amount", label: "مبلغ" }, { key: "date", label: "تاریخ" }];
+const data = [{ name: "رزرو", amount: 1250000, date: j2.toLocaleDateString("fa-IR") }];
+$("#xXlsx").addEventListener("click", () => exportXLSX("blocks", [{ name: "داده", cols, rows: data, rtl: true }]));
+$("#xCsv").addEventListener("click", () => exportCSV("blocks", cols, data));
+$("#xPdf").addEventListener("click", () => { exportPDF(document.getElementById("pageBlocks"), "رسا کیت"); toast(t("blPdf")); });
+
+hydrateIcons();
+reveal();
+</script>
+</body>
+</html>

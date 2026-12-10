@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark" data-palette="lapis">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سوپر ادمین · قالب | رسا کیت</title>
+<meta name="description" content="کنسول سوپر ادمین رسا کیت: هویت برند، نقش‌ها و دسترسی‌ها، کاربران، پرچم‌های ویژگی و گزارش رویدادها.">
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../kit/layout.css">
+<link rel="stylesheet" href="../kit/branding.css">
+<style>
+  .ad-wrap{max-width:1180px;margin-inline:auto;padding:18px 16px 64px;display:grid;gap:12px}
+  .ad-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .ad-top h1{margin:0;font-size:clamp(22px,3.4vw,30px);letter-spacing:-.02em}
+  .ad-top p{margin:4px 0 0;color:var(--mute);font-size:12.5px}
+  .ad-top .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+  .ad-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .ad-kpi{padding:14px;display:grid;gap:4px;align-items:start}
+  .ad-kpi .top{display:flex;align-items:center;justify-content:space-between;color:var(--mute);font-size:11.5px}
+  .ad-kpi .sq{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:color-mix(in oklch,var(--pri) 10%,transparent);color:var(--pri)}
+  .ad-kpi .sq svg{width:15px;height:15px}
+  .ad-kpi b{font-size:clamp(22px,2.8vw,30px);font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+  .ad-kpi small{font-size:11px;color:var(--mute)}
+  .ad-kpi em{font-style:normal;font-size:11px;font-weight:800;color:var(--ok)}
+
+  .ad-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:12px}
+  .ad-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:14px;display:grid;gap:10px;min-width:0}
+  .ad-card>.h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .ad-card>.h b{font-size:13.5px;display:flex;align-items:center;gap:8px}
+  .ad-card>.h b::before{content:"";width:16px;height:2px;border-radius:2px;background:var(--accent)}
+  .ad-card>.h small{font-size:11px;color:var(--mute)}
+
+  .ad-studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+  .ad-form{display:grid;gap:8px}
+  .ad-form label{display:grid;gap:4px;font-size:11px;color:var(--mute)}
+  .ad-form input,.ad-form select{height:38px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:12.5px;padding:0 10px;min-width:0}
+  .ad-form input:focus,.ad-form select:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 3px var(--glow)}
+  .ad-preview{border:1px solid var(--line);border-radius:14px;overflow:clip;position:relative;display:grid;grid-template-rows:auto 1fr;min-height:206px}
+  .ad-preview .pv-top{display:flex;align-items:center;gap:8px;padding:9px 11px;border-block-end:1px solid var(--line);background:var(--card);font-size:11.5px;font-weight:800}
+  .ad-preview .pv-body{position:relative;display:grid;place-items:center;text-align:center;gap:5px;padding:18px 14px;background:var(--grad-night);color:#fff;isolation:isolate}
+  .ad-preview .pv-body rasa-motif{position:absolute;inset:0;z-index:-1;opacity:.16;color:var(--motif-1)}
+  .ad-preview .pv-body h3{margin:0;font-size:clamp(17px,2.4vw,23px);line-height:1.3}
+  .ad-preview .pv-body p{margin:0;font-size:11px;color:#cfc8b9}
+  .ad-preview .pv-body .row{display:flex;gap:6px;margin-top:6px}
+  .ad-preview .pv-body .rk-btn{height:30px;padding-inline:11px;font-size:11px}
+  .ad-pal{display:flex;gap:5px;flex-wrap:wrap}
+  .ad-pal button{width:22px;height:22px;border-radius:6px;border:1px solid var(--line);padding:0;cursor:pointer}
+  .ad-pal button[aria-pressed=true]{outline:2px solid var(--pri);outline-offset:1px}
+
+  .ad-table{width:100%;border-collapse:collapse;font-size:12.5px}
+  .ad-table th,.ad-table td{padding:8px 6px;border-block-end:1px solid var(--line);text-align:start;white-space:nowrap}
+  .ad-table th{font-size:10.5px;color:var(--mute);font-weight:600}
+  .ad-table select{height:30px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:11.5px;padding:0 6px}
+  .ad-user{display:flex;align-items:center;gap:8px}
+  .ad-ava{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:color-mix(in oklch,var(--pri) 12%,transparent);color:var(--pri);font-size:11px;font-weight:900;flex:none}
+  .ad-user b{display:block;font-size:12px}
+  .ad-user small{display:block;font-size:10px;color:var(--mute)}
+  .ad-state{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--ok)}
+  .ad-state i{width:6px;height:6px;border-radius:50%;background:currentColor}
+  .ad-state.off{color:var(--mute)}
+
+  .ad-matrix{display:grid;gap:0;border:1px solid var(--line);border-radius:12px;overflow:clip}
+  .ad-matrix .row{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(4,minmax(0,.6fr));align-items:center;gap:0;padding:8px 10px;font-size:12px;border-block-end:1px solid var(--line)}
+  .ad-matrix .row:last-child{border-block-end:0}
+  .ad-matrix .row.head{background:var(--bg-2);color:var(--mute);font-size:10.5px}
+  .ad-matrix .row span:not(:first-child){text-align:center}
+  .ad-matrix input{appearance:none;width:34px;height:19px;border-radius:99px;background:var(--bg-2);border:1px solid var(--line);position:relative;cursor:pointer;vertical-align:middle}
+  .ad-matrix input::after{content:"";position:absolute;top:2px;inset-inline-start:2px;width:13px;height:13px;border-radius:50%;background:var(--mute);transition:transform var(--t) var(--ease),background var(--t) var(--ease)}
+  .ad-matrix input:checked{background:var(--grad-live);border-color:transparent}
+  .ad-matrix input:checked::after{background:var(--on-live);transform:translateX(15px)}
+  html[dir=rtl] .ad-matrix input:checked::after{transform:translateX(-15px)}
+
+  .ad-sw{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-block-end:1px dashed color-mix(in oklch,var(--line) 70%,transparent);font-size:12px}
+  .ad-sw:last-child{border-block-end:0}
+  .ad-sw input{appearance:none;width:38px;height:22px;border-radius:99px;background:var(--bg-2);border:1px solid var(--line);position:relative;cursor:pointer;flex:none}
+  .ad-sw input::after{content:"";position:absolute;top:2px;inset-inline-start:2px;width:16px;height:16px;border-radius:50%;background:var(--mute);transition:transform var(--t) var(--ease),background var(--t) var(--ease)}
+  .ad-sw input:checked{background:var(--grad-live);border-color:transparent}
+  .ad-sw input:checked::after{background:var(--on-live);transform:translateX(16px)}
+  html[dir=rtl] .ad-sw input:checked::after{transform:translateX(-16px)}
+
+  .ad-log{display:grid;gap:0;font-size:12px}
+  .ad-log .ev{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px 0;border-block-end:1px dashed color-mix(in oklch,var(--line) 65%,transparent)}
+  .ad-log .ev:last-child{border-block-end:0}
+  .ad-log .ev i{width:6px;height:6px;border-radius:50%;background:var(--pri)}
+  .ad-log .ev small{color:var(--mute);font-size:10px}
+  .ad-log .ev b{font-weight:600}
+
+  @media (max-width:900px){.ad-grid{grid-template-columns:1fr}.ad-studio{grid-template-columns:1fr}.ad-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:560px){
+    .ad-matrix .row{grid-template-columns:minmax(0,1.2fr) repeat(4,minmax(0,.7fr));font-size:11px;padding:7px 8px}
+    .ad-table th:nth-child(3),.ad-table td:nth-child(3){display:none}
+  }
+</style>
+</head>
+<body>
+<main class="ad-wrap">
+  <header class="ad-top">
+    <div>
+      <h1><span data-brand>رسا استودیو</span> <span class="rk-grad">سوپر ادمین</span></h1>
+      <p data-brand-tagline>یک کنترل، همه‌چیز: هویت، نقش‌ها، کاربران و پرچم‌ها</p>
+    </div>
+    <div class="acts">
+      <span class="rk-tag"><i class="rk-dot"></i> زنده</span>
+      <button type="button" class="rk-btn" id="openDock"><i data-ic="palette"></i><span>کنترل کامل</span></button>
+      <button type="button" class="rk-btn primary" id="saveAll"><i data-ic="check-badge"></i><span>ذخیره</span></button>
+    </div>
+  </header>
+
+  <section class="ad-kpis" data-reveal>
+    <article class="rk-card rk-kpi tick alive ad-kpi"><div class="top"><span>کاربران فعال</span><span class="sq"><i data-ic="users"></i></span></div><b class="num" data-count="1284" data-dec="0"></b><small>۴۲ تازه این هفته</small></article>
+    <article class="rk-card rk-kpi tick alive ad-kpi"><div class="top"><span>نشست امروز</span><span class="sq"><i data-ic="globe"></i></span></div><b class="num" data-count="312" data-dec="0"></b><small>میانگین ۸ دقیقه</small></article>
+    <article class="rk-card rk-kpi tick alive ad-kpi"><div class="top"><span>فضای مصرفی</span><span class="sq"><i data-ic="database"></i></span></div><b class="num" data-count="68" data-dec="0"></b><small>درصد از ۲۵۰ گیگ</small></article>
+    <article class="rk-card rk-kpi tick alive ad-kpi"><div class="top"><span>پایداری</span><span class="sq"><i data-ic="shield"></i></span></div><b class="num" data-count="99.98" data-dec="2"></b><small>سی روز گذشته</small></article>
+  </section>
+
+  <div class="ad-grid">
+    <section class="ad-card">
+      <div class="h"><b>استودیوی برند</b><small>تغییر بده، همان‌جا ببین</small></div>
+      <div class="ad-studio">
+        <div class="ad-form">
+          <label>نام برند<input id="bName" value="" placeholder="رسا استودیو"></label>
+          <label>شعار<input id="bTag" value="" placeholder="طراحی زندهٔ ایرانی"></label>
+          <label>پالت
+            <div class="ad-pal" id="bPals"></div>
+          </label>
+          <label>نشانه<input id="bMark" maxlength="2" placeholder="ر"></label>
+        </div>
+        <div class="ad-preview" id="preview">
+          <div class="pv-top"><span class="rk-brand-mark" data-brand-mark>ر</span><span data-brand>رسا استودیو</span></div>
+          <div class="pv-body">
+            <rasa-motif kind="shamseh" spin></rasa-motif>
+            <h3 data-brand>رسا استودیو</h3>
+            <p data-brand-tagline>طراحی زندهٔ ایرانی</p>
+            <div class="row"><span class="rk-btn primary">شروع</span><span class="rk-btn">دیدن</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ad-card">
+      <div class="h"><b>پرچم‌های ویژگی</b><small>بدون انتشار</small></div>
+      <div id="flags"></div>
+    </section>
+  </div>
+
+  <div class="ad-grid">
+    <section class="ad-card">
+      <div class="h"><b>نقش‌ها و دسترسی‌ها</b><small>سوپر ادمین همیشه کامل</small></div>
+      <div class="ad-matrix" id="matrix"></div>
+    </section>
+
+    <section class="ad-card">
+      <div class="h"><b>رویدادها</b><small>آخرین تغییرها</small></div>
+      <div class="ad-log" id="log"></div>
+    </section>
+  </div>
+
+  <section class="ad-card">
+    <div class="h"><b>کاربران</b><small>نقش را عوض کن؛ فوراً اعمال می‌شود</small></div>
+    <div style="overflow:auto">
+      <table class="ad-table" id="users">
+        <thead><tr><th>کاربر</th><th>نقش</th><th>آخرین ورود</th><th>وضعیت</th><th>دسترسی</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script type="module">
+import { register, t, num } from "../kit/i18n.js";
+import { hydrateIcons, icon } from "../kit/layout.js";
+import { reveal, toast } from "../kit/motion.js";
+import { superAdmin, BRAND_PALETTES, brand, setBrand, applyBrand } from "../kit/branding.js";
+
+register({
+  fa: { adSaved: "ذخیره شد", adSavedSub: "برند روی همین دستگاه ماند.", adRole: "نقش {r} برای {u} ثبت شد", adFlag: "پرچم {f} عوض شد", adUsers: "کاربران" },
+  ar: { adSaved: "تم الحفظ", adSavedSub: "بقيت الهوية على هذا الجهاز.", adRole: "تم تعيين دور {r} لـ {u}", adFlag: "تم تغيير علم {f}", adUsers: "المستخدمون" },
+  en: { adSaved: "Saved", adSavedSub: "The brand stays on this device.", adRole: "Role {r} set for {u}", adFlag: "Flag {f} changed", adUsers: "Users" },
+});
+
+const $ = (s) => document.querySelector(s);
+const admin = superAdmin({ page: "admin" });
+$("#openDock").addEventListener("click", () => admin.open());
+
+/* ---------- brand studio ---------- */
+const b = brand();
+$("#bName").value = b.name || "رسا استودیو";
+$("#bTag").value = b.tagline || "طراحی زندهٔ ایرانی";
+$("#bMark").value = b.mark || "ر";
+$("#bPals").innerHTML = BRAND_PALETTES.slice(0, 10).map(([k, n, a, c]) =>
+  `<button type="button" data-p="${k}" title="${n}" aria-label="${n}" aria-pressed="${(b.palette || document.documentElement.dataset.palette) === k}" style="background:linear-gradient(135deg,${a} 50%,${c} 50%)"></button>`).join("");
+
+let draft = { name: $("#bName").value, tagline: $("#bTag").value, mark: $("#bMark").value };
+const sync = () => {
+  document.querySelectorAll("[data-brand]").forEach((el) => (el.textContent = draft.name));
+  document.querySelectorAll("[data-brand-tagline]").forEach((el) => (el.textContent = draft.tagline));
+  document.querySelectorAll("[data-brand-mark]").forEach((el) => (el.textContent = draft.mark || [...draft.name][0] || "ر"));
+};
+["bName", "bTag", "bMark"].forEach((id) => document.getElementById(id).addEventListener("input", () => {
+  draft = { name: $("#bName").value, tagline: $("#bTag").value, mark: $("#bMark").value };
+  sync();
+}));
+$("#bPals").addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-p]"); if (!btn) return;
+  document.querySelectorAll("#bPals button").forEach((x) => x.setAttribute("aria-pressed", String(x === btn)));
+  document.documentElement.dataset.palette = btn.dataset.p;
+  setBrand({ ...draft, palette: btn.dataset.p });
+  toast(t("adSaved"), { text: BRAND_PALETTES.find(([k]) => k === btn.dataset.p)?.[1] });
+});
+$("#saveAll").addEventListener("click", () => {
+  setBrand({ ...draft, palette: document.documentElement.dataset.palette });
+  toast(t("adSaved"), { text: t("adSavedSub") });
+});
+
+/* ---------- roles matrix ---------- */
+const PERMS = ["دیدن", "ویرایش", "انتشار", "کاربران"];
+const ROLES = [
+  { id: "admin", name: "سوپر ادمین", fixed: true },
+  { id: "editor", name: "ویرایشگر", on: [1, 1, 1, 0] },
+  { id: "analyst", name: "تحلیل‌گر", on: [1, 0, 0, 0] },
+  { id: "viewer", name: "بیننده", on: [1, 0, 0, 0] },
+];
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem("rkRoles") || "{}"); } catch { saved = {}; }
+const state = Object.fromEntries(ROLES.map((r) => [r.id, r.fixed ? [1, 1, 1, 1] : saved[r.id] || r.on]));
+const matrix = $("#matrix");
+const paintMatrix = () => {
+  matrix.innerHTML = `<div class="row head"><span>نقش</span>${PERMS.map((p) => `<span>${p}</span>`).join("")}</div>` +
+    ROLES.map((r) => `<div class="row"><span>${r.name}</span>${PERMS.map((_, i) =>
+      `<span><input type="checkbox" data-r="${r.id}" data-i="${i}" ${state[r.id][i] ? "checked" : ""} ${r.fixed ? "disabled" : ""} aria-label="${r.name} · ${PERMS[i]}"></span>`).join("")}</div>`).join("");
+};
+paintMatrix();
+matrix.addEventListener("change", (e) => {
+  const inp = e.target.closest("input[data-r]"); if (!inp) return;
+  state[inp.dataset.r][+inp.dataset.i] = inp.checked ? 1 : 0;
+  localStorage.setItem("rkRoles", JSON.stringify(state));
+  toast("دسترسی", { text: `${ROLES.find((r) => r.id === inp.dataset.r).name} · ${PERMS[+inp.dataset.i]}` });
+});
+
+/* ---------- feature flags ---------- */
+const FLAGS = [
+  ["live", "دادهٔ زنده", true], ["export", "خروجی اکسل", true], ["sms", "پیامک تبریک", false],
+  ["agent", "ایجنت هوش مصنوعی", true], ["offline", "نسخهٔ تک‌فایل", true],
+];
+let flags = {};
+try { flags = JSON.parse(localStorage.getItem("rkFlags") || "{}"); } catch { flags = {}; }
+$("#flags").innerHTML = FLAGS.map(([k, n, d]) => `<label class="ad-sw"><span>${n}</span><input type="checkbox" data-f="${k}" ${flags[k] ?? d ? "checked" : ""} aria-label="${n}"></label>`).join("");
+$("#flags").addEventListener("change", (e) => {
+  const inp = e.target.closest("input[data-f]"); if (!inp) return;
+  flags[inp.dataset.f] = inp.checked;
+  localStorage.setItem("rkFlags", JSON.stringify(flags));
+  toast(t("adFlag", { f: FLAGS.find(([k]) => k === inp.dataset.f)[1] }));
+});
+
+/* ---------- users ---------- */
+const USERS = [
+  ["مریم رضایی", "maryam@example.com", "admin", "۰۲:۱۴", true],
+  ["علی موسوی", "ali@example.com", "editor", "۰۱:۵۰", true],
+  ["سارا کریمی", "sara@example.com", "analyst", "دیروز", true],
+  ["رضا احمدی", "reza@example.com", "viewer", "۳ روز پیش", false],
+];
+$("#users tbody").innerHTML = USERS.map(([n, m, r, last, on]) => `<tr>
+  <td><span class="ad-user"><span class="ad-ava">${[...n][0]}</span><span><b>${n}</b><small dir="ltr">${m}</small></span></span></td>
+  <td><select data-u="${n}" aria-label="نقش ${n}">${ROLES.map((x) => `<option value="${x.id}"${x.id === r ? " selected" : ""}>${x.name}</option>`).join("")}</select></td>
+  <td>${last}</td>
+  <td><span class="ad-state${on ? "" : " off"}"><i></i>${on ? "فعال" : "غیرفعال"}</span></td>
+  <td>${on ? '<span class="rk-tag plain">همه</span>' : '<span class="rk-tag plain">فقط دیدن</span>'}</td>
+</tr>`).join("");
+$("#users").addEventListener("change", (e) => {
+  const sel = e.target.closest("select[data-u]"); if (!sel) return;
+  toast(t("adRole", { r: ROLES.find((x) => x.id === sel.value).name, u: sel.dataset.u }));
+});
+
+/* ---------- audit ---------- */
+const EVENTS = [
+  ["پالت به لاجورد", "۲ دقیقه پیش"], ["نقش علی به ویرایشگر", "۱۴ دقیقه پیش"],
+  ["پرچم پیامک روشن شد", "۱ ساعت پیش"], ["کاربر تازه: سارا", "۳ ساعت پیش"],
+  ["نسخهٔ ۰٫۳ منتشر شد", "دیروز"], ["پشتیبان‌گیری خودکار", "۰۳:۰۰"],
+];
+$("#log").innerHTML = EVENTS.map(([n, m]) => `<div class="ev"><i></i><b>${n}</b><small>${m}</small></div>`).join("");
+
+hydrateIcons();
+applyBrand();
+reveal();
+</script>
+</body>
+</html>

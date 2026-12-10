@@ -1,0 +1,172 @@
+﻿<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light" data-palette="zaferan">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>پرامپت‌ها · رسا کیت</title>
+<meta name="description" content="کتابخانهٔ پرامپت رسا کیت: نوشتن، کد، تصویر، داده، ایجنت و برند؛ با جست‌وجو، متغیر و سازندهٔ پرامپت.">
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../kit/ui.css">
+<link rel="stylesheet" href="../kit/layout.css">
+<link rel="stylesheet" href="../kit/sections.css">
+<link rel="stylesheet" href="../kit/branding.css">
+<style>
+  .pr-wrap{max-width:1180px;margin-inline:auto;padding:24px 16px 64px;display:grid;gap:14px}
+  .pr-head{display:grid;gap:8px}
+  .pr-head h1{margin:0;font-size:clamp(26px,4vw,40px);letter-spacing:-.02em}
+  .pr-head p{margin:0;color:var(--mute);font-size:13px;line-height:2;max-width:64ch}
+  .pr-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .pr-search{display:flex;align-items:center;gap:8px;height:44px;padding-inline:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);flex:1;min-width:200px}
+  .pr-search input{flex:1;min-width:0;border:0;background:none;color:var(--ink);font:inherit;font-size:13px;outline:none}
+  .pr-search svg{width:17px;height:17px;color:var(--mute)}
+  .pr-chips{display:flex;flex-wrap:wrap;gap:6px}
+  .pr-chips button{height:34px;padding-inline:12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mute);font:inherit;font-size:11.5px;font-weight:700;cursor:pointer}
+  .pr-chips button[aria-pressed=true]{background:var(--grad-live);color:var(--on-live);border-color:transparent}
+
+  .pr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .pr-card{display:grid;grid-template-rows:auto 1fr auto;gap:7px;padding:14px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--card);min-width:0}
+  .pr-card .top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .pr-card .cat{font-size:10px;font-weight:800;color:var(--pri);background:color-mix(in oklch,var(--pri) 10%,transparent);border-radius:999px;padding:3px 8px}
+  .pr-card .fav{border:0;background:none;color:var(--mute);cursor:pointer;padding:2px}
+  .pr-card .fav[aria-pressed=true]{color:var(--accent)}
+  .pr-card b{font-size:13.5px}
+  .pr-card pre{margin:0;font-family:var(--font);font-size:11.5px;line-height:1.95;color:var(--mute);white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .pr-card .acts{display:flex;gap:6px;margin-top:2px}
+  .pr-card .acts .rk-btn{height:32px;font-size:11px;flex:1}
+
+  .pr-build{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:12px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--card);padding:14px}
+  .pr-build h2{margin:0 0 4px;font-size:14px}
+  .pr-form{display:grid;gap:8px}
+  .pr-form label{display:grid;gap:4px;font-size:10.5px;color:var(--mute)}
+  .pr-form select,.pr-form input{height:38px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:12.5px;padding:0 10px;min-width:0}
+  .pr-out{position:relative;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);padding:12px 12px 44px;min-height:200px;display:grid}
+  .pr-out pre{margin:0;white-space:pre-wrap;font-family:var(--font);font-size:12.5px;line-height:2;color:var(--ink)}
+  .pr-out .rk-btn{position:absolute;inset-block-end:8px;inset-inline-start:8px;height:32px;font-size:11px}
+  @media (max-width:960px){.pr-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:760px){.pr-build{grid-template-columns:1fr}.pr-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="pr-wrap">
+  <header class="pr-head">
+    <h1>کتابخانهٔ <span class="rk-grad">پرامپت</span></h1>
+    <p>پرامپت‌های آزموده برای نوشتن، کد، تصویر، داده و ایجنت. جست‌وجو کن، متغیرها را پر کن، کپی بگیر. همه محلی‌اند.</p>
+  </header>
+
+  <div class="pr-bar">
+    <label class="pr-search"><i data-ic="search"></i><input id="q" type="search" placeholder="جست‌وجو در پرامپت‌ها…" aria-label="جست‌وجو"></label>
+    <div class="pr-chips" id="cats" role="group" aria-label="دسته"></div>
+  </div>
+
+  <section class="pr-build">
+    <div>
+      <h2>سازندهٔ پرامپت</h2>
+      <p style="margin:0 0 8px;color:var(--mute);font-size:11.5px;line-height:1.8">چهار انتخاب، یک پرامپت آماده.</p>
+      <div class="pr-form">
+        <label>نقش<select id="role"><option>طراح محصول</option><option>مدیر بازاریابی</option><option>مهندس نرم‌افزار</option><option>تحلیل‌گر داده</option><option>نویسندهٔ برند</option></select></label>
+        <label>لحن<select id="tone"><option>رسمی و دقیق</option><option>صمیمی و ساده</option><option>خلاق و جسور</option></select></label>
+        <label>خروجی<select id="format"><option>فهرست کوتاه</option><option>جدول مقایسه</option><option>مقالهٔ کوتاه</option><option>JSON</option></select></label>
+        <label>موضوع<input id="topic" value="طراحی صفحهٔ قیمت برای یک سالن زیبایی" placeholder="موضوع را بنویس"></label>
+      </div>
+    </div>
+    <div class="pr-out"><pre id="built"></pre><button type="button" class="rk-btn" id="copyBuilt"><i data-ic="qr"></i><span>کپی</span></button></div>
+  </section>
+
+  <div class="pr-grid" id="grid"></div>
+</main>
+
+<script type="module">
+import { register, t } from "../kit/i18n.js";
+import { site, hydrateIcons } from "../kit/layout.js";
+import { reveal, toast } from "../kit/motion.js";
+import { modal } from "../kit/modal.js";
+import { superAdmin } from "../kit/branding.js";
+
+register({
+  fa: { "pr.n1": "پرامپت‌ها", "pr.n2": "گالری", "pr.n3": "بلوک‌ها", "pr.cta": "شروع", "pr.all": "همه", "pr.copy": "کپی", "pr.open": "باز کردن",
+    "pr.copied": "کپی شد", "pr.saved": "ذخیره شد", "pr.fav": "ذخیره", "pr.empty": "چیزی پیدا نشد", "pr.full": "متن کامل" },
+  ar: { "pr.n1": "المطالبات", "pr.n2": "المعرض", "pr.n3": "البلوكات", "pr.cta": "ابدأ", "pr.all": "الكل", "pr.copy": "نسخ", "pr.open": "فتح",
+    "pr.copied": "نُسخ", "pr.saved": "حُفظ", "pr.fav": "حفظ", "pr.empty": "لا نتائج", "pr.full": "النص الكامل" },
+  en: { "pr.n1": "Prompts", "pr.n2": "Gallery", "pr.n3": "Blocks", "pr.cta": "Start", "pr.all": "All", "pr.copy": "Copy", "pr.open": "Open",
+    "pr.copied": "Copied", "pr.saved": "Saved", "pr.fav": "Save", "pr.empty": "Nothing found", "pr.full": "Full prompt" },
+});
+
+site({ home: "index.html", brand: "rk.brand", links: [
+  { key: "pr.n1", href: "templates/prompts.html", active: true }, { key: "pr.n2", href: "templates/gallery.html" }, { key: "pr.n3", href: "templates/blocks.html" },
+], cta: { key: "pr.cta", href: "templates/site.html" } });
+
+const P = [
+  { t: "بریف محصول در ۱۰ خط", c: "نوشتن", x: "تو یک مدیر محصول ارشد هستی. برای [محصول] یک بریف ده‌خطی بنویس: مسئله، مخاطب، ارزش، سه ویژگی، یک ریسک و معیار موفقیت. جمله‌ها کوتاه و بدون صفت اضافه." },
+  { t: "صفحهٔ قیمت", c: "نوشتن", x: "برای [کسب‌وکار] سه پلن قیمت طراحی کن: نام، قیمت، سه مزیت، مناسب برای چه کسی. لحن [رسمی] و بدون اغراق. خروجی را جدول بده." },
+  { t: "بازبینی کد فارسی", c: "کد", x: "این کد را بازبینی کن: [کد]. دنبال باگ، مشکل RTL، ارقام فارسی، دسترس‌پذیری و کارایی بگرد. برای هر مورد: خط، مشکل، اصلاح کوتاه." },
+  { t: "کامپوننت وبی", c: "کد", x: "یک [کامپوننت] وانیلا با HTML/CSS/JS بنویس؛ RTL-first، بدون وابستگی، با صفحه‌کلید و aria. توضیح بده چرا هر تصمیم را گرفتی." },
+  { t: "پرامپت تصویر برند", c: "تصویر", x: "یک تصویر [موضوع] با پالت [فیروزه و زر]، نور نرم، بافت کاغذ ایرانی، بدون متن، نسبت ۱۶:۹. نگاتیو: شلوغی، فونت، واترمارک." },
+  { t: "تحلیل داده در یک نگاه", c: "داده", x: "این داده را تحلیل کن: [داده]. سه یافته، دو ریسک و یک اقدام پیشنهادی بده. هر عدد را به منبعش وصل کن؛ حدس نزن." },
+  { t: "ایجنت پشتیبانی", c: "ایجنت", x: "تو ایجنت پشتیبانی [محصول] هستی. با لحن آرام، اول سؤال را خلاصه کن، بعد یک راه‌حل قطعی بده. اگر داده نداری، صادق باش و به انسان ارجاع بده." },
+  { t: "صدای برند", c: "برند", x: "برای [برند] یک راهنمای صدا بنویس: سه صفت، پنج واژهٔ ممنوع، دو نمونهٔ خوب و دو نمونهٔ بد. کوتاه و قابل اجرا." },
+  { t: "خلاصهٔ جلسه", c: "نوشتن", x: "این یادداشت جلسه را به سه بخش تبدیل کن: تصمیم‌ها، کارها با مسئول و مهلت، پرسش‌های باز. چیزی از خودت اضافه نکن." },
+];
+const CATS = ["همه", ...new Set(P.map((p) => p.c))];
+let cat = "همه", q = "";
+const grid = document.getElementById("grid");
+const favs = new Set(JSON.parse(localStorage.getItem("rkPrompts") || "[]"));
+
+document.getElementById("cats").innerHTML = CATS.map((c) => `<button type="button" data-c="${c}" aria-pressed="${c === cat}">${c === "همه" ? t("pr.all") : c}</button>`).join("");
+
+function render() {
+  const list = P.map((p, i) => ({ ...p, i })).filter((p) => (cat === "همه" || p.c === cat) && (!q || (p.t + p.x + p.c).includes(q)));
+  grid.innerHTML = list.length ? list.map((p) => `<article class="pr-card">
+    <div class="top"><span class="cat">${p.c}</span><button type="button" class="fav" data-fav="${p.i}" aria-pressed="${favs.has(p.i)}" aria-label="${t("pr.fav")}">${favs.has(p.i) ? "★" : "☆"}</button></div>
+    <b>${p.t}</b><pre>${p.x}</pre>
+    <div class="acts"><button type="button" class="rk-btn" data-copy="${p.i}"><i data-ic="qr"></i><span>${t("pr.copy")}</span></button>
+      <button type="button" class="rk-btn primary" data-open="${p.i}">${t("pr.open")}</button></div></article>`).join("")
+    : `<p style="color:var(--mute);font-size:13px">${t("pr.empty")}</p>`;
+  hydrateIcons(grid);
+}
+render();
+document.getElementById("cats").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-c]"); if (!b) return;
+  cat = b.dataset.c;
+  document.querySelectorAll("#cats button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  render();
+});
+document.getElementById("q").addEventListener("input", (e) => { q = e.target.value.trim(); render(); });
+
+const copy = async (text) => {
+  try { await navigator.clipboard.writeText(text); toast(t("pr.copied")); }
+  catch { toast(t("pr.copy"), { text: "دستی انتخاب کن" }); }
+};
+grid.addEventListener("click", (e) => {
+  const fav = e.target.closest("[data-fav]");
+  if (fav) { const i = +fav.dataset.fav; favs.has(i) ? favs.delete(i) : favs.add(i); localStorage.setItem("rkPrompts", JSON.stringify([...favs])); render(); toast(t("pr.saved")); return; }
+  const cp = e.target.closest("[data-copy]");
+  if (cp) { copy(P[+cp.dataset.copy].x); return; }
+  const op = e.target.closest("[data-open]");
+  if (op) {
+    const p = P[+op.dataset.open];
+    modal({ title: p.t, icon: "spark", size: "md",
+      body: `<p style="margin:0 0 8px;color:var(--mute);font-size:11.5px">${p.c}</p><pre style="margin:0;white-space:pre-wrap;font-family:var(--font);font-size:13px;line-height:2">${p.x.replace(/\[/g, "<mark>").replace(/\]/g, "</mark>")}</pre>`,
+      actions: [{ label: t("pr.copy"), value: "copy", primary: true }, { label: "بستن" }],
+    }).then((v) => { if (v === "copy") copy(p.x); });
+  }
+});
+
+/* builder */
+const $ = (s) => document.querySelector(s);
+const build = () => {
+  const out = `نقش: ${$("#role").value}\nلحن: ${$("#tone").value}\nخروجی: ${$("#format").value}\n\nموضوع: ${$("#topic").value || "…"}\n\nپرامپت:\nیک ${$("#format").value} دربارهٔ «${$("#topic").value || "موضوع"}» بساز. ${$("#role").value} هستی؛ با لحن ${$("#tone").value} بنویس. مخاطب: مدیر ایرانی. از ارقام فارسی و نمونهٔ واقعی استفاده کن. اگر داده نداری، فرض را روشن بنویس.`;
+  $("#built").textContent = out;
+};
+["role", "tone", "format", "topic"].forEach((id) => document.getElementById(id)?.addEventListener("input", build));
+build();
+$("#copyBuilt").addEventListener("click", () => copy($("#built").textContent));
+
+hydrateIcons();
+reveal();
+superAdmin({ page: "prompts" });
+</script>
+</body>
+</html>

@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark" data-palette="firouzeh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رسا سنج · تحلیل بازار</title>
+<meta name="description" content="داشبورد تحلیل خرید و فروش سهام رسا سنج: نمودار شمعی، عمق بازار، سیگنال‌های فنی، نقشهٔ گروه‌ها و پرتفوی.">
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../kit/layout.css">
+<link rel="stylesheet" href="../kit/market.css">
+<link rel="stylesheet" href="../kit/branding.css">
+<script src="../vendor/echarts.min.js" defer></script>
+<style>
+  .mk-pals{display:flex;flex-wrap:nowrap;gap:5px;max-width:200px;justify-content:flex-end;align-items:center}
+  .mk-pal{width:22px;height:22px;flex:none;border-radius:50%;border:1px solid var(--line);padding:0;cursor:pointer;background:var(--pri)}
+  .mk-pal[aria-pressed=true]{box-shadow:0 0 0 2px var(--pri),0 0 0 3.5px var(--card)}
+  .mk-more{width:22px;height:22px;flex:none;border-radius:50%;border:1px dashed var(--line);background:var(--card);color:var(--mute);font:inherit;font-size:12px;font-weight:800;cursor:pointer;display:grid;place-items:center;padding:0}
+
+  .mk-kpis{margin-block:12px 0}
+  .mk-kpis .rk-kpi .value{font-size:clamp(28px,3.6vw,38px);line-height:1.2;flex-wrap:wrap;justify-content:center}
+  .mk-kpis .rk-kpi .unit{font-size:11px;margin-inline-start:5px}
+
+  .mk-bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;margin-block-start:12px}
+  .mk-bento>.rk-card{min-width:0;display:flex;flex-direction:column}
+  .mk-candle{grid-column:span 8}
+  .mk-book-card{grid-column:span 4}
+  .mk-watch{grid-column:span 7}
+  .mk-signals{grid-column:span 5}
+  .mk-radar{grid-column:span 4}
+  .mk-heat-card{grid-column:span 4}
+  .mk-port{grid-column:span 4}
+  .mk-trades{grid-column:span 12}
+
+  .mk-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 14px 8px}
+  .mk-sym{display:grid;gap:1px}
+  .mk-sym b{font-size:16px;font-weight:900}
+  .mk-sym small{font-size:11.5px;color:var(--mute)}
+  .mk-quote{display:flex;align-items:baseline;gap:8px}
+  .mk-quote b{font-size:22px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .mk-quote span{font-size:12.5px;font-weight:800;color:var(--ok)}
+  .mk-quote span.down{color:var(--bad)}
+  .mk-tf{display:inline-flex;gap:3px;padding:3px;border-radius:11px;background:var(--bg-2);border:1px solid var(--line)}
+  .mk-tf button{height:28px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:var(--mute);font:inherit;font-size:11.5px;font-weight:700;cursor:pointer}
+  .mk-tf button[aria-pressed=true]{background:var(--card);color:var(--pri);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  .mk-chart{height:360px;min-width:0}
+  .mk-legend{display:flex;flex-wrap:wrap;gap:6px 14px;padding:0 14px 4px;font-size:11px;color:var(--mute)}
+  .mk-legend span{display:inline-flex;align-items:center;gap:6px}
+  .mk-legend i{width:12px;height:3px;border-radius:2px;background:var(--pri)}
+
+  .mk-pad{padding:0 14px 14px}
+  .mk-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 14px 10px}
+  .mk-card-head b{font-size:13.5px;display:flex;align-items:center;gap:7px}
+  .mk-card-head b::before{content:"";width:16px;height:2px;border-radius:2px;background:var(--accent)}
+  .mk-card-head small{font-size:11px;color:var(--mute)}
+
+  .mk-side{display:grid;gap:6px;padding:0 14px 14px}
+  .mk-side .btns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-block-start:4px}
+  .mk-side .btns .rk-btn{height:38px;font-size:12.5px}
+
+  .mk-table{width:100%;border-collapse:collapse;font-size:12.5px}
+  .mk-table th,.mk-table td{padding:7px 8px;text-align:start;border-block-end:1px solid color-mix(in oklch,var(--line) 65%,transparent)}
+  .mk-table th{font-size:10.5px;color:var(--mute);font-weight:600;white-space:nowrap}
+  .mk-table tr:last-child td{border-block-end:0}
+  .mk-table tbody tr{cursor:pointer;transition:background var(--t-fast) var(--ease)}
+  .mk-table tbody tr:hover,.mk-table tbody tr.on{background:color-mix(in oklch,var(--pri) 7%,transparent)}
+  .mk-table .sym b{display:block;font-size:12.5px}
+  .mk-table .sym small{font-size:10.5px;color:var(--mute)}
+  .mk-table .num{font-variant-numeric:tabular-nums;font-weight:800}
+  .mk-table .chg{font-weight:800;font-variant-numeric:tabular-nums}
+  .mk-table .chg.up{color:var(--ok)} .mk-table .chg.down{color:var(--bad)}
+  .mk-table .spark{width:86px;color:var(--mute)}
+  .mk-table .spark.up{color:var(--ok)} .mk-table .spark.down{color:var(--bad)}
+  .mk-table .spark svg{display:block;width:86px;height:26px}
+
+  .mk-signal{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:9px;align-items:center;padding:10px 14px;border-block-end:1px solid color-mix(in oklch,var(--line) 60%,transparent)}
+  .mk-signal:last-child{border-block-end:0}
+  .mk-signal .ico{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:color-mix(in oklch,var(--pri) 10%,transparent);color:var(--pri)}
+  .mk-signal .ico svg{width:15px;height:15px}
+  .mk-signal b{display:block;font-size:12.5px}
+  .mk-signal small{color:var(--mute);font-size:10.5px}
+  .mk-signal .val{text-align:end;font-weight:900;font-variant-numeric:tabular-nums;font-size:13px}
+  .mk-signal .val em{display:block;font-style:normal;font-size:10px;font-weight:700;color:var(--mute)}
+  .mk-signal .val.up em{color:var(--ok)} .mk-signal .val.down em{color:var(--bad)}
+  .mk-meter{display:block;height:5px;border-radius:99px;background:var(--bg-2);overflow:hidden;margin-block-start:4px}
+  .mk-meter i{display:block;height:100%;width:var(--v,0);border-radius:99px;background:var(--grad-live)}
+
+  .mk-radar .mk-chart,.mk-port .mk-chart{height:230px}
+  .mk-heat-card .mk-heat{padding:0 14px 14px}
+
+  .mk-pill{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:999px;font-size:10.5px;font-weight:800;background:color-mix(in oklch,var(--ok) 14%,transparent);color:var(--ok)}
+  .mk-pill.sell{background:color-mix(in oklch,var(--bad) 14%,transparent);color:var(--bad)}
+  .mk-pill.wait{background:var(--bg-2);color:var(--mute)}
+
+  .mk-note{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;color:var(--mute);font-size:11px;padding-block:16px 4px}
+  .mk-note .sp{flex:1}
+
+  .mk-dialog{border:1px solid var(--line);border-radius:var(--r-card);background:var(--card);color:var(--ink);padding:0;width:min(420px,92vw)}
+  .mk-dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(3px)}
+  .mk-dialog form{display:grid;gap:10px;padding:16px}
+  .mk-dialog h2{margin:0;font-size:16px}
+  .mk-dialog .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .mk-dialog label{display:grid;gap:4px;font-size:11.5px;color:var(--mute)}
+  .mk-dialog input,.mk-dialog select{height:40px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:13px;padding:0 10px}
+  .mk-dialog .side-pick{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .mk-dialog .side-pick button{height:38px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-weight:800;font-size:12.5px;cursor:pointer}
+  .mk-dialog .side-pick button[aria-pressed=true]{border-color:var(--pri);box-shadow:inset 0 0 0 1px var(--pri);color:var(--pri)}
+  .mk-dialog .acts{display:flex;gap:8px;justify-content:flex-end;margin-block-start:4px}
+
+  @media (max-width:1100px){
+    .mk-candle{grid-column:span 12}.mk-book-card{grid-column:span 5}
+    .mk-watch{grid-column:span 7}.mk-signals{grid-column:span 5}
+    .mk-radar{grid-column:span 6}.mk-heat-card{grid-column:span 6}
+    .mk-port{grid-column:span 6}.mk-trades{grid-column:span 12}
+  }
+  @media (max-width:820px){
+    .mk-book-card{grid-column:span 12}
+    .mk-watch,.mk-signals,.mk-radar,.mk-heat-card,.mk-port{grid-column:span 12}
+    .mk-chart{height:320px}
+    .mk-table .spark{display:none}
+  }
+  @media (max-width:560px){
+    .mk-pals{max-width:none;justify-content:flex-start}
+    .mk-chart{height:280px}
+    .mk-table th:nth-child(4),.mk-table td:nth-child(4){display:none}
+    .mk-head{padding:12px 12px 6px}
+    .mk-quote b{font-size:19px}
+  }
+</style>
+</head>
+<body data-page="market">
+<main class="rk-main">
+
+  <header class="rk-page-head">
+    <div class="rk-page-title">
+      <span class="rk-title-mark"><i data-ic="trend"></i></span>
+      <div>
+        <h1><span data-i18n="m.t1">رسا سنج</span> <span class="rk-grad" data-i18n="m.t2">بازار</span></h1>
+        <div class="rk-dash-sub"><i class="rk-dot"></i><span data-i18n="m.sub">تحلیل خرید و فروش · دادهٔ نمونه</span></div>
+      </div>
+    </div>
+    <div class="rk-actions">
+      <div class="mk-pals" id="pals" role="group" aria-label="پالت رنگ"></div>
+      <button type="button" class="rk-icon-btn" id="themeBtn" data-i18n-title="m.theme"><i data-ic="moon"></i></button>
+      <button type="button" class="rk-btn primary" id="orderBtn"><i data-ic="plus"></i><span data-i18n="m.order">سفارش</span></button>
+    </div>
+  </header>
+
+  <div id="tape"></div>
+
+  <section class="rk-grid g4 mk-kpis" data-reveal>
+    <div class="rk-card rk-kpi tick">
+      <span class="ic"><i data-ic="wallet"></i></span>
+      <span class="label" data-i18n="m.k1">ارزش پرتفوی</span>
+      <span class="value"><span class="num" id="kPort" data-count="842.5" data-dec="1"></span><span class="unit" data-i18n="m.mt">میلیون تومان</span></span>
+      <span class="cmp">▲ <span data-num="2.4" data-dec="1"></span>٪ <small data-i18n="m.today">امروز</small></span>
+    </div>
+    <div class="rk-card rk-kpi tick">
+      <span class="ic"><i data-ic="trend"></i></span>
+      <span class="label" data-i18n="m.k2">سود امروز</span>
+      <span class="value"><span class="num" id="kPnl" data-count="12.4" data-dec="1"></span><span class="unit" data-i18n="m.mt">میلیون تومان</span></span>
+      <span class="cmp">▲ <span data-num="18" data-dec="0"></span>٪ <small data-i18n="m.week">این هفته</small></span>
+    </div>
+    <div class="rk-card rk-kpi tick">
+      <span class="ic"><i data-ic="card"></i></span>
+      <span class="label" data-i18n="m.k3">قدرت خرید</span>
+      <span class="value"><span class="num" data-count="96" data-dec="0"></span><span class="unit" data-i18n="m.mt">میلیون تومان</span></span>
+      <span class="cmp"><small data-i18n="m.free">آزاد در حساب</small></span>
+    </div>
+    <div class="rk-card rk-kpi tick">
+      <span class="ic"><i data-ic="target"></i></span>
+      <span class="label" data-i18n="m.k4">معاملات برنده</span>
+      <span class="value"><span class="num" data-count="68" data-dec="0"></span><span class="unit">٪</span></span>
+      <span class="cmp">▲ <span data-num="4" data-dec="0"></span>٪ <small data-i18n="m.month">این ماه</small></span>
+    </div>
+  </section>
+
+  <section class="mk-bento">
+
+    <article class="rk-card mk-candle">
+      <div class="mk-head">
+        <div class="mk-sym"><b id="symName">فولاد</b><small id="symMeta">فولاد مبارکه · فلزات</small></div>
+        <div class="mk-quote"><b id="symPrice">۸٬۴۲۰</b><span id="symChg">▲ ۱٫۸٪</span></div>
+        <div class="mk-tf" role="group" aria-label="بازه">
+          <button type="button" data-tf="22" aria-pressed="false" data-i18n="m.tf1">۱ ماه</button>
+          <button type="button" data-tf="44" aria-pressed="true" data-i18n="m.tf3">۳ ماه</button>
+          <button type="button" data-tf="72" aria-pressed="false" data-i18n="m.tf6">۶ ماه</button>
+        </div>
+      </div>
+      <div class="mk-legend"><span><i></i><span data-i18n="m.ma5">میانگین ۵</span></span><span><i style="background:var(--motif-2)"></i><span data-i18n="m.ma20">میانگین ۲۰</span></span><span><i style="background:var(--ok)"></i><span data-i18n="m.up">صعودی</span></span><span><i style="background:var(--bad)"></i><span data-i18n="m.down">نزولی</span></span></div>
+      <div class="mk-chart" id="candles"></div>
+    </article>
+
+    <article class="rk-card mk-book-card">
+      <div class="mk-card-head"><b data-i18n="m.book">عمق بازار</b><small id="bookSym">فولاد</small></div>
+      <div class="mk-side">
+        <div id="book"></div>
+        <div class="btns">
+          <button type="button" class="rk-btn primary" data-side="buy" data-i18n="m.buy">خرید</button>
+          <button type="button" class="rk-btn" data-side="sell" data-i18n="m.sell">فروش</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="rk-card mk-watch">
+      <div class="mk-card-head"><b data-i18n="m.watch">دیده‌بان</b><small data-i18n="m.watchSub">۷ روز · تومان</small></div>
+      <div class="mk-pad" style="padding-inline:0">
+        <table class="mk-table" id="watchTable">
+          <thead><tr><th data-i18n="m.symbol">نماد</th><th data-i18n="m.price">قیمت</th><th data-i18n="m.change">تغییر</th><th data-i18n="m.trend">روند</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="rk-card mk-signals">
+      <div class="mk-card-head"><b data-i18n="m.signals">سیگنال‌های فنی</b><small id="sigSym">فولاد</small></div>
+      <div id="signals"></div>
+    </article>
+
+    <article class="rk-card mk-radar">
+      <div class="mk-card-head"><b data-i18n="m.score">امتیاز فنی</b><small data-i18n="m.of100">از ۱۰۰</small></div>
+      <div class="mk-chart" id="radar"></div>
+    </article>
+
+    <article class="rk-card mk-heat-card">
+      <div class="mk-card-head"><b data-i18n="m.map">نقشهٔ گروه‌ها</b><small data-i18n="m.mapSub">بازدهی امروز</small></div>
+      <div id="heat"></div>
+    </article>
+
+    <article class="rk-card mk-port">
+      <div class="mk-card-head"><b data-i18n="m.port">ترکیب پرتفوی</b><small data-i18n="m.portSub">درصد ارزش</small></div>
+      <div class="mk-chart" id="port"></div>
+    </article>
+
+    <article class="rk-card mk-trades">
+      <div class="mk-card-head"><b data-i18n="m.trades">آخرین معامله‌ها</b><small><i class="rk-dot"></i> <span data-i18n="m.live">زنده</span></small></div>
+      <div class="mk-pad" style="padding-inline:0">
+        <table class="mk-table" id="trades">
+          <thead><tr><th data-i18n="m.time">زمان</th><th data-i18n="m.symbol">نماد</th><th data-i18n="m.side">سمت</th><th data-i18n="m.qty">حجم</th><th data-i18n="m.price">قیمت</th><th data-i18n="m.state">وضعیت</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </article>
+
+  </section>
+
+  <div class="mk-note"><span data-i18n="m.note">داده‌ها نمونه‌اند؛ برای اتصال به سامانهٔ واقعی، لایهٔ داده را جایگزین کن.</span><span class="sp"></span><a class="rk-link" href="toolkit.html" data-i18n="m.toolkit">جعبه‌ابزار</a></div>
+
+</main>
+
+<dialog class="mk-dialog" id="orderDlg" aria-labelledby="orderTitle">
+  <form method="dialog" id="orderForm">
+    <h2 id="orderTitle" data-i18n="m.newOrder">سفارش تازه</h2>
+    <div class="row">
+      <label><span data-i18n="m.symbol">نماد</span><select id="oPym" name="symbol"></select></label>
+      <label><span data-i18n="m.qty">حجم</span><input id="oQty" name="qty" type="number" min="1" value="100" inputmode="numeric"></label>
+    </div>
+    <label><span data-i18n="m.side">سمت</span></label>
+    <div class="side-pick" id="oSide">
+      <button type="button" data-v="buy" aria-pressed="true" data-i18n="m.buy">خرید</button>
+      <button type="button" data-v="sell" aria-pressed="false" data-i18n="m.sell">فروش</button>
+    </div>
+    <label><span data-i18n="m.price">قیمت</span><input id="oPrice" name="price" type="number" min="1" step="1" inputmode="numeric" dir="ltr"></label>
+    <div class="acts">
+      <button type="button" class="rk-btn" data-close data-i18n="m.cancel">انصراف</button>
+      <button type="submit" class="rk-btn primary" data-i18n="m.send">ثبت سفارش</button>
+    </div>
+  </form>
+</dialog>
+
+<script type="module">
+import { register, t, num, digits, lang } from "../kit/i18n.js";
+import { shell, icon } from "../kit/layout.js";
+import { reveal, toast, pop, themeReveal } from "../kit/motion.js";
+import { toJalali } from "../kit/jalali.js";
+import { sparkSVG } from "../kit/spark.js";
+import { ticker, orderBook, sectorHeat } from "../kit/market.js";
+import { chart, candleOption, rose, radar } from "../kit/charts.js";
+import { superAdmin } from "../kit/branding.js";
+
+register({
+  fa: {
+    "m.t1": "رسا سنج", "m.t2": "بازار", "m.sub": "تحلیل خرید و فروش · دادهٔ نمونه", "m.order": "سفارش", "m.theme": "تغییر تم",
+    "m.k1": "ارزش پرتفوی", "m.k2": "سود امروز", "m.k3": "قدرت خرید", "m.k4": "معاملات برنده", "m.mt": "میلیون تومان", "m.today": "امروز", "m.week": "این هفته", "m.month": "این ماه", "m.free": "آزاد در حساب",
+    "m.book": "عمق بازار", "m.watch": "دیده‌بان", "m.watchSub": "۷ روز · تومان", "m.signals": "سیگنال‌های فنی", "m.score": "امتیاز فنی", "m.of100": "از ۱۰۰", "m.map": "نقشهٔ گروه‌ها", "m.mapSub": "بازدهی امروز", "m.port": "ترکیب پرتفوی", "m.portSub": "درصد ارزش", "m.trades": "آخرین معامله‌ها", "m.live": "زنده",
+    "m.symbol": "نماد", "m.price": "قیمت", "m.change": "تغییر", "m.trend": "روند", "m.time": "زمان", "m.side": "سمت", "m.qty": "حجم", "m.state": "وضعیت", "m.buy": "خرید", "m.sell": "فروش",
+    "m.tf1": "۱ ماه", "m.tf3": "۳ ماه", "m.tf6": "۶ ماه", "m.ma5": "میانگین ۵", "m.ma20": "میانگین ۲۰", "m.up": "صعودی", "m.down": "نزولی",
+    "m.rsis": "قدرت نسبی", "m.macd": "مکدی", "m.ma": "میانگین متحرک", "m.volume": "حجم", "m.buying": "فشار خرید", "m.selling": "فشار فروش", "m.neutral": "خنثی", "m.bull": "صعودی", "m.bear": "نزولی",
+    "m.last": "قیمت آخر", "m.note": "داده‌ها نمونه‌اند؛ برای اتصال به سامانهٔ واقعی، لایهٔ داده را جایگزین کن.", "m.toolkit": "جعبه‌ابزار",
+    "m.newOrder": "سفارش تازه", "m.cancel": "انصراف", "m.send": "ثبت سفارش", "m.sent": "سفارش ثبت شد (نمونه)", "m.picked": "قیمت انتخاب شد",
+    "m.done": "انجام‌شده", "m.open": "باز", "m.canceled": "لغو", "m.g.group1": "بازار", "m.g.group2": "ابزار",
+    "rk.nav.market": "رسا سنج", "rk.nav.watch": "دیده‌بان",
+  },
+  ar: {
+    "m.t1": "رسا سنج", "m.t2": "السوق", "m.sub": "تحليل الشراء والبيع · بيانات تجريبية", "m.order": "طلب", "m.theme": "تغيير السمة",
+    "m.k1": "قيمة المحفظة", "m.k2": "ربح اليوم", "m.k3": "القوة الشرائية", "m.k4": "صفقات رابحة", "m.mt": "مليون تومان", "m.today": "اليوم", "m.week": "هذا الأسبوع", "m.month": "هذا الشهر", "m.free": "متاح بالحساب",
+    "m.book": "عمق السوق", "m.watch": "قائمة المراقبة", "m.watchSub": "٧ أيام · تومان", "m.signals": "إشارات فنية", "m.score": "التقييم الفني", "m.of100": "من ١٠٠", "m.map": "خريطة القطاعات", "m.mapSub": "عائد اليوم", "m.port": "تركيبة المحفظة", "m.portSub": "نسبة القيمة", "m.trades": "آخر الصفقات", "m.live": "مباشر",
+    "m.symbol": "الرمز", "m.price": "السعر", "m.change": "التغيير", "m.trend": "الاتجاه", "m.time": "الوقت", "m.side": "الجانب", "m.qty": "الحجم", "m.state": "الحالة", "m.buy": "شراء", "m.sell": "بيع",
+    "m.tf1": "شهر", "m.tf3": "٣ أشهر", "m.tf6": "٦ أشهر", "m.ma5": "متوسط ٥", "m.ma20": "متوسط ٢٠", "m.up": "صاعد", "m.down": "هابط",
+    "m.rsis": "القوة النسبية", "m.macd": "ماكد", "m.ma": "المتوسط المتحرك", "m.volume": "الحجم", "m.buying": "ضغط شراء", "m.selling": "ضغط بيع", "m.neutral": "محايد", "m.bull": "صاعد", "m.bear": "هابط",
+    "m.last": "آخر سعر", "m.note": "البيانات تجريبية؛ استبدل طبقة البيانات للتوصيل الحقيقي.", "m.toolkit": "صندوق الأدوات",
+    "m.newOrder": "طلب جديد", "m.cancel": "إلغاء", "m.send": "تأكيد الطلب", "m.sent": "تم تسجيل الطلب (تجريبي)", "m.picked": "تم اختيار السعر",
+    "m.done": "منفذ", "m.open": "مفتوح", "m.canceled": "ملغى", "m.g.group1": "السوق", "m.g.group2": "الأدوات",
+    "rk.nav.market": "رسا سنج", "rk.nav.watch": "مراقبة",
+  },
+  en: {
+    "m.t1": "Rasa Sanj", "m.t2": "market", "m.sub": "Buy & sell analysis · sample data", "m.order": "Order", "m.theme": "Toggle theme",
+    "m.k1": "Portfolio value", "m.k2": "Today's P/L", "m.k3": "Buying power", "m.k4": "Winning trades", "m.mt": "M toman", "m.today": "today", "m.week": "this week", "m.month": "this month", "m.free": "free cash",
+    "m.book": "Order book", "m.watch": "Watchlist", "m.watchSub": "7 days · toman", "m.signals": "Technical signals", "m.score": "Technical score", "m.of100": "of 100", "m.map": "Sector map", "m.mapSub": "Today's return", "m.port": "Portfolio mix", "m.portSub": "% of value", "m.trades": "Recent trades", "m.live": "Live",
+    "m.symbol": "Symbol", "m.price": "Price", "m.change": "Change", "m.trend": "Trend", "m.time": "Time", "m.side": "Side", "m.qty": "Qty", "m.state": "State", "m.buy": "Buy", "m.sell": "Sell",
+    "m.tf1": "1M", "m.tf3": "3M", "m.tf6": "6M", "m.ma5": "MA 5", "m.ma20": "MA 20", "m.up": "Up", "m.down": "Down",
+    "m.rsis": "RSI", "m.macd": "MACD", "m.ma": "Moving average", "m.volume": "Volume", "m.buying": "Buy pressure", "m.selling": "Sell pressure", "m.neutral": "Neutral", "m.bull": "Bullish", "m.bear": "Bearish",
+    "m.last": "Last price", "m.note": "Sample data; swap the data layer for a live feed.", "m.toolkit": "Toolbox",
+    "m.newOrder": "New order", "m.cancel": "Cancel", "m.send": "Place order", "m.sent": "Order placed (demo)", "m.picked": "Price picked",
+    "m.done": "Filled", "m.open": "Open", "m.canceled": "Cancelled", "m.g.group1": "Market", "m.g.group2": "Tools",
+    "rk.nav.market": "Rasa Sanj", "rk.nav.watch": "Watchlist",
+  },
+});
+
+/* ---------- nav ---------- */
+const MK_NAV = [
+  { group: "m.g.group1", items: [
+    { id: "market", key: "rk.nav.market", ic: "trend", href: "pages/market.html" },
+    { id: "dashboard", ic: "grid", href: "pages/dashboard.html" },
+    { id: "d-finance", ic: "wallet", href: "dashboards/finance.html" },
+    { id: "report", ic: "chart", href: "pages/report.html" },
+  ] },
+  { group: "m.g.group2", items: [
+    { id: "kanban", ic: "kanban", href: "pages/kanban.html" },
+    { id: "calendar", ic: "calendar", href: "pages/calendar.html" },
+    { id: "settings", ic: "sliders", href: "pages/settings.html" },
+  ] },
+];
+
+/* ---------- palette set (famous Iranian colours) ---------- */
+const PALS = [
+  ["firouzeh", "فیروزه", ["#0b6f76", "#17a8a3", "#e7c66a"]],
+  ["zaferan", "زعفران", ["#9c5f0c", "#d8962c", "#1f4fbf"]],
+  ["anar", "انار", ["#a51c34", "#c63a4e", "#e7c66a"]],
+  ["pesteh", "پسته", ["#5c7a24", "#7d9b34", "#b8324b"]],
+  ["yazd", "یزد", ["#9c4f22", "#1c9a9a", "#d09a6a"]],
+  ["gol", "گل محمدی", ["#b23a68", "#cf5884", "#e7c66a"]],
+];
+const $ = (s) => document.querySelector(s), html = document.documentElement;
+
+shell({ active: "market", nav: MK_NAV, tabs: ["market", "dashboard", "d-finance", "calendar", "more"] });
+
+$("#pals").innerHTML = PALS.map(([k, n, c]) =>
+  `<button type="button" class="mk-pal" data-pal="${k}" title="${n}" aria-label="پالت ${n}" aria-pressed="false" style="background:linear-gradient(135deg,${c[0]} 33%,${c[1]} 33% 66%,${c[2]} 66%)"></button>`).join("") +
+  `<button type="button" class="mk-more" id="palMore" title="همهٔ پالت‌ها" aria-label="همهٔ پالت‌ها">+</button>`;
+const setPal = (p) => {
+  html.dataset.palette = p; localStorage.rkPal = p;
+  document.querySelectorAll(".mk-pal").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.pal === p)));
+};
+setPal(localStorage.rkPal || html.dataset.palette || "firouzeh");
+document.addEventListener("click", (e) => {
+  const b = e.target.closest(".mk-pal");
+  if (b) themeReveal(() => setPal(b.dataset.pal), e.clientX, e.clientY);
+});
+$("#themeBtn").addEventListener("click", (e) => themeReveal(() => {
+  html.dataset.theme = html.dataset.theme === "dark" ? "light" : "dark";
+  localStorage.rkTheme = html.dataset.theme;
+}, e.clientX, e.clientY));
+
+/* ---------- deterministic sample data ---------- */
+const SYMBOLS = [
+  { id: "فولاد", name: "فولاد مبارکه", sector: "فلزات", price: 8420, chg: 1.8, vol: 184 },
+  { id: "خساپا", name: "سایپا", sector: "خودرو", price: 2145, chg: -1.2, vol: 920 },
+  { id: "شپنا", name: "پالایش نفت اصفهان", sector: "پالایش", price: 7890, chg: 2.6, vol: 312 },
+  { id: "وبملت", name: "بانک ملت", sector: "بانک", price: 5320, chg: 0.7, vol: 245 },
+  { id: "فملی", name: "ملی صنایع مس", sector: "فلزات", price: 6150, chg: 3.1, vol: 198 },
+  { id: "شتران", name: "پالایش نفت تهران", sector: "پالایش", price: 4210, chg: -0.4, vol: 410 },
+  { id: "همراه", name: "همراه اول", sector: "مخابرات", price: 12980, chg: 0.2, vol: 76 },
+  { id: "کگل", name: "گل گهر", sector: "معدن", price: 9870, chg: -2.1, vol: 143 },
+];
+const SECTORS = [
+  { name: "فلزات", change: 2.4 }, { name: "بانک", change: 0.9 }, { name: "پالایش", change: 3.1 }, { name: "خودرو", change: -1.2 },
+  { name: "دارو", change: 0.4 }, { name: "غذایی", change: -0.3 }, { name: "بیمه", change: 1.1 }, { name: "ساختمان", change: -2.0 },
+];
+const PORT = [
+  { name: "فولاد", value: 28 }, { name: "خساپا", value: 18 }, { name: "شپنا", value: 16 }, { name: "فملی", value: 14 },
+  { name: "وبملت", value: 12 }, { name: "همراه", value: 7 }, { name: "نقد", value: 5 },
+];
+const TRADES = [
+  ["۰۹:۴۲", "فولاد", "buy", 1200, 8420, "done"], ["۰۹:۳۸", "شپنا", "sell", 800, 7890, "done"],
+  ["۰۹:۳۱", "خساپا", "buy", 5000, 2145, "open"], ["۰۹:۲۴", "فملی", "buy", 900, 6150, "done"],
+  ["۰۹:۱۸", "کگل", "sell", 400, 9870, "canceled"], ["۰۹:۰۵", "همراه", "buy", 200, 12980, "done"],
+];
+
+const hash = (s) => { let h = 2166136261; for (const c of String(s)) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+const rng = (seed) => { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+const pad = (n) => String(n).padStart(2, "0");
+const pc = () => (lang() === "en" ? "%" : "٪");
+
+const cache = new Map();
+function barsFor(sym) {
+  if (cache.has(sym.id)) return cache.get(sym.id);
+  const rnd = rng(hash(sym.id + "bars")), n = 72, days = [];
+  const d = new Date(2026, 11, 10);
+  while (days.length < n) { const wd = d.getDay(); if (wd !== 4 && wd !== 5) days.unshift(new Date(d)); d.setDate(d.getDate() - 1); }
+  let price = sym.price * 0.8;
+  const bars = days.map((date) => {
+    const drift = 0.0014 + (rnd() - 0.5) * 0.03;
+    const o = price, c = Math.max(80, o * (1 + drift));
+    const h = Math.max(o, c) * (1 + rnd() * 0.012), l = Math.min(o, c) * (1 - rnd() * 0.012);
+    const v = Math.round((0.55 + rnd() * 1.6) * (sym.vol || 120));
+    price = c;
+    return { date, o, h, l, c, v };
+  });
+  const scale = sym.price / bars[bars.length - 1].c;
+  bars.forEach((b) => { b.o = Math.round(b.o * scale); b.h = Math.round(b.h * scale); b.l = Math.round(b.l * scale); b.c = Math.round(b.c * scale); });
+  bars.forEach((b) => { const j = toJalali(b.date); b.label = digits(`${pad(j.jm)}/${pad(j.jd)}`); });
+  cache.set(sym.id, bars);
+  return bars;
+}
+
+/* ---------- state + pieces ---------- */
+let current = SYMBOLS[0], range = 44, view = [], candleEntry = null, radarEntry = null;
+const seriesFor = (s) => barsFor(s).slice(-range);
+
+function paintHeader() {
+  const up = current.chg >= 0;
+  $("#symName").textContent = current.id;
+  $("#symMeta").textContent = `${current.name} · ${current.sector}`;
+  $("#symPrice").textContent = num(current.price);
+  const c = $("#symChg");
+  c.textContent = `${up ? "▲" : "▼"} ${num(Math.abs(current.chg), 1)}${pc()}`;
+  c.className = up ? "" : "down";
+  $("#bookSym").textContent = current.id;
+  $("#sigSym").textContent = current.id;
+}
+
+function paintTicker() {
+  ticker($("#tape"), SYMBOLS.map((s) => ({ symbol: s.id, price: s.price, change: s.chg })));
+}
+
+function bookData() {
+  const rnd = rng(hash(current.id + "book")), p = current.price, tick = Math.max(1, Math.round(p * 0.0009));
+  const q = () => Math.round(180 + rnd() * 3200);
+  const bids = Array.from({ length: 5 }, (_, i) => ({ price: p - (i + 1) * tick, qty: q() }));
+  const asks = Array.from({ length: 5 }, (_, i) => ({ price: p + (i + 1) * tick, qty: q() })).reverse();
+  orderBook($("#book"), { price: p, bids, asks, label: t("m.last"), onPick: ({ price }) => toast(t("m.picked"), { text: num(price) }) });
+}
+
+function paintWatch() {
+  $("#watchTable tbody").innerHTML = SYMBOLS.map((s) => {
+    const bars = barsFor(s).slice(-24), up = s.chg >= 0;
+    return `<tr data-sym="${s.id}" class="${s === current ? "on" : ""}">
+      <td class="sym"><b>${s.id}</b><small>${s.sector}</small></td>
+      <td class="num">${num(s.price)}</td>
+      <td class="chg ${up ? "up" : "down"}">${up ? "▲" : "▼"} ${num(Math.abs(s.chg), 1)}${pc()}</td>
+      <td><span class="spark ${up ? "up" : "down"}">${sparkSVG(bars.map((b) => b.c), { w: 86, h: 26, color: "currentColor", stroke: 2 })}</span></td>
+    </tr>`;
+  }).join("");
+}
+
+const rsiOf = (bars, n = 14) => {
+  const cl = bars.map((b) => b.c); let g = 0, l = 0;
+  for (let i = cl.length - n; i < cl.length; i++) { const d = cl[i] - cl[i - 1]; if (d >= 0) g += d; else l -= d; }
+  return l === 0 ? 100 : 100 - 100 / (1 + (g / n) / (l / n));
+};
+const smaOf = (bars, n) => bars.slice(-n).reduce((s, b) => s + b.c, 0) / n;
+
+function paintSignals() {
+  const bars = barsFor(current), last = bars[bars.length - 1], rsi = rsiOf(bars), ma = smaOf(bars, 20), ma5 = smaOf(bars, 5);
+  const macd = ma5 - ma, bull = last.c > ma, vol = last.v, avgVol = bars.slice(-20).reduce((s, b) => s + b.v, 0) / 20;
+  const row = (ic, name, desc, val, state, tone, meter) => `<div class="mk-signal">
+    <span class="ico">${icon(ic)}</span>
+    <span><b>${name}</b><small>${desc}</small><span class="mk-meter"><i style="--v:${meter}%"></i></span></span>
+    <span class="val ${tone}">${val}<em>${state}</em></span></div>`;
+  $("#signals").innerHTML = [
+    row("trend", t("m.rsis"), `${num(rsi, 1)} / ۱۰۰`, num(rsi, 0), rsi > 70 ? t("m.selling") : rsi < 30 ? t("m.buying") : t("m.neutral"), rsi > 70 ? "down" : "up", rsi),
+    row("chart", t("m.macd"), t("m.ma5") + " − " + t("m.ma20"), (macd >= 0 ? "+" : "") + num(macd, 0), macd >= 0 ? t("m.bull") : t("m.bear"), macd >= 0 ? "up" : "down", Math.min(100, Math.abs(macd) / ma * 2600)),
+    row("layers", t("m.ma"), `${num(last.c)} / ${num(ma)}`, bull ? t("m.up") : t("m.down"), bull ? t("m.bull") : t("m.bear"), bull ? "up" : "down", Math.min(100, (last.c / ma) * 88)),
+    row("rows", t("m.volume"), `میانگین ۲۰: ${num(avgVol)}`, num(vol), vol > avgVol ? t("m.buying") : t("m.neutral"), vol > avgVol ? "up" : "", Math.min(100, (vol / avgVol) * 55)),
+  ].join("");
+}
+
+function scores(s) {
+  const r = rng(hash(s.id + "score"));
+  const base = 42 + r() * 40;
+  return [base, 40 + r() * 46, 44 + r() * 40, 34 + r() * 48, 46 + r() * 38, 40 + r() * 44].map((x) => Math.round(Math.max(18, Math.min(96, x))));
+}
+
+function paintTrades() {
+  $("#trades tbody").innerHTML = TRADES.map(([time, sym, side, qty, price, state]) => {
+    const buy = side === "buy";
+    const badge = buy ? `<span class="mk-pill">${t("m.buy")}</span>` : `<span class="mk-pill sell">${t("m.sell")}</span>`;
+    const st = state === "done" ? `<span class="mk-pill">${t("m.done")}</span>` : state === "open" ? `<span class="mk-pill wait">${t("m.open")}</span>` : `<span class="mk-pill wait">${t("m.canceled")}</span>`;
+    return `<tr><td class="num">${time}</td><td class="sym"><b>${sym}</b></td><td>${badge}</td><td class="num">${num(qty)}</td><td class="num">${num(price)}</td><td>${st}</td></tr>`;
+  }).join("");
+}
+
+function paintStatic() {
+  paintHeader(); paintTicker(); bookData(); paintWatch(); paintSignals(); paintTrades();
+  sectorHeat($("#heat"), SECTORS);
+  $("#oPym").innerHTML = SYMBOLS.map((s) => `<option value="${s.id}">${s.id}</option>`).join("");
+  $("#oPym").value = current.id;
+  $("#oPrice").value = current.price;
+}
+
+/* ---------- charts ---------- */
+addEventListener("load", () => {
+  view = seriesFor(current);
+  candleEntry = chart($("#candles"), (tk) => candleOption(tk, view.map((b) => b.label), view, { start: 0 }));
+  radarEntry = radar($("#radar"), [
+    { name: "روند", max: 100 }, { name: "نقدشوندگی", max: 100 }, { name: "ارزش", max: 100 },
+    { name: "نوسان", max: 100 }, { name: "سودآوری", max: 100 }, { name: "اعتبار", max: 100 },
+  ], [{ name: "سهم", values: scores(current) }, { name: "گروه", values: [52, 58, 61, 48, 57, 60] }]);
+  rose($("#port"), PORT);
+});
+
+function updateRadar() {
+  radarEntry?.chart.setOption({ series: [{ data: [{ name: "سهم", values: scores(current) }, { name: "گروه", values: [52, 58, 61, 48, 57, 60] }] }] });
+}
+
+function pick(s) {
+  current = s; view = seriesFor(s);
+  paintHeader(); bookData(); paintWatch(); paintSignals(); updateRadar();
+  candleEntry?.update((tk) => candleOption(tk, view.map((b) => b.label), view, { start: 0 }));
+  $("#oPym").value = s.id; $("#oPrice").value = s.price;
+}
+
+/* ---------- interactions ---------- */
+$("#watchTable").addEventListener("click", (e) => {
+  const tr = e.target.closest("tr[data-sym]");
+  const s = tr && SYMBOLS.find((x) => x.id === tr.dataset.sym);
+  if (s) pick(s);
+});
+document.querySelectorAll(".mk-tf button").forEach((b) => b.addEventListener("click", () => {
+  range = +b.dataset.tf;
+  document.querySelectorAll(".mk-tf button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  view = seriesFor(current);
+  candleEntry?.update((tk) => candleOption(tk, view.map((x) => x.label), view, { start: 0 }));
+}));
+
+const dlg = $("#orderDlg");
+let side = "buy";
+const openOrder = (s) => {
+  if (s) { const row = SYMBOLS.find((x) => x.id === s); if (row) pick(row); }
+  $("#oPrice").value = current.price;
+  dlg.showModal();
+};
+$("#orderBtn").addEventListener("click", () => openOrder());
+document.querySelectorAll("#orderDlg [data-side]").forEach((b) => b.addEventListener("click", () => { side = b.dataset.side; openOrder(current.id); }));
+$("#oSide").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-v]"); if (!b) return;
+  side = b.dataset.v;
+  document.querySelectorAll("#oSide button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+});
+dlg.querySelector("[data-close]").addEventListener("click", () => dlg.close());
+$("#orderForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const qty = +$("#oQty").value || 1;
+  toast(t("m.sent"), { text: `${side === "buy" ? t("m.buy") : t("m.sell")} ${current.id} · ${num(qty)} @ ${num(+$("#oPrice").value || current.price)}` });
+  dlg.close();
+});
+
+/* alive: the P/L breathes without touching the charts */
+let pnl = 12.4;
+setInterval(() => {
+  if (document.visibilityState !== "visible") return;
+  pnl = Math.max(4, pnl + (Math.random() - 0.42) * 0.7);
+  const el = $("#kPnl"); el.textContent = num(pnl, 1); pop(el);
+}, 8000);
+
+paintStatic();
+document.addEventListener("rk:lang", paintStatic);
+reveal();
+const admin = superAdmin({ page: "market" });
+document.getElementById("palMore").addEventListener("click", () => admin.open());
+</script>
+</body>
+</html>

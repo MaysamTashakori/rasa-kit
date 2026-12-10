@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light" data-palette="rasa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>گزارش تعاملی · قالب | رسا کیت</title>
+<meta name="description" content="قالب گزارش تعاملی رسا کیت: خلاصهٔ مدیریتی، نمودار، پل سود، ماتریس ریسک، گانت شمسی، سناریوساز و خروجی اکسل.">
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../kit/layout.css">
+<link rel="stylesheet" href="../kit/gantt.css">
+<link rel="stylesheet" href="../kit/matrix.css">
+<link rel="stylesheet" href="../kit/branding.css">
+<script src="../vendor/echarts.min.js" defer></script>
+<style>
+  .rp-cover{display:grid;gap:14px;justify-items:center;text-align:center;padding-block:clamp(26px,5vw,54px) 8px}
+  .rp-cover .seal{width:64px;height:64px;display:grid;place-items:center;color:var(--motif-1)}
+  .rp-cover h1{font-size:clamp(30px,5vw,54px);font-weight:900;line-height:1.15;letter-spacing:-.02em}
+  .rp-cover .sub{color:var(--mute);font-size:13.5px}
+  .rp-meta{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:2px}
+  .rp-meta .rk-tag{font-size:11px}
+
+  .rp-big{display:grid;justify-items:center;gap:2px;text-align:center;padding-block:10px 18px}
+  .rp-big b{font-size:clamp(46px,8vw,84px);line-height:1;font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .rp-big .u{font-size:13px;color:var(--mute)}
+  .rp-big .d{font-size:12.5px;font-weight:800;color:var(--pri)}
+
+  .rp-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-block:1px solid var(--line)}
+  .rp-kpis>div{display:grid;justify-items:center;gap:2px;padding:18px 8px;text-align:center}
+  .rp-kpis>div+div{border-inline-start:1px solid var(--line)}
+  .rp-kpis b{font-size:clamp(22px,3vw,32px);font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+  .rp-kpis small{font-size:11.5px;color:var(--mute)}
+  .rp-kpis em{font-style:normal;font-size:11px;font-weight:800;color:var(--pri)}
+  @media (max-width:640px){.rp-kpis{grid-template-columns:1fr 1fr}.rp-kpis>div:nth-child(3){border-inline-start:0}.rp-kpis>div:nth-child(n+3){border-top:1px solid var(--line)}}
+
+  .rp-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:16px;display:grid;gap:10px;min-width:0}
+  .rp-card>.h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .rp-card>.h b{font-size:14px}
+  .rp-card>.h small{color:var(--mute);font-size:11.5px}
+  .rp-chart{height:300px;min-width:0}
+
+  .rp-period{display:inline-flex;gap:3px;padding:3px;border-radius:11px;background:var(--bg-2);border:1px solid var(--line)}
+  .rp-period button{height:28px;padding-inline:10px;border:0;border-radius:8px;background:none;color:var(--mute);font:inherit;font-size:11.5px;font-weight:700;cursor:pointer}
+  .rp-period button[aria-pressed=true]{background:var(--card);color:var(--pri);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+
+  .rp-two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:12px}
+  .rp-two.even{grid-template-columns:1fr 1fr}
+  @media (max-width:900px){.rp-two,.rp-two.even{grid-template-columns:1fr}}
+
+  .rp-table{width:100%;border-collapse:collapse;font-size:12.5px}
+  .rp-table th,.rp-table td{padding:8px 6px;border-block-end:1px solid var(--line);text-align:start;white-space:nowrap}
+  .rp-table th{font-size:11px;color:var(--mute);font-weight:600}
+  .rp-table td.n{font-variant-numeric:tabular-nums;font-weight:800}
+  .rp-table td.up{color:var(--pri);font-weight:800}
+  .rp-table td.down{color:var(--bad);font-weight:800}
+  .rp-table tbody tr:hover{background:color-mix(in oklch,var(--pri) 5%,transparent)}
+  .rp-scroll{overflow:auto;max-width:100%}
+
+  .rp-actions{display:flex;flex-wrap:wrap;gap:8px}
+  .rp-actions .rk-btn{height:38px;font-size:12.5px}
+
+  .rp-scn{display:grid;gap:12px}
+  .rp-slider{display:grid;gap:4px}
+  .rp-slider .lab{display:flex;justify-content:space-between;gap:8px;font-size:12px}
+  .rp-slider .lab b{font-size:12.5px}
+  .rp-slider .lab span{color:var(--mute);font-variant-numeric:tabular-nums}
+  .rp-slider input[type=range]{width:100%;accent-color:var(--pri);height:22px}
+  .rp-out{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+  .rp-out div{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r-in);padding:10px;text-align:center}
+  .rp-out b{display:block;font-size:20px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.2}
+  .rp-out small{color:var(--mute);font-size:11px}
+
+  .rp-insight{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;padding:11px 12px;border:1px solid var(--line);border-radius:var(--r-in);background:var(--bg-2)}
+  .rp-insight .ic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:color-mix(in oklch,var(--pri) 12%,transparent);color:var(--pri)}
+  .rp-insight .ic svg{width:15px;height:15px}
+  .rp-insight b{display:block;font-size:12.5px}
+  .rp-insight p{margin:2px 0 0;font-size:12px;color:var(--mute);line-height:1.9}
+
+  .rp-tools{position:fixed;inset-block-end:18px;inset-inline-start:18px;z-index:60;display:flex;gap:6px;padding:6px;border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:0 18px 40px -20px rgba(0,0,0,.4)}
+  .rp-tools .rk-icon-btn{width:36px;height:36px;border:0;background:transparent}
+  .rp-tools .rk-icon-btn:hover{background:var(--bg-2)}
+  @media print{.rp-tools,.rk-toc-fab,.rk-progress{display:none!important}}
+</style>
+</head>
+<body>
+<div class="rk-doc" id="doc">
+  <nav class="rk-toc" aria-label="فهرست"></nav>
+
+  <main>
+    <header class="rp-cover">
+      <span class="seal"><rasa-motif kind="shamseh" draw spin></rasa-motif></span>
+      <h1><span data-i18n="rp.t1">گزارش</span> <span class="rk-grad" data-i18n="rp.t2">مدیریتی</span></h1>
+      <span class="sub" data-i18n="rp.sub">عملکرد نه ماهه · گروه نمونه · ارقام به میلیون تومان</span>
+      <div class="rp-meta">
+        <span class="rk-tag"><i class="rk-dot"></i><span data-i18n="rp.live">زنده</span></span>
+        <span class="rk-tag plain" id="stamp"></span>
+        <span class="rk-tag accent" data-i18n="rp.conf">محرمانه</span>
+      </div>
+    </header>
+
+    <section class="rk-chapter" id="sum">
+      <div class="rk-chapter-div"><span class="n num" data-num="1"></span><div class="rk-divider"><rasa-motif kind="shamseh" spin></rasa-motif></div><h2 data-i18n="rp.c1">خلاصهٔ مدیریتی</h2></div>
+      <div class="rp-big">
+        <b class="num" data-count="4820" data-dec="0"></b>
+        <span class="u" data-i18n="rp.rev">درآمد نه ماهه · میلیون تومان</span>
+        <span class="d">▲ <span data-num="18.4" data-dec="1"></span>٪ <span data-i18n="rp.vs">در برابر دورهٔ قبل</span></span>
+      </div>
+      <div class="rp-kpis" data-reveal>
+        <div><b class="num" data-count="595" data-dec="0"></b><small data-i18n="rp.k1">سود خالص</small><em>▲ <span data-num="21" data-dec="0"></span>٪</em></div>
+        <div><b class="num" data-count="12.9" data-dec="1"></b><small data-i18n="rp.k2">حاشیهٔ سود · درصد</small><em>▲ <span data-num="0.8" data-dec="1"></span></em></div>
+        <div><b class="num" data-count="3.4" data-dec="1"></b><small data-i18n="rp.k3">گردش دارایی</small><em>▲ <span data-num="0.2" data-dec="1"></span></em></div>
+        <div><b class="num" data-count="42" data-dec="0"></b><small data-i18n="rp.k4">روز وصول مطالبات</small><em>▼ <span data-num="6" data-dec="0"></span></em></div>
+      </div>
+      <div class="rp-card" style="margin-block-start:12px">
+        <div class="h"><b data-i18n="rp.msg">پیام مدیرعامل</b><small data-i18n="rp.msgSub">در یک پاراگراف</small></div>
+        <p class="prose" style="margin:0">رشد نه ماهه از دو مسیر آمد: سهم بیشتر خدمات تکراری و کنترل هزینه‌های عملیاتی. حاشیهٔ سود برای سومین دوره پیاپی بهتر شد و دورهٔ وصول مطالبات کوتاه‌تر. ریسک اصلی، نوسان نرخ تأمین است؛ سناریوی محافظه‌کارانه در بخش ۵ آمده.</p>
+      </div>
+    </section>
+
+    <section class="rk-chapter" id="trend">
+      <div class="rk-chapter-div"><span class="n num" data-num="2"></span><div class="rk-divider"><rasa-motif kind="shamseh" spin></rasa-motif></div><h2 data-i18n="rp.c2">روند درآمد</h2></div>
+      <div class="rp-card">
+        <div class="h"><b data-i18n="rp.chart1">درآمد ماهانه</b><span class="rp-period" id="period" role="group" aria-label="بازه"><button type="button" data-r="6" aria-pressed="false">۶ ماه</button><button type="button" data-r="9" aria-pressed="true">۹ ماه</button><button type="button" data-r="12" aria-pressed="false">۱۲ ماه</button></span></div>
+        <div class="rp-chart" id="chRev"></div>
+        <div class="rp-actions"><button type="button" class="rk-btn" id="pngRev"><i data-ic="download"></i><span data-i18n="rp.png">تصویر نمودار</span></button></div>
+      </div>
+    </section>
+
+    <section class="rk-chapter" id="bridge">
+      <div class="rk-chapter-div"><span class="n num" data-num="3"></span><div class="rk-divider"><rasa-motif kind="shamseh" spin></rasa-motif></div><h2 data-i18n="rp.c3">پل سود</h2></div>
+      <div class="rp-two">
+        <div class="rp-card"><div class="h"><b data-i18n="rp.chart2">از فروش تا سود خالص</b><small data-i18n="rp.chart2s">میلیون تومان</small></div><div class="rp-chart" id="chBridge"></div></div>
+        <div class="rp-card" style="align-content:start">
+          <div class="h"><b data-i18n="rp.read">خوانش</b></div>
+          <div class="rp-insight"><span class="ic"><i data-ic="trend"></i></span><span><b data-i18n="rp.i1">فروش</b><p data-i18n="rp.i1p">رشد ۱۸٫۴ درصدی، عمدتاً از خدمات تکراری.</p></span></div>
+          <div class="rp-insight"><span class="ic"><i data-ic="wallet"></i></span><span><b data-i18n="rp.i2">بهای تمام‌شده</b><p data-i18n="rp.i2p">رشد کم‌تر از فروش؛ بهبود ناخالص ۱٫۹ واحد.</p></span></div>
+          <div class="rp-insight"><span class="ic"><i data-ic="card"></i></span><span><b data-i18n="rp.i3">هزینهٔ عملیاتی</b><p data-i18n="rp.i3p">ثابت ماند؛ سهم آن از فروش کاهش یافت.</p></span></div>
+          <div class="rp-insight"><span class="ic"><i data-ic="shield"></i></span><span><b data-i18n="rp.i4">مالیات</b><p data-i18n="rp.i4p">با اعتبارات دورهٔ قبل تسویه شد.</p></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="rk-chapter" id="risk">
+      <div class="rk-chapter-div"><span class="n num" data-num="4"></span><div class="rk-divider"><rasa-motif kind="shamseh" spin></rasa-motif></div><h2 data-i18n="rp.c4">ریسک</h2></div>
+      <div class="rp-two even">
+        <div class="rp-card" style="padding:0;border:0;background:transparent"><div id="matrix"></div></div>
+        <div class="rp-card" style="align-content:start">
+          <div class="h"><b data-i18n="rp.riskList">فهرست ریسک‌ها</b><small data-i18n="rp.riskSub">اثر × احتمال</small></div>
+          <ul class="rk-bullets" id="riskList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="rk-chapter" id="plan">
+      <div class="rk-chapter-div"><span class="n num" data-num="5"></span><div class="rk-divider"><rasa-motif kind="shamseh" spin></rasa-motif></div><h2 data-i18n="rp.c5">برنامه</h2></div>
+      <div class="rp-card">
+        <div class="h"><b data-i18n="rp.gantt">نقشهٔ راه</b><small data-i18n="rp.ganttSub">دی تا اسفند ۱۴۰۵</small></div>
+        <div id="gantt"></div>
+      </div>
+    </section>
+
+    <section class="rk-chapter" id="scn">
+      <div class="rk-chapter-div"><span class="n num" data-num="6"></span><div class="rk-divider"><rasa-motif kind="shamseh" spin></rasa-motif></div><h2 data-i18n="rp.c6">سناریو</h2></div>
+      <div class="rp-two">
+        <div class="rp-card">
+          <div class="h"><b data-i18n="rp.what">اگر شرایط عوض شود</b><small data-i18n="rp.whatSub">اثر روی سود سال بعد</small></div>
+          <div class="rp-scn">
+            <label class="rp-slider"><span class="lab"><b data-i18n="rp.s1">رشد فروش</b><span id="v1"></span></span><input id="s1" type="range" min="-10" max="40" value="18" step="1"></label>
+            <label class="rp-slider"><span class="lab"><b data-i18n="rp.s2">حاشیهٔ ناخالص</b><span id="v2"></span></span><input id="s2" type="range" min="20" max="60" value="43" step="1"></label>
+            <label class="rp-slider"><span class="lab"><b data-i18n="rp.s3">رشد هزینه</b><span id="v3"></span></span><input id="s3" type="range" min="0" max="40" value="14" step="1"></label>
+          </div>
+          <div class="rp-out"><div><b id="oProfit">—</b><small data-i18n="rp.oProfit">سود پیش‌بینی · میلیون</small></div><div><b id="oMargin">—</b><small data-i18n="rp.oMargin">حاشیه · درصد</small></div></div>
+        </div>
+        <div class="rp-card"><div class="h"><b data-i18n="rp.chart3">سه سناریو</b><small data-i18n="rp.chart3s">سود · میلیون تومان</small></div><div class="rp-chart" id="chScn" style="height:262px"></div></div>
+      </div>
+    </section>
+
+    <section class="rk-chapter" id="data">
+      <div class="rk-chapter-div"><span class="n num" data-num="7"></span><div class="rk-divider"><rasa-motif kind="shamseh" spin></rasa-motif></div><h2 data-i18n="rp.c7">داده</h2></div>
+      <div class="rp-card">
+        <div class="h"><b data-i18n="rp.table">جدول دوره‌ها</b><span class="rp-actions"><button type="button" class="rk-btn" id="csv"><i data-ic="download"></i><span>CSV</span></button><button type="button" class="rk-btn" id="xlsx"><i data-ic="download"></i><span>XLSX</span></button><button type="button" class="rk-btn" id="print"><i data-ic="print"></i><span data-i18n="rp.print">چاپ</span></button></span></div>
+        <div class="rp-scroll"><table class="rp-table" id="tbl">
+          <thead><tr><th data-i18n="rp.th1">دوره</th><th data-i18n="rp.th2">فروش</th><th data-i18n="rp.th3">ناخالص</th><th data-i18n="rp.th4">عملیاتی</th><th data-i18n="rp.th5">خالص</th><th data-i18n="rp.th6">حاشیه</th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <section class="rk-chapter" id="end">
+      <div class="rk-chapter-div"><span class="n num" data-num="8"></span><div class="rk-divider"><rasa-motif kind="shamseh" spin></rasa-motif></div><h2 data-i18n="rp.c8">جمع‌بندی</h2></div>
+      <div class="rp-two even">
+        <div class="rp-card"><div class="h"><b data-i18n="rp.take">سه نکته</b></div>
+          <ol class="sum" style="counter-reset:none;padding:0;margin:0;list-style:none;display:grid;gap:8px">
+            <li style="display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center"><span class="n" style="width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:var(--grad-live);color:var(--on-live);font-weight:900">۱</span><span><b style="font-size:13px" data-i18n="rp.t1x">رشد پایدار</b><br><small style="color:var(--mute);font-size:12px" data-i18n="rp.t1p">سه دوره رشد پیاپی با حاشیهٔ بهتر.</small></span></li>
+            <li style="display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center"><span class="n" style="width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:var(--bg-2);font-weight:900">۲</span><span><b style="font-size:13px" data-i18n="rp.t2x">نقدینگی</b><br><small style="color:var(--mute);font-size:12px" data-i18n="rp.t2p">دورهٔ وصول ۶ روز کوتاه‌تر شد.</small></span></li>
+            <li style="display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center"><span class="n" style="width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:var(--bg-2);font-weight:900">۳</span><span><b style="font-size:13px" data-i18n="rp.t3x">ریسک تأمین</b><br><small style="color:var(--mute);font-size:12px" data-i18n="rp.t3p">پوشش ارزی و قرارداد بلندمدت.</small></span></li>
+          </ol>
+        </div>
+        <div class="rp-card" style="place-content:center;text-align:center;gap:8px">
+          <span style="display:grid;place-items:center;color:var(--motif-1)"><rasa-motif kind="toranj" draw style="width:90px;height:110px"></rasa-motif></span>
+          <b data-i18n="rp.thanks">با تشکر از توجه شما</b>
+          <small class="mute" data-i18n="rp.thanksSub">این قالب با رسا کیت ساخته شد.</small>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="rp-tools" role="toolbar" aria-label="ابزار گزارش">
+  <button type="button" class="rk-icon-btn" id="tTheme" aria-label="تم"><i data-ic="moon"></i></button>
+  <button type="button" class="rk-icon-btn" id="tPal" aria-label="پالت"><i data-ic="palette"></i></button>
+  <button type="button" class="rk-icon-btn" id="tPrint" aria-label="چاپ"><i data-ic="print"></i></button>
+</div>
+
+<script type="module">
+import { register, t, num, lang, dateFmt } from "../kit/i18n.js";
+import { docToc } from "../kit/layout.js";
+import { reveal, toast, themeReveal } from "../kit/motion.js";
+import { chart } from "../kit/charts.js";
+import { riskMatrix } from "../kit/matrix.js";
+import { gantt } from "../kit/gantt.js";
+import { exportCSV, exportXLSX, exportPNG, printBlock } from "../kit/export.js";
+import { superAdmin } from "../kit/branding.js";
+
+register({
+  fa: {
+    "rp.t1": "گزارش", "rp.t2": "مدیریتی", "rp.sub": "عملکرد نه ماهه · گروه نمونه · ارقام به میلیون تومان", "rp.live": "زنده", "rp.conf": "محرمانه",
+    "rp.c1": "خلاصهٔ مدیریتی", "rp.rev": "درآمد نه ماهه · میلیون تومان", "rp.vs": "در برابر دورهٔ قبل",
+    "rp.k1": "سود خالص", "rp.k2": "حاشیهٔ سود · درصد", "rp.k3": "گردش دارایی", "rp.k4": "روز وصول مطالبات",
+    "rp.msg": "پیام مدیرعامل", "rp.msgSub": "در یک پاراگراف", "rp.c2": "روند درآمد", "rp.chart1": "درآمد ماهانه",
+    "rp.png": "تصویر نمودار", "rp.c3": "پل سود", "rp.chart2": "از فروش تا سود خالص", "rp.chart2s": "میلیون تومان", "rp.read": "خوانش",
+    "rp.i1": "فروش", "rp.i1p": "رشد ۱۸٫۴ درصدی، عمدتاً از خدمات تکراری.", "rp.i2": "بهای تمام‌شده", "rp.i2p": "رشد کم‌تر از فروش؛ بهبود ناخالص ۱٫۹ واحد.",
+    "rp.i3": "هزینهٔ عملیاتی", "rp.i3p": "ثابت ماند؛ سهم آن از فروش کاهش یافت.", "rp.i4": "مالیات", "rp.i4p": "با اعتبارات دورهٔ قبل تسویه شد.",
+    "rp.c4": "ریسک", "rp.riskList": "فهرست ریسک‌ها", "rp.riskSub": "اثر × احتمال", "rp.c5": "برنامه", "rp.gantt": "نقشهٔ راه", "rp.ganttSub": "دی تا اسفند ۱۴۰۵",
+    "rp.c6": "سناریو", "rp.what": "اگر شرایط عوض شود", "rp.whatSub": "اثر روی سود سال بعد", "rp.s1": "رشد فروش", "rp.s2": "حاشیهٔ ناخالص", "rp.s3": "رشد هزینه",
+    "rp.oProfit": "سود پیش‌بینی · میلیون", "rp.oMargin": "حاشیه · درصد", "rp.chart3": "سه سناریو", "rp.chart3s": "سود · میلیون تومان",
+    "rp.c7": "داده", "rp.table": "جدول دوره‌ها", "rp.print": "چاپ", "rp.th1": "دوره", "rp.th2": "فروش", "rp.th3": "ناخالص", "rp.th4": "عملیاتی", "rp.th5": "خالص", "rp.th6": "حاشیه",
+    "rp.c8": "جمع‌بندی", "rp.take": "سه نکته", "rp.t1x": "رشد پایدار", "rp.t1p": "سه دوره رشد پیاپی با حاشیهٔ بهتر.", "rp.t2x": "نقدینگی", "rp.t2p": "دورهٔ وصول ۶ روز کوتاه‌تر شد.",
+    "rp.t3x": "ریسک تأمین", "rp.t3p": "پوشش ارزی و قرارداد بلندمدت.", "rp.thanks": "با تشکر از توجه شما", "rp.thanksSub": "این قالب با رسا کیت ساخته شد.", "rp.bear": "محافظه‌کارانه", "rp.bull": "خوش‌بینانه",
+    "rp.done": "آماده شد", "rp.doneSub": "فایل در پوشهٔ دانلود ذخیره شد.",
+  },
+  ar: {
+    "rp.t1": "تقرير", "rp.t2": "إداري", "rp.sub": "أداء تسعة أشهر · مجموعة نموذجية · مليون تومان", "rp.live": "مباشر", "rp.conf": "سري",
+    "rp.c1": "الملخص الإداري", "rp.rev": "إيراد تسعة أشهر · مليون تومان", "rp.vs": "مقابل الفترة السابقة",
+    "rp.k1": "صافي الربح", "rp.k2": "هامش الربح · ٪", "rp.k3": "دوران الأصول", "rp.k4": "أيام التحصيل",
+    "rp.msg": "كلمة الرئيس", "rp.msgSub": "في فقرة", "rp.c2": "اتجاه الإيراد", "rp.chart1": "الإيراد الشهري",
+    "rp.png": "صورة الرسم", "rp.c3": "جسر الربح", "rp.chart2": "من البيع إلى صافي الربح", "rp.chart2s": "مليون تومان", "rp.read": "القراءة",
+    "rp.i1": "المبيعات", "rp.i1p": "نمو ١٨٫٤٪ من الخدمات المتكررة.", "rp.i2": "التكلفة", "rp.i2p": "نمو أقل من المبيعات.",
+    "rp.i3": "المصاريف", "rp.i3p": "ثابتة؛ انخفضت نسبتها.", "rp.i4": "الضريبة", "rp.i4p": "سُوّيت باعتمادات سابقة.",
+    "rp.c4": "المخاطر", "rp.riskList": "قائمة المخاطر", "rp.riskSub": "الأثر × الاحتمال", "rp.c5": "الخطة", "rp.gantt": "خريطة الطريق", "rp.ganttSub": "دي إلى إسفند ١٤٠٥",
+    "rp.c6": "السيناريو", "rp.what": "إذا تغيرت الظروف", "rp.whatSub": "الأثر على ربح العام القادم", "rp.s1": "نمو المبيعات", "rp.s2": "الهامش الإجمالي", "rp.s3": "نمو التكلفة",
+    "rp.oProfit": "الربح المتوقع · مليون", "rp.oMargin": "الهامش · ٪", "rp.chart3": "ثلاثة سيناريوهات", "rp.chart3s": "الربح · مليون",
+    "rp.c7": "البيانات", "rp.table": "جدول الفترات", "rp.print": "طباعة", "rp.th1": "الفترة", "rp.th2": "المبيعات", "rp.th3": "الإجمالي", "rp.th4": "التشغيلي", "rp.th5": "الصافي", "rp.th6": "الهامش",
+    "rp.c8": "الخلاصة", "rp.take": "ثلاث نقاط", "rp.t1x": "نمو مستدام", "rp.t1p": "ثلاث فترات نمو.", "rp.t2x": "السيولة", "rp.t2p": "تحصيل أسرع ٦ أيام.",
+    "rp.t3x": "مخاطر التوريد", "rp.t3p": "تغطية وعقود طويلة.", "rp.thanks": "شكرًا لاهتمامكم", "rp.thanksSub": "صُنع هذا القالب بـ رسا كيت.", "rp.bear": "متحفظ", "rp.bull": "متفائل",
+    "rp.done": "جاهز", "rp.doneSub": "حُفظ الملف في مجلد التنزيل.",
+  },
+  en: {
+    "rp.t1": "Management", "rp.t2": "report", "rp.sub": "Nine-month performance · sample group · M toman", "rp.live": "Live", "rp.conf": "Confidential",
+    "rp.c1": "Executive summary", "rp.rev": "Nine-month revenue · M toman", "rp.vs": "vs previous period",
+    "rp.k1": "Net profit", "rp.k2": "Net margin · %", "rp.k3": "Asset turnover", "rp.k4": "Days sales outstanding",
+    "rp.msg": "CEO message", "rp.msgSub": "In one paragraph", "rp.c2": "Revenue trend", "rp.chart1": "Monthly revenue",
+    "rp.png": "Chart image", "rp.c3": "Profit bridge", "rp.chart2": "Revenue to net profit", "rp.chart2s": "M toman", "rp.read": "Reading",
+    "rp.i1": "Revenue", "rp.i1p": "18.4% growth, mostly recurring services.", "rp.i2": "Cost of sales", "rp.i2p": "Grew slower than revenue.",
+    "rp.i3": "Operating cost", "rp.i3p": "Flat; its share of revenue fell.", "rp.i4": "Tax", "rp.i4p": "Settled with prior credits.",
+    "rp.c4": "Risk", "rp.riskList": "Risk register", "rp.riskSub": "Impact × likelihood", "rp.c5": "Plan", "rp.gantt": "Roadmap", "rp.ganttSub": "Dec 2026 – Mar 2027",
+    "rp.c6": "Scenario", "rp.what": "What if conditions change", "rp.whatSub": "Effect on next-year profit", "rp.s1": "Revenue growth", "rp.s2": "Gross margin", "rp.s3": "Cost growth",
+    "rp.oProfit": "Projected profit · M", "rp.oMargin": "Margin · %", "rp.chart3": "Three scenarios", "rp.chart3s": "Profit · M toman",
+    "rp.c7": "Data", "rp.table": "Period table", "rp.print": "Print", "rp.th1": "Period", "rp.th2": "Revenue", "rp.th3": "Gross", "rp.th4": "Operating", "rp.th5": "Net", "rp.th6": "Margin",
+    "rp.c8": "Closing", "rp.take": "Three points", "rp.t1x": "Steady growth", "rp.t1p": "Three periods of growth.", "rp.t2x": "Liquidity", "rp.t2p": "Collection 6 days faster.",
+    "rp.t3x": "Supply risk", "rp.t3p": "FX cover and long contracts.", "rp.thanks": "Thank you", "rp.thanksSub": "Built with Rasa Kit.", "rp.bear": "Conservative", "rp.bull": "Optimistic",
+    "rp.done": "Ready", "rp.doneSub": "Saved to your downloads folder.",
+  },
+});
+
+const $ = (s) => document.querySelector(s);
+const pc = () => (lang() === "en" ? "%" : "٪");
+const MONTHS = ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"];
+const MONTHS_EN = ["Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Jan", "Feb", "Mar"];
+const MLABEL = () => (lang() === "en" ? MONTHS_EN : MONTHS);
+const REV = [312, 348, 372, 405, 438, 462, 486, 512, 545, 568, 592, 618];   // per month
+const GROSS = [0.40, 0.40, 0.41, 0.42, 0.42, 0.425, 0.425, 0.43, 0.43, 0.435, 0.445, 0.45];
+const OPEX = [128, 131, 134, 138, 141, 144, 147, 150, 152, 155, 158, 160];
+const TAX = 0.18;
+
+let range = 9, revEntry = null, scnEntry = null;
+
+/* ---------- derived table ---------- */
+function rowsFor(n = range) {
+  const labels = MLABEL().slice(12 - n);
+  return REV.slice(-n).map((rev, i) => {
+    const g = rev * GROSS[12 - n + i], op = OPEX[12 - n + i], net = (g - op) * (1 - TAX);
+    return { label: labels[i], rev, gross: Math.round(g), opex: op, net: Math.round(net), margin: +(net / rev * 100).toFixed(1) };
+  });
+}
+
+const cols = () => [
+  { key: "label", label: t("rp.th1") }, { key: "rev", label: t("rp.th2") }, { key: "gross", label: t("rp.th3") },
+  { key: "opex", label: t("rp.th4") }, { key: "net", label: t("rp.th5") }, { key: "margin", label: t("rp.th6") },
+];
+
+function paintTable() {
+  $("#tbl tbody").innerHTML = rowsFor().map((r) => `<tr>
+    <td>${r.label}</td><td class="n">${num(r.rev)}</td><td class="n">${num(r.gross)}</td>
+    <td class="n">${num(r.opex)}</td><td class="n ${r.net >= 0 ? "up" : "down"}">${num(r.net)}</td><td class="n">${num(r.margin, 1)}${pc()}</td></tr>`).join("");
+}
+
+/* ---------- charts ---------- */
+function paintRev() {
+  const rows = rowsFor(), labels = rows.map((r) => r.label), vals = rows.map((r) => r.rev);
+  const opt = (tk) => ({
+    grid: { left: 8, right: 46, top: 22, bottom: 26 },
+    tooltip: { trigger: "axis" },
+    xAxis: { type: "category", inverse: true, data: labels, axisLine: { lineStyle: { color: tk.line } }, axisTick: { show: false }, axisLabel: { color: tk.mute, fontSize: 10 } },
+    yAxis: { type: "value", position: "right", splitLine: { lineStyle: { color: tk.line, type: "dashed" } }, axisLabel: { color: tk.mute, formatter: (v) => num(v) } },
+    series: [
+      { type: "line", data: vals, smooth: true, symbol: "circle", symbolSize: 6, lineStyle: { width: 3, color: tk.pri }, itemStyle: { color: tk.pri },
+        areaStyle: { color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: tk.pri + "55" }, { offset: 1, color: tk.pri + "00" }]) },
+        markLine: { silent: true, symbol: "none", label: { color: tk.mute, fontSize: 10, formatter: t("rp.live") }, lineStyle: { color: tk.m1, type: "dashed" }, data: [{ yAxis: Math.max(...vals) }] } },
+    ],
+  });
+  if (revEntry) revEntry.update(opt);
+  else revEntry = chart($("#chRev"), opt);
+}
+
+function paintBridge() {
+  chart($("#chBridge"), (tk) => {
+    const labels = [t("rp.i1"), t("rp.i2"), t("rp.i3"), t("rp.i4"), t("rp.k1")];
+    const steps = rowsFor().reduce((s, r) => ({ rev: s.rev + r.rev, gross: s.gross + r.gross, opex: s.opex + r.opex, net: s.net + r.net }), { rev: 0, gross: 0, opex: 0, net: 0 });
+    const vals = [steps.rev, -(steps.rev - steps.gross), -steps.opex, -Math.round((steps.gross - steps.opex) * TAX), steps.net];
+    const bases = [], ups = [], downs = [];
+    let acc = 0;
+    for (const v of vals) {
+      if (v >= 0) { bases.push(acc); ups.push(v); downs.push(0); acc += v; }
+      else { bases.push(acc + v); ups.push(0); downs.push(-v); acc += v; }
+    }
+    return {
+      grid: { left: 8, right: 46, top: 24, bottom: 30 },
+      tooltip: { trigger: "axis", axisPointer: { type: "shadow" } },
+      xAxis: { type: "category", inverse: true, data: labels, axisLine: { lineStyle: { color: tk.line } }, axisTick: { show: false }, axisLabel: { color: tk.mute, fontSize: 10 } },
+      yAxis: { type: "value", position: "right", splitLine: { lineStyle: { color: tk.line, type: "dashed" } }, axisLabel: { color: tk.mute, formatter: (v) => num(v) } },
+      series: [
+        { type: "bar", stack: "w", silent: true, itemStyle: { color: "transparent" }, data: bases },
+        { type: "bar", stack: "w", barWidth: "46%", data: ups, itemStyle: { color: tk.ok, borderRadius: [4, 4, 0, 0] }, label: { show: true, position: "top", color: tk.ok, fontSize: 10, formatter: (p) => (p.value ? num(p.value) : "") } },
+        { type: "bar", stack: "w", barWidth: "46%", data: downs, itemStyle: { color: tk.bad, borderRadius: [0, 0, 4, 4] }, label: { show: true, position: "bottom", color: tk.bad, fontSize: 10, formatter: (p) => (p.value ? num(-p.value) : "") } },
+      ],
+    };
+  });
+}
+
+/* ---------- scenario ---------- */
+const S = { g: 18, m: 43, c: 14 };
+function scenario(kind) {
+  const base = rowsFor(9).reduce((s, r) => s + r.rev, 0) * (1 + S.g / 100);
+  const gross = base * (S.m / 100);
+  const opex = OPEX.slice(-9).reduce((a, b) => a + b, 0) * (1 + S.c / 100);
+  const net = (gross - opex) * (1 - TAX);
+  if (kind === "conservative") return { rev: base * 0.94, net: (base * 0.94 * (S.m / 100 - 0.03) - opex * 1.04) * (1 - TAX) };
+  if (kind === "optimistic") return { rev: base * 1.06, net: (base * 1.06 * (S.m / 100 + 0.03) - opex * 0.97) * (1 - TAX) };
+  return { rev: base, net };
+}
+function paintScenario() {
+  const r = scenario("base");
+  $("#v1").textContent = `+${num(S.g)}${pc()}`;
+  $("#v2").textContent = `${num(S.m)}${pc()}`;
+  $("#v3").textContent = `+${num(S.c)}${pc()}`;
+  $("#oProfit").textContent = num(Math.round(r.net));
+  $("#oMargin").textContent = num(r.net / r.rev * 100, 1) + pc();
+  const set = (arr) => { if (scnEntry) scnEntry.chart.setOption({ series: [{ data: arr }] }); };
+  set([Math.round(scenario("conservative").net), Math.round(r.net), Math.round(scenario("optimistic").net)]);
+}
+["s1", "s2", "s3"].forEach((id, i) => {
+  const el = document.getElementById(id), key = ["g", "m", "c"][i];
+  el.addEventListener("input", () => { S[key] = +el.value; paintScenario(); });
+});
+$("#chScn") && addEventListener("load", () => {
+  scnEntry = chart($("#chScn"), (tk) => ({
+    grid: { left: 8, right: 46, top: 24, bottom: 30 },
+    tooltip: {},
+    xAxis: { type: "category", inverse: true, data: [t("rp.bear") || "محافظه‌کارانه", t("rp.th5"), t("rp.bull") || "خوش‌بینانه"], axisLine: { lineStyle: { color: tk.line } }, axisTick: { show: false }, axisLabel: { color: tk.mute, fontSize: 10 } },
+    yAxis: { type: "value", position: "right", splitLine: { lineStyle: { color: tk.line, type: "dashed" } }, axisLabel: { color: tk.mute, formatter: (v) => num(v) } },
+    series: [{ type: "bar", barWidth: "44%", data: [Math.round(scenario("conservative").net), Math.round(scenario("base").net), Math.round(scenario("optimistic").net)],
+      itemStyle: { borderRadius: [6, 6, 2, 2], color: (p) => [tk.bad, tk.pri, tk.ok][p.dataIndex] },
+      label: { show: true, position: "top", color: tk.mute, fontSize: 10, formatter: (p) => num(p.value) } }],
+  }));
+});
+
+/* ---------- risk + gantt ---------- */
+let mx = null;
+function paintRisk() {
+  mx?.destroy();
+  mx = riskMatrix($("#matrix"), {
+    title: t("rp.riskList"), sub: t("rp.riskSub"),
+    cells: [
+      { x: 4, y: 5, items: [{ label: "نرخ تأمین" }, { label: "نرخ ارز" }] },
+      { x: 3, y: 4, items: [{ label: "کمبود نیرو" }] },
+      { x: 5, y: 3, items: [{ label: "ازدحام پشتیبانی" }] },
+      { x: 2, y: 2, items: [{ label: "فرسودگی برند" }] },
+    ],
+    onPick: ({ items }) => toast(t("rp.riskList"), { text: items.map((i) => i.label).join("، ") }),
+  });
+  $("#riskList").innerHTML = [
+    ["نرخ تأمین", "بالا", "محافظه‌کارانه"], ["نرخ ارز", "بالا", "پوشش ۶۰٪"], ["کمبود نیرو", "متوسط", "آموزش"],
+    ["ازدحام پشتیبانی", "متوسط", "شیفت دوم"], ["فرسودگی برند", "کم", "بازطراحی"],
+  ].map(([n, l, a]) => `<li><b>${n}</b> <span class="rk-tag plain">${l}</span> <small>${a}</small></li>`).join("");
+}
+function paintGantt() {
+  gantt($("#gantt"), {
+    today: "2026-12-10",
+    rows: [
+      { section: "زمستان ۱۴۰۵" },
+      { id: 1, label: "تثبیت حاشیه", start: "2026-12-01", end: "2026-12-31", progress: .55, status: "live" },
+      { id: 2, label: "پوشش ارزی", start: "2026-12-10", end: "2027-01-25", progress: .2, status: "warn" },
+      { id: 3, label: "آموزش تیم", start: "2026-12-20", end: "2027-02-10", progress: 0, status: "muted" },
+      { section: "بهار ۱۴۰۶" },
+      { id: 4, label: "انتشار گزارش سالانه", start: "2027-02-20", end: "2027-02-20", milestone: true },
+      { id: 5, label: "بازطراحی برند", start: "2027-03-01", end: "2027-04-10", progress: 0, status: "muted" },
+    ],
+  });
+}
+
+/* ---------- exports ---------- */
+$("#csv").addEventListener("click", () => exportCSV("report-periods", cols(), rowsFor()));
+$("#xlsx").addEventListener("click", () => {
+  exportXLSX("report", [{ name: "دوره‌ها", cols: cols(), rows: rowsFor(), rtl: lang() !== "en" }]);
+  toast(t("rp.done"), { text: t("rp.doneSub") });
+});
+$("#print").addEventListener("click", () => printBlock(document.getElementById("doc"), t("rp.t1")));
+$("#pngRev").addEventListener("click", () => {
+  try { exportPNG(revEntry.chart, "revenue", { background: getComputedStyle(document.body).backgroundColor }); }
+  catch { toast(t("rp.png")); }
+});
+
+/* ---------- toolbar ---------- */
+const html = document.documentElement;
+$("#tTheme").addEventListener("click", (e) => themeReveal(() => {
+  html.dataset.theme = html.dataset.theme === "dark" ? "light" : "dark"; localStorage.rkTheme = html.dataset.theme;
+}, e.clientX, e.clientY));
+const PALS = ["rasa", "firouzeh", "zaferan", "anar", "pesteh", "yazd", "gol", "isfahan", "kerman", "lapis", "night"];
+$("#tPal").addEventListener("click", () => {
+  const i = (PALS.indexOf(html.dataset.palette) + 1) % PALS.length;
+  html.dataset.palette = PALS[i]; localStorage.rkPal = PALS[i];
+  toast(PALS[i]);
+});
+$("#tPrint").addEventListener("click", () => printBlock(document.getElementById("doc"), t("rp.t1")));
+
+/* ---------- boot ---------- */
+const stamp = () => { $("#stamp").textContent = dateFmt({ year: "numeric", month: "long", day: "numeric" }).format(new Date()); };
+docToc();
+paintTable(); paintRev(); paintBridge(); paintRisk(); paintGantt(); paintScenario(); stamp();
+reveal();
+superAdmin({ page: "report" });
+document.addEventListener("rk:lang", () => { paintTable(); paintBridge(); paintRisk(); stamp(); });
+addEventListener("load", () => { paintRev(); paintScenario(); });
+</script>
+</body>
+</html>

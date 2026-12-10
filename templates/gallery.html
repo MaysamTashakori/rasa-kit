@@ -1,0 +1,169 @@
+﻿<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark" data-palette="yazd">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>گالری · رسا کیت</title>
+<meta name="description" content="گالری تصاویر و ویدیوی رسا کیت: فیلتر، چیدمان آبشاری، لایت‌باکس با صفحه‌کلید و پشتیبانی تصویر واقعی.">
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../kit/ui.css">
+<link rel="stylesheet" href="../kit/layout.css">
+<link rel="stylesheet" href="../kit/sections.css">
+<link rel="stylesheet" href="../kit/branding.css">
+<style>
+  .gl-wrap{max-width:1180px;margin-inline:auto;padding:24px 16px 64px;display:grid;gap:16px}
+  .gl-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .gl-head h1{margin:0;font-size:clamp(26px,4vw,40px);letter-spacing:-.02em}
+  .gl-head p{margin:4px 0 0;color:var(--mute);font-size:13px}
+  .gl-filters{display:flex;flex-wrap:wrap;gap:6px}
+  .gl-filters button{height:36px;padding-inline:13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mute);font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+  .gl-filters button[aria-pressed=true]{background:var(--grad-live);color:var(--on-live);border-color:transparent}
+
+  .gl-mason{columns:4;column-gap:10px}
+  @media (max-width:980px){.gl-mason{columns:3}}
+  @media (max-width:700px){.gl-mason{columns:2}}
+  @media (max-width:420px){.gl-mason{columns:1}}
+  .gl-item{position:relative;display:block;width:100%;margin:0 0 10px;break-inside:avoid;border:1px solid var(--line);border-radius:14px;overflow:clip;background:var(--card);cursor:zoom-in;padding:0;text-align:start;font:inherit;color:inherit;transition:transform var(--t) var(--ease),border-color var(--t) var(--ease)}
+  .gl-item:hover{transform:translateY(-2px);border-color:color-mix(in oklch,var(--pri) 45%,var(--line))}
+  .gl-art{display:grid;place-items:center;aspect-ratio:4/3;background:var(--grad-night);color:var(--motif-1);position:relative;overflow:clip}
+  .gl-art.tall{aspect-ratio:3/4}.gl-art.wide{aspect-ratio:16/10}.gl-art.square{aspect-ratio:1}
+  .gl-art rasa-motif{width:64%;height:72%;transition:transform var(--t-slow) var(--ease)}
+  .gl-item:hover .gl-art rasa-motif{transform:scale(1.05)}
+  .gl-art::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 42%,color-mix(in oklch,var(--motif-1) 18%,transparent),transparent 72%)}
+  .gl-art .kind{position:absolute;inset-block-start:8px;inset-inline-start:8px;z-index:1;font-size:9.5px;font-weight:800;color:#f6f2e9;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:3px 8px;backdrop-filter:blur(6px)}
+  .gl-art .play{position:absolute;z-index:1;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#fff;backdrop-filter:blur(6px)}
+  .gl-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;font-size:11.5px}
+  .gl-meta b{font-size:12.5px}
+  .gl-meta span{color:var(--mute)}
+
+  dialog.gl-lb{border:0;padding:0;background:transparent;color:#f6f2e9;max-width:none;width:100vw;height:100dvh;margin:0}
+  dialog.gl-lb::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(6px)}
+  .gl-lb-in{height:100%;display:grid;grid-template-rows:auto 1fr auto;padding:14px;gap:10px}
+  .gl-lb-top{display:flex;align-items:center;gap:8px;color:#cfc8b9;font-size:12px}
+  .gl-lb-top b{color:#fff;font-size:13px}
+  .gl-lb-top .sp{flex:1}
+  .gl-lb-stage{display:grid;place-items:center;min-height:0}
+  .gl-lb-art{width:min(92vw,900px);height:min(70vh,620px);display:grid;place-items:center;border:1px solid rgba(255,255,255,.16);border-radius:18px;background:var(--grad-night);color:var(--motif-1);overflow:clip;position:relative}
+  .gl-lb-art rasa-motif{width:52%;height:72%}
+  .gl-lb-art img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+  .gl-lb-bottom{display:flex;align-items:center;justify-content:center;gap:10px}
+  .gl-lb-bottom button{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;display:grid;place-items:center}
+  .gl-lb-bottom span{font-size:11.5px;color:#cfc8b9;min-width:60px;text-align:center;font-variant-numeric:tabular-nums}
+  .gl-lb-close{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center}
+  .gl-empty{padding:40px 0;text-align:center;color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<main class="gl-wrap">
+  <header class="gl-head">
+    <div>
+      <h1>گالری <span class="rk-grad">زنده</span></h1>
+      <p>چیدمان آبشاری، فیلتر و لایت‌باکس با صفحه‌کلید. برای تصویر واقعی، <code class="latin">&lt;img&gt;</code> را جای هنر نقش بگذار.</p>
+    </div>
+    <div class="gl-filters" id="filters" role="group" aria-label="فیلتر"></div>
+  </header>
+  <div class="gl-mason" id="grid"></div>
+  <p class="gl-empty" id="empty" hidden>در این دسته چیزی نیست.</p>
+</main>
+
+<dialog class="gl-lb" id="lb" aria-label="نمایش تصویر">
+  <div class="gl-lb-in">
+    <div class="gl-lb-top"><b id="lbTitle"></b><span id="lbCat"></span><span class="sp"></span>
+      <button type="button" class="gl-lb-close" data-x aria-label="بستن"><i data-ic="x"></i></button></div>
+    <div class="gl-lb-stage"><div class="gl-lb-art" id="lbArt"></div></div>
+    <div class="gl-lb-bottom">
+      <button type="button" data-prev aria-label="قبلی"><i data-ic="chev"></i></button>
+      <span id="lbNum"></span>
+      <button type="button" data-next aria-label="بعدی"><i data-ic="chev" style="transform:rotate(180deg)"></i></button>
+    </div>
+  </div>
+</dialog>
+
+<script type="module">
+import { register, num } from "../kit/i18n.js";
+import { site, hydrateIcons } from "../kit/layout.js";
+import { reveal, toast } from "../kit/motion.js";
+import { superAdmin } from "../kit/branding.js";
+
+register({
+  fa: { "gl.nav1": "گالری", "gl.nav2": "قالب‌ها", "gl.nav3": "بلوک‌ها", "gl.cta": "شروع", "gl.all": "همه", "gl.count": "{n} اثر" },
+  ar: { "gl.nav1": "المعرض", "gl.nav2": "القوالب", "gl.nav3": "البلوكات", "gl.cta": "ابدأ", "gl.all": "الكل", "gl.count": "{n} عمل" },
+  en: { "gl.nav1": "Gallery", "gl.nav2": "Templates", "gl.nav3": "Blocks", "gl.cta": "Start", "gl.all": "All", "gl.count": "{n} works" },
+});
+
+site({ home: "index.html", brand: "rk.brand", links: [
+  { key: "gl.nav1", href: "templates/gallery.html", active: true },
+  { key: "gl.nav2", href: "templates/index.html" },
+  { key: "gl.nav3", href: "templates/blocks.html" },
+], cta: { key: "gl.cta", href: "templates/site.html" } });
+
+const ITEMS = [
+  { t: "ترنج اصفهان", c: "نقش", m: "toranj", a: "tall", k: "هنر" },
+  { t: "شمسهٔ گنبد", c: "معماری", m: "shamseh", a: "square", k: "هنر" },
+  { t: "بادگیر یزد", c: "معماری", m: "windcatcher", a: "wide", k: "عکس" },
+  { t: "بته‌جقهٔ ترمه", c: "نقش", m: "boteh", a: "", k: "هنر" },
+  { t: "حرکت فرش", c: "ویدیو", m: "carpet", a: "wide", k: "ویدیو" },
+  { t: "گل شاه‌عباسی", c: "طبیعت", m: "shah-abbasi", a: "", k: "هنر" },
+  { t: "گره خاتم", c: "نقش", m: "girih", a: "square", k: "هنر" },
+  { t: "ساقهٔ اسلیمی", c: "طبیعت", m: "eslimi", a: "tall", k: "عکس" },
+  { t: "گنبد فیروزه", c: "معماری", m: "dome", a: "", k: "عکس" },
+  { t: "گل ختایی", c: "طبیعت", m: "khataei", a: "square", k: "هنر" },
+  { t: "ماهی حوض", c: "طبیعت", m: "fish", a: "wide", k: "ویدیو" },
+  { t: "طاق پنج‌وهفت", c: "معماری", m: "arch", a: "tall", k: "عکس" },
+];
+const CATS = ["همه", ...new Set(ITEMS.map((i) => i.c))];
+const grid = document.getElementById("grid"), filters = document.getElementById("filters"), empty = document.getElementById("empty");
+let cat = "همه";
+
+filters.innerHTML = CATS.map((c) => `<button type="button" data-c="${c}" aria-pressed="${c === cat}">${c}</button>`).join("");
+const draw = () => {
+  const list = ITEMS.filter((i) => cat === "همه" || i.c === cat);
+  grid.innerHTML = list.map((i, n) => `<button type="button" class="gl-item" data-i="${ITEMS.indexOf(i)}">
+    <span class="gl-art ${i.a}">${i.k === "هنر" ? `<span class="kind">${i.c}</span>` : `<span class="kind">${i.k}</span>`}
+      <rasa-motif kind="${i.m}" draw></rasa-motif>${i.k === "ویدیو" ? `<span class="play"><i data-ic="play"></i></span>` : ""}</span>
+    <span class="gl-meta"><b>${i.t}</b><span>${i.c}</span></span></button>`).join("");
+  empty.hidden = list.length > 0;
+  hydrateIcons(grid);
+};
+filters.addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-c]"); if (!b) return;
+  cat = b.dataset.c;
+  filters.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  draw();
+});
+draw();
+
+/* ---------- lightbox ---------- */
+const lb = document.getElementById("lb"), lbArt = document.getElementById("lbArt");
+let idx = 0;
+const openAt = (i) => {
+  idx = (i + ITEMS.length) % ITEMS.length;
+  const it = ITEMS[idx];
+  document.getElementById("lbTitle").textContent = it.t;
+  document.getElementById("lbCat").textContent = it.c;
+  document.getElementById("lbNum").textContent = `${num(idx + 1)} / ${num(ITEMS.length)}`;
+  lbArt.innerHTML = `<rasa-motif kind="${it.m}" draw spin></rasa-motif>`;
+  if (!lb.open) lb.showModal();
+};
+grid.addEventListener("click", (e) => {
+  const b = e.target.closest(".gl-item[data-i]");
+  if (b) openAt(+b.dataset.i);
+});
+document.querySelector("[data-x]").addEventListener("click", () => lb.close());
+document.querySelector("[data-prev]").addEventListener("click", () => openAt(idx - 1));
+document.querySelector("[data-next]").addEventListener("click", () => openAt(idx + 1));
+lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
+lb.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowRight") openAt(idx - 1);
+  if (e.key === "ArrowLeft") openAt(idx + 1);
+});
+
+hydrateIcons();
+reveal();
+superAdmin({ page: "gallery" });
+</script>
+</body>
+</html>

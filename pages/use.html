@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light" data-palette="isfahan">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رسا کیت · استفاده، انتشار و بستهٔ حرفه‌ای</title>
+<meta name="description" content="راهنمای شروع، انتشار آفلاین، مجوز و بستهٔ حرفه‌ای رسا کیت: کیت متن‌باز طراحی وب فارسی، عربی و انگلیسی با هنر ایرانی، داده و گزارش.">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+  body{background:var(--bg);color:var(--ink)}
+  .pv-wrap{max-width:1080px;margin-inline:auto;padding:0 18px 72px}
+  .pv-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:18px 0}
+  .pv-brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px}
+  .pv-brand i{width:26px;height:26px;border-radius:8px;transform:rotate(45deg);border:1.5px solid var(--accent);position:relative}
+  .pv-brand i::after{content:"";position:absolute;inset:7px;border-radius:3px;background:var(--accent)}
+  .pv-top .sp{flex:1}
+  .pv-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 11px;font-size:12px;color:var(--mute)}
+  .pv-chip.live{border-color:transparent;background:var(--grad-live);color:var(--on-live);font-weight:700}
+
+  .pv-hero{display:grid;gap:14px;padding:34px 0 26px;border-block-end:1px solid var(--line)}
+  .pv-hero h1{margin:0;font-size:clamp(30px,5.2vw,52px);line-height:1.2;letter-spacing:-.02em}
+  .pv-hero h1 em{font-style:normal;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .pv-hero p{margin:0;color:var(--mute);font-size:15px;line-height:2;max-width:68ch}
+  .pv-cta{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+  .pv-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+  .pv-stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r-tile);padding:12px 10px;text-align:center}
+  .pv-stat b{display:block;font-size:22px;font-weight:900;font-variant-numeric:tabular-nums}
+  .pv-stat small{color:var(--mute);font-size:11.5px}
+
+  .pv-sec{padding-block:34px 8px;display:grid;gap:14px}
+  .pv-sec h2{margin:0;font-size:clamp(20px,2.6vw,26px);letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+  .pv-sec h2 span{font-size:12px;color:var(--mute);font-weight:600;letter-spacing:0}
+  .pv-sec > p{margin:0;color:var(--mute);font-size:14px;line-height:2;max-width:72ch}
+
+  .pv-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+  .pv-tile{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:14px;display:grid;gap:4px;transition:transform var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease)}
+  .pv-tile:hover{transform:translateY(-2px);border-color:var(--pri)}
+  .pv-tile b{font-size:14px}
+  .pv-tile small{color:var(--mute);font-size:12px;line-height:1.8}
+  .pv-tile code{font-family:var(--font-mono);font-size:11px;color:var(--pri);direction:ltr;text-align:start}
+
+  .pv-steps{counter-reset:s;display:grid;gap:10px}
+  .pv-step{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:14px}
+  .pv-step::before{counter-increment:s;content:counter(s);width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--grad-live);color:var(--on-live);font-weight:800;font-size:13px}
+  .pv-step b{display:block;margin-bottom:4px}
+  .pv-step small{color:var(--mute);font-size:12.5px;line-height:1.8}
+
+  .code{position:relative;background:var(--night-1);color:#f4f1ec;border-radius:var(--r-tile);padding:14px 44px 14px 14px;overflow:auto;direction:ltr;text-align:left}
+  .code pre{margin:0;font-family:var(--font-mono);font-size:12.5px;line-height:1.9;white-space:pre}
+  .code button{position:absolute;inset-inline-end:8px;inset-block-start:8px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#f4f1ec;border-radius:8px;padding:5px 9px;font:inherit;font-size:11px;cursor:pointer}
+
+  .pv-split{display:grid;gap:10px}
+  @media(min-width:820px){.pv-split{grid-template-columns:1fr 1fr}}
+  .pv-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:16px;display:grid;gap:8px}
+  .pv-card b{font-size:15px}
+  .pv-card p{margin:0;color:var(--mute);font-size:13px;line-height:1.95}
+  .pv-card ul{margin:0;padding-inline-start:18px;color:var(--mute);font-size:13px;line-height:2}
+
+  .pv-plans{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .pv-plan{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:18px;display:grid;gap:8px}
+  .pv-plan.hot{border-color:var(--pri);box-shadow:inset 0 0 0 1px var(--pri)}
+  .pv-plan b{font-size:16px}
+  .pv-plan small{color:var(--mute);font-size:12px}
+  .pv-plan p{margin:0;color:var(--mute);font-size:13px;line-height:1.95}
+  .pv-plan .tag{justify-self:start}
+
+  .pv-faq{display:grid;gap:8px}
+  details.pv-q{background:var(--card);border:1px solid var(--line);border-radius:var(--r-tile);padding:12px 14px}
+  details.pv-q summary{cursor:pointer;font-weight:700;font-size:13.5px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+  details.pv-q summary::-webkit-details-marker{display:none}
+  details.pv-q summary::after{content:"+";color:var(--pri);font-weight:800}
+  details.pv-q[open] summary::after{content:"−"}
+  details.pv-q p{margin:8px 0 0;color:var(--mute);font-size:13px;line-height:2}
+
+  .pv-foot{border-block-start:1px solid var(--line);margin-top:34px;padding-block-start:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;color:var(--mute);font-size:12px}
+  .pv-foot .sp{flex:1}
+  .pv-foot a{color:var(--pri)}
+  @media(max-width:560px){.pv-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="pv-wrap">
+
+  <header class="pv-top">
+    <a class="pv-brand" href="../index.html"><i aria-hidden="true"></i> رسا کیت</a>
+    <span class="pv-chip live">۰.۳ · آماده</span>
+    <span class="sp"></span>
+    <a class="rk-btn" href="toolkit.html">جعبه‌ابزار</a>
+    <a class="rk-btn" href="https://github.com/MaysamTashakori/rasa-kit" target="_blank" rel="noopener">گیت‌هاب</a>
+  </header>
+
+  <section class="pv-hero">
+    <h1>بساز، منتشر کن، <em>بفروش</em></h1>
+    <p>رسا کیت یک کیت کامل برای ساخت سایت، پنل و گزارش فارسی است: هنر ایرانی با کد، تقویم شمسی، نمودار راست‌به‌چپ، گانت، ماتریس ریسک، QR واقعی، خروجی اکسل و خروجی تک‌فایل رمزدار. همه آفلاین و بدون CDN.</p>
+    <div class="pv-cta">
+      <a class="rk-btn primary" href="#start">شروع در سه دقیقه</a>
+      <a class="rk-btn" href="toolkit.html">دیدن نمونه‌های زنده</a>
+      <a class="rk-btn" href="#pro">بستهٔ حرفه‌ای</a>
+    </div>
+    <div class="pv-stats">
+      <div class="pv-stat"><b>۱۶</b><small>فونت آزاد</small></div>
+      <div class="pv-stat"><b>۲۴</b><small>ماژول</small></div>
+      <div class="pv-stat"><b>۹</b><small>پالت ایرانی</small></div>
+      <div class="pv-stat"><b>۰</b><small>وابستگی اجباری</small></div>
+    </div>
+  </section>
+
+  <section class="pv-sec" id="start">
+    <h2>شروع <span>سه گام، بدون build</span></h2>
+    <div class="pv-split">
+      <div class="pv-steps">
+        <div class="pv-step"><div><b>کلون</b><small>مخزن را بگیر یا فقط پوشه‌های <code class="latin">kit/</code> و <code class="latin">fonts/</code> را کپی کن.</small></div></div>
+        <div class="pv-step"><div><b>سرور محلی</b><small>ماژول‌های ES از <code class="latin">file://</code> اجرا نمی‌شوند؛ یک سرور ساده کافی است.</small></div></div>
+        <div class="pv-step"><div><b>صفحه</b><small>توکن‌ها و استایل‌ها را لینک کن و از کامپوننت‌ها استفاده کن.</small></div></div>
+      </div>
+      <div class="code">
+        <button type="button" data-copy>کپی</button>
+        <pre>git clone https://github.com/MaysamTashakori/rasa-kit
+cd rasa-kit
+python -m http.server 8812</pre>
+      </div>
+    </div>
+    <div class="code">
+      <button type="button" data-copy>کپی</button>
+      <pre>&lt;html lang="fa" dir="rtl" data-theme="light" data-palette="isfahan"&gt;
+&lt;link rel="stylesheet" href="fonts/fonts.css"&gt;
+&lt;link rel="stylesheet" href="kit/tokens.css"&gt;
+&lt;link rel="stylesheet" href="kit/kit.css"&gt;
+
+&lt;rasa-motif kind="toranj" draw spin style="width:320px"&gt;&lt;/rasa-motif&gt;
+&lt;rasa-calendar mode="range"&gt;&lt;/rasa-calendar&gt;</pre>
+    </div>
+  </section>
+
+  <section class="pv-sec" id="inside">
+    <h2>داخل کیت <span>هر ابزار، یک فایل</span></h2>
+    <div class="pv-grid">
+      <a class="pv-tile" href="toolkit.html"><b>گانت شمسی</b><small>بازه، پیشرفت، نقطه‌ی عطف، خط امروز</small><code>gantt.js</code></a>
+      <a class="pv-tile" href="toolkit.html"><b>ماتریس ریسک</b><small>۵ در ۵ با شمارش و جزئیات زنده</small><code>matrix.js</code></a>
+      <a class="pv-tile" href="toolkit.html"><b>QR واقعی</b><small>قابل اسکن، فارسی و لینک</small><code>qr.js</code></a>
+      <a class="pv-tile" href="toolkit.html"><b>خروجی اکسل</b><small>XLSX واقعی با شیت راست‌به‌چپ</small><code>export.js</code></a>
+      <a class="pv-tile" href="components.html"><b>جدول و فرم</b><small>جست‌وجو، فیلتر، کد ملی، شبا</small><code>table.js · form.js</code></a>
+      <a class="pv-tile" href="dashboards/index.html"><b>داشبورد</b><small>KPI، حلقه، رتبه، هشدار</small><code>dash.js</code></a>
+      <a class="pv-tile" href="pages/deck.html"><b>ارائه</b><small>۱۶:۹، ۱۷ چیدمان، چاپ</small><code>deck.js</code></a>
+      <a class="pv-tile" href="../index.html#motifs"><b>نقش ایرانی</b><small>ترنج، شمسه، اسلیمی، گره</small><code>islimi.js</code></a>
+      <a class="pv-tile" href="calendar.html"><b>تقویم شمسی</b><small>بازه، حرارتی، تعطیلات</small><code>calendar.js</code></a>
+      <a class="pv-tile" href="../studio.html"><b>استودیو پرامپت</b><small>ساخت پرامپت نهایی صفحه</small><code>studio.js</code></a>
+      <a class="pv-tile" href="../3d.html"><b>سه‌بعدی</b><small>نقشه ایران، گنبد، فرش</small><code>three/</code></a>
+      <a class="pv-tile" href="../pages/brand.html"><b>کتاب نشان</b><small>ساخت، حریم، خروجی SVG</small><code>brand.js</code></a>
+    </div>
+  </section>
+
+  <section class="pv-sec" id="offline">
+    <h2>تک‌فایل و رمزدار <span>برای ارسال به مدیر</span></h2>
+    <p>هر صفحه را به یک فایل HTML تبدیل کن که از فلش یا واتساپ هم باز می‌شود. با رمز، کل فایل با AES-۲۵۶ قفل می‌شود.</p>
+    <div class="code">
+      <button type="button" data-copy>کپی</button>
+      <pre>node scripts/build-offline.mjs pages/deck.html dist/deck.html
+node scripts/build-offline.mjs pages/deck.html dist/board.html --password "1234" --title "گزارش هیئت‌مدیره"</pre>
+    </div>
+    <div class="pv-split">
+      <div class="pv-card"><b>چه چیزی داخل می‌رود</b><p>استایل‌ها، فونت‌ها، تصاویر و همه‌ی ماژول‌ها. هیچ درخواستی به اینترنت نمی‌رود.</p></div>
+      <div class="pv-card"><b>رمز چطور کار می‌کند</b><p>PBKDF2-SHA256 با ۲۱۰ هزار تکرار و AES-256-GCM. رمز روی دستگاه تو می‌ماند و هیچ‌جا فرستاده نمی‌شود.</p></div>
+    </div>
+  </section>
+
+  <section class="pv-sec" id="publish">
+    <h2>انتشار <span>استاتیک، بدون سرور</span></h2>
+    <div class="pv-grid">
+      <div class="pv-tile"><b>گیت‌هاب پیجز</b><small>مخزن را وصل کن؛ همان فایل‌ها منتشر می‌شوند.</small></div>
+      <div class="pv-tile"><b>هاست استاتیک</b><small>هر پوشه‌ای که HTML سرو کند کافی است.</small></div>
+      <div class="pv-tile"><b>فلش و واتساپ</b><small>خروجی تک‌فایل، بدون نصب و بدون اینترنت.</small></div>
+      <div class="pv-tile"><b>داخل محصول</b><small>پوشه‌ی kit را کنار پروژه‌ی خودت بگذار و import کن.</small></div>
+    </div>
+  </section>
+
+  <section class="pv-sec" id="license">
+    <h2>مجوز و استفادهٔ تجاری</h2>
+    <div class="pv-split">
+      <div class="pv-card">
+        <b>آزاد برای استفادهٔ تجاری</b>
+        <ul>
+          <li>کد و مستندات: MIT، استفاده و تغییر آزاد.</li>
+          <li>فونت‌ها: OFL یا مالکیت عمومی، با فایل مجوز.</li>
+          <li>ECharts با Apache-2.0 و Three.js با MIT.</li>
+          <li>نشان و نام رسا استودیو جزو MIT نیست.</li>
+        </ul>
+      </div>
+      <div class="pv-card">
+        <b>انتشار درست</b>
+        <ul>
+          <li>فونت و کتابخانه را خودت سرو کن، نه CDN.</li>
+          <li>نام سازنده را نگه دار؛ قدردانی لازم نیست ولی خوشحال می‌کند.</li>
+          <li>برای گزارش سازمانی، نسخهٔ تک‌فایل و رمزدار بده.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="pv-sec" id="pro">
+    <h2>بستهٔ حرفه‌ای <span>فروش، نه فقط دانلود</span></h2>
+    <p>کیت رایگان است. اگر وقت یا برند خودت را می‌خواهی، این سه بسته با هماهنگی دامنهٔ کار انجام می‌شود. قیمت بر اساس دامنه، پیش از شروع روشن می‌شود.</p>
+    <div class="pv-plans">
+      <div class="pv-plan">
+        <b>برند خودت</b>
+        <small>پالت، فونت، نشان و کتاب برند</small>
+        <p>کیت با رنگ و نشان کسب‌وکار تو بازسازی می‌شود؛ آمادهٔ تحویل به تیم.</p>
+        <span class="pv-chip">۱ تا ۲ هفته</span>
+      </div>
+      <div class="pv-plan hot">
+        <b>گزارش تعاملی</b>
+        <small>مدیریتی، هیئت‌مدیره، فروش</small>
+        <p>داده‌ی تو به گزارش زنده، چاپی و اکسل تبدیل می‌شود؛ نسخهٔ رمزدار و موبایل.</p>
+        <span class="pv-chip live">پرفروش</span>
+      </div>
+      <div class="pv-plan">
+        <b>آموزش تیم</b>
+        <small>کارگاه عملی روی کیت</small>
+        <p>تیم طراحی و فرانت، قواعد و ابزارها را روی پروژهٔ واقعی تمرین می‌کند.</p>
+        <span class="pv-chip">۲ جلسه</span>
+      </div>
+    </div>
+    <div class="pv-cta"><a class="rk-btn primary" href="https://github.com/MaysamTashakori/rasa-kit/issues" target="_blank" rel="noopener">گفت‌وگو برای سفارش</a></div>
+  </section>
+
+  <section class="pv-sec" id="faq">
+    <h2>پرسش‌های رایج</h2>
+    <div class="pv-faq">
+      <details class="pv-q" open><summary>با React یا Next.js کار می‌کند؟</summary><p>بله. CSS و توکن‌ها را import کن؛ ماژول‌های وانیلا هم مستقیم داخل کامپوننت قابل استفاده‌اند. برای گزارش تک‌فایل، همان خروجی HTML را بده.</p></details>
+      <details class="pv-q"><summary>بدون اینترنت هم باز می‌شود؟</summary><p>همه‌چیز محلی است. با ساخت تک‌فایل، حتی فونت‌ها و کتابخانه‌ها هم داخل همان فایل قرار می‌گیرند.</p></details>
+      <details class="pv-q"><summary>عربی و انگلیسی هم پشتیبانی می‌شود؟</summary><p>بله. سه زبان با یک کلید: جهت، فونت، ارقام و تقویم عوض می‌شوند.</p></details>
+      <details class="pv-q"><summary>رمز فایل قابل شکستن نیست؟</summary><p>رمز با AES-۲۵۶ و PBKDF2 محافظت می‌شود، اما قفل سمت مرورگر است. برای داده‌ی فوق‌محرمانه، دسترسی را در سرور کنترل کن.</p></details>
+      <details class="pv-q"><summary>چطور به‌روز بمانم؟</summary><p>تغییرات در <a href="https://github.com/MaysamTashakori/rasa-kit/commits/main" target="_blank" rel="noopener">تاریخچهٔ مخزن</a> و فایل <code class="latin">CHANGELOG.md</code> ثبت می‌شود.</p></details>
+    </div>
+  </section>
+
+  <footer class="pv-foot">
+    <span>رسا کیت ۰.۳.۰ · MIT</span>
+    <span class="sp"></span>
+    <a href="../index.html">خانه</a>
+    <a href="toolkit.html">جعبه‌ابزار</a>
+    <a href="https://github.com/MaysamTashakori/rasa-kit" target="_blank" rel="noopener">گیت‌هاب</a>
+  </footer>
+</div>
+
+<script>
+document.querySelectorAll("[data-copy]").forEach((b) => {
+  b.addEventListener("click", async () => {
+    const text = b.parentElement.querySelector("pre").innerText;
+    try { await navigator.clipboard.writeText(text); b.textContent = "کپی شد"; }
+    catch { b.textContent = "کپی نشد"; }
+    setTimeout(() => { b.textContent = "کپی"; }, 1600);
+  });
+});
+</script>
+</body>
+</html>

@@ -289,10 +289,8 @@ rasa-otp[invalid] .rk-otp input{border-color:color-mix(in oklch,var(--bad) 60%,v
 .rk-copy output{display:block;font-size:16px;font-weight:800;overflow-wrap:anywhere;line-height:1.5;padding-block:4px;text-align:start}
 .rk-copy .rk-icon-btn.ok{background:var(--grad-live);color:var(--on-live);border-color:transparent}
 
-/* ---------- QR placeholder ---------- */
-rasa-qr{display:inline-grid}
-rasa-qr .bg{fill:#fff}
-rasa-qr .fg{fill:#0d1714}
+/* ---------- QR (real; colours come from the tokens, quiet zone stays light for scanners) ---------- */
+rasa-qr{display:inline-grid;padding:6px;border-radius:10px;background:#fff;border:1px solid var(--line);color:#0d1714}
 
 /* ---------- receipt / ticket ---------- */
 .rk-ticket{--cut:118px;position:relative;display:grid;grid-template-rows:1fr var(--cut);border-radius:var(--r-card);background:var(--card);border:1px solid var(--line);overflow:hidden;

@@ -1,0 +1,37 @@
+/* Rasa Kit · palettes-business.css — the owner's approved business palettes, same tokens as tokens.css. MIT.
+   <html data-palette="jahesh">  emerald night + gold   (Jahesh solar platform)
+   <html data-palette="sepah">   charcoal + Sepah orange (گروه مالی سپه)
+   Values come from the approved brand skills (jahesh-design, sfg288), not invented here.
+   Every pair keeps 4.5:1 for text and 3:1 for large text / UI in both themes. */
+
+/* ---------- Jahesh: emerald + gold ---------- */
+[data-palette=jahesh]{
+  --pri:#0d5c40; --pri-2:#0f6b48; --pri-ink:#fff;
+  --live-1:#12805c; --live-2:#0d5c40; --live-3:#063a27;
+  --accent:#d8b25a; --accent-ink:#0b1a14;
+  --motif-1:#d8b25a; --motif-2:#f6e2a2; --motif-3:#f4ead5;
+  --night-0:#04130d; --night-1:#063a27; --night-2:#0f6b48;
+}
+[data-theme=dark][data-palette=jahesh]{
+  --pri:#3cc28c; --pri-2:#1f9d74; --pri-ink:#021a10;
+  --live-1:#f6e2a2; --live-2:#d8b25a; --live-3:#3cc28c;
+  --accent:#f6e2a2; --accent-ink:#021a10;
+  --on-live:#021a10;
+  --grad-text:linear-gradient(100deg,var(--live-1),var(--pri));
+}
+
+/* ---------- Sepah: charcoal + orange ---------- */
+[data-palette=sepah]{
+  --pri:#b4550e; --pri-2:#f5821f; --pri-ink:#fff;
+  --live-1:#f5821f; --live-2:#c2691a; --live-3:#8f4a10;
+  --accent:#fbbf24; --accent-ink:#1a1006;
+  --motif-1:#f5821f; --motif-2:#fbbf24; --motif-3:#f4ead5;
+  --night-0:#0f1012; --night-1:#18191d; --night-2:#2c2d33;
+}
+[data-theme=dark][data-palette=sepah]{
+  --pri:#f5821f; --pri-2:#fbbf24; --pri-ink:#1a1006;
+  --live-1:#fbbf24; --live-2:#f5821f; --live-3:#e05a47;
+  --accent:#fbbf24; --accent-ink:#1a1006;
+  --on-live:#1a1006;
+  --grad-text:linear-gradient(100deg,var(--pri),var(--live-3));
+}

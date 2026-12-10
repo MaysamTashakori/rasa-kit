@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark" data-palette="lapis">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نقشهٔ فکری · رسا کیت</title>
+<meta name="description" content="نقشهٔ فکری پیشرفتهٔ رسا کیت: چیدمان شعاعی، جمع و باز کردن شاخه‌ها، جابه‌جایی، بزرگ‌نمایی و خروجی SVG و PNG.">
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../kit/ui.css">
+<link rel="stylesheet" href="../kit/layout.css">
+<link rel="stylesheet" href="../kit/branding.css">
+<style>
+  body{overflow:hidden}
+  .mm-top{position:fixed;inset-block-start:0;inset-inline:0;z-index:40;display:flex;align-items:center;gap:8px;height:58px;padding-inline:14px;
+    background:color-mix(in oklch,var(--bg) 86%,transparent);backdrop-filter:blur(12px);border-block-end:1px solid var(--line)}
+  .mm-top .sp{flex:1}
+  .mm-title{display:flex;align-items:center;gap:9px;font-weight:900;font-size:14px;white-space:nowrap}
+  .mm-title i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--grad-live);color:var(--on-live)}
+  .mm-title small{display:block;font-size:10px;color:var(--mute);font-weight:600}
+  .mm-tools{display:flex;gap:5px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px}
+  .mm-tools button{width:34px;height:34px;border:0;border-radius:9px;background:none;color:var(--mute);cursor:pointer;display:grid;place-items:center}
+  .mm-tools button:hover{background:var(--bg-2);color:var(--ink)}
+  .mm-tools button[aria-pressed=true]{background:var(--grad-live);color:var(--on-live)}
+  .mm-tools .rk-btn{height:34px;font-size:11.5px;padding-inline:10px;border:0;background:transparent}
+  .mm-tools .rk-btn:hover{background:var(--bg-2)}
+
+  .mm-stage{position:fixed;inset:58px 0 0 0;background:
+    radial-gradient(70% 70% at 50% 45%,color-mix(in oklch,var(--pri) 7%,transparent),transparent 70%),
+    linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:auto,32px 32px,32px 32px;background-position:center,center,center;overflow:hidden;touch-action:none;cursor:grab}
+  .mm-stage.grabbing{cursor:grabbing}
+  .mm-stage svg{display:block;width:100%;height:100%;user-select:none}
+  .mm-edge{fill:none;stroke:color-mix(in oklch,var(--pri) 40%,var(--line));stroke-width:1.6;opacity:.7}
+  .mm-edge.l1{stroke-width:2.2;opacity:.9}
+  .mm-node{cursor:pointer}
+  .mm-node rect{fill:var(--card);stroke:var(--line);stroke-width:1.2;transition:stroke var(--t-fast) var(--ease),fill var(--t-fast) var(--ease)}
+  .mm-node:hover rect{stroke:color-mix(in oklch,var(--pri) 50%,var(--line))}
+  .mm-node[aria-selected=true] rect{stroke:var(--pri);stroke-width:2;fill:color-mix(in oklch,var(--pri) 8%,var(--card))}
+  .mm-node text{fill:var(--ink);font-size:12.5px;font-weight:700;pointer-events:none}
+  .mm-node.root rect{fill:url(#mmRoot);stroke:transparent}
+  .mm-node.root text{fill:var(--on-live);font-size:15px;font-weight:900}
+  .mm-node.l1 rect{fill:color-mix(in oklch,var(--pri) 8%,var(--card))}
+  .mm-node .chev{fill:var(--pri);font-size:10px;font-weight:900}
+  .mm-node:focus{outline:none}
+  .mm-node:focus-visible rect{stroke:var(--pri);stroke-width:2.4}
+
+  .mm-side{position:fixed;inset-block-start:70px;inset-inline-end:14px;z-index:30;width:min(240px,calc(100vw - 28px));background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:8px;box-shadow:0 20px 50px -30px rgba(0,0,0,.5)}
+  .mm-side b{font-size:12.5px}
+  .mm-side small{color:var(--mute);font-size:10.5px;line-height:1.8}
+  .mm-side .rk-btn{height:34px;font-size:11.5px}
+  .mm-side .row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .mm-side .hint{display:flex;flex-wrap:wrap;gap:4px 10px;color:var(--mute);font-size:10px;border-block-start:1px solid var(--line);padding-block-start:8px}
+  .mm-side .hint span{display:inline-flex;align-items:center;gap:4px}
+  .mm-side .hint i{width:5px;height:5px;border-radius:50%;background:var(--pri)}
+  @media (max-width:700px){
+    .mm-side{inset-block-start:auto;inset-block-end:14px;inset-inline:14px;width:auto}
+    .mm-top{height:54px;padding-inline:10px}.mm-title small{display:none}
+    .mm-tools button{width:32px;height:32px}
+  }
+</style>
+</head>
+<body>
+<header class="mm-top">
+  <span class="mm-title"><i data-ic="node"></i><span>نقشهٔ فکری<small>رسا کیت · شعاعی</small></span></span>
+  <span class="sp"></span>
+  <div class="mm-tools" role="group" aria-label="ابزار نقشه">
+    <button type="button" data-zoom="in" aria-label="بزرگ‌تر"><i data-ic="plus"></i></button>
+    <button type="button" data-zoom="out" aria-label="کوچک‌تر"><i data-ic="minus"></i></button>
+    <button type="button" data-zoom="fit" aria-label="جای‌گیری"><i data-ic="target"></i></button>
+    <button type="button" data-zoom="reset" aria-label="بازنشانی"><i data-ic="refresh"></i></button>
+  </div>
+  <button type="button" class="rk-btn" id="exportSvg">SVG</button>
+  <button type="button" class="rk-btn primary" id="exportPng">PNG</button>
+</header>
+
+<div class="mm-stage" id="stage">
+  <svg id="map" viewBox="0 0 1200 800" role="application" aria-label="نقشهٔ فکری">
+    <defs>
+      <linearGradient id="mmRoot" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="var(--live-1)"/><stop offset="1" stop-color="var(--pri)"/>
+      </linearGradient>
+    </defs>
+    <g id="viewport"></g>
+  </svg>
+</div>
+
+<aside class="mm-side">
+  <b id="selName">رسا کیت</b>
+  <small id="selMeta">ریشه · ۵ شاخه</small>
+  <div class="row">
+    <button type="button" class="rk-btn" id="addChild">شاخهٔ تازه</button>
+    <button type="button" class="rk-btn" id="rename">تغییر نام</button>
+  </div>
+  <div class="row">
+    <button type="button" class="rk-btn" id="toggle">جمع / باز</button>
+    <button type="button" class="rk-btn" id="del">حذف</button>
+  </div>
+  <div class="hint"><span><i></i>کلیک: انتخاب</span><span><i></i>دوبار: جمع</span><span><i></i>درگ: جابه‌جایی</span><span><i></i>چرخ: بزرگ‌نمایی</span></div>
+</aside>
+
+<script type="module">
+import { register, num, t } from "../kit/i18n.js";
+import { hydrateIcons } from "../kit/layout.js";
+import { toast } from "../kit/motion.js";
+import { modal } from "../kit/modal.js";
+import { superAdmin } from "../kit/branding.js";
+
+register({
+  fa: { mmAdd: "شاخهٔ تازه", mmName: "نام شاخه", mmRename: "تغییر نام", mmSaved: "ثبت شد", mmRoot: "ریشه", mmBranch: "شاخه", mmDel: "حذف شد", mmNoDel: "ریشه حذف نمی‌شود" },
+  ar: { mmAdd: "فرع جديد", mmName: "اسم الفرع", mmRename: "إعادة تسمية", mmSaved: "تم", mmRoot: "الجذر", mmBranch: "فرع", mmDel: "حُذف", mmNoDel: "لا يُحذف الجذر" },
+  en: { mmAdd: "New branch", mmName: "Branch name", mmRename: "Rename", mmSaved: "Saved", mmRoot: "Root", mmBranch: "Branch", mmDel: "Deleted", mmNoDel: "Root cannot be deleted" },
+});
+
+const DATA = {
+  id: "root", label: "رسا کیت", children: [
+    { id: "brand", label: "برند", children: [{ id: "logo", label: "نشان" }, { id: "pal", label: "پالت" }, { id: "font", label: "فونت" }, { id: "voice", label: "صدا" }] },
+    { id: "product", label: "محصول", children: [{ id: "panels", label: "پنل‌ها" }, { id: "forms", label: "فرم‌ها" }, { id: "report", label: "گزارش" }] },
+    { id: "data", label: "داده", children: [{ id: "charts", label: "نمودار" }, { id: "gantt", label: "گانت" }, { id: "export", label: "خروجی" }] },
+    { id: "people", label: "مردم", children: [{ id: "hr", label: "منابع انسانی" }, { id: "crm", label: "مشتری" }] },
+    { id: "tech", label: "فناوری", children: [{ id: "theme", label: "تم" }, { id: "a11y", label: "دسترس‌پذیری" }, { id: "offline", label: "آفلاین" }] },
+  ],
+};
+const stage = document.getElementById("stage"), vp = document.getElementById("viewport");
+const collapsed = new Set();
+let selected = "root", view = { x: 600, y: 400, k: 1 };
+
+const all = new Map();
+(function index(n, p) { n.parent = p; all.set(n.id, n); (n.children || []).forEach((c) => index(c, n)); })(DATA, null);
+
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const W = (s) => Math.max(64, Math.min(210, [...s].length * 9.8 + 28));
+
+/* ---------- layout ---------- */
+function layout() {
+  const nodes = [], edges = [];
+  const place = (n, x, y, angle, depth) => {
+    n.x = x; n.y = y; n.depth = depth;
+    nodes.push(n);
+    const kids = collapsed.has(n.id) ? [] : (n.children || []);
+    if (!kids.length) return;
+    const nKids = kids.length;
+    if (depth === 0) {
+      kids.forEach((c, i) => {
+        const a = -Math.PI / 2 + (Math.PI * 2 * i) / nKids;
+        place(c, x + Math.cos(a) * 225, y + Math.sin(a) * 225, a, 1);
+      });
+    } else {
+      const spread = Math.min(1.15, 0.34 + nKids * 0.16);
+      kids.forEach((c, i) => {
+        const a = nKids === 1 ? angle : angle - spread / 2 + (spread * i) / (nKids - 1);
+        const r = depth === 1 ? 165 : 135;
+        place(c, x + Math.cos(a) * r, y + Math.sin(a) * r, a, depth + 1);
+      });
+    }
+    kids.forEach((c) => edges.push({ a: n, b: c }));
+  };
+  place(DATA, 0, 0, 0, 0);
+  return { nodes, edges };
+}
+
+function draw() {
+  const { nodes, edges } = layout();
+  const edge = edges.map(({ a, b }) => {
+    const mx = (a.x + b.x) / 2 - (b.y - a.y) * 0.12, my = (a.y + b.y) / 2 + (b.x - a.x) * 0.12;
+    return `<path class="mm-edge${b.depth === 1 ? " l1" : ""}" d="M${a.x.toFixed(1)} ${a.y.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}"/>`;
+  }).join("");
+  const node = nodes.map((n) => {
+    const w = n.depth === 0 ? 128 : W(n.label), h = n.depth === 0 ? 46 : 32;
+    const has = (n.children || []).length > 0, shut = collapsed.has(n.id);
+    return `<g class="mm-node${n.depth === 0 ? " root" : n.depth === 1 ? " l1" : ""}" data-id="${n.id}" transform="translate(${n.x.toFixed(1)} ${n.y.toFixed(1)})" tabindex="0" role="button" aria-selected="${n.id === selected}" aria-label="${esc(n.label)}${has ? shut ? "، جمع‌شده" : "، باز" : ""}">
+      <rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="${n.depth === 0 ? 13 : 9}"/>
+      <text text-anchor="middle" dominant-baseline="central">${esc(n.label)}${has ? `<tspan class="chev" dx="5">${shut ? "+" : "−"}</tspan>` : ""}</text>
+    </g>`;
+  }).join("");
+  vp.innerHTML = edge + node;
+  vp.setAttribute("transform", `translate(${view.x} ${view.y}) scale(${view.k})`);
+  paintSel();
+}
+
+function paintSel() {
+  const n = all.get(selected) || DATA;
+  document.getElementById("selName").textContent = n.label;
+  const kids = (n.children || []).length;
+  document.getElementById("selMeta").textContent = `${n.parent ? t("mmBranch") : t("mmRoot")}${kids ? " · " + num(kids) + " شاخه" : ""}${collapsed.has(n.id) ? " · جمع‌شده" : ""}`;
+}
+
+/* ---------- zoom + pan ---------- */
+const apply = () => { vp.setAttribute("transform", `translate(${view.x} ${view.y}) scale(${view.k})`); };
+function zoom(f, cx = 600, cy = 400) {
+  const k = Math.max(0.35, Math.min(2.6, view.k * f));
+  view.x = cx - ((cx - view.x) * k) / view.k;
+  view.y = cy - ((cy - view.y) * k) / view.k;
+  view.k = k; apply();
+}
+function fit() {
+  const { nodes } = layout();
+  const xs = nodes.flatMap((n) => [n.x - 90, n.x + 90]), ys = nodes.flatMap((n) => [n.y - 32, n.y + 32]);
+  const w = Math.max(...xs) - Math.min(...xs), h = Math.max(...ys) - Math.min(...ys);
+  const k = Math.min(2, Math.max(0.35, Math.min(1080 / w, 680 / h) * 0.9));
+  view.k = k;
+  view.x = 600 - ((Math.max(...xs) + Math.min(...xs)) / 2) * k;
+  view.y = 400 - ((Math.max(...ys) + Math.min(...ys)) / 2) * k;
+  apply();
+}
+
+let drag = null;
+stage.addEventListener("pointerdown", (e) => {
+  if (e.target.closest(".mm-node")) return;
+  drag = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y };
+  stage.classList.add("grabbing"); stage.setPointerCapture(e.pointerId);
+});
+stage.addEventListener("pointermove", (e) => {
+  if (!drag) return;
+  view.x = drag.vx + (e.clientX - drag.x); view.y = drag.vy + (e.clientY - drag.y);
+  apply();
+});
+const endDrag = () => { drag = null; stage.classList.remove("grabbing"); };
+stage.addEventListener("pointerup", endDrag);
+stage.addEventListener("pointercancel", endDrag);
+stage.addEventListener("wheel", (e) => {
+  e.preventDefault();
+  const r = stage.getBoundingClientRect();
+  zoom(e.deltaY < 0 ? 1.12 : 0.9, e.clientX - r.left, e.clientY - r.top);
+}, { passive: false });
+
+document.querySelectorAll("[data-zoom]").forEach((b) => b.addEventListener("click", () => {
+  const a = b.dataset.zoom;
+  if (a === "in") zoom(1.2);
+  if (a === "out") zoom(0.84);
+  if (a === "fit") fit();
+  if (a === "reset") { view = { x: 600, y: 400, k: 1 }; apply(); }
+}));
+
+/* ---------- node actions ---------- */
+stage.addEventListener("click", (e) => {
+  const g = e.target.closest(".mm-node"); if (!g) return;
+  selected = g.dataset.id;
+  draw();
+});
+stage.addEventListener("dblclick", (e) => {
+  const g = e.target.closest(".mm-node"); if (!g) return;
+  const n = all.get(g.dataset.id);
+  if (!(n.children || []).length) return;
+  collapsed.has(n.id) ? collapsed.delete(n.id) : collapsed.add(n.id);
+  draw();
+});
+stage.addEventListener("keydown", (e) => {
+  const g = e.target.closest(".mm-node"); if (!g) return;
+  if (e.key === "Enter" || e.key === " ") {
+    e.preventDefault();
+    const n = all.get(g.dataset.id);
+    if ((n.children || []).length) { collapsed.has(n.id) ? collapsed.delete(n.id) : collapsed.add(n.id); draw(); }
+  }
+});
+
+const ask = (title, value = "", label) => modal({
+  title, size: "sm", icon: "node",
+  body: `<label style="display:grid;gap:5px;font-size:11px;color:var(--mute)"><span>${label}</span>
+    <input id="mmIn" value="${esc(value)}" style="height:42px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px;padding:0 11px"></label>`,
+  actions: [{ label: "انصراف" }, { label: "ثبت", value: "ok", primary: true }],
+  onOpen: (b) => setTimeout(() => { const i = b.querySelector("#mmIn"); i.focus(); i.select(); }, 80),
+}).then((v) => (v === "ok" ? document.getElementById("mmIn")?.value.trim() : null));
+
+document.getElementById("addChild").addEventListener("click", async () => {
+  const label = await ask(t("mmAdd"), "", t("mmName"));
+  if (!label) return;
+  const parent = all.get(selected) || DATA;
+  parent.children ||= [];
+  const id = "n" + Math.random().toString(36).slice(2, 7);
+  parent.children.push({ id, label, parent });
+  all.set(id, parent.children[parent.children.length - 1]);
+  collapsed.delete(parent.id);
+  selected = id; draw(); toast(t("mmSaved"), { text: label });
+});
+document.getElementById("rename").addEventListener("click", async () => {
+  const n = all.get(selected); if (!n) return;
+  const label = await ask(t("mmRename"), n.label, t("mmName"));
+  if (!label) return;
+  n.label = label; draw(); toast(t("mmSaved"), { text: label });
+});
+document.getElementById("toggle").addEventListener("click", () => {
+  const n = all.get(selected); if (!n || !(n.children || []).length) return;
+  collapsed.has(n.id) ? collapsed.delete(n.id) : collapsed.add(n.id); draw();
+});
+document.getElementById("del").addEventListener("click", () => {
+  const n = all.get(selected); if (!n || !n.parent) { toast(t("mmNoDel")); return; }
+  n.parent.children = n.parent.children.filter((c) => c !== n);
+  all.delete(n.id); selected = n.parent.id; collapsed.delete(n.parent.id); draw(); toast(t("mmDel"), { text: n.label });
+});
+
+/* ---------- export ---------- */
+const cssVar = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const serialize = () => {
+  const svg = document.getElementById("map").cloneNode(true);
+  svg.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+  svg.setAttribute("width", "1200"); svg.setAttribute("height", "800");
+  const bg = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+  bg.setAttribute("width", "1200"); bg.setAttribute("height", "800"); bg.setAttribute("fill", cssVar("--bg") || "#0b0b0b");
+  svg.insertBefore(bg, svg.firstChild);
+  const map = { "--card": "--card", "--line": "--line", "--ink": "--ink", "--pri": "--pri", "--on-live": "--on-live", "--live-1": "--live-1", "--bg": "--bg" };
+  return new XMLSerializer().serializeToString(svg).replace(/var\(--([\w-]+)\)/g, (m, k) => (map[k] ? cssVar("--" + k) || m : m));
+};
+document.getElementById("exportSvg").addEventListener("click", () => {
+  const blob = new Blob([serialize()], { type: "image/svg+xml" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "rasa-mindmap.svg"; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+});
+document.getElementById("exportPng").addEventListener("click", () => {
+  const svg = serialize(), blob = new Blob([svg], { type: "image/svg+xml" });
+  const url = URL.createObjectURL(blob), img = new Image();
+  img.onload = () => {
+    const c = document.createElement("canvas"); c.width = 2400; c.height = 1600;
+    const x = c.getContext("2d"); x.scale(2, 2); x.drawImage(img, 0, 0, 1200, 800);
+    URL.revokeObjectURL(url);
+    const a = document.createElement("a"); a.href = c.toDataURL("image/png"); a.download = "rasa-mindmap.png"; a.click();
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); toast("PNG", { text: "مرورگر اجازه نداد؛ SVG را بگیر." }); };
+  img.src = url;
+});
+
+hydrateIcons();
+draw();
+setTimeout(fit, 60);
+superAdmin({ page: "mindmap" });
+</script>
+</body>
+</html>

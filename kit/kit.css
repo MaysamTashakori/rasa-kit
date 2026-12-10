@@ -29,11 +29,26 @@ rasa-motif{display:block;color:var(--motif-1)}
 @keyframes rk-spin{to{rotate:360deg}}
 
 /* ---------- surfaces ---------- */
-.rk-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);overflow:clip;transition:border-color var(--t) var(--ease),transform var(--t) var(--ease)}
+.rk-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);overflow:clip;transition:border-color var(--t) var(--ease),transform var(--t) var(--ease),box-shadow var(--t) var(--ease)}
 .rk-card.tick::before{content:"";position:absolute;top:0;inset-inline:calc(50% - 13px);height:2px;background:var(--pri)} /* centred accent tick */
-.rk-card.hover:hover{border-color:color-mix(in oklch,var(--pri) 45%,var(--line));transform:translateY(-2px)}
+.rk-card.hover:hover{border-color:color-mix(in oklch,var(--pri) 45%,var(--line));transform:translateY(-2px);box-shadow:0 18px 40px -30px var(--glow)}
 .rk-live{background:var(--grad-live);color:var(--on-live);border:0}
 .rk-night{background:var(--grad-night);color:#fff;border:0}
+
+/* alive: one soft light that breathes behind the content, one live hairline */
+.rk-card.alive{isolation:isolate}
+.rk-card.alive::after{
+  content:"";position:absolute;inset-block-start:-45%;inset-inline-end:-25%;width:62%;aspect-ratio:1;
+  border-radius:50%;z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,var(--glow),transparent 72%);
+  opacity:.5;animation:rk-glow 7s var(--ease-in-out) infinite
+}
+.rk-card.alive.tick::before{background:linear-gradient(90deg,transparent,var(--accent),transparent);inset-inline:calc(50% - 26px);animation:rk-tick 4.5s var(--ease-in-out) infinite}
+@keyframes rk-glow{50%{opacity:.9;transform:scale(1.08)}}
+@keyframes rk-tick{0%,100%{opacity:.55;inset-inline:calc(50% - 18px)}50%{opacity:1;inset-inline:calc(50% - 30px)}}
+.rk-card.alive:hover{transform:translateY(-2px);box-shadow:0 22px 50px -34px var(--glow)}
+.rk-card.glass{background:color-mix(in oklch,var(--card) 62%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+@media (prefers-reduced-motion:reduce){.rk-card.alive::after,.rk-card.alive.tick::before{animation:none}}
 
 /* ---------- section head (centred, symmetric) ---------- */
 .rk-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;margin-bottom:clamp(22px,4vw,36px)}
@@ -66,8 +81,9 @@ rasa-motif{display:block;color:var(--motif-1)}
 .rk-icon-btn:active{transform:scale(.94)}
 
 /* ---------- KPI: symmetric by rule ---------- */
-.rk-kpi{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;padding:20px 14px}
-.rk-kpi .ic{display:grid;place-items:center;width:42px;height:42px;border-radius:var(--r-tile);background:color-mix(in oklch,var(--pri) 12%,transparent);color:var(--pri);margin-bottom:4px}
+.rk-kpi{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;padding:20px 14px;transition:transform var(--t) var(--ease)}
+.rk-kpi:hover .ic{transform:translateY(-3px) scale(1.04);background:color-mix(in oklch,var(--pri) 18%,transparent)}
+.rk-kpi .ic{display:grid;place-items:center;width:42px;height:42px;border-radius:var(--r-tile);background:color-mix(in oklch,var(--pri) 12%,transparent);color:var(--pri);margin-bottom:4px;transition:transform var(--t) var(--ease),background var(--t) var(--ease)}
 .rk-kpi .ic svg{width:20px;height:20px}
 .rk-kpi .label{font-size:12px;color:var(--mute)}
 .rk-kpi .value{font-size:clamp(30px,4vw,42px);line-height:1.1}

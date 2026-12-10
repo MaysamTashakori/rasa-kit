@@ -5,7 +5,13 @@
 //   bars(el, labels, values, compare?) · area(el, labels, values) · radialBars(el, items, max) · rose(el, items)
 //   ring(el, value, label, {max, onLive}) · flow(el, nodes, links) · heatGrid(el, rows, cols, data)
 //   tokens() · seriesColors(tokens) · alpha(hex, a)
-import { num as nf, conf, lang } from "./i18n.js";
+import { num as nf, conf, lang, t as tr, register } from "./i18n.js";
+
+register({
+  fa: { chOpen: "باز", chClose: "بسته", chLow: "کمترین", chHigh: "بیشترین", chVol: "حجم" },
+  ar: { chOpen: "الافتتاح", chClose: "الإغلاق", chLow: "الأدنى", chHigh: "الأعلى", chVol: "الحجم" },
+  en: { chOpen: "Open", chClose: "Close", chLow: "Low", chHigh: "High", chVol: "Volume" },
+});
 /** labels may be arrays or functions (re-read on every redraw, e.g. after a language switch) */
 const L = (x) => (typeof x === "function" ? x() : x);
 const pc = () => (lang() === "en" ? "%" : "٪");
@@ -33,6 +39,7 @@ export function tokens() {
     ink: css("--ink"), mute: css("--mute"), line: css("--line"), card: css("--card"), bg: css("--bg-2"),
     pri: css("--pri"), pri2: css("--pri-2"), l1: css("--live-1"), l2: css("--live-2"), l3: css("--live-3"),
     m1: css("--motif-1"), m2: css("--motif-2"), m3: css("--motif-3"), accent: css("--accent"), onLive: css("--on-live"),
+    ok: css("--ok"), bad: css("--bad"), warn: css("--warn"),
     font: css("--font") || "Vazirmatn",
   };
 }
@@ -110,6 +117,53 @@ export const bars = (el, labels, values, compare) => chart(el, (t) => ({
     ...(compare ? [{ type: "line", data: compare, smooth: true, symbol: "none", lineStyle: { width: 2, type: "dashed", color: t.m1 } }] : []).map((x) => ({ ...x, data: L(x.data) })),
   ],
 }));
+
+/** candlestick + volume + moving averages; bars = [{o,h,l,c,v}], labels are Jalali or Gregorian */
+export function candleOption(t, cats, B, { ma = [5, 20], volume = true, start = 55 } = {}) {
+  const side = rtl() ? { l: 8, r: 52 } : { l: 52, r: 8 };
+  const avg = (n) => B.map((_, i) => (i < n - 1 ? null : +(B.slice(i - n + 1, i + 1).reduce((s, b) => s + b.c, 0) / n).toFixed(2)));
+  const grid = volume
+    ? [{ left: side.l, right: side.r, top: 16, height: "58%" }, { left: side.l, right: side.r, top: "77%", height: "15%" }]
+    : [{ left: side.l, right: side.r, top: 16, bottom: 30 }];
+  const x = [0, 1].slice(0, volume ? 2 : 1).map((i) => ({
+    ...axisCat(t, cats), gridIndex: i, axisLabel: { show: i === (volume ? 1 : 0), color: t.mute, fontSize: 10, hideOverlap: true }, axisPointer: { label: { show: i === 1 } },
+  }));
+  const y = [0, 1].slice(0, volume ? 2 : 1).map((i) => ({
+    ...axisVal(t), gridIndex: i, scale: true,
+    ...(i ? { splitNumber: 2, axisLabel: { show: false }, splitLine: { show: false } } : {}),
+  }));
+  return {
+    grid, xAxis: x, yAxis: y,
+    axisPointer: { link: [{ xAxisIndex: "all" }], lineStyle: { color: t.line } },
+    tooltip: {
+      trigger: "axis", axisPointer: { type: "cross" }, ...base(t).tooltip,
+      formatter: (ps) => {
+        const i = ps[0]?.dataIndex, b = B[i];
+        if (!b) return "";
+        return `<b>${cats[i]}</b><br>${tr("chOpen")} ${nf(b.o)} · ${tr("chClose")} ${nf(b.c)}<br>${tr("chLow")} ${nf(b.l)} · ${tr("chHigh")} ${nf(b.h)}` +
+          (volume ? `<br>${tr("chVol")} ${nf(b.v)}` : "");
+      },
+    },
+    dataZoom: [{ type: "inside", xAxisIndex: [0, 1].slice(0, volume ? 2 : 1), start, end: 100, zoomOnMouseWheel: "shift", moveOnMouseWheel: false }],
+    series: [
+      {
+        name: tr("chClose"), type: "candlestick", data: B.map((b) => [b.o, b.c, b.l, b.h]), barMaxWidth: 12,
+        itemStyle: { color: t.ok, color0: t.bad, borderColor: t.ok, borderColor0: t.bad, borderWidth: 1 },
+      },
+      ...ma.map((n, k) => ({
+        name: `MA${n}`, type: "line", data: avg(n), smooth: true, symbol: "none", z: 3,
+        lineStyle: { width: 1.6, color: k === 0 ? t.m1 : t.pri2, opacity: 0.95 }, tooltip: { show: false },
+      })),
+      ...(volume ? [{
+        name: tr("chVol"), type: "bar", xAxisIndex: 1, yAxisIndex: 1, barMaxWidth: 12, z: 2,
+        data: B.map((b) => ({ value: b.v, itemStyle: { color: b.c >= b.o ? alpha(t.ok, 0.45) : alpha(t.bad, 0.45) } })),
+      }] : []),
+    ],
+  };
+}
+
+/** mount a candlestick chart; returns the chart entry (use entry.update to change the data) */
+export const candles = (el, labels, bars, opts) => chart(el, (t) => candleOption(t, L(labels), L(bars), opts));
 /** smooth area line */
 export const area = (el, labels, values) => chart(el, (t) => ({
   grid: rtl() ? { left: 8, right: 44, top: 20, bottom: 28 } : { left: 44, right: 8, top: 20, bottom: 28 }, tooltip: { trigger: "axis", ...base(t).tooltip },
@@ -170,3 +224,87 @@ export const heatGrid = (el, rowsIn, colsIn, data) => chart(el, (t) => { const r
   visualMap: { show: false, min: 0, max: Math.max(...data.map((d) => d[2])), inRange: { color: [t.bg, alpha(t.pri, .5), t.pri] } },
   series: [{ type: "heatmap", data, itemStyle: { borderColor: t.card, borderWidth: 3, borderRadius: 4 } }],
 }; });
+
+/** comparison radar: indicators=[{name,max}], series=[{name,values}] */
+export const radar = (el, indicatorsIn, seriesIn) => chart(el, (t) => {
+  const ind = L(indicatorsIn), ss = L(seriesIn), pal = seriesColors(t);
+  return {
+    tooltip: { trigger: "item", ...base(t).tooltip },
+    radar: {
+      indicator: ind.map((i) => ({ name: i.name, max: i.max ?? 100, min: i.min ?? 0 })),
+      center: ["50%", "52%"], radius: "66%", splitNumber: 4, shape: "polygon",
+      axisName: { color: t.mute, fontSize: 11, fontWeight: 600 },
+      axisLine: { lineStyle: { color: t.line } },
+      splitLine: { lineStyle: { color: t.line, type: "dashed" } },
+      splitArea: { show: true, areaStyle: { color: [alpha(t.pri, .045), "transparent"] } },
+    },
+    series: [{
+      type: "radar", symbol: "circle", symbolSize: 5, animationDuration: 1100, animationEasing: "cubicOut",
+      emphasis: { lineStyle: { width: 3 }, areaStyle: { opacity: 0.34 } },
+      data: ss.map((s, i) => ({
+        name: s.name, value: s.values,
+        lineStyle: { width: 2, color: pal[i % 6], shadowBlur: 10, shadowColor: alpha(pal[i % 6], .25) },
+        itemStyle: { color: pal[i % 6], borderColor: t.card, borderWidth: 1.5 },
+        areaStyle: { color: alpha(pal[i % 6], i === 0 ? 0.2 : 0.1) },
+      })),
+    }],
+  };
+});
+
+/** treemap / market map: items=[{name, value, meta?}] */
+export const treemap = (el, itemsIn) => chart(el, (t) => {
+  const items = L(itemsIn), pal = seriesColors(t);
+  return {
+    tooltip: { ...base(t).tooltip, formatter: (p) => `${p.name}: ${nf(p.value)}${p.data?.meta ? ` · ${p.data.meta}` : ""}` },
+    series: [{
+      type: "treemap", roam: false, nodeClick: false, breadcrumb: { show: false },
+      left: 2, right: 2, top: 2, bottom: 2, width: "100%", height: "100%",
+      itemStyle: { borderColor: t.card, borderWidth: 2, gapWidth: 2, borderRadius: 5 },
+      label: { color: "#fff", fontSize: 11, fontWeight: 700, overflow: "truncate", textBorderColor: "rgba(0,0,0,.5)", textBorderWidth: 2 },
+      data: items.map((x, i) => ({ name: x.name, value: x.value, meta: x.meta, itemStyle: { color: x.color || pal[i % 6] } })),
+    }],
+  };
+});
+
+/** risk / return bubble chart: points=[{x, y, r, name}] */
+export const scatter = (el, pointsIn, { xName = "", yName = "" } = {}) => chart(el, (t) => {
+  const pts = L(pointsIn);
+  return {
+    grid: rtl() ? { left: 8, right: 48, top: 24, bottom: 34 } : { left: 48, right: 8, top: 24, bottom: 34 },
+    tooltip: { ...base(t).tooltip, formatter: (p) => `${p.value[3] ? p.value[3] + " · " : ""}${nf(p.value[0])} × ${nf(p.value[1])}` },
+    xAxis: { ...axisVal(t), name: xName, nameTextStyle: { color: t.mute, fontSize: 10 }, nameGap: 22 },
+    yAxis: { ...axisVal(t), name: yName, nameTextStyle: { color: t.mute, fontSize: 10 }, nameGap: 14 },
+    series: [{
+      type: "scatter", data: pts.map((p) => ({ value: [p.x, p.y, p.r, p.name] })),
+      symbolSize: (v) => Math.max(9, Math.min(48, Math.sqrt(Math.max(1, v[2] || 1)) * 2.4)),
+      itemStyle: { color: alpha(t.pri, 0.5), borderColor: t.pri, borderWidth: 1.5 },
+      emphasis: { itemStyle: { color: alpha(t.m1, 0.75), borderColor: t.m1 } },
+    }],
+  };
+});
+
+/** bridge chart: deltas build to a total; positive steps green, negative red, the total in brand */
+export const waterfall = (el, labelsIn, valuesIn, { money = false } = {}) => chart(el, (t) => {
+  const cats = L(labelsIn), vals = L(valuesIn);
+  const bases = [], ups = [], downs = [];
+  let acc = 0;
+  for (const v of vals) {
+    if (v >= 0) { bases.push(acc); ups.push(v); downs.push(0); acc += v; }
+    else { bases.push(acc + v); ups.push(0); downs.push(-v); acc += v; }
+  }
+  return {
+    grid: rtl() ? { left: 8, right: 48, top: 20, bottom: 34 } : { left: 48, right: 8, top: 20, bottom: 34 },
+    tooltip: { trigger: "axis", ...base(t).tooltip, formatter: (ps) => `${ps[0].name}: ${nf(vals[ps[0].dataIndex])}`, axisPointer: { type: "shadow" } },
+    xAxis: { ...axisCat(t, cats), axisLabel: { color: t.mute, fontSize: 10, interval: 0, hideOverlap: true } },
+    yAxis: axisVal(t),
+    series: [
+      { type: "bar", stack: "w", silent: true, itemStyle: { color: "transparent" }, data: bases, tooltip: { show: false } },
+      { type: "bar", stack: "w", barWidth: "46%", data: ups, itemStyle: { color: t.ok, borderRadius: [4, 4, 0, 0] },
+        label: { show: true, position: "top", color: t.ok, fontSize: 10, formatter: (p) => (p.value ? nf(p.value) : "") } },
+      { type: "bar", stack: "w", barWidth: "46%", data: downs, itemStyle: { color: t.bad, borderRadius: [0, 0, 4, 4] },
+        label: { show: true, position: "bottom", color: t.bad, fontSize: 10, formatter: (p) => (p.value ? nf(-p.value) : "") } },
+    ],
+    // money labels use the same digits; spreading money only changes tick density
+    ...(money ? {} : {}),
+  };
+});

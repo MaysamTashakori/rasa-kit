@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light" data-palette="sepah">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نسخهٔ چاپی A4 · رسا کیت</title>
+<meta name="description" content="قالب چاپی A4 رسا کیت: سربرگ، KPI، جدول، امضا و خروجی PDF؛ با تاریخ شمسی و ارقام فارسی.">
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../kit/branding.css">
+<style>
+  :root{--paper:#ffffff;--paper-ink:#161616;--paper-mute:#6a6a6a;--paper-line:#dcdcdc;--paper-soft:#f4f2ee}
+  body{background:#23252a;min-height:100dvh;margin:0}
+  .pt-bar{position:fixed;inset-block-start:0;inset-inline:0;z-index:20;display:flex;align-items:center;gap:8px;height:56px;padding-inline:14px;background:#141518;color:#e9e9e9;border-block-end:1px solid #2c2e34}
+  .pt-bar b{font-size:13px}
+  .pt-bar small{color:#9a9a9a;font-size:10.5px}
+  .pt-bar .sp{flex:1}
+  .pt-bar .rk-btn{height:36px;font-size:11.5px;background:transparent;color:#e9e9e9;border-color:#36383f}
+  .pt-bar .rk-btn.primary{background:var(--pri);color:#fff;border:0}
+  .pt-wrap{padding:78px 16px 42px;display:grid;justify-items:center}
+
+  .sheet{
+    width:210mm;min-height:297mm;background:var(--paper);color:var(--paper-ink);
+    padding:14mm 15mm 12mm;display:grid;grid-template-rows:auto auto auto 1fr auto;
+    gap:6mm;box-shadow:0 30px 80px -30px rgba(0,0,0,.6);position:relative
+  }
+  .sheet *{box-sizing:border-box}
+  .pt-brand{display:flex;align-items:flex-start;justify-content:space-between;gap:10mm;border-block-end:2.5px solid var(--paper-ink);padding-block-end:4mm}
+  .pt-logo{display:flex;align-items:center;gap:8px}
+  .pt-mark{width:13mm;height:13mm;border-radius:3mm;display:grid;place-items:center;background:var(--pri);color:#fff;font-size:22px;font-weight:900}
+  .pt-logo b{display:block;font-size:16px;line-height:1.3}
+  .pt-logo small{display:block;font-size:8.5px;color:var(--paper-mute)}
+  .pt-meta{text-align:end;font-size:8.5px;color:var(--paper-mute);line-height:2}
+  .pt-meta b{display:block;color:var(--paper-ink);font-size:9.5px}
+
+  .pt-title{display:grid;gap:2mm}
+  .pt-title h1{margin:0;font-size:24px;line-height:1.25;letter-spacing:-.02em}
+  .pt-title p{margin:0;font-size:9.5px;color:var(--paper-mute);line-height:1.9;max-width:150mm}
+
+  .pt-kpis{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--paper-line);border-radius:2mm;overflow:clip}
+  .pt-kpi{padding:4mm 3mm;display:grid;gap:1mm;text-align:center}
+  .pt-kpi+.pt-kpi{border-inline-start:1px solid var(--paper-line)}
+  .pt-kpi b{font-size:17px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+  .pt-kpi small{font-size:8px;color:var(--paper-mute)}
+  .pt-kpi em{font-style:normal;font-size:8px;font-weight:800;color:#1a7a4a}
+
+  .pt-body{display:grid;gap:5mm;align-content:start}
+  .pt-h{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:900;margin:0 0 2.5mm}
+  .pt-h::before{content:"";width:4mm;height:2px;background:var(--pri)}
+  .pt-p{margin:0;font-size:9.5px;line-height:2;color:#2b2b2b;text-align:justify}
+  table.pt-table{width:100%;border-collapse:collapse;font-size:8.5px}
+  .pt-table th,.pt-table td{padding:2.2mm 2mm;border-block-end:1px solid var(--paper-line);text-align:start;white-space:nowrap}
+  .pt-table th{font-size:7.5px;color:var(--paper-mute);font-weight:700;background:var(--paper-soft)}
+  .pt-table td.n{font-variant-numeric:tabular-nums;font-weight:800}
+  .pt-table tr:last-child td{border-block-end:2px solid var(--paper-ink)}
+  .pt-table .up{color:#1a7a4a}.pt-table .down{color:#b3323f}
+  .pt-chart{display:flex;align-items:flex-end;gap:1.5mm;height:24mm;border:1px solid var(--paper-line);border-radius:2mm;padding:2mm;background:var(--paper-soft)}
+  .pt-chart i{flex:1;background:var(--pri);border-radius:1mm 1mm 0 0;min-height:2mm;opacity:.85}
+  .pt-two{display:grid;grid-template-columns:1.2fr .8fr;gap:6mm}
+  .pt-notes{list-style:none;margin:0;padding:0;display:grid;gap:1.6mm;font-size:8.5px;color:#2b2b2b}
+  .pt-notes li{display:flex;gap:2mm;line-height:1.8}
+  .pt-notes li::before{content:"";width:1.4mm;height:1.4mm;border-radius:50%;background:var(--pri);margin-top:2mm;flex:none}
+  .pt-sign{display:grid;grid-template-columns:1fr 1fr;gap:12mm;margin-top:2mm}
+  .pt-sign div{border-block-start:1px solid var(--paper-line);padding-block-start:2mm;font-size:8px;color:var(--paper-mute);text-align:center}
+  .pt-sign b{display:block;color:var(--paper-ink);font-size:9px;margin-bottom:8mm}
+  .pt-foot{display:flex;align-items:center;justify-content:space-between;gap:6mm;border-block-start:1px solid var(--paper-line);padding-block-start:2.5mm;font-size:7px;color:var(--paper-mute)}
+  .pt-foot b{color:var(--paper-ink);font-size:7.5px}
+  .pt-watermark{position:absolute;inset-block-start:38%;inset-inline-start:50%;transform:translate(-50%,-50%) rotate(-28deg);font-size:60px;font-weight:900;color:rgba(0,0,0,.03);pointer-events:none;white-space:nowrap}
+
+  @media (max-width:820px){
+    .sheet{width:100%;min-height:0;padding:20px 16px}
+    .pt-two{grid-template-columns:1fr}
+    .pt-kpis{grid-template-columns:1fr 1fr}
+    .pt-kpi:nth-child(3){border-inline-start:0;border-block-start:1px solid var(--paper-line)}
+    .pt-kpi:nth-child(4){border-block-start:1px solid var(--paper-line)}
+    .pt-title h1{font-size:19px}
+  }
+  @page{size:A4;margin:0}
+  @media print{
+    body{background:#fff}
+    .pt-bar,.rk-admin-fab,.rk-admin-dock,.rk-admin-lock,.rk-toast{display:none!important}
+    .pt-wrap{padding:0}
+    .sheet{width:210mm;min-height:297mm;box-shadow:none;margin:0;break-after:page}
+    .sheet *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<header class="pt-bar">
+  <b>نسخهٔ چاپی A4</b><small>سربرگ، KPI، جدول و امضا</small><span class="sp"></span>
+  <button type="button" class="rk-btn" id="xlsx">اکسل</button>
+  <button type="button" class="rk-btn" id="pdf">PDF</button>
+  <button type="button" class="rk-btn primary" id="print">چاپ</button>
+</header>
+
+<div class="pt-wrap">
+  <article class="sheet" id="sheet">
+    <span class="pt-watermark">محرمانه</span>
+
+    <header class="pt-brand">
+      <div class="pt-logo"><span class="pt-mark" id="brandMark">ر</span><span><b data-brand id="brandName">رسا استودیو</b><small data-brand-tagline>طراحی زندهٔ ایرانی</small></span></div>
+      <div class="pt-meta"><b id="docNo">گزارش مالی · ۱۴۰۵/۰۹/۱۹</b>نسخه ۱٫۰ · محرمانه<br>تهیه‌کننده: واحد مالی</div>
+    </header>
+
+    <div class="pt-title">
+      <h1>خلاصهٔ عملکرد نه‌ماهه</h1>
+      <p>این یک صفحهٔ نمونهٔ چاپی است: سربرگ برند، چهار شاخص، جدول دوره‌ها، نمودار ستونی و جای امضا. همهٔ ارقام با ارقام فارسی و جداکنندهٔ سه‌رقمی نمایش داده می‌شوند.</p>
+    </div>
+
+    <section class="pt-kpis">
+      <div class="pt-kpi"><b>۴٬۸۲۰</b><small>درآمد · میلیون تومان</small><em>▲ ۱۸٫۴٪</em></div>
+      <div class="pt-kpi"><b>۵۹۵</b><small>سود خالص</small><em>▲ ۲۱٪</em></div>
+      <div class="pt-kpi"><b>۱۲٫۹٪</b><small>حاشیهٔ سود</small><em>▲ ۰٫۸</em></div>
+      <div class="pt-kpi"><b>۴۲</b><small>روز وصول</small><em>▼ ۶ روز</em></div>
+    </section>
+
+    <div class="pt-body">
+      <section>
+        <h2 class="pt-h">جدول دوره‌ها</h2>
+        <table class="pt-table" id="tbl">
+          <thead><tr><th>دوره</th><th>درآمد</th><th>ناخالص</th><th>عملیاتی</th><th>خالص</th><th>حاشیه</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <div class="pt-two">
+        <section>
+          <h2 class="pt-h">روند درآمد</h2>
+          <div class="pt-chart" id="chart"></div>
+        </section>
+        <section>
+          <h2 class="pt-h">نکته‌ها</h2>
+          <ul class="pt-notes">
+            <li>رشد از خدمات تکراری و کنترل هزینه‌های عملیاتی.</li>
+            <li>دورهٔ وصول ۶ روز کوتاه‌تر شد.</li>
+            <li>ریسک اصلی: نوسان نرخ تأمین؛ پوشش ارزی ۶۰٪.</li>
+            <li>سناریوی محافظه‌کارانه در پیوست ۲.</li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="pt-sign">
+        <div><b>تهیه‌کننده</b>واحد مالی · تاریخ</div>
+        <div><b>تأییدکننده</b>مدیرعامل · مهر</div>
+      </section>
+    </div>
+
+    <footer class="pt-foot"><span><b>رسا استودیو</b> · گزارش محرمانه</span><span>صفحه ۱ از ۱</span></footer>
+  </article>
+</div>
+
+<script type="module">
+import { register, num } from "../kit/i18n.js";
+import { brand, superAdmin } from "../kit/branding.js";
+import { jalali } from "../kit/format.js";
+import { exportXLSX } from "../kit/export.js";
+import { toast } from "../kit/motion.js";
+
+register({
+  fa: { ptReady: "آمادهٔ چاپ", ptPdf: "در پنجرهٔ چاپ «ذخیره به PDF» را بزن.", ptXlsx: "اکسل گرفت" },
+  ar: { ptReady: "جاهز للطباعة", ptPdf: "اختر «حفظ PDF» في نافذة الطباعة.", ptXlsx: "تم تنزيل Excel" },
+  en: { ptReady: "Ready to print", ptPdf: "Choose «Save as PDF» in the print dialog.", ptXlsx: "Excel downloaded" },
+});
+
+const now = new Date(), j = jalali(now);
+document.getElementById("docNo").textContent = `گزارش مالی · ${j.iso}`;
+document.querySelector("[data-brand]").textContent = brand().name || "رسا استودیو";
+document.querySelector("[data-brand-tagline]").textContent = brand().tagline || "طراحی زندهٔ ایرانی";
+document.getElementById("brandMark").textContent = (brand().mark || "ر");
+
+const ROWS = [
+  ["مهر", 438, 184, 141, 35, 8.0], ["آبان", 512, 207, 152, 45, 8.8],
+  ["آذر", 545, 221, 155, 54, 9.9], ["دی", 568, 233, 158, 61, 10.7],
+  ["بهمن", 592, 246, 158, 72, 12.2], ["اسفند", 618, 260, 160, 82, 13.3],
+];
+const cols = [{ key: "m", label: "دوره" }, { key: "rev", label: "درآمد" }, { key: "g", label: "ناخالص" }, { key: "op", label: "عملیاتی" }, { key: "net", label: "خالص" }, { key: "mar", label: "حاشیه" }];
+const data = ROWS.map(([m, rev, g, op, net, mar]) => ({ m, rev, g, op, net, mar }));
+document.querySelector("#tbl tbody").innerHTML = ROWS.map(([m, rev, g, op, net, mar], i) =>
+  `<tr><td>${m}</td><td class="n">${num(rev)}</td><td class="n">${num(g)}</td><td class="n">${num(op)}</td><td class="n ${net > 50 ? "up" : ""}">${num(net)}</td><td class="n">${num(mar, 1)}٪</td></tr>`).join("");
+const max = Math.max(...ROWS.map((r) => r[1]));
+document.getElementById("chart").innerHTML = ROWS.map((r) => `<i style="height:${Math.round((r[1] / max) * 100)}%" title="${r[0]}"></i>`).join("");
+
+document.getElementById("print").addEventListener("click", () => window.print());
+document.getElementById("pdf").addEventListener("click", () => { toast("PDF", { text: "در پنجرهٔ چاپ «ذخیره به PDF» را بزن." }); setTimeout(() => window.print(), 300); });
+document.getElementById("xlsx").addEventListener("click", () => {
+  exportXLSX("rasa-report", [{ name: "دوره‌ها", cols, rows: data, rtl: true }]);
+  toast("اکسل", { text: "فایل در پوشهٔ دانلود ذخیره شد." });
+});
+
+superAdmin({ page: "print" });
+</script>
+</body>
+</html>

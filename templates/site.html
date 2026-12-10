@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark" data-palette="isfahan">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>راهکار · قالب کامل سایت | رسا کیت</title>
+<meta name="description" content="قالب کامل سایت با رسا کیت: هیروی شبانه با نقش ایرانی، بخش‌های متقارن، قیمت‌گذاری، نظرات، پرسش‌های رایج و فوتر فرش.">
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../kit/layout.css">
+<link rel="stylesheet" href="../kit/branding.css">
+<style>
+  /* ---------- hero: a night arch with an islimi field ---------- */
+  .lz-hero{position:relative;isolation:isolate;overflow:clip;background:var(--grad-night);color:#f6f2e9;padding-block:clamp(46px,7vw,86px) clamp(60px,9vw,110px)}
+  .lz-hero .field{position:absolute;inset:0;z-index:-2;color:var(--motif-1);opacity:.13;-webkit-mask:radial-gradient(72% 78% at 26% 40%,#000 12%,transparent 72%);mask:radial-gradient(72% 78% at 26% 40%,#000 12%,transparent 72%)}
+  .lz-hero .wrap{max-width:1240px;margin-inline:auto;padding-inline:clamp(14px,4vw,32px);display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(22px,4vw,56px);align-items:center}
+  .lz-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:#d9d2c4;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.055);border-radius:999px;padding:6px 12px;backdrop-filter:blur(6px)}
+  .lz-hero h1{font-size:clamp(38px,6.2vw,76px);line-height:1.1;letter-spacing:-.025em;font-weight:900;margin:16px 0 0}
+  .lz-hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--motif-2),var(--motif-1) 60%,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lz-hero p.lead{font-size:clamp(14px,1.5vw,16.5px);line-height:2;color:#cfc8b9;max-width:52ch;margin:14px 0 0}
+  .lz-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .lz-cta .rk-btn{height:52px;padding-inline:22px;font-size:15px}
+  .lz-cta .ghost{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:#f6f2e9}
+  .lz-proof{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;color:#bdb6a7;font-size:12px;align-items:center}
+  .lz-proof span{display:inline-flex;align-items:center;gap:7px}
+  .lz-proof i{width:7px;height:7px;border-radius:50%;background:var(--motif-1)}
+
+  .lz-stage{position:relative;display:grid;place-items:center;min-height:min(52vw,420px)}
+  .lz-arch{
+    position:relative;width:min(100%,360px);aspect-ratio:3/3.6;display:grid;place-items:center;
+    background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.02));
+    border:1px solid rgba(255,255,255,.16);
+    border-radius:52% 52% 18px 18px / 42% 42% 18px 18px;
+    box-shadow:0 40px 90px -40px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.18);
+    overflow:clip;backdrop-filter:blur(4px)
+  }
+  .lz-arch::before{content:"";position:absolute;inset:10px;border:1px solid rgba(255,255,255,.1);border-radius:inherit;pointer-events:none}
+  .lz-arch rasa-motif{width:78%;height:auto;color:var(--motif-1);--m-sw:1.2}
+  .lz-arch .cap{position:absolute;inset-inline:0;bottom:0;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.55));font-size:11.5px;color:#e6dcc6}
+  .lz-arch .cap b{font-size:13px}
+  .lz-float{position:absolute;display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:14px;background:rgba(10,10,10,.42);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);font-size:11.5px;white-space:nowrap;box-shadow:0 18px 40px -22px #000}
+  .lz-float b{display:block;font-size:16px;line-height:1.1}
+  .lz-float .ic{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:rgba(231,195,122,.16);color:var(--motif-1)}
+  .lz-float .ic svg{width:15px;height:15px}
+  .lz-float.a{top:6%;inset-inline-start:-2%}
+  .lz-float.b{bottom:12%;inset-inline-end:-3%}
+  .lz-hero .band{position:absolute;inset-inline:0;bottom:-1px;height:48px;color:var(--motif-1);opacity:.5}
+
+  @media (max-width:860px){
+    .lz-hero .wrap{grid-template-columns:1fr;text-align:center}
+    .lz-cta,.lz-proof{justify-content:center}
+    .lz-stage{order:-1;min-height:0}
+    .lz-arch{width:min(62vw,250px)}
+    .lz-float{display:none}
+    .lz-hero p.lead{margin-inline:auto}
+  }
+
+  /* ---------- generic section rhythm ---------- */
+  .lz-sec{padding-block:clamp(52px,8vw,100px)}
+  .lz-sec.tint{background:var(--bg-2);border-block:1px solid var(--line)}
+  .lz-head{display:grid;justify-items:center;text-align:center;gap:8px;margin-bottom:clamp(22px,4vw,40px)}
+  .lz-head .kicker{font-size:12px;font-weight:800;color:var(--pri);letter-spacing:.02em}
+  .lz-head h2{font-size:clamp(26px,4.4vw,44px);font-weight:900;line-height:1.2;letter-spacing:-.015em}
+  .lz-head p{color:var(--mute);font-size:14px;line-height:2;max-width:60ch}
+
+  /* ---------- numbers band ---------- */
+  .lz-figures{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-block:1px solid var(--line)}
+  .lz-figures div{display:grid;justify-items:center;gap:2px;padding:22px 10px;text-align:center}
+  .lz-figures div+div{border-inline-start:1px solid var(--line)}
+  .lz-figures b{font-size:clamp(24px,3.4vw,38px);font-weight:900;font-variant-numeric:tabular-nums;line-height:1.1}
+  .lz-figures small{font-size:11.5px;color:var(--mute)}
+  @media (max-width:640px){.lz-figures{grid-template-columns:repeat(2,minmax(0,1fr))}.lz-figures div:nth-child(3){border-inline-start:0}.lz-figures div:nth-child(n+3){border-top:1px solid var(--line)}}
+
+  /* ---------- services ---------- */
+  .lz-svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .lz-svc .rk-card{display:grid;gap:8px;padding:22px 18px 18px;text-align:start}
+  .lz-svc .ic{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:color-mix(in oklch,var(--pri) 11%,transparent);color:var(--pri);transition:transform var(--t) var(--ease)}
+  .lz-svc .rk-card:hover .ic{transform:translateY(-3px)}
+  .lz-svc .ic svg{width:22px;height:22px}
+  .lz-svc b{font-size:16px}
+  .lz-svc p{margin:0;color:var(--mute);font-size:13px;line-height:1.95}
+  .lz-svc .more{display:inline-flex;align-items:center;gap:6px;color:var(--pri);font-size:12px;font-weight:800;margin-top:4px}
+  @media (max-width:820px){.lz-svc{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.lz-svc{grid-template-columns:1fr}}
+
+  /* ---------- process ---------- */
+  .lz-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:s}
+  .lz-step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:18px 14px;display:grid;gap:6px;text-align:center}
+  .lz-step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;margin:0 auto 4px;border-radius:11px;background:var(--grad-live);color:var(--on-live);font-weight:900;font-size:14px}
+  .lz-step b{font-size:14px}
+  .lz-step small{color:var(--mute);font-size:12px;line-height:1.85}
+  @media (max-width:760px){.lz-steps{grid-template-columns:1fr 1fr}}
+  @media (max-width:420px){.lz-steps{grid-template-columns:1fr}}
+
+  /* ---------- showcase ---------- */
+  .lz-tabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:16px}
+  .lz-tabs button{height:38px;padding-inline:14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mute);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+  .lz-tabs button[aria-pressed=true]{background:var(--grad-live);color:var(--on-live);border-color:transparent}
+  .lz-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .lz-shot{position:relative;display:grid;gap:0;border:1px solid var(--line);border-radius:var(--r-card);overflow:clip;background:var(--card);transition:transform var(--t) var(--ease),border-color var(--t) var(--ease)}
+  .lz-shot:hover{transform:translateY(-3px);border-color:color-mix(in oklch,var(--pri) 45%,var(--line))}
+  .lz-shot .art{aspect-ratio:16/10;display:grid;place-items:center;background:var(--grad-night);color:var(--motif-1);position:relative;overflow:clip}
+  .lz-shot .art rasa-motif{width:62%;height:78%}
+  .lz-shot .art::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 40%,color-mix(in oklch,var(--motif-1) 18%,transparent),transparent 70%)}
+  .lz-shot .meta{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 13px;font-size:12.5px}
+  .lz-shot .meta b{font-size:13px}
+  .lz-shot .meta span{color:var(--mute);font-size:11px}
+  @media (max-width:820px){.lz-gallery{grid-template-columns:1fr 1fr}}
+  @media (max-width:520px){.lz-gallery{grid-template-columns:1fr}}
+
+  /* ---------- pricing ---------- */
+  .lz-switch{display:inline-flex;align-items:center;gap:8px;padding:4px;border-radius:999px;border:1px solid var(--line);background:var(--card);margin:0 auto 20px}
+  .lz-switch button{height:34px;padding-inline:14px;border:0;border-radius:999px;background:none;color:var(--mute);font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+  .lz-switch button[aria-pressed=true]{background:var(--grad-live);color:var(--on-live)}
+  .lz-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch}
+  .lz-plan{display:grid;gap:8px;padding:22px 18px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);position:relative}
+  .lz-plan.hot{border-color:var(--pri);box-shadow:inset 0 0 0 1px var(--pri)}
+  .lz-plan .flag{position:absolute;inset-block-start:-10px;inset-inline-start:18px;background:var(--grad-live);color:var(--on-live);font-size:10.5px;font-weight:800;padding:3px 10px;border-radius:999px}
+  .lz-plan h3{margin:0;font-size:15px}
+  .lz-plan .price{display:flex;align-items:baseline;gap:5px;font-size:34px;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .lz-plan .price small{font-size:12px;font-weight:600;color:var(--mute)}
+  .lz-plan ul{list-style:none;margin:4px 0 8px;padding:0;display:grid;gap:6px;color:var(--mute);font-size:12.5px}
+  .lz-plan li{display:flex;align-items:flex-start;gap:7px}
+  .lz-plan li svg{width:15px;height:15px;color:var(--pri);flex:none;margin-top:3px}
+  .lz-plan .rk-btn{margin-top:auto}
+  @media (max-width:820px){.lz-plans{grid-template-columns:1fr}}
+
+  /* ---------- quotes ---------- */
+  .lz-quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .lz-quote{display:grid;gap:10px;padding:20px 18px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card)}
+  .lz-quote .stars{display:flex;gap:2px;color:var(--motif-1)}
+  .lz-quote .stars svg{width:14px;height:14px}
+  .lz-quote p{margin:0;font-size:13.5px;line-height:2}
+  .lz-quote .who{display:flex;align-items:center;gap:9px;margin-top:4px}
+  .lz-quote .ava{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:color-mix(in oklch,var(--pri) 12%,transparent);color:var(--pri);font-weight:900}
+  .lz-quote .who b{display:block;font-size:12.5px}
+  .lz-quote .who small{color:var(--mute);font-size:11px}
+  @media (max-width:820px){.lz-quotes{grid-template-columns:1fr}}
+
+  /* ---------- faq ---------- */
+  .lz-faq{display:grid;gap:8px;max-width:820px;margin-inline:auto}
+  .lz-faq details{background:var(--card);border:1px solid var(--line);border-radius:var(--r-tile);padding:13px 15px}
+  .lz-faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px;font-weight:800;font-size:13.5px}
+  .lz-faq summary::-webkit-details-marker{display:none}
+  .lz-faq summary::after{content:"+";color:var(--pri);font-weight:900}
+  .lz-faq details[open] summary::after{content:"−"}
+  .lz-faq p{margin:9px 0 0;color:var(--mute);font-size:13px;line-height:2}
+
+  /* ---------- closing band ---------- */
+  .lz-close{position:relative;overflow:clip;background:var(--grad-night);color:#f6f2e9;border-radius:var(--r-hero);padding:clamp(26px,5vw,54px);display:grid;gap:14px;justify-items:center;text-align:center;isolation:isolate}
+  .lz-close rasa-motif{position:absolute;inset:0;z-index:-1;opacity:.16;color:var(--motif-1)}
+  .lz-close h2{font-size:clamp(24px,3.6vw,38px);font-weight:900;line-height:1.25}
+  .lz-close p{color:#cfc8b9;font-size:13.5px;max-width:52ch;line-height:2}
+  .lz-form{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:min(520px,100%);margin-top:6px}
+  .lz-form input{flex:1;min-width:190px;height:48px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#fff;font:inherit;font-size:13.5px;padding:0 14px}
+  .lz-form input::placeholder{color:#a9a294}
+  .lz-form input:focus{outline:none;border-color:var(--motif-1)}
+  .lz-form .rk-btn{height:48px}
+
+  @media print{.lz-hero{background:#fff;color:#111}.lz-arch,.lz-float,.lz-close{display:none}}
+</style>
+</head>
+<body>
+
+<main>
+  <section class="lz-hero" id="top">
+    <rasa-motif class="field" kind="girih" tiles="12"></rasa-motif>
+    <div class="wrap">
+      <div>
+        <span class="lz-eyebrow"><i class="rk-dot"></i> نسخهٔ ۰٫۳ · آمادهٔ توسعه</span>
+        <h1>سایتی که <em>زنده</em> است،<br>نه فقط زیبا</h1>
+        <p class="lead">قالب کامل با هنر ایرانی، تقویم شمسی، نمودار راست‌به‌چپ و حرکت‌هایی که فقط برای تأیید می‌آیند. آفلاین، بدون CDN و آمادهٔ برند خودت.</p>
+        <div class="lz-cta">
+          <a class="rk-btn primary" href="#plans">شروع کن</a>
+          <a class="rk-btn ghost" href="../pages/market.html">دیدن داشبورد زنده</a>
+        </div>
+        <div class="lz-proof">
+          <span><i></i> بدون build</span>
+          <span><i></i> سه زبان</span>
+          <span><i></i> ۱۶ فونت آزاد</span>
+          <span><i></i> MIT</span>
+        </div>
+      </div>
+
+      <div class="lz-stage">
+        <div class="lz-arch">
+          <rasa-motif kind="toranj" draw spin></rasa-motif>
+          <div class="cap"><span>ترنج · مرکز فرش</span><b>اصفهان</b></div>
+        </div>
+        <div class="lz-float a"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg></span><span><b class="num" data-count="98" data-dec="0"></b><small>سرعت لایت‌هاوس</small></span></div>
+        <div class="lz-float b"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2l3 6.5 7 .9-5.2 4.8 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.4l7-.9z"/></svg></span><span><b>۰ وابستگی</b><small>اجباری</small></span></div>
+      </div>
+    </div>
+    <rasa-motif class="band" kind="border"></rasa-motif>
+  </section>
+
+  <div class="rk-wrap">
+    <div class="lz-figures" data-reveal>
+      <div><b class="num" data-count="24" data-dec="0"></b><small>ماژول آماده</small></div>
+      <div><b class="num" data-count="16" data-dec="0"></b><small>فونت فارسی</small></div>
+      <div><b class="num" data-count="11" data-dec="0"></b><small>پالت ایرانی</small></div>
+      <div><b class="num" data-count="3" data-dec="0"></b><small>زبان و جهت</small></div>
+    </div>
+  </div>
+
+  <section class="lz-sec" id="services">
+    <div class="rk-wrap">
+      <div class="lz-head">
+        <span class="kicker">چه می‌سازیم</span>
+        <h2>سه لایه، یک زبان طراحی</h2>
+        <p>از نقش و رنگ تا داده و حرکت؛ هر بخش یک فایل، هر فایل یک تصمیم روشن.</p>
+      </div>
+      <div class="lz-svc" data-reveal>
+        <article class="rk-card hover tick">
+          <span class="ic"><i data-ic="flower"></i></span>
+          <b>هویت ایرانی</b>
+          <p>هشت نقش اسلیمی، ترنج و شمسه که با کد کشیده می‌شوند و در هر اندازه‌ای تیز می‌مانند.</p>
+          <a class="more" href="../index.html#motifs">دیدن نقش‌ها <i data-ic="arrow"></i></a>
+        </article>
+        <article class="rk-card hover tick">
+          <span class="ic"><i data-ic="chart"></i></span>
+          <b>دادهٔ زنده</b>
+          <p>نمودار شمعی، گانت شمسی، ماتریس ریسک و جدول؛ همه راست‌به‌چپ و با ارقام فارسی.</p>
+          <a class="more" href="report.html">قالب گزارش <i data-ic="arrow"></i></a>
+        </article>
+        <article class="rk-card hover tick">
+          <span class="ic"><i data-ic="zap"></i></span>
+          <b>حرکت معنادار</b>
+          <p>ظهور، شمارش و بازخورد؛ کوتاه، قابل قطع و همیشه با احترام به کاهش حرکت.</p>
+          <a class="more" href="../pages/toolkit.html">جعبه‌ابزار <i data-ic="arrow"></i></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="lz-sec tint" id="process">
+    <div class="rk-wrap">
+      <div class="lz-head">
+        <span class="kicker">مسیر</span>
+        <h2>چهار قدم تا انتشار</h2>
+      </div>
+      <div class="lz-steps" data-reveal>
+        <div class="lz-step"><b>انتخاب پالت</b><small>از فیروزه و زعفران تا لاجورد و سپه؛ یک ویژگی روی html.</small></div>
+        <div class="lz-step"><b>چیدن بخش‌ها</b><small>هیرو، خدمات، نمونه‌کار، قیمت و پرسش‌ها؛ همه متقارن.</small></div>
+        <div class="lz-step"><b>وصل کردن داده</b><small>لایهٔ داده را جایگزین کن؛ نمودارها خودشان تم می‌گیرند.</small></div>
+        <div class="lz-step"><b>ساخت تک‌فایل</b><small>با یک فرمان، همه‌چیز داخل یک HTML آفلاین و رمزدار.</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lz-sec" id="work">
+    <div class="rk-wrap">
+      <div class="lz-head">
+        <span class="kicker">نمونه‌ها</span>
+        <h2>همان کیت، چهار جهان</h2>
+      </div>
+      <div class="lz-tabs" role="group" aria-label="فیلتر نمونه‌ها">
+        <button type="button" data-f="all" aria-pressed="true">همه</button>
+        <button type="button" data-f="site" aria-pressed="false">سایت</button>
+        <button type="button" data-f="dash" aria-pressed="false">داشبورد</button>
+        <button type="button" data-f="report" aria-pressed="false">گزارش</button>
+      </div>
+      <div class="lz-gallery" id="gallery"></div>
+    </div>
+  </section>
+
+  <section class="lz-sec tint" id="plans">
+    <div class="rk-wrap">
+      <div class="lz-head">
+        <span class="kicker">قیمت</span>
+        <h2>شفاف، بدون ستاره</h2>
+        <p>کیت آزاد و MIT است. بسته‌های زیر برای وقتی است که وقت یا برند خودت را می‌خواهی.</p>
+      </div>
+      <div style="display:grid;justify-items:center">
+        <div class="lz-switch" role="group" aria-label="دوره">
+          <button type="button" data-p="m" aria-pressed="true">ماهانه</button>
+          <button type="button" data-p="y" aria-pressed="false">سالانه · ۲۰٪ کمتر</button>
+        </div>
+      </div>
+      <div class="lz-plans" data-reveal>
+        <article class="lz-plan">
+          <h3>شروع</h3>
+          <div class="price"><span data-price="0">۰</span><small>تومان</small></div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>کل کیت و ۱۶ فونت</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>مستندات و نمونه‌ها</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>مجوز تجاری MIT</li>
+          </ul>
+          <a class="rk-btn" href="https://github.com/MaysamTashakori/rasa-kit" target="_blank" rel="noopener">دریافت از گیت‌هاب</a>
+        </article>
+        <article class="lz-plan hot">
+          <span class="flag">پیشنهاد ما</span>
+          <h3>برند خودت</h3>
+          <div class="price"><span data-price="18">۱۸</span><small>میلیون تومان</small></div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>پالت، فونت و نشان اختصاصی</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>صفحهٔ اصلی و سه صفحهٔ داخلی</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>آموزش تیم و تحویل</li>
+          </ul>
+          <a class="rk-btn primary" href="https://github.com/MaysamTashakori/rasa-kit/issues" target="_blank" rel="noopener">گفت‌وگو</a>
+        </article>
+        <article class="lz-plan">
+          <h3>گزارش سازمانی</h3>
+          <div class="price"><span data-price="24">۲۴</span><small>میلیون تومان</small></div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>گزارش تعاملی و چاپی A4</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>خروجی اکسل و تک‌فایل رمزدار</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>نسخهٔ موبایل و آفلاین</li>
+          </ul>
+          <a class="rk-btn" href="report.html">دیدن قالب</a>
+        </article>
+      </div>
+      <p class="mute" style="text-align:center;font-size:11.5px;margin-block-start:14px">قیمت‌ها نمونهٔ قالب است؛ پیش از انتشار با ارقام واقعی جایگزین کن.</p>
+    </div>
+  </section>
+
+  <section class="lz-sec" id="voices">
+    <div class="rk-wrap">
+      <div class="lz-head"><span class="kicker">نظرها</span><h2>از زبان تیم‌ها</h2></div>
+      <div class="lz-quotes" data-reveal>
+        <figure class="lz-quote">
+          <div class="stars">★★★★★</div>
+          <p>«برای اولین بار گزارش هیئت‌مدیره را بدون اکسل دستی ساختیم؛ همه‌چیز داخل یک فایل بود.»</p>
+          <figcaption class="who"><span class="ava">م</span><span><b>مریم رضایی</b><small>مدیر مالی · هلدینگ</small></span></figcaption>
+        </figure>
+        <figure class="lz-quote">
+          <div class="stars">★★★★★</div>
+          <p>«پالت فیروزه و نقش ترنج، همان چیزی بود که برند ما کم داشت. تیم طراحی در یک روز راه افتاد.»</p>
+          <figcaption class="who"><span class="ava">ع</span><span><b>علی موسوی</b><small>مدیر محصول · استارتاپ</small></span></figcaption>
+        </figure>
+        <figure class="lz-quote">
+          <div class="stars">★★★★★</div>
+          <p>«نمودارها راست‌به‌چپ و ارقام فارسی‌اند؛ دیگر لازم نیست هر بار فرمت را دستی درست کنیم.»</p>
+          <figcaption class="who"><span class="ava">س</span><span><b>سارا کریمی</b><small>تحلیل‌گر داده</small></span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="lz-sec" id="faq">
+    <div class="rk-wrap">
+      <div class="lz-head"><span class="kicker">پرسش‌ها</span><h2>چیزهایی که می‌پرسی</h2></div>
+      <div class="lz-faq">
+        <details open><summary>بدون build هم کار می‌کند؟</summary><p>بله. فایل‌های CSS و ماژول‌های ES را مستقیم لینک می‌کنی؛ فقط برای اجرای ماژول‌ها یک سرور محلی لازم است.</p></details>
+        <details><summary>با React یا Next.js سازگار است؟</summary><p>توکن‌ها و CSS را import کن؛ ماژول‌های وانیلا هم داخل یک useEffect سوار می‌شوند.</p></details>
+        <details><summary>فونت‌ها از کجا می‌آیند؟</summary><p>همه داخل پوشهٔ fonts و با مجوز OFL یا مالکیت عمومی؛ هیچ درخواستی به گوگل فونت نمی‌رود.</p></details>
+        <details><summary>می‌توانم پالت خودم را اضافه کنم؟</summary><p>یک بلوک CSS با همان متغیرها بنویس و data-palette را عوض کن؛ همهٔ کامپوننت‌ها و نمودارها خودشان به‌روز می‌شوند.</p></details>
+        <details><summary>گزارش رمزدار چطور ساخته می‌شود؟</summary><p>با <code class="latin">node scripts/build-offline.mjs</code> و پرچم <code class="latin">--password</code>؛ کل صفحه با AES-۲۵۶ قفل می‌شود.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="lz-sec" id="start">
+    <div class="rk-wrap">
+      <div class="lz-close">
+        <rasa-motif kind="shamseh" spin></rasa-motif>
+        <h2>آماده‌ای شروع کنی؟</h2>
+        <p>ایمیلت را بگذار تا نسخهٔ بعدی و قالب‌های تازه را بفرستیم. هیچ‌چیز به سرور نمی‌رود؛ این فرم نمونه است.</p>
+        <form class="lz-form" id="subForm">
+          <label class="sr-only" for="subMail">ایمیل</label>
+          <input id="subMail" type="email" placeholder="name@example.com" required dir="ltr" autocomplete="email">
+          <button class="rk-btn primary" type="submit">خبرم کن</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script type="module">
+import { register, t, num } from "../kit/i18n.js";
+import { site, icon, hydrateIcons } from "../kit/layout.js";
+import { reveal, toast, countUp } from "../kit/motion.js";
+import { superAdmin } from "../kit/branding.js";
+
+register({
+  fa: { "lz.home": "خانه", "lz.work": "نمونه‌ها", "lz.plans": "قیمت", "lz.faq": "پرسش‌ها", "lz.start": "شروع", "lz.cta": "شروع کن",
+    "lz.thanks": "ثبت شد (نمونه)", "lz.thanksSub": "در نسخهٔ واقعی، ایمیل به سرویس خودت می‌رود.", "lz.more": "بیشتر" },
+  ar: { "lz.home": "الرئيسية", "lz.work": "أعمالنا", "lz.plans": "الأسعار", "lz.faq": "الأسئلة", "lz.start": "ابدأ", "lz.cta": "ابدأ الآن",
+    "lz.thanks": "تم التسجيل (تجريبي)", "lz.thanksSub": "في النسخة الحقيقية يذهب البريد إلى خدمتك.", "lz.more": "المزيد" },
+  en: { "lz.home": "Home", "lz.work": "Work", "lz.plans": "Pricing", "lz.faq": "FAQ", "lz.start": "Start", "lz.cta": "Get started",
+    "lz.thanks": "Saved (demo)", "lz.thanksSub": "In a real build the email goes to your own service.", "lz.more": "More" },
+});
+
+site({
+  home: "site.html", brand: "rk.brand",
+  links: [
+    { key: "lz.home", href: "site.html", active: true },
+    { key: "lz.work", href: "#work" },
+    { key: "lz.plans", href: "#plans" },
+    { key: "lz.faq", href: "#faq" },
+  ],
+  cta: { key: "lz.cta", href: "#plans" },
+  footer: false,
+});
+
+/* ---------- showcase ---------- */
+const SHOTS = [
+  { k: "site", n: "سایت سالن", s: "هیرو + رزرو", m: "toranj", url: "site.html" },
+  { k: "dash", n: "داشبورد بازار", s: "شمعی و عمق", m: "girih", url: "../pages/market.html" },
+  { k: "report", n: "گزارش مدیریتی", s: "تعاملی + چاپ", m: "shamseh", url: "report.html" },
+  { k: "site", n: "لندینگ محصول", s: "قیمت و FAQ", m: "boteh", url: "../pages/landing.html" },
+  { k: "dash", n: "داشبورد مالی", s: "KPI و جریان نقد", m: "girih", url: "../dashboards/finance.html" },
+  { k: "report", n: "ارائهٔ ۱۶:۹", s: "درسنامه و گزارش", m: "shah-abbasi", url: "../pages/deck.html" },
+];
+const gallery = document.getElementById("gallery");
+const render = (f = "all") => {
+  gallery.innerHTML = SHOTS.filter((x) => f === "all" || x.k === f).map((x) => `
+    <a class="lz-shot" href="${x.url}"><span class="art"><rasa-motif kind="${x.m}" draw></rasa-motif></span>
+      <span class="meta"><b>${x.n}</b><span>${x.s}</span></span></a>`).join("");
+};
+render();
+document.querySelector(".lz-tabs").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-f]"); if (!b) return;
+  document.querySelectorAll(".lz-tabs button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  render(b.dataset.f);
+});
+
+/* ---------- pricing period ---------- */
+const PRICES = { m: { 0: "۰", 18: "۱۸", 24: "۲۴" }, y: { 0: "۰", 18: "۱۴", 24: "۱۹" } };
+document.querySelector(".lz-switch").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-p]"); if (!b) return;
+  document.querySelectorAll(".lz-switch button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  const map = PRICES[b.dataset.p];
+  document.querySelectorAll("[data-price]").forEach((el) => { el.textContent = map[el.dataset.price]; });
+});
+
+document.getElementById("subForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  toast(t("lz.thanks"), { text: t("lz.thanksSub") });
+  e.target.reset();
+});
+
+reveal();
+superAdmin({ page: "site" });
+</script>
+</body>
+</html>

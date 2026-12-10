@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light" data-palette="pesteh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رنگ و تاریخ · رسا کیت</title>
+<meta name="description" content="استودیوی رنگ رسا کیت: پله‌های رنگ، کنتراست AA/AAA، اعمال سراسری، تاریخ شمسی و پول هوشمند.">
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../kit/ui.css">
+<link rel="stylesheet" href="../kit/layout.css">
+<link rel="stylesheet" href="../kit/sections.css">
+<link rel="stylesheet" href="../kit/branding.css">
+<style>
+  .co-wrap{max-width:1180px;margin-inline:auto;padding:24px 16px 64px;display:grid;gap:14px}
+  .co-head h1{margin:0;font-size:clamp(26px,4vw,40px);letter-spacing:-.02em}
+  .co-head p{margin:4px 0 0;color:var(--mute);font-size:13px;line-height:2;max-width:64ch}
+  .co-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:16px;display:grid;gap:10px;min-width:0}
+  .co-card>.h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .co-card>.h b{font-size:13.5px;display:flex;align-items:center;gap:8px}
+  .co-card>.h b::before{content:"";width:16px;height:2px;border-radius:2px;background:var(--accent)}
+  .co-card>.h small{font-size:11px;color:var(--mute)}
+  .co-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+  .co-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .co-row label{display:grid;gap:4px;font-size:10.5px;color:var(--mute)}
+  input[type=color]{width:52px;height:42px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:4px;cursor:pointer}
+  .co-hex{height:42px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-family:var(--font-mono);font-size:12px;padding:0 10px;width:110px;direction:ltr}
+  .co-shades{display:grid;grid-template-columns:repeat(11,1fr);gap:4px}
+  .co-shade{aspect-ratio:1/2;border-radius:8px;border:1px solid var(--line);display:grid;align-items:end;justify-items:center;padding-block-end:4px;cursor:pointer;font-size:8px;font-weight:800;color:#fff;text-shadow:0 1px 2px #0008}
+  .co-pals{display:flex;flex-wrap:wrap;gap:6px}
+  .co-pals button{display:inline-flex;align-items:center;gap:6px;height:34px;padding-inline:8px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-size:11px;cursor:pointer}
+  .co-pals button i{width:18px;height:18px;border-radius:6px;display:block;background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%)}
+  .co-pals button[aria-pressed=true]{border-color:var(--pri);box-shadow:inset 0 0 0 1px var(--pri)}
+  .co-contrast{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .co-demo{border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center;display:grid;gap:2px}
+  .co-demo b{font-size:18px;font-weight:900}
+  .co-demo small{font-size:10.5px}
+  .co-ratio{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .co-ratio b{font-size:24px;font-weight:900;font-variant-numeric:tabular-nums}
+  .co-badge{font-size:10px;font-weight:800;border-radius:999px;padding:3px 8px;background:color-mix(in oklch,var(--bad) 14%,transparent);color:var(--bad)}
+  .co-badge.ok{background:color-mix(in oklch,var(--ok) 16%,transparent);color:var(--ok)}
+  .co-gridcal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;font-size:10.5px}
+  .co-gridcal span{padding:5px 0;border-radius:7px;color:var(--mute)}
+  .co-gridcal .day{background:var(--bg-2);color:var(--ink);font-variant-numeric:tabular-nums}
+  .co-gridcal .today{background:var(--grad-live);color:var(--on-live);font-weight:900}
+  .co-gridcal .head{font-weight:800;color:var(--mute)}
+  .co-nums{display:grid;gap:6px;font-size:12px}
+  .co-nums .r{display:flex;justify-content:space-between;gap:10px;padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:var(--bg-2);min-width:0}
+  .co-nums code{font-family:var(--font-mono);font-size:10px;color:var(--mute);direction:ltr;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .co-nums b{flex:none;white-space:nowrap}
+  .co-pats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;min-width:0}
+  .co-pat{aspect-ratio:1;border-radius:12px;background:var(--grad-night);color:var(--motif-1);display:grid;place-items:center;overflow:clip;min-width:0}
+  .co-pat rasa-motif{width:100%;height:100%;overflow:clip}
+  .co-pat svg{width:100%;height:100%;display:block}
+  @media (max-width:900px){.co-split{grid-template-columns:1fr}.co-shades{grid-template-columns:repeat(6,1fr)}}
+  @media (max-width:520px){.co-contrast{grid-template-columns:1fr}.co-shades{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<main class="co-wrap">
+  <header class="co-head">
+    <h1>استودیوی <span class="rk-grad">رنگ</span></h1>
+    <p>یک رنگ بده، یازده پله بگیر؛ کنتراست را بسنج و همان را روی کل کیت اعمال کن. تاریخ شمسی و پول هوشمند هم همین‌جاست.</p>
+  </header>
+
+  <div class="co-split">
+    <section class="co-card">
+      <div class="h"><b>رنگ برند</b><small>پله‌ها از روشن به تیره</small></div>
+      <div class="co-row">
+        <input type="color" id="seed" value="#0b6f76" aria-label="رنگ برند">
+        <input class="co-hex" id="seedHex" value="#0b6f76" dir="ltr" aria-label="کد رنگ">
+        <button class="rk-btn" type="button" id="apply">اعمال روی کیت</button>
+      </div>
+      <div class="co-shades" id="shades"></div>
+      <div class="h" style="margin-block-start:4px"><b>رنگ دوم</b><small>فقط برای نور و تأکید</small></div>
+      <div class="co-row">
+        <input type="color" id="accent" value="#e7c66a" aria-label="رنگ دوم">
+        <input class="co-hex" id="accentHex" value="#e7c66a" dir="ltr" aria-label="کد رنگ دوم">
+        <span class="rk-tag plain">accent</span>
+      </div>
+    </section>
+
+    <section class="co-card">
+      <div class="h"><b>کنتراست</b><small>AA = ۴٫۵ · AAA = ۷</small></div>
+      <div class="co-contrast">
+        <label class="co-demo" id="demoA" style="background:#0b6f76;color:#fff"><b>متن نمونه</b><small>روی رنگ</small></label>
+        <label class="co-demo" id="demoB" style="background:#f4ead5;color:#141414"><b>متن نمونه</b><small>روی زمینه</small></label>
+      </div>
+      <div class="co-ratio"><b id="ratio">—</b><span id="badge" class="co-badge">—</span><span class="mute" style="font-size:11px" id="ratioNote"></span></div>
+      <div class="co-row">
+        <label>متن<input type="color" id="c1" value="#0b6f76" aria-label="رنگ متن"></label>
+        <label>زمینه<input type="color" id="c2" value="#ffffff" aria-label="رنگ زمینه"></label>
+        <button class="rk-btn" type="button" id="swap">جابه‌جایی</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="co-card">
+    <div class="h"><b>پالت‌های آماده</b><small>۱۵ پالت ایرانی</small></div>
+    <div class="co-pals" id="pals"></div>
+  </section>
+
+  <div class="co-split">
+    <section class="co-card">
+      <div class="h"><b>تاریخ شمسی</b><small>format.js</small></div>
+      <div class="co-row"><rasa-datefield name="demoDate" label="یک روز"></rasa-datefield></div>
+      <div class="co-nums" id="dates"></div>
+      <div class="co-gridcal" id="cal"></div>
+    </section>
+
+    <section class="co-card">
+      <div class="h"><b>عدد و پول</b><small>group · moneySmart</small></div>
+      <div class="co-nums" id="nums"></div>
+      <div class="h" style="margin-block-start:4px"><b>پترن</b><small>islimi.js</small></div>
+      <div class="co-pats">
+        <div class="co-pat"><rasa-motif kind="shamseh" spin></rasa-motif></div>
+        <div class="co-pat"><rasa-motif kind="boteh" draw></rasa-motif></div>
+        <div class="co-pat"><rasa-motif kind="girih"></rasa-motif></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script type="module">
+import { register, num, t } from "../kit/i18n.js";
+import { site, hydrateIcons } from "../kit/layout.js";
+import { reveal, toast } from "../kit/motion.js";
+import { setTheme, resetTheme, THEME_PRESETS, ACCENT_PRESETS } from "../kit/theme.js";
+import { group, moneySmart, jalali, monthGrid } from "../kit/format.js";
+import { superAdmin } from "../kit/branding.js";
+
+register({
+  fa: { "co.n1": "رنگ", "co.n2": "پرامپت‌ها", "co.n3": "گالری", "co.cta": "شروع", "co.copy": "کپی", "co.copied": "کپی شد", "co.applied": "روی کیت اعمال شد" },
+  ar: { "co.n1": "اللون", "co.n2": "المطالبات", "co.n3": "المعرض", "co.cta": "ابدأ", "co.copy": "نسخ", "co.copied": "نُسخ", "co.applied": "طُبّق على الكيت" },
+  en: { "co.n1": "Colour", "co.n2": "Prompts", "co.n3": "Gallery", "co.cta": "Start", "co.copy": "Copy", "co.copied": "Copied", "co.applied": "Applied to the kit" },
+});
+
+site({ home: "index.html", brand: "rk.brand", links: [
+  { key: "co.n1", href: "templates/colors.html", active: true }, { key: "co.n2", href: "templates/prompts.html" }, { key: "co.n3", href: "templates/gallery.html" },
+], cta: { key: "co.cta", href: "templates/site.html" } });
+
+/* ---------- colour math ---------- */
+const $ = (s) => document.querySelector(s);
+const hex2rgb = (h) => { let s = h.replace("#", ""); if (s.length === 3) s = [...s].map((c) => c + c).join(""); return [0, 2, 4].map((i) => parseInt(s.slice(i, i + 2), 16)); };
+const rgb2hex = (r) => "#" + r.map((n) => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, "0")).join("");
+const mix = (a, b, t) => rgb2hex(hex2rgb(a).map((n, i) => n + (hex2rgb(b)[i] - n) * t));
+const lum = (h) => { const [r, g, b] = hex2rgb(h).map((n) => { n /= 255; return n <= .03928 ? n / 12.92 : ((n + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
+
+function drawShades() {
+  const s = $("#seed").value;
+  const steps = Array.from({ length: 11 }, (_, i) => i === 5 ? s : i < 5 ? mix(s, "#ffffff", (5 - i) * 0.16) : mix(s, "#000000", (i - 5) * 0.13));
+  $("#shades").innerHTML = steps.map((c, i) => `<button type="button" class="co-shade" data-c="${c}" style="background:${c};color:${contrast(c, "#ffffff") > 3 ? "#fff" : "#111"}" aria-label="${c}">${num(i * 10)}</button>`).join("");
+}
+drawShades();
+$("#seed").addEventListener("input", () => { $("#seedHex").value = $("#seed").value; drawShades(); });
+$("#seedHex").addEventListener("change", () => { if (/^#[0-9a-f]{6}$/i.test($("#seedHex").value)) { $("#seed").value = $("#seedHex").value; drawShades(); } });
+$("#accent").addEventListener("input", () => { $("#accentHex").value = $("#accent").value; });
+$("#accentHex").addEventListener("change", () => { if (/^#[0-9a-f]{6}$/i.test($("#accentHex").value)) $("#accent").value = $("#accentHex").value; });
+$("#shades").addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-c]"); if (!b) return;
+  try { await navigator.clipboard.writeText(b.dataset.c); toast(t("co.copied"), { text: b.dataset.c }); } catch { /* ignore */ }
+});
+$("#apply").addEventListener("click", () => {
+  setTheme({ custom: true, seed: $("#seed").value, accent: $("#accent").value, mode: document.documentElement.dataset.theme || "light" });
+  toast(t("co.applied"), { text: $("#seed").value });
+});
+
+/* ---------- contrast ---------- */
+function drawContrast() {
+  const a = $("#c1").value, b = $("#c2").value, r = contrast(a, b);
+  $("#demoA").style.background = a; $("#demoA").style.color = b;
+  $("#demoB").style.background = b; $("#demoB").style.color = a;
+  $("#ratio").textContent = num(r, 2);
+  const badge = $("#badge");
+  badge.className = "co-badge" + (r >= 4.5 ? " ok" : "");
+  badge.textContent = r >= 7 ? "AAA" : r >= 4.5 ? "AA" : "کم";
+  $("#ratioNote").textContent = r >= 7 ? "برای متن معمولی و کوچک" : r >= 4.5 ? "برای متن معمولی" : "فقط برای نمایش، نه متن";
+}
+["c1", "c2"].forEach((id) => document.getElementById(id).addEventListener("input", drawContrast));
+$("#swap").addEventListener("click", () => { const a = $("#c1").value; $("#c1").value = $("#c2").value; $("#c2").value = a; drawContrast(); });
+drawContrast();
+
+/* ---------- palettes ---------- */
+const PALS = [["rasa", "رسا", "#11644C", "#37EE94"], ["firouzeh", "فیروزه", "#0b6f76", "#17a8a3"], ["zaferan", "زعفران", "#9c5f0c", "#d8962c"],
+  ["anar", "انار", "#a51c34", "#c63a4e"], ["pesteh", "پسته", "#5c7a24", "#7d9b34"], ["yazd", "یزد", "#9c4f22", "#1c9a9a"],
+  ["gol", "گل", "#b23a68", "#cf5884"], ["isfahan", "اصفهان", "#1f4fbf", "#1fb5b0"], ["kerman", "کرمان", "#9c2238", "#e7c66a"],
+  ["lapis", "لاجورد", "#1c3c96", "#c9a24c"], ["night", "شب", "#0d0b07", "#d8b25a"], ["men", "آقایان", "#1c2f5e", "#d8b25a"],
+  ["women", "بانوان", "#5a2550", "#e3c37a"], ["jahesh", "جهش", "#0d5c40", "#d8b25a"], ["sepah", "سپه", "#f5821f", "#0f1012"]];
+$("#pals").innerHTML = PALS.map(([k, n, a, b]) => `<button type="button" data-p="${k}" aria-pressed="${document.documentElement.dataset.palette === k}"><i style="--a:${a};--b:${b}"></i>${n}</button>`).join("");
+$("#pals").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-p]"); if (!b) return;
+  resetTheme();
+  document.documentElement.dataset.palette = b.dataset.p;
+  document.querySelectorAll("#pals button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  toast(b.textContent.trim());
+});
+
+/* ---------- dates + numbers ---------- */
+const now = new Date(), j = jalali(now), j2 = jalali(new Date(Date.now() - 3 * 86400000));
+$("#dates").innerHTML = [
+  ["jalali(today).long", j.long], ["jalali(today).iso", j.iso], ["jalali(today).weekday", j.weekday],
+  ["jalali(-3d).short", j2.short], ["relative(-3d)", "۳ روز پیش"],
+].map(([k, v]) => `<div class="r"><code>${k}</code><b>${v}</b></div>`).join("");
+const g = monthGrid(now);
+$("#cal").innerHTML = ["ش", "ی", "د", "س", "چ", "پ", "ج"].map((d) => `<span class="head">${d}</span>`).join("") +
+  g.slice(0, 35).map((d) => `<span class="${d.today ? "today" : d.inMonth ? "day" : ""}">${num(d.jd)}</span>`).join("");
+$("#nums").innerHTML = [
+  ["group(1250000)", group(1250000)], ["moneySmart(850).text", moneySmart(850).text],
+  ["moneySmart(1250000).text", moneySmart(1250000).text], ["moneySmart(3400000000).text", moneySmart(3400000000).text],
+].map(([k, v]) => `<div class="r"><code>${k}</code><b>${v}</b></div>`).join("");
+
+hydrateIcons();
+reveal();
+superAdmin({ page: "colors" });
+void THEME_PRESETS; void ACCENT_PRESETS;
+</script>
+</body>
+</html>

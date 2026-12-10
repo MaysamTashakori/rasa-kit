@@ -1,0 +1,104 @@
+/* Rasa Kit · branding.css — brand layer + super-admin dock. MIT.
+   Load after kit.css; the dock is built by branding.js. */
+
+.rk-brand-chip{display:inline-flex;align-items:center;gap:8px;font-weight:900;white-space:nowrap}
+.rk-brand-mark{
+  width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:9px;
+  background:var(--grad-live);color:var(--on-live);font-size:14px;font-weight:900;line-height:1;
+  box-shadow:0 6px 16px -8px var(--glow)
+}
+.rk-brand-mark.lg{width:44px;height:44px;border-radius:13px;font-size:20px}
+.rk-brand-chip small{display:block;font-size:10.5px;font-weight:600;color:var(--mute);line-height:1.2}
+
+/* ---------- the dock ---------- */
+.rk-admin-fab{
+  position:fixed;inset-block-end:18px;inset-inline-end:18px;z-index:120;
+  display:inline-flex;align-items:center;gap:8px;height:46px;padding-inline:14px;
+  border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);
+  font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;
+  box-shadow:0 18px 44px -22px rgba(0,0,0,.55);transition:transform var(--t-fast) var(--ease),border-color var(--t) var(--ease)
+}
+.rk-admin-fab:hover{border-color:var(--pri);transform:translateY(-1px)}
+.rk-admin-fab .rk-ic{width:17px;height:17px;color:var(--pri)}
+.rk-admin-fab .dot{width:6px;height:6px;border-radius:50%;background:var(--pri);animation:rk-breathe 2.4s infinite}
+@media print{.rk-admin-fab,.rk-admin-dock{display:none!important}}
+
+.rk-admin-dock{
+  position:fixed;inset-block:0;inset-inline-end:0;z-index:130;width:min(390px,100vw);
+  display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:0;
+  background:var(--card);border-inline-start:1px solid var(--line);
+  box-shadow:-30px 0 80px -40px rgba(0,0,0,.55);
+  transform:translateX(105%);transition:transform var(--t) var(--ease);visibility:hidden
+}
+html[dir=rtl] .rk-admin-dock{transform:translateX(-105%)}
+html[dir=rtl] .rk-admin-dock.open{transform:none}
+.rk-admin-dock.open{transform:none;visibility:visible}
+.rk-admin-dock::backdrop{background:rgba(0,0,0,.35);backdrop-filter:blur(2px)}
+
+.rk-admin-head{display:flex;align-items:center;gap:10px;padding:14px 14px 10px;border-block-end:1px solid var(--line)}
+.rk-admin-head b{font-size:14px}
+.rk-admin-head small{display:block;font-size:10.5px;color:var(--mute)}
+.rk-admin-head .sp{flex:1}
+
+.rk-admin-tabs{display:flex;gap:2px;padding:8px 10px;border-block-end:1px solid var(--line);overflow:auto}
+.rk-admin-tabs button{
+  flex:1;min-width:0;height:34px;padding-inline:8px;border:0;border-radius:9px;background:none;
+  color:var(--mute);font:inherit;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap
+}
+.rk-admin-tabs button[aria-selected=true]{background:var(--bg-2);color:var(--pri)}
+
+.rk-admin-body{padding:14px;overflow:auto;display:grid;gap:14px;align-content:start}
+.rk-admin-sec{display:grid;gap:8px}
+.rk-admin-sec>h3{margin:0;font-size:11px;font-weight:800;color:var(--mute);letter-spacing:.02em;display:flex;align-items:center;gap:7px}
+.rk-admin-sec>h3::after{content:"";flex:1;height:1px;background:var(--line)}
+
+.rk-admin-field{display:grid;gap:4px}
+.rk-admin-field>span{font-size:11px;color:var(--mute)}
+.rk-admin-field input[type=text],.rk-admin-field input[type=email],.rk-admin-field select,.rk-admin-field textarea{
+  width:100%;min-width:0;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--bg);
+  color:var(--ink);font:inherit;font-size:13px;padding:0 10px
+}
+.rk-admin-field textarea{height:64px;padding:8px 10px;resize:vertical}
+.rk-admin-field input:focus,.rk-admin-field select:focus,.rk-admin-field textarea:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 3px var(--glow)}
+
+.rk-admin-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rk-admin-sw{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;font-size:12.5px}
+.rk-admin-sw input{appearance:none;width:40px;height:22px;border-radius:99px;background:var(--bg-2);border:1px solid var(--line);position:relative;cursor:pointer;flex:none;transition:background var(--t) var(--ease)}
+.rk-admin-sw input::after{content:"";position:absolute;top:2px;inset-inline-start:2px;width:16px;height:16px;border-radius:50%;background:var(--mute);transition:transform var(--t) var(--ease),background var(--t) var(--ease)}
+.rk-admin-sw input:checked{background:var(--grad-live);border-color:transparent}
+.rk-admin-sw input:checked::after{background:var(--on-live);transform:translateX(18px)}
+html[dir=rtl] .rk-admin-sw input:checked::after{transform:translateX(-18px)}
+
+.rk-admin-pals{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.rk-admin-pals button{
+  position:relative;aspect-ratio:1;border-radius:9px;border:1px solid var(--line);padding:0;cursor:pointer;
+  overflow:clip;background:var(--card)
+}
+.rk-admin-pals button span{position:absolute;inset:0;display:block}
+.rk-admin-pals button span::before{content:"";position:absolute;inset:0 50% 0 0;background:var(--a)}
+.rk-admin-pals button span::after{content:"";position:absolute;inset:0 0 0 50%;background:var(--b)}
+.rk-admin-pals button[aria-pressed=true]{outline:2px solid var(--pri);outline-offset:1px}
+.rk-admin-pals button i{position:absolute;inset-block-end:3px;inset-inline-end:3px;width:12px;height:12px;border-radius:50%;background:var(--c);border:1px solid rgba(255,255,255,.4)}
+
+.rk-admin-swatches{display:flex;gap:6px;flex-wrap:wrap}
+.rk-admin-swatches button{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);cursor:pointer;padding:0}
+.rk-admin-swatches button[aria-pressed=true]{outline:2px solid var(--pri);outline-offset:1px}
+
+.rk-admin-foot{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px;border-block-start:1px solid var(--line);background:var(--bg-2)}
+.rk-admin-foot .rk-btn{height:38px;font-size:12px;flex:1;min-width:90px}
+.rk-admin-hint{font-size:10.5px;color:var(--mute);line-height:1.8}
+
+.rk-admin-lock{
+  position:fixed;inset-block-end:18px;inset-inline-end:18px;z-index:120;width:38px;height:38px;
+  display:none;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--mute);cursor:pointer
+}
+html[data-admin=locked] .rk-admin-fab{display:none}
+html[data-admin=locked] .rk-admin-lock{display:grid}
+html[data-admin=locked] .rk-admin-dock{display:none}
+
+@media (max-width:480px){
+  .rk-admin-dock{width:100vw;border-inline-start:0}
+  .rk-admin-pals{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .rk-admin-fab{width:46px;height:46px;padding:0;justify-content:center}
+  .rk-admin-fab span{display:none}
+}

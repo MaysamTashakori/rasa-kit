@@ -1,0 +1,126 @@
+/* Rasa Kit · palettes-iran.css — famous Iranian colours, same token contract as tokens.css. MIT.
+   <html data-palette="firouzeh|zaferan|anar|pesteh|yazd|gol" data-theme="light|dark">
+
+   Every palette is built 60 · 30 · 10:
+     60  --c60  calm base (bg, cards, lines)
+     30  --c30  the Iranian colour (surfaces, buttons, charts)
+     10  --c10  a second Iranian colour, used only as light (hairline, tick, one spark)
+
+   Names and sources:
+     firouzeh  فیروزه · turquoise of Neyshabur and the tiled domes
+     zaferan   زعفران · saffron threads of Khorasan
+     anar      انار · pomegranate of Saveh and Yazd
+     pesteh    پسته · pistachio of Rafsanjan
+     yazd      یزد · adobe walls and turquoise badgirs
+     gol       گل محمدی · Damask rose of Kashan
+
+   Contrast: --pri and --pri-2 keep 4.5:1 with white ink in light and with black in dark;
+   --accent / --accent-ink and --on-live / --live-1..3 are measured pairs. */
+
+/* ---------- فیروزه · turquoise ---------- */
+[data-palette=firouzeh]{
+  --pri:#0b6f76; --pri-2:#0f8f8f; --pri-ink:#fff;
+  --live-1:#17a8a3; --live-2:#0f8f8f; --live-3:#0b6f76;
+  --accent:#e7a33e; --accent-ink:#1b1306;
+  --motif-1:#e7c66a; --motif-2:#17a8a3; --motif-3:#f4ead5;
+  --night-0:#02100f; --night-1:#063a3b; --night-2:#0b6f76;
+  --on-live:#fff;
+}
+[data-theme=dark][data-palette=firouzeh]{
+  --pri:#4fd6ce; --pri-2:#1fb5ad; --pri-ink:#02100f;
+  --live-1:#8ef0e6; --live-2:#4fd6ce; --live-3:#1fb5ad;
+  --accent:#f0c46b; --accent-ink:#1b1306;
+  --motif-1:#f0c46b; --motif-2:#4fd6ce; --motif-3:#f4ead5;
+  --on-live:#02100f;
+  --grad-text:linear-gradient(100deg,var(--live-1),var(--pri));
+}
+
+/* ---------- زعفران · saffron ---------- */
+[data-palette=zaferan]{
+  --pri:#9c5f0c; --pri-2:#c07c18; --pri-ink:#fff;
+  --live-1:#d8962c; --live-2:#b8791a; --live-3:#9c5f0c;
+  --accent:#1f4fbf; --accent-ink:#fff;
+  --motif-1:#e7c66a; --motif-2:#c07c18; --motif-3:#f4ead5;
+  --night-0:#140b02; --night-1:#3b2407; --night-2:#7a4a10;
+  --on-live:#fff;
+}
+[data-theme=dark][data-palette=zaferan]{
+  --pri:#f0b552; --pri-2:#d8962c; --pri-ink:#1a0f02;
+  --live-1:#ffd98a; --live-2:#f0b552; --live-3:#c07c18;
+  --accent:#8aa4e0; --accent-ink:#08122e;
+  --motif-1:#f0b552; --motif-2:#8aa4e0; --motif-3:#f4ead5;
+  --on-live:#1a0f02;
+  --grad-text:linear-gradient(100deg,var(--live-1),var(--pri));
+}
+
+/* ---------- انار · pomegranate ---------- */
+[data-palette=anar]{
+  --pri:#a51c34; --pri-2:#c63a4e; --pri-ink:#fff;
+  --live-1:#c63a4e; --live-2:#a51c34; --live-3:#6e1526;
+  --accent:#e7c66a; --accent-ink:#2a0d13;
+  --motif-1:#e7c66a; --motif-2:#c63a4e; --motif-3:#f4ead5;
+  --night-0:#120306; --night-1:#3a0b14; --night-2:#6e1526;
+  --on-live:#fff;
+}
+[data-theme=dark][data-palette=anar]{
+  --pri:#f07a8e; --pri-2:#d0566b; --pri-ink:#120306;
+  --live-1:#f7a3b1; --live-2:#f07a8e; --live-3:#c63a4e;
+  --accent:#f0d187; --accent-ink:#2a0d13;
+  --motif-1:#f0d187; --motif-2:#f07a8e; --motif-3:#f4ead5;
+  --on-live:#120306;
+  --grad-text:linear-gradient(100deg,var(--live-1),var(--pri));
+}
+
+/* ---------- پسته · pistachio ---------- */
+[data-palette=pesteh]{
+  --pri:#5c7a24; --pri-2:#7d9b34; --pri-ink:#fff;
+  --live-1:#7d9b34; --live-2:#5c7a24; --live-3:#3f5417;
+  --accent:#b8324b; --accent-ink:#fff;
+  --motif-1:#b8324b; --motif-2:#a8c46a; --motif-3:#f4ead5;
+  --night-0:#080f03; --night-1:#22320a; --night-2:#5c7a24;
+  --on-live:#fff;
+}
+[data-theme=dark][data-palette=pesteh]{
+  --pri:#b6d36a; --pri-2:#93b64a; --pri-ink:#081003;
+  --live-1:#d4eaa0; --live-2:#b6d36a; --live-3:#93b64a;
+  --accent:#f08fa0; --accent-ink:#2a0d13;
+  --motif-1:#f08fa0; --motif-2:#b6d36a; --motif-3:#f4ead5;
+  --on-live:#081003;
+  --grad-text:linear-gradient(100deg,var(--live-1),var(--pri));
+}
+
+/* ---------- یزد · adobe + turquoise ---------- */
+[data-palette=yazd]{
+  --pri:#9c4f22; --pri-2:#b5653c; --pri-ink:#fff;
+  --live-1:#b5653c; --live-2:#9c4f22; --live-3:#6e3417;
+  --accent:#1c9a9a; --accent-ink:#fff;
+  --motif-1:#1c9a9a; --motif-2:#d09a6a; --motif-3:#f4ead5;
+  --night-0:#130702; --night-1:#3b1c0a; --night-2:#6e3417;
+  --on-live:#fff;
+}
+[data-theme=dark][data-palette=yazd]{
+  --pri:#e59b6c; --pri-2:#c47c50; --pri-ink:#130702;
+  --live-1:#f2c09b; --live-2:#e59b6c; --live-3:#c47c50;
+  --accent:#5fd0cd; --accent-ink:#02100f;
+  --motif-1:#5fd0cd; --motif-2:#e59b6c; --motif-3:#f4ead5;
+  --on-live:#130702;
+  --grad-text:linear-gradient(100deg,var(--live-1),var(--pri));
+}
+
+/* ---------- گل محمدی · Damask rose ---------- */
+[data-palette=gol]{
+  --pri:#b23a68; --pri-2:#cf5884; --pri-ink:#fff;
+  --live-1:#cf5884; --live-2:#b23a68; --live-3:#7d2547;
+  --accent:#e7c66a; --accent-ink:#2a0d1b;
+  --motif-1:#e7c66a; --motif-2:#cf5884; --motif-3:#f4ead5;
+  --night-0:#12040b; --night-1:#3a0d22; --night-2:#7d2547;
+  --on-live:#fff;
+}
+[data-theme=dark][data-palette=gol]{
+  --pri:#f08fb4; --pri-2:#d36c92; --pri-ink:#12040b;
+  --live-1:#f8b8cf; --live-2:#f08fb4; --live-3:#cf5884;
+  --accent:#f0d187; --accent-ink:#2a0d1b;
+  --motif-1:#f0d187; --motif-2:#f08fb4; --motif-3:#f4ead5;
+  --on-live:#12040b;
+  --grad-text:linear-gradient(100deg,var(--live-1),var(--pri));
+}

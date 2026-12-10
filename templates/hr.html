@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light" data-palette="firouzeh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>منابع انسانی · رسا کیت</title>
+<meta name="description" content="داشبورد منابع انسانی رسا کیت: سرشماری، استخدام، سازمان، پروندهٔ همکاران و مرخصی.">
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../kit/ui.css">
+<link rel="stylesheet" href="../kit/layout.css">
+<link rel="stylesheet" href="../kit/branding.css">
+<script src="../vendor/echarts.min.js" defer></script>
+<style>
+  .hr-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .hr-kpi{padding:14px;display:grid;gap:3px}
+  .hr-kpi .top{display:flex;align-items:center;justify-content:space-between;color:var(--mute);font-size:11px}
+  .hr-kpi .sq{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:color-mix(in oklch,var(--pri) 11%,transparent);color:var(--pri)}
+  .hr-kpi .sq svg{width:15px;height:15px}
+  .hr-kpi b{font-size:clamp(22px,2.8vw,30px);font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+  .hr-kpi small{font-size:10.5px;color:var(--mute)}
+  .hr-kpi em{font-style:normal;font-size:10.5px;font-weight:800;color:var(--ok)}
+  .hr-kpi em.down{color:var(--bad)}
+
+  .hr-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
+  .hr-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:14px;display:grid;gap:8px;min-width:0}
+  .hr-card>.h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .hr-card>.h b{font-size:13px}
+  .hr-card>.h small{font-size:10.5px;color:var(--mute)}
+  .hr-chart{height:220px;min-width:0}
+  .hr-c8{grid-column:span 8}.hr-c4{grid-column:span 4}.hr-c6{grid-column:span 6}.hr-c12{grid-column:span 12}
+
+  .hr-funnel{display:grid;gap:7px}
+  .hr-frow{display:grid;grid-template-columns:70px minmax(0,1fr) 40px;gap:8px;align-items:center;font-size:11.5px}
+  .hr-frow span{color:var(--mute)}
+  .hr-frow .bar{height:9px;border-radius:99px;background:var(--bg-2);overflow:hidden}
+  .hr-frow .bar i{display:block;height:100%;border-radius:99px;background:var(--grad-live)}
+  .hr-frow b{font-size:11px;text-align:end;font-variant-numeric:tabular-nums}
+
+  .hr-org{display:grid;gap:14px;justify-items:center;padding-block:4px}
+  .hr-level{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative;width:100%}
+  .hr-level+.hr-level{padding-block-start:14px}
+  .hr-level+.hr-level::before{content:"";position:absolute;inset-block-start:0;inset-inline-start:50%;width:1px;height:10px;background:var(--line)}
+  .hr-node{background:var(--bg-2);border:1px solid var(--line);border-radius:10px;padding:7px 11px;text-align:center;min-width:96px;font-size:11px}
+  .hr-node b{display:block;font-size:11.5px}
+  .hr-node small{color:var(--mute);font-size:9.5px}
+  .hr-node.top{background:var(--grad-live);color:var(--on-live);border-color:transparent}
+  .hr-node.top small{color:inherit;opacity:.8}
+
+  .hr-team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .hr-person{display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:11px;background:var(--bg-2);cursor:pointer;text-align:start;font:inherit;color:inherit}
+  .hr-person:hover{border-color:color-mix(in oklch,var(--pri) 45%,var(--line))}
+  .hr-ava{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:color-mix(in oklch,var(--pri) 13%,transparent);color:var(--pri);font-weight:900;font-size:13px}
+  .hr-person b{display:block;font-size:12.5px}
+  .hr-person small{display:block;font-size:10px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hr-person i{font-style:normal;font-size:9.5px;color:var(--pri);display:block;margin-top:1px}
+  @media (max-width:1000px){.hr-c8,.hr-c4,.hr-c6{grid-column:span 12}.hr-team{grid-template-columns:1fr 1fr}}
+  @media (max-width:640px){.hr-kpis{grid-template-columns:1fr 1fr}.hr-team{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="hr">
+<main>
+  <div class="rk-page-head">
+    <div class="rk-page-title">
+      <span class="rk-title-mark"><i data-ic="users"></i></span>
+      <div><ol class="rk-crumbs"><li><a href="index.html">قالب‌ها</a></li><li>منابع انسانی</li></ol>
+        <h1>منابع <span class="rk-grad">انسانی</span></h1></div>
+    </div>
+    <div class="rk-actions"><span class="rk-tag"><i class="rk-dot"></i> ۱۲۸ همکار</span>
+      <button type="button" class="rk-btn primary" id="addPerson"><i data-ic="plus"></i><span>همکار تازه</span></button></div>
+  </div>
+
+  <section class="hr-kpis">
+    <article class="rk-card rk-kpi tick alive hr-kpi"><div class="top"><span>سرشماری</span><span class="sq"><i data-ic="users"></i></span></div><b class="num" data-count="128" data-dec="0"></b><small>۱۲ نفر تازه این فصل</small></article>
+    <article class="rk-card rk-kpi tick alive hr-kpi"><div class="top"><span>استخدام تازه</span><span class="sq"><i data-ic="user-check"></i></span></div><b class="num" data-count="12" data-dec="0"></b><small>میانگین ۲۱ روز</small></article>
+    <article class="rk-card rk-kpi tick alive hr-kpi"><div class="top"><span>ترک خدمت</span><span class="sq"><i data-ic="trend"></i></span></div><b class="num">۴٫۲٪</b><small class="mute">سالانه · هدف ۵٪</small></article>
+    <article class="rk-card rk-kpi tick alive hr-kpi"><div class="top"><span>رضایت کارکنان</span><span class="sq"><i data-ic="heart"></i></span></div><b class="num" data-count="46" data-dec="0"></b><small>eNPS · +۶ این فصل</small></article>
+  </section>
+
+  <div class="hr-grid">
+    <section class="hr-card hr-c8">
+      <div class="h"><b>روند سرشماری</b><small>شش ماه · نفر</small></div>
+      <div class="hr-chart" id="chHead"></div>
+    </section>
+    <section class="hr-card hr-c4">
+      <div class="h"><b>ترکیب واحدها</b><small>درصد</small></div>
+      <div class="hr-chart" id="chDept"></div>
+    </section>
+
+    <section class="hr-card hr-c6">
+      <div class="h"><b>قیف استخدام</b><small>این فصل</small></div>
+      <div class="hr-funnel" id="funnel"></div>
+    </section>
+
+    <section class="hr-card hr-c6">
+      <div class="h"><b>سازمان</b><small>سه سطح</small></div>
+      <div class="hr-org" id="org"></div>
+    </section>
+
+    <section class="hr-card hr-c12">
+      <div class="h"><b>همکاران</b><small>کلیک: پرونده</small></div>
+      <div class="hr-team" id="team"></div>
+    </section>
+  </div>
+</main>
+
+<script type="module">
+import { register, num, t } from "../kit/i18n.js";
+import { shell, hydrateIcons } from "../kit/layout.js";
+import { reveal, toast } from "../kit/motion.js";
+import { modal, formModal } from "../kit/modal.js";
+import { chart, bars, rose } from "../kit/charts.js";
+import { superAdmin } from "../kit/branding.js";
+
+register({
+  fa: { "hr.n1": "منابع انسانی", "hr.n2": "همکاران", "hr.n3": "استخدام", "hr.n4": "گزارش", "hr.g1": "سازمان", "hr.g2": "داده",
+    "hr.add": "همکار تازه", "hr.name": "نام", "hr.role": "نقش", "hr.dept": "واحد", "hr.added": "همکار اضافه شد",
+    "hr.file": "پرونده", "hr.contact": "تماس", "hr.skills": "مهارت‌ها", "hr.leave": "مرخصی مانده", "hr.day": "روز", "hr.since": "از سال",
+    "hr.perf": "عملکرد", "hr.close": "بستن", "hr.mail": "ایمیل", "hr.phone": "تلفن", "hr.team": "تیم" },
+  ar: { "hr.n1": "الموارد البشرية", "hr.n2": "الفريق", "hr.n3": "التوظيف", "hr.n4": "التقرير", "hr.g1": "التنظيم", "hr.g2": "البيانات",
+    "hr.add": "زميل جديد", "hr.name": "الاسم", "hr.role": "الدور", "hr.dept": "القسم", "hr.added": "أُضيف الزميل",
+    "hr.file": "الملف", "hr.contact": "التواصل", "hr.skills": "المهارات", "hr.leave": "إجازة متبقية", "hr.day": "يوم", "hr.since": "منذ",
+    "hr.perf": "الأداء", "hr.close": "إغلاق", "hr.mail": "البريد", "hr.phone": "الهاتف", "hr.team": "الفريق" },
+  en: { "hr.n1": "People", "hr.n2": "Team", "hr.n3": "Hiring", "hr.n4": "Report", "hr.g1": "Org", "hr.g2": "Data",
+    "hr.add": "New teammate", "hr.name": "Name", "hr.role": "Role", "hr.dept": "Department", "hr.added": "Teammate added",
+    "hr.file": "Dossier", "hr.contact": "Contact", "hr.skills": "Skills", "hr.leave": "Leave left", "hr.day": "days", "hr.since": "Since",
+    "hr.perf": "Performance", "hr.close": "Close", "hr.mail": "Email", "hr.phone": "Phone", "hr.team": "Team" },
+});
+
+const NAV = [
+  { group: "hr.g1", items: [{ id: "hr", key: "hr.n1", ic: "users", href: "templates/hr.html" }, { id: "agents", ic: "bot", href: "templates/agents.html" }, { id: "report", ic: "chart", href: "templates/report.html" }] },
+  { group: "hr.g2", items: [{ id: "colors", ic: "palette", href: "templates/colors.html" }, { id: "blocks", ic: "grid", href: "templates/blocks.html" }, { id: "templates", ic: "layers", href: "templates/index.html" }] },
+];
+shell({ active: "hr", nav: NAV, tabs: ["hr", "agents", "templates", "colors"] });
+
+const PEOPLE = [
+  { n: "مریم رضایی", r: "مدیر مالی", d: "مالی", y: "۱۳۹۸", l: 18, sk: ["IFRS", "اکسل", "بودجه"], mail: "maryam@rasa.studio", ph: "۰۹۱۲ ۱۱۱ ۲۲۲۲", p: 92 },
+  { n: "علی موسوی", r: "مدیر محصول", d: "محصول", y: "۱۳۹۹", l: 14, sk: ["بریف", "تحقیق", "نقشهٔ راه"], mail: "ali@rasa.studio", ph: "۰۹۱۲ ۳۳۳ ۴۴۴۴", p: 88 },
+  { n: "سارا کریمی", r: "تحلیل‌گر داده", d: "داده", y: "۱۴۰۰", l: 21, sk: ["SQL", "ECharts", "آمار"], mail: "sara@rasa.studio", ph: "۰۹۱۲ ۵۵۵ ۶۶۶۶", p: 84 },
+  { n: "رضا احمدی", r: "مهندس فرانت", d: "فنی", y: "۱۴۰۱", l: 12, sk: ["CSS", "RTL", "a11y"], mail: "reza@rasa.studio", ph: "۰۹۱۲ ۷۷۷ ۸۸۸۸", p: 90 },
+  { n: "نگار حسینی", r: "طراح رابط", d: "طراحی", y: "۱۴۰۲", l: 16, sk: ["Figma", "توکن", "موشن"], mail: "negar@rasa.studio", ph: "۰۹۱۲ ۹۹۹ ۰۰۰۰", p: 86 },
+  { n: "امیر صادقی", r: "پشتیبانی", d: "عملیات", y: "۱۴۰۳", l: 9, sk: ["CRM", "چت", "SLA"], mail: "amir@rasa.studio", ph: "۰۹۱۲ ۱۲۳ ۴۵۶۷", p: 78 },
+];
+const team = document.getElementById("team");
+const paintTeam = () => {
+  team.innerHTML = PEOPLE.map((p, i) => `<button type="button" class="hr-person" data-i="${i}">
+    <span class="hr-ava">${[...p.n][0]}</span><span><b>${p.n}</b><small>${p.r} · ${p.d}</small><i>${t("hr.since")} ${p.y}</i></span></button>`).join("");
+};
+paintTeam();
+
+const dossier = (p) => modal({
+  title: p.n, icon: "user", size: "md",
+  body: `<div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center">
+      <span class="hr-ava" style="width:58px;height:58px;font-size:20px">${[...p.n][0]}</span>
+      <div><b style="font-size:14px">${p.r}</b><div class="mute" style="font-size:11.5px">${p.d} · ${t("hr.since")} ${p.y}</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-block:10px">
+      <div class="hr-node" style="text-align:start"><small>${t("hr.leave")}</small><b>${num(p.l)} ${t("hr.day")}</b></div>
+      <div class="hr-node" style="text-align:start"><small>${t("hr.perf")}</small><b>${num(p.p)} / ۱۰۰</b></div>
+    </div>
+    <div style="display:grid;gap:3px;font-size:12px"><span class="mute">${t("hr.mail")}</span><b dir="ltr" style="font-weight:600">${p.mail}</b>
+      <span class="mute" style="margin-top:6px">${t("hr.phone")}</span><b style="font-weight:600">${p.ph}</b></div>
+    <div style="margin-top:10px"><span class="mute" style="font-size:11px">${t("hr.skills")}</span>
+      <div class="ag-mem" style="display:flex;gap:5px;flex-wrap:wrap;margin-top:5px">${p.sk.map((s) => `<span style="font-size:10px;padding:4px 9px;border-radius:999px;background:var(--bg-2);border:1px solid var(--line);color:var(--mute)">${s}</span>`).join("")}</div></div>`,
+  actions: [{ label: t("hr.close"), primary: true }],
+});
+team.addEventListener("click", (e) => { const b = e.target.closest("[data-i]"); if (b) dossier(PEOPLE[+b.dataset.i]); });
+
+document.getElementById("addPerson").addEventListener("click", async () => {
+  const d = await formModal({ title: t("hr.add"), icon: "users", fields: [
+    { name: "name", label: t("hr.name"), required: true, placeholder: "رها" },
+    { name: "role", label: t("hr.role"), required: true, placeholder: "طراح" },
+    { name: "dept", label: t("hr.dept"), type: "select", options: ["محصول", "فنی", "طراحی", "مالی", "عملیات"] },
+  ] });
+  if (d) { PEOPLE.push({ n: d.name, r: d.role, d: d.dept, y: "۱۴۰۵", l: 26, sk: [], mail: "new@rasa.studio", ph: "—", p: 70 }); paintTeam(); toast(t("hr.added"), { text: d.name }); }
+});
+
+/* ---------- org + funnel ---------- */
+document.getElementById("org").innerHTML = `
+  <div class="hr-level"><div class="hr-node top"><b>مدیرعامل</b><small>ستاد</small></div></div>
+  <div class="hr-level"><div class="hr-node"><b>محصول</b><small>۸ نفر</small></div><div class="hr-node"><b>فنی</b><small>۲۲ نفر</small></div><div class="hr-node"><b>طراحی</b><small>۶ نفر</small></div><div class="hr-node"><b>مالی</b><small>۹ نفر</small></div><div class="hr-node"><b>عملیات</b><small>۱۴ نفر</small></div></div>
+  <div class="hr-level"><div class="hr-node"><b>پشتیبانی</b><small>۱۱ نفر</small></div><div class="hr-node"><b>داده</b><small>۴ نفر</small></div><div class="hr-node"><b>برند</b><small>۳ نفر</small></div></div>`;
+
+const FUNNEL = [["درخواست", 420, 100], ["غربال", 168, 40], ["مصاحبه", 64, 15], ["پیشنهاد", 21, 5], ["استخدام", 12, 3]];
+document.getElementById("funnel").innerHTML = FUNNEL.map(([n, v, p]) => `<div class="hr-frow"><span>${n}</span><span class="bar"><i style="width:${p}%"></i></span><b>${num(v)}</b></div>`).join("");
+
+/* ---------- charts ---------- */
+const HEAD = [{ name: "مهر", value: 112 }, { name: "آبان", value: 116 }, { name: "آذر", value: 119 }, { name: "دی", value: 121 }, { name: "بهمن", value: 125 }, { name: "اسفند", value: 128 }];
+addEventListener("load", () => {
+  bars(document.getElementById("chHead"), HEAD.map((h) => h.name), HEAD.map((h) => h.value));
+  rose(document.getElementById("chDept"), [
+    { name: "فنی", value: 22 }, { name: "عملیات", value: 14 }, { name: "مالی", value: 9 },
+    { name: "محصول", value: 8 }, { name: "طراحی", value: 6 }, { name: "داده", value: 4 }, { name: "برند", value: 3 },
+  ]);
+});
+
+hydrateIcons();
+reveal();
+superAdmin({ page: "hr" });
+</script>
+</body>
+</html>

@@ -42,6 +42,7 @@
 import { t, register, num, lang, conf, dateFmt, digits, setLang, initLang, LANGS } from "./i18n.js";
 import { enDigits } from "./fa.js";
 import { reduced, toast, themeReveal } from "./motion.js";
+import { qrSVG } from "./qr.js";
 import "./islimi.js";
 
 register({
@@ -574,21 +575,15 @@ class RasaCopy extends HTMLElement {
   }
 }
 
-// ---------- QR placeholder ----------
+// ---------- QR (real, scannable; see qr.js) ----------
 class RasaQr extends HTMLElement {
-  static get observedAttributes() { return ["text"]; }
+  static get observedAttributes() { return ["text", "size"]; }
   connectedCallback() { this.render(); }
   attributeChangedCallback() { if (this.isConnected) this.render(); }
   render() {
-    const N = 25, text = this.getAttribute("text") || "rasa";
-    let h = 2166136261; for (const c of text) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
-    const rnd = () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 4294967296;
-    const finder = (x, y) => `<path d="M${x} ${y}h7v7h-7zM${x + 1} ${y + 1}v5h5v-5z" fill-rule="evenodd"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3"/>`;
-    const inF = (x, y) => (x < 8 && y < 8) || (x > N - 9 && y < 8) || (x < 8 && y > N - 9);
-    let cells = "";
-    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (!inF(x, y) && rnd() > 0.52) cells += `M${x} ${y}h1v1h-1z`;
+    const text = this.getAttribute("text") || "rasa-kit";
     const s = +this.getAttribute("size") || 112;
-    this.innerHTML = `<svg viewBox="-1 -1 ${N + 2} ${N + 2}" width="${s}" height="${s}" role="img" aria-label="${t("uiQr")}"><rect x="-1" y="-1" width="${N + 2}" height="${N + 2}" class="bg"/><g class="fg">${finder(0, 0)}${finder(N - 7, 0)}${finder(0, N - 7)}<path d="${cells}"/></g></svg>`;
+    this.innerHTML = qrSVG(text, { size: s, margin: 3, dark: "currentColor", label: t("uiQr") });
   }
 }
 

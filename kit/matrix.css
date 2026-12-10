@@ -1,0 +1,67 @@
+/* Rasa Kit · matrix.css — 5×5 risk matrix for reports and dashboards. MIT.
+   Load after tokens.css and kit.css; structure is built by matrix.js. */
+
+.rk-mx{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);
+  padding:14px;display:grid;gap:10px;min-width:0
+}
+.rk-mx .mx-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.rk-mx .mx-title b{font-size:14px;color:var(--ink)}
+.rk-mx .mx-title small{color:var(--mute);font-size:12px}
+
+.rk-mx .mx-wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px;align-items:stretch;min-width:0}
+.rk-mx .mx-yaxis{
+  writing-mode:vertical-rl;transform:rotate(180deg);
+  display:grid;place-items:center;color:var(--mute);font-size:11.5px;letter-spacing:.02em
+}
+.rk-mx .mx-plot{display:grid;grid-template-rows:auto repeat(5,minmax(34px,1fr));gap:4px;min-width:0}
+
+.rk-mx .mx-xrow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.rk-mx .mx-xrow span{text-align:center;font-size:11.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk-mx .mx-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+
+.rk-mx .mx-cell{
+  --lvl:var(--ok);
+  position:relative;display:grid;place-items:center;gap:1px;
+  min-height:34px;padding:4px;border-radius:9px;cursor:default;
+  background:color-mix(in oklch,var(--lvl) 9%,var(--card));
+  border:1px solid color-mix(in oklch,var(--lvl) 26%,var(--line));
+  color:var(--ink);font:inherit;text-align:center
+}
+.rk-mx .mx-cell.mid{--lvl:var(--warn)}
+.rk-mx .mx-cell.high{--lvl:var(--bad-fill)}
+.rk-mx .mx-cell.has{cursor:pointer}
+.rk-mx .mx-cell.has:hover{background:color-mix(in oklch,var(--lvl) 16%,var(--card))}
+.rk-mx .mx-cell:focus-visible{outline:2px solid var(--pri);outline-offset:1px}
+.rk-mx .mx-cell b{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.rk-mx .mx-cell i{
+  position:absolute;inset-block-start:5px;inset-inline-end:6px;
+  width:5px;height:5px;border-radius:50%;background:var(--lvl);opacity:.85
+}
+.rk-mx .mx-cell.zero b{opacity:.35;font-weight:600}
+
+.rk-mx .mx-detail{min-height:34px;border-block-start:1px dashed var(--line);padding-block-start:9px;font-size:12.5px;color:var(--mute)}
+.rk-mx .mx-detail ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.rk-mx .mx-detail li{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;
+  background:color-mix(in oklch,var(--pri) 7%,transparent);border:1px solid var(--line);color:var(--ink);
+  max-width:100%
+}
+.rk-mx .mx-detail li em{font-style:normal;color:var(--mute);font-size:11.5px}
+
+.rk-mx .mx-key{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--mute);font-size:11.5px}
+.rk-mx .mx-key span{display:inline-flex;align-items:center;gap:6px}
+.rk-mx .mx-key i{width:10px;height:10px;border-radius:3px;background:var(--ok)}
+.rk-mx .mx-key .mid{background:var(--warn)}
+.rk-mx .mx-key .high{background:var(--bad-fill)}
+
+@media (max-width:430px){
+  .rk-mx{padding:10px}
+  .rk-mx .mx-cell{min-height:30px;border-radius:7px}
+  .rk-mx .mx-cell b{font-size:13px}
+  .rk-mx .mx-xrow span:nth-child(even){visibility:hidden}
+}
+
+@media print{
+  .rk-mx{break-inside:avoid;border-color:#ccc}
+}

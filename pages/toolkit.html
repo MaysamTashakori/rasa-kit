@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light" data-palette="isfahan">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جعبه‌ابزار · رسا کیت</title>
+<meta name="description" content="نمودار زمانی شمسی، ماتریس ریسک، QR واقعی و خروجی اکسل، همه آفلاین و بدون وابستگی.">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../kit/ui.css">
+<link rel="stylesheet" href="../kit/gantt.css">
+<link rel="stylesheet" href="../kit/matrix.css">
+<link rel="stylesheet" href="../kit/branding.css">
+<script src="../vendor/echarts.min.js" defer></script>
+<style>
+  body{background:var(--bg);color:var(--ink)}
+  .tk-wrap{max-width:1140px;margin-inline:auto;padding:20px 18px 64px;display:grid;gap:16px}
+  .tk-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:6px 4px}
+  .tk-brand{display:flex;align-items:center;gap:10px;font-weight:800}
+  .tk-brand i{width:26px;height:26px;border-radius:8px;transform:rotate(45deg);border:1.5px solid var(--accent);position:relative}
+  .tk-brand i::after{content:"";position:absolute;inset:7px;border-radius:3px;background:var(--accent)}
+  .tk-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:12px;color:var(--mute)}
+  .tk-hero{display:grid;gap:8px;padding-block:8px 2px}
+  .tk-hero h1{margin:0;font-size:clamp(24px,4vw,38px);letter-spacing:-.02em}
+  .tk-hero p{margin:0;color:var(--mute);font-size:14px;max-width:62ch;line-height:1.9}
+  .tk-hero .grad{background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tk-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:16px;display:grid;gap:12px;min-width:0}
+  .tk-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .tk-head b{font-size:15px}
+  .tk-head small{color:var(--mute);font-size:12px}
+  .tk-two{display:grid;gap:16px}
+  @media(min-width:900px){.tk-two{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}}
+  .tk-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .tk-qr{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .tk-qr .field{flex:1;min-width:190px}
+  .tk-qr input{width:100%;height:44px;border:1px solid var(--line);border-radius:var(--r-in);background:var(--bg);color:var(--ink);font:inherit;padding:0 12px}
+  .tk-qr .code{display:grid;justify-items:center;gap:6px;color:var(--mute);font-size:11.5px}
+  .tk-table{width:100%;border-collapse:collapse;font-size:13px}
+  .tk-table th,.tk-table td{padding:8px 6px;border-block-end:1px solid var(--line);text-align:start}
+  .tk-table th{font-size:11.5px;color:var(--mute);font-weight:600}
+  .tk-table td.num{font-weight:700;font-variant-numeric:tabular-nums}
+  .tk-pal{display:flex;flex-wrap:wrap;gap:6px}
+  .tk-pal button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:12px;cursor:pointer}
+  .tk-pal button[aria-pressed=true]{border-color:var(--pri);box-shadow:inset 0 0 0 1px var(--pri);color:var(--pri)}
+  .rk-btn{display:inline-flex;align-items:center;gap:7px}
+</style>
+</head>
+<body>
+<div class="tk-wrap">
+
+  <div class="tk-top">
+    <span class="tk-brand"><i aria-hidden="true"></i> رسا کیت</span>
+    <span class="tk-row">
+      <span class="tk-chip">آفلاین · بدون CDN</span>
+      <button class="rk-btn" type="button" id="themeBtn">تم</button>
+    </span>
+  </div>
+
+  <header class="tk-hero">
+    <h1>جعبه‌ابزار <span class="grad">گزارش</span></h1>
+    <p>نمودار زمانی شمسی، ماتریس ریسک، QR واقعی و خروجی اکسل؛ همان ابزارهایی که در گزارش‌ها لازم می‌شود، این بار داخل خود کیت.</p>
+    <div class="tk-pal" id="palettes" role="group" aria-label="پالت">
+      <button type="button" data-p="isfahan" aria-pressed="true">اصفهان</button>
+      <button type="button" data-p="jahesh" aria-pressed="false">جهش</button>
+      <button type="button" data-p="sepah" aria-pressed="false">سپه</button>
+      <button type="button" data-p="kerman" aria-pressed="false">کرمان</button>
+      <button type="button" data-p="night" aria-pressed="false">شب و زر</button>
+    </div>
+  </header>
+
+  <section class="tk-card">
+    <div class="tk-head"><b>نمودار زمانی</b><small>بازه‌ی کامل، بدون اسکرول افقی</small></div>
+    <div id="gantt"></div>
+  </section>
+
+  <div class="tk-two">
+    <section class="tk-card">
+      <div class="tk-head"><b>ماتریس ریسک</b><small>احتمال در برابر اثر</small></div>
+      <div id="matrix"></div>
+    </section>
+
+    <section class="tk-card">
+      <div class="tk-head"><b>QR واقعی</b><small>قابل اسکن، بدون کتابخانه</small></div>
+      <div class="tk-qr">
+        <label class="field">
+          <span class="sr-only">متن کد</span>
+          <input id="qrText" value="https://github.com/MaysamTashakori/rasa-kit" spellcheck="false" dir="ltr">
+        </label>
+        <div class="code"><div id="qr"></div><span>اسکن کن</span></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="tk-card">
+    <div class="tk-head"><b>رادار مقایسه</b><small>دو سری، یک نگاه</small></div>
+    <div id="radar" style="height:300px"></div>
+  </section>
+
+  <section class="tk-card">
+    <div class="tk-head"><b>کارت‌های زنده</b><small>یک نفس آرام، بدون شلوغی</small></div>
+    <div class="tk-row">
+      <article class="rk-card rk-kpi tick alive" style="flex:1;min-width:140px"><span class="ic"><i data-ic="trend"></i></span><span class="label">رشد</span><span class="value num">۲۴٪</span></article>
+      <article class="rk-card rk-kpi tick alive" style="flex:1;min-width:140px"><span class="ic"><i data-ic="users"></i></span><span class="label">کاربر</span><span class="value num">۱٬۲۴۸</span></article>
+      <article class="rk-card rk-kpi tick alive" style="flex:1;min-width:140px"><span class="ic"><i data-ic="shield"></i></span><span class="label">پایداری</span><span class="value num">۹۹٫۹</span></article>
+    </div>
+  </section>
+
+</div>
+
+  <section class="tk-card">
+    <div class="tk-head"><b>خروجی</b><small>CSV برای اکسل، XLSX واقعی با شیت راست‌به‌چپ</small></div>
+    <table class="tk-table" id="exTable">
+      <thead><tr><th>رزرو</th><th>مبلغ</th><th>تاریخ</th></tr></thead>
+      <tbody>
+        <tr><td>کوتاهی مو</td><td class="num">۴۵۰٬۰۰۰</td><td>۱۴۰۵/۰۹/۱۹</td></tr>
+        <tr><td>رنگ و مش</td><td class="num">۱٬۲۵۰٬۰۰۰</td><td>۱۴۰۵/۰۹/۲۰</td></tr>
+        <tr><td>پاکسازی پوست</td><td class="num">۸۹۰٬۰۰۰</td><td>۱۴۰۵/۰۹/۲۱</td></tr>
+      </tbody>
+    </table>
+    <div class="tk-row">
+      <button class="rk-btn primary" type="button" id="xlsx">دریافت اکسل</button>
+      <button class="rk-btn" type="button" id="csv">دریافت CSV</button>
+    </div>
+  </section>
+
+</div>
+
+<script type="module">
+import { gantt } from "../kit/gantt.js";
+import { riskMatrix } from "../kit/matrix.js";
+import { qrSVG } from "../kit/qr.js";
+import { exportCSV, exportXLSX } from "../kit/export.js";
+import { radar } from "../kit/charts.js";
+import { num } from "../kit/i18n.js";
+import { toast } from "../kit/motion.js";
+import { superAdmin } from "../kit/branding.js";
+import { hydrateIcons } from "../kit/layout.js";
+
+// ---------- Gantt ----------
+const rows = [
+  { section: "پاییز ۱۴۰۵", note: "۴ پروژه" },
+  { id: 1, label: "طراحی رابط", start: "2026-11-22", end: "2026-12-04", progress: 1, status: "ok", owner: "تیم طراحی" },
+  { id: 2, label: "پیاده‌سازی داشبورد", start: "2026-11-28", end: "2026-12-14", progress: .62, status: "live", owner: "تیم وب" },
+  { id: 3, label: "آزمون دسترس‌پذیری", start: "2026-12-08", end: "2026-12-18", progress: .2, status: "warn", owner: "کیفیت" },
+  { section: "دی ۱۴۰۵" },
+  { id: 4, label: "انتشار نسخه", start: "2026-12-20", end: "2026-12-20", milestone: true },
+  { id: 5, label: "پشتیبانی", start: "2026-12-15", end: "2026-12-30", progress: 0, status: "muted", owner: "پشتیبانی" },
+];
+gantt(document.getElementById("gantt"), {
+  today: "2026-12-10",
+  rows,
+  onPick: (r) => toast(r.label, { text: "برای دیدن جزئیات کلیک شد" }),
+});
+
+// ---------- Risk matrix ----------
+riskMatrix(document.getElementById("matrix"), {
+  title: "",
+  xLabel: "احتمال",
+  yLabel: "اثر",
+  cells: [
+    { x: 4, y: 5, items: [{ label: "تأخیر تأمین" }, { label: "نرخ ارز" }, { label: "قطعی برق" }] },
+    { x: 3, y: 4, items: [{ label: "کمبود نیرو" }, { label: "تغییر دامنه" }] },
+    { x: 5, y: 3, items: [{ label: "ازدحام پشتیبانی" }] },
+    { x: 2, y: 2, items: [{ label: "لوگو قدیمی" }] },
+  ],
+  onPick: ({ items }) => toast("ریسک‌ها", { text: items.map((i) => i.label).join("، ") }),
+});
+
+// ---------- QR ----------
+const qr = document.getElementById("qr");
+const inp = document.getElementById("qrText");
+let timer = 0;
+const drawQr = () => {
+  try { qr.innerHTML = qrSVG(inp.value || "rasa-kit", { size: 132, label: "کد QR" }); }
+  catch { qr.innerHTML = `<span class="tk-chip">متن کوتاه‌تر</span>`; }
+};
+inp.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(drawQr, 140); });
+drawQr();
+
+// ---------- Export ----------
+const cols = [{ key: "name", label: "رزرو" }, { key: "amount", label: "مبلغ (تومان)", type: "number" }, { key: "date", label: "تاریخ" }];
+const data = [
+  { name: "کوتاهی مو", amount: 450000, date: "1405/09/19" },
+  { name: "رنگ و مش", amount: 1250000, date: "1405/09/20" },
+  { name: "پاکسازی پوست", amount: 890000, date: "1405/09/21" },
+];
+document.getElementById("csv").addEventListener("click", () => exportCSV("reservations", cols, data));
+document.getElementById("xlsx").addEventListener("click", () => exportXLSX("reservations", [{ name: "رزروها", cols, rows: data, rtl: true }]));
+
+// ---------- radar ----------
+addEventListener("load", () => radar(document.getElementById("radar"), [
+  { name: "سرعت", max: 100 }, { name: "دقت", max: 100 }, { name: "پایداری", max: 100 },
+  { name: "دسترس‌پذیری", max: 100 }, { name: "زیبایی", max: 100 }, { name: "مقیاس", max: 100 },
+], [{ name: "امسال", values: [82, 74, 91, 88, 79, 68] }, { name: "سال قبل", values: [64, 70, 72, 61, 66, 54] }]));
+
+// ---------- theme + palette ----------
+hydrateIcons();
+superAdmin({ page: "toolkit" });
+document.getElementById("themeBtn").addEventListener("click", () => {
+  const h = document.documentElement;
+  h.dataset.theme = h.dataset.theme === "dark" ? "light" : "dark";
+});
+document.getElementById("palettes").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-p]");
+  if (!b) return;
+  const h = document.documentElement;
+  h.dataset.palette = b.dataset.p;
+  document.querySelectorAll("#palettes button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+});
+void num;
+</script>
+</body>
+</html>

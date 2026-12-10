@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark" data-palette="zaferan">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>قالب‌ها · رسا کیت</title>
+<meta name="description" content="قالب‌های کامل رسا کیت: سایت، فرم‌ها، گزارش تعاملی، سوپر ادمین، بازار و داشبورد؛ همه با برندینگ و کنترل کامل.">
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../kit/layout.css">
+<link rel="stylesheet" href="../kit/branding.css">
+<style>
+  .tl-wrap{max-width:1180px;margin-inline:auto;padding:18px 16px 70px;display:grid;gap:16px}
+  .tl-hero{position:relative;overflow:clip;isolation:isolate;border-radius:var(--r-hero);padding:clamp(26px,5vw,54px);display:grid;gap:10px;justify-items:center;text-align:center;background:var(--grad-night);color:#f6f2e9}
+  .tl-hero rasa-motif{position:absolute;inset:0;z-index:-1;opacity:.16;color:var(--motif-1)}
+  .tl-hero h1{margin:0;font-size:clamp(28px,5vw,48px);letter-spacing:-.02em;line-height:1.2}
+  .tl-hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--motif-2),var(--motif-1));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tl-hero p{margin:0;max-width:60ch;color:#cfc8b9;font-size:13.5px;line-height:2}
+  .tl-hero .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+  .tl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .tl-card{position:relative;display:grid;grid-template-rows:auto 1fr auto;border:1px solid var(--line);border-radius:var(--r-card);overflow:clip;background:var(--card);transition:transform var(--t) var(--ease),border-color var(--t) var(--ease)}
+  .tl-card:hover{transform:translateY(-2px);border-color:color-mix(in oklch,var(--pri) 45%,var(--line))}
+  .tl-art{aspect-ratio:16/9;display:grid;place-items:center;background:var(--grad-night);color:var(--motif-1);position:relative;overflow:clip}
+  .tl-art rasa-motif{width:52%;height:76%}
+  .tl-art::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 45%,color-mix(in oklch,var(--motif-1) 20%,transparent),transparent 70%)}
+  .tl-art .badge{position:absolute;inset-block-start:8px;inset-inline-start:8px;font-size:10px;font-weight:800;background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.2);color:#f6f2e9;border-radius:999px;padding:3px 8px;backdrop-filter:blur(6px)}
+  .tl-body{padding:12px 13px;display:grid;gap:3px}
+  .tl-body b{font-size:14px}
+  .tl-body small{color:var(--mute);font-size:11.5px;line-height:1.8}
+  .tl-foot{display:flex;gap:6px;padding:0 13px 13px;flex-wrap:wrap}
+  .tl-foot .rk-tag{font-size:10px}
+  .tl-note{color:var(--mute);font-size:11.5px;line-height:2;text-align:center;padding-block:6px}
+  @media (max-width:900px){.tl-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.tl-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="tl-wrap">
+  <section class="tl-hero">
+    <rasa-motif kind="girih" tiles="10"></rasa-motif>
+    <h1>قالب‌های <em>رسا</em></h1>
+    <p>پایهٔ همهٔ محصولات رسا استودیو: یک زبان طراحی، یک موتور تم، یک پنل کنترل. هر قالب کامل است و با نام و رنگ خودت دوباره متولد می‌شود.</p>
+    <div class="row">
+      <a class="rk-btn primary" href="../index.html">خانهٔ کیت</a>
+      <a class="rk-btn" href="../components.html">کامپوننت‌ها</a>
+      <a class="rk-btn" href="../pages/market.html">رسا سنج</a>
+    </div>
+  </section>
+
+  <div class="tl-grid" id="grid"></div>
+  <p class="tl-note">همهٔ قالب‌ها آفلاین‌اند و با <code class="latin">node scripts/build-offline.mjs</code> به یک فایل رمزدار تبدیل می‌شوند.</p>
+</main>
+
+<script type="module">
+import { register } from "../kit/i18n.js";
+import { hydrateIcons } from "../kit/layout.js";
+import { reveal } from "../kit/motion.js";
+import { superAdmin } from "../kit/branding.js";
+
+register({ fa: {}, ar: {}, en: {} });
+
+const T = [
+  { href: "site.html", n: "سایت کامل", s: "هیرو، خدمات، نمونه‌کار، قیمت، نظرها و پرسش‌ها", m: "toranj", tags: ["لندینگ", "RTL", "۱۱ پالت"], badge: "کامل" },
+  { href: "forms.html", n: "همهٔ فرم‌ها", s: "ورود، ثبت‌نام، تسویه، نظرسنجی، ویزارد و کنترل‌ها", m: "boteh", tags: ["اعتبارسنجی", "ویزارد"], badge: "۶ فرم" },
+  { href: "report.html", n: "گزارش تعاملی", s: "خلاصه، روند، پل سود، ریسک، گانت، سناریو و اکسل", m: "shamseh", tags: ["A4", "XLSX", "آفلاین"], badge: "مدیریتی" },
+  { href: "admin.html", n: "سوپر ادمین", s: "استودیوی برند، نقش‌ها، کاربران، پرچم‌ها و رویدادها", m: "girih", tags: ["دسترسی", "برند"], badge: "کنترل" },
+  { href: "blocks.html", n: "بلوک‌ها", s: "لوگو، نوبار، هیرو، آمار، قیمت، CTA، فوتر، مودال و خروجی", m: "eslimi", tags: ["سکشن", "مودال", "PDF"], badge: "بلوک" },
+  { href: "gallery.html", n: "گالری", s: "چیدمان آبشاری، فیلتر و لایت‌باکس با صفحه‌کلید", m: "arch", tags: ["تصویر", "لایت‌باکس"], badge: "گالری" },
+  { href: "prompts.html", n: "پرامپت‌ها", s: "کتابخانه با جست‌وجو، متغیر و سازندهٔ پرامپت", m: "spark", tags: ["AI", "کپی"], badge: "پرامپت" },
+  { href: "agents.html", n: "ایجنت‌ها", s: "چند ایجنت، گفت‌وگوی زنده، گام‌های اجرا و توکن", m: "bot", tags: ["ایجنت", "زنده"], badge: "AI" },
+  { href: "mindmap.html", n: "نقشهٔ فکری", s: "شعاعی، جمع‌شدنی، بزرگ‌نمایی و خروجی SVG/PNG", m: "node", tags: ["SVG", "تعاملی"], badge: "نقشه" },
+  { href: "colors.html", n: "رنگ و تاریخ", s: "پله‌های رنگ، کنتراست AA/AAA، تاریخ شمسی و پول", m: "palette", tags: ["تم", "کنتراست"], badge: "رنگ" },
+  { href: "hr.html", n: "منابع انسانی", s: "سرشماری، قیف استخدام، سازمان و پروندهٔ همکاران", m: "users", tags: ["HR", "پرونده"], badge: "HR" },
+  { href: "print.html", n: "نسخهٔ چاپی", s: "A4 با سربرگ، KPI، جدول، امضا و خروجی PDF", m: "print", tags: ["A4", "PDF"], badge: "چاپ" },
+  { href: "../pages/market.html", n: "رسا سنج", s: "شمعی، عمق بازار، سیگنال، رادار و نقشهٔ گروه‌ها", m: "windcatcher", tags: ["بورس", "زنده"], badge: "بازار" },
+  { href: "../dashboards/index.html", n: "داشبوردها", s: "شش داشبورد آماده با KPI، نمودار و نقشهٔ ایران", m: "dome", tags: ["KPI", "نقشه"], badge: "۶ داشبورد" },
+  { href: "../pages/deck.html", n: "ارائه ۱۶:۹", s: "اسلاید، درسنامه، نمای کلی و چاپ A4", m: "shah-abbasi", tags: ["درسنامه", "چاپ"], badge: "ارائه" },
+  { href: "../pages/toolkit.html", n: "جعبه‌ابزار", s: "گانت، ماتریس ریسک، QR واقعی و خروجی اکسل", m: "khataei", tags: ["ابزار", "QR"], badge: "ابزار" },
+  { href: "../components.html", n: "کامپوننت‌ها", s: "جدول، فرم، دیالوگ، نوار، تقویم و ۵۰ کنترل دیگر", m: "leaf", tags: ["UI", "a11y"], badge: "۵۰+" },
+];
+
+document.getElementById("grid").innerHTML = T.map((x) => `
+  <a class="tl-card" href="${x.href}">
+    <span class="tl-art"><rasa-motif kind="${x.m}" draw></rasa-motif><span class="badge">${x.badge}</span></span>
+    <span class="tl-body"><b>${x.n}</b><small>${x.s}</small></span>
+    <span class="tl-foot">${x.tags.map((t) => `<span class="rk-tag plain">${t}</span>`).join("")}</span>
+  </a>`).join("");
+
+hydrateIcons();
+superAdmin({ page: "templates" });
+reveal();
+</script>
+</body>
+</html>

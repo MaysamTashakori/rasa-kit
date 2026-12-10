@@ -14,6 +14,21 @@
 | کتاب نشان | `kit/brand.*` · `pages/brand.html` | برگه‌ی ساخت و حریم نشان، نمونه‌رنگ با HEX و CMYK، مهر، ترکیب نشان و نام، ماکت کارت ویزیت و سربرگ، خروجی SVG و PNG |
 | پالت لاجورد | `kit/palettes-extra.css` | لاجورد و زر به قاعده‌ی ۶۰ ۳۰ ۱۰؛ عاج در حالت روشن، مشکی واقعی در حالت تیره |
 | نقش‌های ایرانی | `kit/islimi.js` | `<rasa-motif kind="toranj" draw spin>`؛ ترنج، شمسه، شاه‌عباسی، بته، برگ اسلیمی، ختایی، ساقه‌ی اسلیمی، گره‌چینی، حاشیه‌ی فرش |
+| آیکن‌های رسا | `kit/icons-rasa.js` | ۷۵ آیکن ۲۴×۲۴ در شش گروه: نقش، محصول، هوش مصنوعی، رسانه، مردم، رابط |
+| موتور تم | `kit/theme.js` | یک رنگ برند بده؛ همهٔ توکن‌ها ساخته می‌شوند؛ کنتراست، سطح، حالت خودکار، حرکت آرام، خروجی CSS |
+| سوپر ادمین | `kit/branding.js` · `branding.css` | دکمهٔ «برند و کنترل»: هویت، ۱۵ پالت، رنگ سفارشی، فونت، گوشه، تراکم، زبان، خروجی JSON/CSS، قفل |
+| گانت شمسی | `kit/gantt.js` · `gantt.css` | بازه‌ی کامل، پیشرفت، نقطه‌ی عطف، خط امروز، تولتیپ زنده، بدون اسکرول افقی |
+| ماتریس ریسک | `kit/matrix.js` | ۵×۵ با شمارش، جزئیات زنده و کلید رنگ |
+| خروجی | `kit/export.js` | CSV با BOM، XLSX واقعی و راست‌به‌چپ، PNG، چاپ یک بلوک |
+| بازار | `kit/market.js` · `market.css` | نوار نمادها، عمق بازار، نقشهٔ گروه‌ها؛ به‌همراه نمودار شمعی و رادار |
+| تک‌فایل رمزدار | `scripts/build-offline.mjs` | همه‌چیز در یک HTML + AES-256-GCM با رمز |
+| قالب‌ها | `templates/` | سایت، فرم‌ها، گزارش، سوپر ادمین، بلوک‌ها، گالری، پرامپت‌ها، ایجنت‌ها، نقشهٔ فکری، رنگ، منابع انسانی و نسخهٔ چاپی |
+| قالب گزارش | `templates/report.html` | خلاصه، روند، پل سود، ریسک، گانت، سناریوساز، جدول و اکسل |
+| قالب فرم | `templates/forms.html` | ورود، ثبت‌نام، تسویه، نظرسنجی، ویزارد و کنترل‌ها |
+| بلوک‌ها | `kit/sections.js` · `sections.css` · `templates/blocks.html` | لوگو، نوبار، هیرو، خدمات، آمار، قدم‌ها، قیمت، نظر، پرسش، CTA و فوتر |
+| قالب‌بندی | `kit/format.js` | گروه سه‌رقمی، پول هوشمند، تاریخ شمسی، تبدیل و زمان نسبی |
+| مودال | `kit/modal.js` | مودال، تأیید، فرم و کشو؛ همه با Promise و تلهٔ فوکوس |
+| خروجی PDF | `kit/export.js` | `exportPDF` روی چاپ A4؛ کنار XLSX/CSV/PNG |
 | تقویم شمسی | `kit/calendar.js` · `kit/jalali.js` | `<rasa-calendar mode="range">`، حالت حرارتی، تعطیلات، صفحه‌کلید؛ تبدیل تاریخ با Intl مرورگر |
 | اعداد فارسی | `kit/fa.js` | ارقام فارسی، پول با واحد خودکار، عدد به حروف، درصد، نیم‌فاصله |
 | نمودار خلاق | `kit/charts.js` | میله، سطح، میله‌ی شعاعی، گل (رز)، حلقه، مسیر (سنکی)، نقشه‌ی حرارتی؛ راست‌به‌چپ و هماهنگ با تم |
@@ -53,6 +68,28 @@ python -m http.server 8812   # سپس http://localhost:8812
 <rasa-motif kind="toranj" draw spin style="width:320px"></rasa-motif>
 <rasa-calendar mode="range"></rasa-calendar>
 ```
+
+## نصب
+
+- از گیت‌هاب: `npm install github:MaysamTashakori/rasa-kit`
+- کپی پوشه‌های `kit/` و `fonts/` کنار پروژه
+- تک‌فایل آفلاین و رمزدار با `node scripts/build-offline.mjs`
+- راهنمای کامل (npm، باندلر، فونت، انتشار، تم سراسری): [`docs/INSTALL.md`](docs/INSTALL.md)
+- فهرست کامل کامپوننت‌ها و آنچه هنوز نیست: [`docs/COMPONENTS.md`](docs/COMPONENTS.md)
+
+## تم و برند سراسری
+
+```js
+import { setTheme } from "./kit/theme.js";
+setTheme({ custom: true, seed: "#0b6f76", accent: "#e7c66a", surface: 34, contrast: "high", mode: "auto" });
+```
+
+```js
+import { superAdmin } from "./kit/branding.js";
+superAdmin({ page: "my-page" });   // هویت، رنگ، زبان، خروجی، قفل
+```
+
+همه‌چیز روی همان دستگاه ذخیره می‌شود؛ هر صفحه‌ای که `layout.js` یا `superAdmin` را داشته باشد، همان برند را نشان می‌دهد.
 
 ## نصب به‌عنوان اسکیل Claude Code
 
