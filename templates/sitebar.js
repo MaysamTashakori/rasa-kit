@@ -13,6 +13,8 @@ export const LINKS = [
   { label: "دانش", href: "rag.html" },
   { label: "صندوق", href: "inbox.html" },
   { label: "حرکت", href: "flow.html" },
+  { label: "گره", href: "girih-lab.html" },
+  { label: "ریاضی", href: "math.html" },
   { label: "نقشه", href: "map.html" },
   { label: "آزمایشگاه", href: "lab.html" },
   { label: "ناوبری", href: "nav.html" },

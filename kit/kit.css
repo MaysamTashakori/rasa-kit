@@ -232,3 +232,13 @@ html[data-motion=calm] *,html[data-motion=calm] *::before,html[data-motion=calm]
 .rk-credit .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 html[data-theme=dark] .rk-credit .heart{color:#ff7b93}
 @media (prefers-reduced-motion:reduce){.rk-credit .heart{animation:none}}
+
+/* ------------------------------------------------------------------ girih */
+/* the five tiles, their straps and the repeating patterns (kit/girih.js) */
+.rk-motif.girih{overflow:hidden;border-radius:inherit}
+.g-line{fill:none;stroke:var(--motif-1);stroke-width:.55;stroke-linejoin:round;stroke-linecap:round}
+.g-star{stroke-width:.7}
+.g-fill{fill:color-mix(in oklch,var(--motif-1) 9%,transparent)}
+.g-tiles{fill:none;stroke:color-mix(in oklch,var(--motif-1) 30%,transparent);stroke-width:.4;stroke-dasharray:1 1}
+.g-label{fill:var(--mute);font-size:13px;font-weight:700;font-family:var(--font)}
+@media print{.g-fill{fill:color-mix(in oklch,#000 8%,transparent)}}

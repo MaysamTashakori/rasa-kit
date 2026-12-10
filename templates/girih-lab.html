@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark" data-palette="lapis">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>گره‌چینی · هندسهٔ مستند</title>
+<meta name="description" content="پنج کاشی گره با زاویه‌های مستند و تسمه‌های ۵۴ درجه: طبل، شش‌بند، سرمه‌دان، ترنج، پنج؛ و کاشی‌های ۴٫۸٫۸ و ۶٫۶٫۶ و ۴٫۴٫۴٫۴.">
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/rasa.css">
+<style>
+  .g{max-width:1100px;margin-inline:auto;padding:16px 16px 80px;display:grid;gap:clamp(22px,4vw,40px)}
+  .g-hero{position:relative;overflow:clip;isolation:isolate;border-radius:var(--r-hero);padding:clamp(22px,4vw,44px);
+    background:var(--grad-night);color:#f6f2e9;border:1px solid color-mix(in oklch,var(--motif-1) 24%,transparent);
+    display:grid;gap:10px}
+  .g-hero h1{margin:0;font-size:clamp(26px,4.2vw,46px);line-height:1.16;letter-spacing:-.02em}
+  .g-hero h1 em{font-style:normal;color:var(--motif-1)}
+  .g-hero p{margin:0;max-width:70ch;font-size:14.5px;line-height:2;color:#cdc5b4}
+  .g-sec{display:grid;gap:10px}
+  .g-sec>.h h2{margin:0;font-size:clamp(19px,2.7vw,26px);font-weight:900;letter-spacing:-.02em}
+  .g-sec>.h p{margin:2px 0 0;font-size:13.5px;line-height:1.9;color:var(--mute);max-width:74ch}
+  .g-tiles{border-radius:var(--r-card);border:1px solid var(--line);background:var(--card);padding:10px;overflow:clip}
+  .g-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+  .g-cell{display:grid;gap:8px;padding:10px;border-radius:var(--r-card);border:1px solid var(--line);background:var(--card)}
+  .g-pan{aspect-ratio:1;border-radius:var(--r-tile);overflow:hidden;background:var(--bg-2);
+    background-image:radial-gradient(circle at 30% 20%,color-mix(in oklch,var(--pri) 10%,transparent),transparent 70%)}
+  .g-cell b{font-size:13.5px;font-weight:900}
+  .g-cell small{font-size:12px;color:var(--mute);line-height:1.7}
+  .g-code{margin:0;padding:12px;background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r-tile);
+    overflow:auto;font-family:var(--font-mono);font-size:12.5px;line-height:1.9;direction:ltr;text-align:left;color:var(--ink)}
+  .g-note{font-size:12.5px;line-height:2;color:var(--mute);margin:0}
+  .g-src{display:grid;gap:4px;padding:10px;border-inline-start:3px solid var(--motif-1);border-radius:8px;background:var(--bg-2);font-size:12.5px;line-height:1.9;color:var(--mute)}
+  .g-src b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div data-sitebar></div>
+<main class="g">
+
+  <section class="g-hero">
+    <span class="rk-cover-eyebrow" style="color:var(--motif-1)"><i class="rk-dot"></i> گره</span>
+    <h1>پنج کاشی، <em>یک هندسه</em></h1>
+    <p>گره‌چینی از پنج کاشی ساخته می‌شود که همهٔ یال‌هایشان برابر است و زاویه‌هایشان مضرب ۳۶ درجه. تسمه‌ها هر یال را با ۵۴ درجه قطع می‌کنند و از هم رد می‌شوند؛ ستاره‌ها نه کشیده می‌شوند، نه حدس زده، بلکه از همین دو قاعده بیرون می‌آیند.</p>
+  </section>
+
+  <section class="g-sec">
+    <div class="h"><h2>پنج کاشی</h2><p>هر کاشی با راه‌رفتن روی یال‌های برابر و چرخیدن به اندازهٔ زاویهٔ بیرونی ساخته می‌شود؛ پس شکل دقیق است، نه دستی.</p></div>
+    <div class="g-tiles" id="tiles"></div>
+    <div class="g-grid" id="tileGrid"></div>
+  </section>
+
+  <section class="g-sec">
+    <div class="h"><h2>کاشی‌کاری‌ها</h2><p>پنج شبکهٔ مستند، از هر کدام یک الگوی تکرارشونده. هرچه <span class="latin">edge</span> کوچک‌تر، نقش ریزتر.</p></div>
+    <div class="g-grid" id="patterns"></div>
+  </section>
+
+  <section class="g-sec">
+    <div class="h"><h2>در کد</h2><p>یک فراخوانی، یک SVG، بدون کتابخانه.</p></div>
+<pre class="g-code">import { fiveTilesSVG, girihSVG } from "../kit/girih.js";
+
+el.innerHTML = fiveTilesSVG({ size: 110, angle: 54 });
+
+// one polygon of a tile, edge 1
+import { tilePoints, straps } from "../kit/girih.js";
+const poly = tilePoints("tabl", 1);      // 10 points
+const s = straps(poly, 54);              // { segs, star, mids }
+
+// a repeating pattern, edge 12 units in a 100 box
+el.innerHTML = girihSVG("4.8.8", { edge: 12 });</pre>
+    <p class="g-note"><span class="latin">angle</span> را بین ۱۰ تا ۸۰ ببر: ستاره‌ها باز و بسته می‌شوند. ۵۴ درجه قاعدهٔ کلاسیک است.</p>
+  </section>
+
+  <section class="g-sec">
+    <div class="h"><h2>منبع</h2><p>هندسه از این‌ها آمده، نه از ذهن.</p></div>
+    <div class="g-src">
+      <span><b>پنج کاشی و زاویه‌ها</b> · ویکی‌پدیا «Girih tile»؛ مقالهٔ Lu و Steinhardt در Science 315 (2007) · مجوز دادهٔ عمومی</span>
+      <span><b>روش تسمه</b> · E. H. Hankin، «polygons in contact» (۱۹۲۵)؛ صورت‌بندی C. S. Kaplan (۲۰۰۵)</span>
+      <span><b>پیاده‌سازی مرجع</b> · evoluteur/islamic-patterns، فایل <span class="latin">js/girih.js</span> · مجوز MIT · با تغییر در ساخت کاشی‌ها و رنگ‌ها</span>
+    </div>
+  </section>
+
+</main>
+
+<script type="module">
+import { register } from "../kit/i18n.js";
+import { hydrateIcons } from "../kit/layout.js";
+import { reveal } from "../kit/motion.js";
+import { superAdmin } from "../kit/branding.js";
+import { sitebar } from "./sitebar.js";
+import { fiveTilesSVG, girihSVG, TILING_NAMES, TILINGS, TILES, tileSVG, tilePoints, straps } from "../kit/girih.js";
+
+register({ fa: { gT: "گره‌چینی" }, ar: { gT: "الزليج" }, en: { gT: "Girih" } });
+superAdmin({ page: "flow" });
+document.querySelector("[data-sitebar]").outerHTML = sitebar("flow");
+hydrateIcons(document);
+
+document.getElementById("tiles").innerHTML = fiveTilesSVG({ size: 120, angle: 54 });
+
+document.getElementById("tileGrid").innerHTML = Object.entries(TILES).map(([k, t]) => {
+  const poly = tilePoints(k, 1);
+  return `<div class="g-cell">
+    <div class="g-pan" style="padding:8px">${`<svg viewBox="-90 -90 180 180" style="display:block;width:100%;height:100%">${tileSVG(k, { size: 150, angle: 54 })}</svg>`}</div>
+    <b>${t.fa} <span class="latin" style="color:var(--mute);font-weight:600">${t.en}</span></b>
+    <small>${poly.length} گوشه · زاویهٔ داخلی ${t.interior}° · یال‌های برابر</small>
+  </div>`;
+}).join("");
+
+document.getElementById("patterns").innerHTML = TILING_NAMES.map((t) =>
+  `<div class="g-cell">
+    <div class="g-pan">${girihSVG(t, { edge: 11, angle: 54 })}</div>
+    <b>${TILINGS[t].fa}</b><small class="latin">${t}</small>
+  </div>`).join("");
+
+reveal(document);
+</script>
+</body>
+</html>

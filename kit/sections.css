@@ -20,9 +20,12 @@
 
 /* nav */
 .rs-nav{position:sticky;top:0;z-index:60;background:color-mix(in oklch,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-block-end:1px solid var(--line)}
-.rs-nav-in{display:flex;align-items:center;gap:18px;height:64px}
-.rs-nav-links{display:flex;align-items:center;gap:2px;margin-inline-start:10px}
-.rs-nav-links a{display:inline-flex;align-items:center;height:36px;padding-inline:11px;border-radius:9px;font-size:12.5px;font-weight:700;color:var(--mute);text-decoration:none}
+.rs-nav-in{display:flex;align-items:center;gap:18px;height:64px;min-width:0}
+.rs-nav-links{display:flex;align-items:center;gap:2px;margin-inline-start:10px;min-width:0;overflow-x:auto;
+  scrollbar-width:none;-ms-overflow-style:none;flex:1 1 auto;
+  mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 18px),transparent)}
+.rs-nav-links::-webkit-scrollbar{display:none}
+.rs-nav-links a{display:inline-flex;align-items:center;height:36px;padding-inline:11px;border-radius:9px;font-size:12.5px;font-weight:700;color:var(--mute);text-decoration:none;white-space:nowrap;flex:none}
 .rs-nav-links a:hover{background:var(--bg-2);color:var(--ink)}
 .rs-nav-links a[aria-current=page]{color:var(--pri);background:color-mix(in oklch,var(--pri) 8%,transparent)}
 .rs-nav-cta{margin-inline-start:auto;display:flex;align-items:center;gap:6px}

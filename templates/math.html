@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark" data-palette="lapis">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>هندسهٔ ریاضی · رسا کیت</title>
+<meta name="description" content="نه شکل ریاضی با ساخت واقعی: مارپیچ طلایی، گل‌آفتاب، اسپیروگراف، هارمونوگراف، صفحهٔ چلادنی، فوریه، زیگپینسکی، کخ و مارپیچ اعداد اول.">
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/rasa.css">
+<style>
+  .m{max-width:1160px;margin-inline:auto;padding:16px 16px 80px;display:grid;gap:clamp(22px,4vw,40px)}
+  .m-hero{position:relative;overflow:clip;isolation:isolate;border-radius:var(--r-hero);padding:clamp(22px,4vw,46px);
+    background:var(--grad-night);color:#f6f2e9;border:1px solid color-mix(in oklch,var(--motif-1) 24%,transparent);
+    display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(16px,3vw,36px);align-items:center}
+  .m-hero h1{margin:0;font-size:clamp(26px,4.2vw,46px);line-height:1.16;letter-spacing:-.02em}
+  .m-hero h1 em{font-style:normal;color:var(--accent)}
+  .m-hero p{margin:8px 0 0;max-width:58ch;font-size:14.5px;line-height:2;color:#cdc5b4}
+  .m-hero .art{color:var(--motif-1)}
+  .m-sec>.h h2{margin:0;font-size:clamp(19px,2.7vw,26px);font-weight:900;letter-spacing:-.02em}
+  .m-sec>.h p{margin:2px 0 0;font-size:13.5px;line-height:1.9;color:var(--mute);max-width:72ch}
+  .m-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));margin-block-start:12px}
+  .m-cell{display:grid;gap:8px;padding:11px;border-radius:var(--r-card);border:1px solid var(--line);background:var(--card)}
+  .m-pan{aspect-ratio:1;border-radius:var(--r-tile);overflow:hidden;background:var(--bg-2);
+    background-image:radial-gradient(circle at 28% 18%,color-mix(in oklch,var(--pri) 12%,transparent),transparent 72%)}
+  .m-cell b{font-size:13.5px;font-weight:900}
+  .m-cell small{font-size:12px;color:var(--mute);line-height:1.75}
+  .m-cell code{font-size:11px;color:var(--mute);font-family:var(--font-mono);direction:ltr}
+  /* the figure classes: one line style, one dot style, all themeable */
+  .ma-line{fill:none;stroke:var(--motif-1);stroke-width:.85;stroke-linejoin:round;stroke-linecap:round}
+  .ma-grid{fill:none;stroke:color-mix(in oklch,var(--motif-1) 26%,transparent);stroke-width:.4}
+  .ma-dot{fill:var(--motif-1)}
+  .ma-fill{fill:color-mix(in oklch,var(--motif-1) 30%,transparent);stroke:var(--motif-1);stroke-width:.5}
+  .ma-ring{fill:none;stroke:color-mix(in oklch,var(--motif-1) 40%,transparent);stroke-width:.35;stroke-dasharray:1 1.5}
+  .m-code{margin:0;padding:12px;background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r-tile);
+    overflow:auto;font-family:var(--font-mono);font-size:12.5px;line-height:1.9;direction:ltr;text-align:left;color:var(--ink)}
+  .m-note{font-size:12.5px;line-height:2;color:var(--mute);margin:0}
+  @media (max-width:860px){.m-hero{grid-template-columns:1fr}.m-hero .art{order:-1;max-width:260px;margin-inline:auto}}
+</style>
+</head>
+<body>
+<div data-sitebar></div>
+<main class="m">
+
+  <section class="m-hero">
+    <div>
+      <span class="rk-cover-eyebrow" style="color:var(--motif-1)"><i class="rk-dot"></i> ریاضی</span>
+      <h1>شکل‌هایی که از <em>فرمول</em> می‌آیند</h1>
+      <p>نه تصویر، نه کتابخانه: هر شکل از یک رابطهٔ ریاضی ساخته می‌شود و همان عدد همیشه همان شکل را می‌دهد. مارپیچ طلایی، گل‌آفتاب، اسپیروگراف، هارمونوگراف، صفحهٔ چلادنی، چرخ‌دندهٔ فوریه، زیگپینسکی، دانهٔ برف کخ و مارپیچ اعداد اول.</p>
+    </div>
+    <div class="art" id="heroArt"></div>
+  </section>
+
+  <section class="m-sec">
+    <div class="h"><h2>نه شکل</h2><p>روی هر کارت، رابطه‌ای که آن را می‌سازد نوشته شده است.</p></div>
+    <div class="m-grid" id="grid"></div>
+  </section>
+
+  <section class="m-sec">
+    <div class="h"><h2>در کد</h2><p>هر تابع یک رشتهٔ SVG برمی‌گرداند؛ هرجا HTML می‌پذیری، کار می‌کند.</p></div>
+<pre class="m-code">import { goldenSpiral, phyllotaxis, chladni, epicycles } from "../kit/mathart.js";
+
+el.innerHTML = goldenSpiral({ n: 9 });          // Fibonacci squares + arcs
+el.innerHTML = phyllotaxis({ n: 420 });         // r = c√n, θ = n · 137.5077°
+el.innerHTML = chladni({ m: 3, n: 5 });         // nodal lines of a plate
+el.innerHTML = epicycles({ shape: "heart", terms: 24 });</pre>
+    <p class="m-note">همه در کادر ۱۰۰×۱۰۰ رسم می‌شوند، پس با <span class="latin">width:100%</span> هر اندازه‌ای درست می‌نشینند. کلاس‌ها: <span class="latin">.ma-line</span>، <span class="latin">.ma-dot</span>، <span class="latin">.ma-fill</span>، <span class="latin">.ma-ring</span>.</p>
+  </section>
+
+</main>
+
+<script type="module">
+import { register } from "../kit/i18n.js";
+import { hydrateIcons } from "../kit/layout.js";
+import { reveal } from "../kit/motion.js";
+import { superAdmin } from "../kit/branding.js";
+import { sitebar } from "./sitebar.js";
+import { goldenSpiral, phyllotaxis, spirograph, harmonograph, chladni, epicycles, sierpinski, koch, ulam } from "../kit/mathart.js";
+
+register({ fa: { mT: "هندسهٔ ریاضی" }, ar: { mT: "الهندسة الرياضية" }, en: { mT: "Math geometry" } });
+superAdmin({ page: "flow" });
+document.querySelector("[data-sitebar]").outerHTML = sitebar("flow");
+hydrateIcons(document);
+
+document.getElementById("heroArt").innerHTML = phyllotaxis({ n: 520, angle: 137.507764 });
+
+const FIGURES = [
+  { n: "مارپیچ طلایی", f: () => goldenSpiral({ n: 9 }), d: "مربع‌های فیبوناچی و کمان‌های یک‌چهارم", code: 'goldenSpiral({ n: 9 })' },
+  { n: "گل‌آفتاب", f: () => phyllotaxis({ n: 420 }), d: "r = c√n و θ = n × ۱۳۷٫۵۰۷۷ درجه، زاویهٔ طلایی", code: 'phyllotaxis({ n: 420 })' },
+  { n: "اسپیروگراف", f: () => spirograph({ R: 5, r: 3, d: 2.4, turns: 12 }), d: "هیپوتروکوئید: دایره‌ای که در دایره می‌غلتد", code: 'spirograph({ R: 5, r: 3 })' },
+  { n: "هارمونوگراف", f: () => harmonograph({ f1: 2.01, f2: 3, damp: 0.004 }), d: "دو آونگ میرا در دو محور، شکل لیساژو", code: 'harmonograph({ f2: 3 })' },
+  { n: "صفحهٔ چلادنی", f: () => chladni({ m: 3, n: 5 }), d: "خط گرهی صفحهٔ مرتعش با نسبت ۳ و ۵", code: 'chladni({ m: 3, n: 5 })' },
+  { n: "چرخ‌دندهٔ فوریه", f: () => epicycles({ shape: "heart", terms: 22 }), d: "جمع چند دایرهٔ چرخان، یک قلب می‌سازد", code: 'epicycles({ shape: "heart" })' },
+  { n: "زیگپینسکی", f: () => sierpinski({ depth: 5 }), d: "مثلثی که سه نسخه از خودش را در بر دارد", code: 'sierpinski({ depth: 5 })' },
+  { n: "دانهٔ برف کخ", f: () => koch({ depth: 4 }), d: "هر یال سه‌قسمت، وسط برجسته، چهار سطح", code: 'koch({ depth: 4 })' },
+  { n: "مارپیچ اعداد اول", f: () => ulam({ n: 2200 }), d: "عددها روی مارپیچ مربع، اول‌ها روشن", code: 'ulam({ n: 2200 })' },
+];
+
+document.getElementById("grid").innerHTML = FIGURES.map((x) =>
+  `<div class="m-cell">
+    <div class="m-pan">${x.f()}</div>
+    <b>${x.n}</b><small>${x.d}</small><code>${x.code}</code>
+  </div>`).join("");
+
+reveal(document);
+</script>
+</body>
+</html>
