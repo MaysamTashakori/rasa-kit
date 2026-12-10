@@ -30,7 +30,7 @@ html[data-side=rail] body[data-rk-shell]{--rk-side:var(--rk-rail)}
 .rk-side{grid-area:side;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:6px;padding:14px 12px;overflow:hidden auto;
   background:var(--card);border-inline-end:1px solid var(--line);z-index:40;scrollbar-width:thin}
 .rk-side-brand{display:flex;align-items:center;gap:10px;padding:4px 6px 12px;font-weight:900;font-size:16px;white-space:nowrap}
-.rk-side-brand img{width:38px;height:38px;flex:none}
+.rk-side-brand img{width:38px;height:38px;flex:none;object-fit:contain}
 .rk-side-brand small{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:var(--mute);line-height:1.2}
 .rk-side-brand small .rk-dot{width:6px;height:6px}
 .rk-side-close{display:none}
@@ -250,7 +250,7 @@ html[dir=rtl] .rk-drawer{--off:-100%}
 .rk-site-top.scrolled{border-bottom-color:var(--line)}
 .rk-site-top .rk-wrap{display:flex;align-items:center;gap:10px;height:66px}
 .rk-site-brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:17px;white-space:nowrap}
-.rk-site-brand img{width:36px;height:36px}
+.rk-site-brand img{width:36px;height:36px;object-fit:contain}
 .rk-hmenu{display:flex;align-items:center;gap:2px;margin-inline-start:18px}
 .rk-hmenu a{position:relative;padding:8px 12px;border-radius:var(--r-in);font-weight:700;font-size:14px;color:var(--mute);transition:color var(--t) var(--ease)}
 .rk-hmenu a:hover{color:var(--ink)}

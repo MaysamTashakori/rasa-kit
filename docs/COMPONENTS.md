@@ -7,6 +7,7 @@
 | کامپوننت | فایل | نمونه / API |
 |---|---|---|
 | توکن‌ها (رنگ، فاصله، گوشه، حرکت) | `kit/tokens.css` | `data-theme`, `data-palette`, `--r-card`, `--ease` |
+| نشان رسمی | `brand/` | `rasa-symbol-light/dark.svg`, `rasa-mark-mono.svg`, `rasa-logo-motion.svg` + `LOGO.md` |
 | موتور تم سراسری | `kit/theme.js` | `setTheme({ seed, accent, surface, contrast, mode, motion })` · `themeCss()` |
 | پالت‌های ایرانی | `palettes-iran.css`, `palettes-extra.css`, `palettes-business.css` | فیروزه، زعفران، انار، پسته، یزد، گل، لاجورد، جهش، سپه |
 | فونت‌ها | `fonts/fonts.css` | ۱۶ خانواده، OFL |
@@ -88,6 +89,8 @@
 | تاریخ شمسی و نسبی | `kit/format.js` | `jalali`, `fromJalali`, `relative`, `monthGrid` |
 | مودال پیشرفته | `kit/modal.js` | `modal`, `confirmModal`, `formModal`, `drawer` |
 | قالب‌های صفحه | `templates/gallery.html`, `prompts.html`, `agents.html`, `mindmap.html`, `colors.html`, `hr.html`, `print.html` | گالری و لایت‌باکس، کتابخانهٔ پرامپت، فضای ایجنت، نقشهٔ فکری SVG، استودیوی رنگ، منابع انسانی، A4 چاپی |
+| فروشگاه | `kit/commerce.js` · `commerce.css` · `templates/store.html` | محصول، سبد، کد تخفیف، مالیات، کیف پول، پرداخت، فاکتور، رسید |
+| ایجنت پولی | `kit/agents.js` · `agents/catalog.json` | کاتالوگ، پلن، قفل، لایسنس نمایشی، خرید GitHub |
 | تک‌فایل رمزدار | `scripts/build-offline.mjs` | AES-256-GCM + PBKDF2 |
 
 ## برند و کنترل

@@ -29,6 +29,9 @@
   .ag-dot{width:7px;height:7px;border-radius:50%;background:var(--ok)}
   .ag-dot.idle{background:var(--warn)}
   .ag-dot.off{background:var(--mute)}
+  .ag-lock{display:grid;place-items:center;color:var(--mute)}
+  .ag-lock svg{width:13px;height:13px}
+  .ag-list{max-height:calc(100dvh - 320px);overflow:auto}
 
   .ag-chat{display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:calc(100dvh - 190px)}
   .ag-msgs{padding:14px;display:grid;gap:10px;align-content:start;overflow:auto;max-height:62vh}
@@ -95,6 +98,8 @@
     </div>
     <div class="rk-actions">
       <span class="rk-tag"><i class="rk-dot"></i> زنده</span>
+      <a class="rk-btn" href="agent-store.html">فروشگاه</a>
+      <button type="button" class="rk-btn" id="licBtn">لایسنس: رایگان</button>
       <button type="button" class="rk-btn primary" id="newAgent"><i data-ic="plus"></i><span>ایجنت تازه</span></button>
     </div>
   </div>
@@ -145,10 +150,11 @@
 
 <script type="module">
 import { register, num, t, dateFmt } from "../kit/i18n.js";
-import { shell, hydrateIcons } from "../kit/layout.js";
+import { shell, hydrateIcons, icon } from "../kit/layout.js";
 import { reveal, toast, pop } from "../kit/motion.js";
 import { formModal } from "../kit/modal.js";
 import { superAdmin } from "../kit/branding.js";
+import { loadCatalog, license, owns, openBuy, tierLabel } from "../kit/agents.js";
 
 register({
   fa: { "ag.a1": "آرام", "ag.a2": "نویسا", "ag.a3": "کاوش", "ag.a4": "سازنده",
@@ -181,29 +187,52 @@ const NAV = [
 shell({ active: "agents", nav: NAV, tabs: ["agents", "prompts", "gallery", "templates"] });
 
 const AGENTS = [
-  { n: "آرام", r: "دستیار محصول", m: "GPT-4.1", st: "on" },
-  { n: "نویسا", r: "نویسندهٔ برند", m: "Claude 4", st: "on" },
-  { n: "کاوش", r: "تحلیل‌گر داده", m: "Gemini 2.5", st: "idle" },
-  { n: "سازنده", r: "مهندس کد", m: "DeepSeek V4", st: "off" },
+  { id: "brief", n: "بریف", r: "مدیر محصول", m: "GPT-4.1", st: "on", tier: "free" },
+  { id: "copy", n: "نویسا", r: "نویسندهٔ برند", m: "Claude 4", st: "on", tier: "pro" },
+  { id: "code", n: "سازنده", r: "مهندس کد", m: "DeepSeek V4", st: "on", tier: "pro" },
+  { id: "data", n: "کاوش", r: "تحلیل‌گر داده", m: "Gemini 2.5", st: "idle", tier: "pro" },
 ];
 let current = 0;
 const agentsEl = document.getElementById("agents");
 const paintAgents = () => {
-  agentsEl.innerHTML = AGENTS.map((a, i) => `<button type="button" class="ag-agent" data-a="${i}" aria-pressed="${i === current}">
-    <span class="ag-ava">${[...a.n][0]}</span><span><b>${a.n}</b><small>${a.r}</small></span>
-    <span class="ag-dot ${a.st === "on" ? "" : a.st}"></span></button>`).join("");
+  agentsEl.innerHTML = AGENTS.map((a, i) => {
+    const locked = !owns(a);
+    return `<button type="button" class="ag-agent" data-a="${i}" aria-pressed="${i === current && !locked}">
+      <span class="ag-ava">${[...a.n][0]}</span><span><b>${a.n}</b><small>${a.r} · ${tierLabel(a)}</small></span>
+      ${locked ? `<span class="ag-lock" title="لایسنس لازم است">${icon("lock")}</span>` : `<span class="ag-dot ${a.st === "on" ? "" : a.st}"></span>`}</button>`;
+  }).join("");
   document.getElementById("agentCount").textContent = `${num(AGENTS.length)} ایجنت`;
 };
-paintAgents();
-agentsEl.addEventListener("click", (e) => {
-  const b = e.target.closest("[data-a]"); if (!b) return;
-  current = +b.dataset.a;
-  const a = AGENTS[current];
+const paintLic = () => {
+  const l = license();
+  const btn = document.getElementById("licBtn");
+  if (btn) btn.textContent = l ? `لایسنس: ${l.tier.toUpperCase()}` : "لایسنس: رایگان";
+};
+function selectAgent(i) {
+  const a = AGENTS[i];
+  if (!a) return;
+  if (!owns(a)) { openBuy(a); return; }
+  current = i;
   document.getElementById("chatName").textContent = a.n;
   document.getElementById("chatRole").textContent = a.r;
   document.getElementById("chatModel").textContent = a.m;
   paintAgents();
+}
+paintAgents();
+paintLic();
+agentsEl.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-a]"); if (!b) return;
+  selectAgent(+b.dataset.a);
 });
+document.getElementById("licBtn").addEventListener("click", () => openBuy({ name: "بستهٔ کامل", tier: "bundle" }));
+document.addEventListener("rk:license", () => { paintLic(); paintAgents(); });
+loadCatalog("../agents/catalog.json").then((c) => {
+  AGENTS.splice(0, AGENTS.length, ...c.agents.map((a) => ({ ...a, n: a.name, r: a.role, m: a.model, st: "on" })));
+  paintAgents(); paintLic();
+  const q = new URLSearchParams(location.search).get("agent");
+  const i = AGENTS.findIndex((a) => a.id === q);
+  selectAgent(i >= 0 ? i : 0);
+}).catch(() => { /* fallback list stays */ });
 
 /* ---------- chat ---------- */
 const msgs = document.getElementById("msgs");

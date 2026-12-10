@@ -113,9 +113,8 @@ let markSVG;
 export async function mark(root = document) {
   const els = root.querySelectorAll("[data-rk-mark]:not([data-rk-marked])");
   if (!els.length) return;
-  if (!markSVG) markSVG = fetch(BRAND + "rasa-symbol-light.svg").then((r) => r.text()).then((s) =>
-    s.replace(/<title>.*?<\/title>/, "").replace(/<g id="disc"[\s\S]*?<\/g>/, "").replace(/\s(?:id|inkscape:[\w-]+)="[^"]*"/g, "") // no duplicate ids when the mark repeats
-      .replace(/fill="#[0-9A-Fa-f]{3,6}"/g, 'fill="currentColor"')
+  if (!markSVG) markSVG = fetch(BRAND + "rasa-mark-mono.svg").then((r) => r.text()).then((s) =>
+    s.replace(/<title>.*?<\/title>/, "").replace(/\s(?:id|width|height|inkscape:[\w-]+)="[^"]*"/g, "")
       .replace("<svg ", '<svg aria-hidden="true" focusable="false" ').replace(/role="img"/, "")).catch(() => "");
   const s = await markSVG;
   els.forEach((e) => { e.innerHTML = s; e.setAttribute("data-rk-marked", ""); });

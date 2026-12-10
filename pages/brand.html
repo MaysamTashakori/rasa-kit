@@ -25,7 +25,7 @@
 
 .cover{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.6vh,22px);min-height:min(100svh,940px);padding:48px 16px 40px;background:var(--grad-night);color:#fff;text-align:center;--k-ink:var(--c10);--k-core:var(--c10)}
 .cover::before{content:"";position:absolute;inset:22px;border:1px solid color-mix(in oklch,var(--c10) 45%,transparent);border-radius:var(--r-hero);pointer-events:none}
-.cover .mark{width:clamp(210px,min(38vw,44svh),420px)}
+.cover .mark{width:clamp(180px,min(30vw,36svh),320px);height:auto;object-fit:contain;filter:drop-shadow(0 24px 60px rgba(216,178,90,.28))}
 .cover .rb-name b{--name:clamp(54px,9vw,96px);color:#fff}
 .cover .rb-name small{--name:clamp(54px,9vw,96px);letter-spacing:.3em;margin-inline-end:-.3em}
 .cover .kind{font-size:13px;opacity:.92} /* no letter-spacing: Persian letters must stay joined */
@@ -50,6 +50,8 @@
 .locks{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 @media (max-width:860px){.locks{grid-template-columns:1fr}}
 .locks .rb-frame{min-height:260px}
+.locks .motion{grid-column:1/-1;min-height:0;padding:0;overflow:clip;background:#070b09}
+.locks .motion img{display:block;width:100%;height:auto}
 .locks .rb-lockup.stack{--mark:92px;--name:46px}
 .locks .rb-lockup.row{--mark:84px;--name:44px}
 @media (max-width:420px){.locks .rb-lockup.row{--mark:62px;--name:34px}}
@@ -59,7 +61,7 @@ footer rasa-knot{width:40px;margin:0 auto 10px}
 </head>
 <body>
 <header class="top"><div class="rk-wrap">
-  <a class="home" href="../index.html"><rasa-knot preset="rasa"></rasa-knot><span data-i18n="brand">رسا</span></a>
+  <a class="home" href="../index.html"><img src="../brand/rasa-symbol-dark.svg" alt="" width="30" height="38" style="object-fit:contain"><span data-i18n="brand">رسا</span></a>
   <div class="sp"></div>
   <div class="langs" id="langs"><button type="button" data-l="fa">فا</button><button type="button" data-l="ar">ع</button><button type="button" data-l="en">EN</button></div>
   <button class="rk-icon-btn" id="themeBtn" type="button" data-i18n-title="theme" aria-label="تم"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg></button>
@@ -67,7 +69,7 @@ footer rasa-knot{width:40px;margin:0 auto 10px}
 
 <!-- cover -->
 <section class="cover" id="cover">
-  <rasa-knot class="mark" id="heroMark" preset="rasa" outline draw spin label="رسا"></rasa-knot>
+  <img class="mark" id="heroMark" src="../brand/rasa-symbol-dark.svg" alt="رسا استودیو">
   <span class="rb-name"><b data-i18n="brand">رسا</b><small>Rasa Studio</small></span>
   <i class="hair"></i>
   <span class="kind" data-i18n="book">کتاب نشان</span>
@@ -135,6 +137,7 @@ footer rasa-knot{width:40px;margin:0 auto 10px}
     <div class="rb-frame night"><rasa-lockup class="js-lock" layout="stack" name="رسا" sub="Rasa Studio"></rasa-lockup></div>
     <div class="rb-frame"><rasa-lockup class="js-lock" layout="row" name="رسا" sub="Rasa Studio"></rasa-lockup></div>
     <div class="rb-frame night"><rasa-lockup class="js-lock" layout="row" name="رسا" sub="Rasa Studio"></rasa-lockup></div>
+    <div class="rb-frame night motion"><img src="../brand/rasa-logo-motion.svg" alt="موشن رسمی رسا استودیو" loading="lazy"></div>
   </div>
 </section>
 

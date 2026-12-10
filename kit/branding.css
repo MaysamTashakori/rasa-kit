@@ -4,10 +4,12 @@
 .rk-brand-chip{display:inline-flex;align-items:center;gap:8px;font-weight:900;white-space:nowrap}
 .rk-brand-mark{
   width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:9px;
-  background:var(--grad-live);color:var(--on-live);font-size:14px;font-weight:900;line-height:1;
+  background:url("../brand/rasa-symbol-light.svg") center/contain no-repeat;
+  color:transparent;font-size:0;line-height:1;
   box-shadow:0 6px 16px -8px var(--glow)
 }
-.rk-brand-mark.lg{width:44px;height:44px;border-radius:13px;font-size:20px}
+html[data-theme=dark] .rk-brand-mark{background-image:url("../brand/rasa-symbol-dark.svg")}
+.rk-brand-mark.lg{width:44px;height:44px;border-radius:13px;background-size:contain}
 .rk-brand-chip small{display:block;font-size:10.5px;font-weight:600;color:var(--mute);line-height:1.2}
 
 /* ---------- the dock ---------- */

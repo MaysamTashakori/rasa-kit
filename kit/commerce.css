@@ -1,0 +1,169 @@
+/* Rasa Kit · commerce.css — product cards, cart, checkout, bank card, wallet, invoice and receipt. MIT.
+   Load after tokens.css + kit.css + ui.css. Every colour is a token; money is integer toman. */
+
+/* ---------- product ---------- */
+.rk-product{position:relative;display:grid;grid-template-rows:auto 1fr;border:1px solid var(--line);border-radius:var(--r-card);background:var(--card);overflow:clip;transition:transform var(--t) var(--ease),border-color var(--t) var(--ease),box-shadow var(--t) var(--ease)}
+.rk-product:hover{transform:translateY(-3px);border-color:color-mix(in oklch,var(--pri) 45%,var(--line));box-shadow:0 24px 50px -34px var(--glow)}
+.rk-product .art{position:relative;aspect-ratio:16/9;display:grid;place-items:center;background:var(--grad-night);color:var(--motif-1);overflow:clip}
+.rk-product .art rasa-motif{width:46%;height:78%;transition:transform var(--t-slow) var(--ease)}
+.rk-product:hover .art rasa-motif{transform:scale(1.06) rotate(2deg)}
+.rk-product .badge{position:absolute;inset-block-start:8px;inset-inline-start:8px;font-size:9px;font-weight:800;color:#1a1204;background:var(--accent);border-radius:999px;padding:3px 8px}
+.rk-product .tag{position:absolute;inset-block-start:8px;inset-inline-end:8px;font-size:9px;font-weight:800;color:#fff;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:3px 8px;backdrop-filter:blur(6px)}
+.rk-product .body{padding:12px;display:grid;gap:6px;align-content:start}
+.rk-product h3{margin:0;font-size:13px}
+.rk-product p{margin:0;color:var(--mute);font-size:11px;line-height:1.9;min-height:3.1em}
+.rk-product .meta{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:9.5px;color:var(--mute)}
+.rk-product .price{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap}
+.rk-product .price b{font-size:14px;font-weight:900;font-variant-numeric:tabular-nums}
+.rk-product .price s{font-size:10px;color:var(--mute);text-decoration-thickness:1px}
+.rk-product .price small{font-size:9px;color:var(--mute)}
+.rk-product .add{height:34px;font-size:11px;width:100%;margin-top:2px}
+
+/* ---------- cart drawer ---------- */
+.rk-cart{position:fixed;inset-block:0;inset-inline-end:0;z-index:140;width:min(400px,100vw);display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+  background:var(--card);border-inline-start:1px solid var(--line);box-shadow:-30px 0 80px -40px rgba(0,0,0,.55);
+  transform:translateX(105%);visibility:hidden;transition:transform var(--t) var(--ease),visibility var(--t)}
+html[dir=rtl] .rk-cart{transform:translateX(-105%)}
+.rk-cart.open{transform:none;visibility:visible}
+.rk-cart::backdrop{background:rgba(0,0,0,.4);backdrop-filter:blur(2px)}
+.rk-cart .head{display:flex;align-items:center;gap:8px;padding:14px;border-block-end:1px solid var(--line)}
+.rk-cart .head b{font-size:13.5px}
+.rk-cart .head .sp{flex:1}
+.rk-cart .lines{overflow:auto;padding:10px 14px;display:grid;gap:8px;align-content:start}
+.rk-cart .line{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:9px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:11px;background:var(--bg-2)}
+.rk-cart .line .ic{width:40px;height:40px;border-radius:9px;display:grid;place-items:center;background:var(--grad-night);color:var(--motif-1);overflow:clip}
+.rk-cart .line .ic rasa-motif{width:80%;height:80%}
+.rk-cart .line b{display:block;font-size:11.5px;line-height:1.5}
+.rk-cart .line small{font-size:10px;color:var(--mute)}
+.rk-cart .qty{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:8px;overflow:clip;margin-top:3px}
+.rk-cart .qty button{width:24px;height:24px;border:0;background:var(--card);color:var(--ink);cursor:pointer;font:inherit;font-size:13px;line-height:1}
+.rk-cart .qty span{min-width:22px;text-align:center;font-size:10.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.rk-cart .line .p{font-size:11.5px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rk-cart .foot{border-block-start:1px solid var(--line);padding:12px 14px;display:grid;gap:6px;background:var(--bg-2)}
+.rk-cart .sum{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--mute)}
+.rk-cart .sum.total{font-size:13px;color:var(--ink);font-weight:900;border-block-start:1px dashed var(--line);padding-block-start:6px}
+.rk-cart .empty{padding:34px 14px;text-align:center;color:var(--mute);font-size:12px}
+
+/* coupon */
+.rk-coupon{display:flex;gap:5px}
+.rk-coupon input{flex:1;min-width:0;height:34px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;font-size:11px;padding:0 8px}
+.rk-coupon input:focus{outline:none;border-color:var(--pri)}
+.rk-coupon button{height:34px;padding-inline:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;font-size:10.5px;font-weight:800;cursor:pointer}
+
+/* ---------- checkout ---------- */
+.rk-checkout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:12px;min-height:340px}
+.rk-checkout .panel{display:grid;gap:10px;align-content:start}
+.rk-steps{display:flex;gap:4px;align-items:center;margin-bottom:2px}
+.rk-steps span{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:800;color:var(--mute);flex:1}
+.rk-steps span i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--bg-2);font-style:normal;font-size:9px}
+.rk-steps span.on{color:var(--pri)}
+.rk-steps span.on i{background:var(--grad-live);color:var(--on-live)}
+.rk-steps span.done i{background:color-mix(in oklch,var(--pri) 16%,transparent);color:var(--pri)}
+.rk-steps span::after{content:"";flex:1;height:1px;background:var(--line);margin-inline:3px}
+.rk-steps span:last-child::after{display:none}
+
+.rk-pay-methods{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.rk-pay-opt{display:grid;gap:2px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;text-align:start;font:inherit;color:inherit}
+.rk-pay-opt b{font-size:11.5px}
+.rk-pay-opt small{font-size:9.5px;color:var(--mute)}
+.rk-pay-opt[aria-pressed=true]{border-color:var(--pri);box-shadow:inset 0 0 0 1px var(--pri);background:color-mix(in oklch,var(--pri) 6%,var(--card))}
+
+/* bank card visual */
+.rk-bankcard{position:relative;aspect-ratio:1.62;border-radius:14px;padding:14px;color:#f6f2e9;overflow:clip;isolation:isolate;
+  background:radial-gradient(120% 120% at 15% 0%,#2d3a33,#0c1410 60%,#070b09);border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 24px 60px -30px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.14)}
+.rk-bankcard::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(50% 80% at 85% 15%,rgba(55,238,148,.28),transparent 70%)}
+.rk-bankcard .chip{width:30px;height:22px;border-radius:5px;background:linear-gradient(135deg,#f6e2a2,#c9a24c);box-shadow:inset 0 0 0 1px #0003}
+.rk-bankcard .num{display:flex;gap:10px;font-family:var(--font-mono);font-size:clamp(13px,2.2vw,16px);letter-spacing:.08em;margin-block:16px 10px;direction:ltr;justify-content:center}
+.rk-bankcard .row{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;font-size:9px;color:#cfc8b9;text-transform:uppercase}
+.rk-bankcard .row b{display:block;color:#fff;font-size:11px;letter-spacing:.02em;text-transform:none}
+.rk-bankcard .brand{position:absolute;inset-block-start:12px;inset-inline-end:14px;font-weight:900;font-size:12px;color:#f6e2a2}
+
+.rk-cardform{display:grid;gap:6px}
+.rk-cardform .row2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.rk-cardform label{display:grid;gap:3px;font-size:9.5px;color:var(--mute)}
+.rk-cardform input{height:36px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit;font-size:11.5px;padding:0 9px;min-width:0}
+.rk-cardform input:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 3px var(--glow)}
+.rk-secure{display:flex;align-items:center;gap:5px;font-size:9.5px;color:var(--mute)}
+
+/* summary */
+.rk-summary{border:1px solid var(--line);border-radius:12px;background:var(--bg-2);padding:10px;display:grid;gap:5px;align-content:start}
+.rk-summary .r{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;color:var(--mute)}
+.rk-summary .r b{color:var(--ink);font-variant-numeric:tabular-nums}
+.rk-summary .r.total{border-block-start:1px dashed var(--line);padding-block-start:5px;font-size:12px;color:var(--ink);font-weight:900}
+.rk-summary .items{display:grid;gap:4px;max-height:130px;overflow:auto}
+.rk-summary .it{display:flex;justify-content:space-between;gap:6px;font-size:10px;color:var(--mute)}
+.rk-summary .it b{color:var(--ink);font-weight:700}
+
+/* ---------- wallet ---------- */
+.rk-wallet{position:relative;border-radius:var(--r-card);padding:16px;color:#f6f2e9;background:radial-gradient(120% 120% at 10% 0%,#1d3a2e,#0a1410 60%,#070b09);border:1px solid rgba(255,255,255,.12);overflow:clip;isolation:isolate}
+.rk-wallet::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(50% 70% at 90% 10%,rgba(216,178,90,.28),transparent 70%)}
+.rk-wallet small{font-size:10px;color:#cfc8b9}
+.rk-wallet .bal{font-size:clamp(26px,4vw,36px);font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-block:4px 2px}
+.rk-wallet .unit{font-size:10px;color:#cfc8b9}
+.rk-wallet .acts{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.rk-wallet .acts .rk-btn{height:34px;font-size:11px}
+.rk-tx{display:grid;gap:0;font-size:11px}
+.rk-tx .row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 0;border-block-end:1px dashed var(--line)}
+.rk-tx .row:last-child{border-block-end:0}
+.rk-tx .row i{width:6px;height:6px;border-radius:50%;background:var(--ok)}
+.rk-tx .row.out i{background:var(--bad)}
+.rk-tx b{font-size:11px;font-weight:700}
+.rk-tx small{display:block;color:var(--mute);font-size:9.5px}
+.rk-tx .amt{font-weight:900;font-variant-numeric:tabular-nums;color:var(--ok)}
+.rk-tx .out .amt{color:var(--bad)}
+.rk-charge{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.rk-charge button{height:34px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;font-size:10.5px;font-weight:800;cursor:pointer}
+.rk-charge button:hover{border-color:var(--pri);color:var(--pri)}
+
+/* ---------- receipt ---------- */
+.rk-receipt{display:grid;gap:10px}
+.rk-receipt .ok{display:grid;justify-items:center;gap:4px;text-align:center;padding-block:4px}
+.rk-receipt .tick{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:color-mix(in oklch,var(--ok) 16%,transparent);color:var(--ok);animation:rk-pop-in var(--t) var(--ease)}
+.rk-receipt .tick svg{width:28px;height:28px}
+.rk-receipt .ok b{font-size:15px}
+.rk-receipt .ok small{color:var(--mute);font-size:11px}
+.rk-receipt .meta{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:10.5px}
+.rk-receipt .meta div{padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:var(--bg-2)}
+.rk-receipt .meta small{display:block;color:var(--mute);font-size:9px}
+.rk-receipt .meta b{font-size:11px;font-variant-numeric:tabular-nums}
+.rk-receipt .lines{display:grid;gap:3px;font-size:10.5px}
+.rk-receipt .lines .it{display:flex;justify-content:space-between;gap:6px}
+.rk-receipt .qr{display:grid;place-items:center;padding:6px;background:#fff;border-radius:8px;width:96px;margin-inline:auto}
+.rk-receipt .qr svg{width:84px;height:84px;display:block}
+
+/* ---------- invoice (A4) ---------- */
+.rk-invoice{background:#fff;color:#161616;width:100%;max-width:720px;margin-inline:auto;padding:22px;border-radius:8px;display:grid;gap:12px;font-size:11px}
+.rk-invoice *{box-sizing:border-box}
+.rk-invoice .top{display:flex;justify-content:space-between;gap:12px;border-block-end:2px solid #161616;padding-block-end:8px}
+.rk-invoice .top .brand{display:flex;align-items:center;gap:7px;font-weight:900;font-size:14px}
+.rk-invoice .mark{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;background:#0d5c40;color:#fff;font-size:14px}
+.rk-invoice .meta{text-align:end;font-size:9px;color:#666;line-height:1.9}
+.rk-invoice .meta b{display:block;color:#161616;font-size:10px}
+.rk-invoice h2{margin:0;font-size:16px}
+.rk-invoice table{width:100%;border-collapse:collapse;font-size:9.5px}
+.rk-invoice th,.rk-invoice td{padding:6px 4px;border-block-end:1px solid #ddd;text-align:start}
+.rk-invoice th{background:#f4f2ee;font-size:8.5px;color:#555}
+.rk-invoice td.n{font-variant-numeric:tabular-nums;font-weight:700}
+.rk-invoice .totals{display:grid;gap:3px;justify-self:end;min-width:190px;font-size:10px}
+.rk-invoice .totals .r{display:flex;justify-content:space-between;gap:10px;color:#555}
+.rk-invoice .totals .r b{color:#161616}
+.rk-invoice .totals .total{border-block-start:1px dashed #bbb;padding-block-start:4px;font-weight:900;color:#161616;font-size:12px}
+.rk-invoice .foot{display:flex;justify-content:space-between;gap:10px;border-block-start:1px solid #ddd;padding-block-start:6px;font-size:8px;color:#777}
+
+/* ---------- misc ---------- */
+.rk-shop-tabs{display:flex;gap:4px;border:1px solid var(--line);border-radius:11px;padding:3px;background:var(--card);width:max-content;max-width:100%;overflow:auto}
+.rk-shop-tabs button{height:32px;padding-inline:12px;border:0;border-radius:8px;background:none;color:var(--mute);font:inherit;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
+.rk-shop-tabs button[aria-pressed=true]{background:var(--grad-live);color:var(--on-live)}
+.rk-shop-empty{padding:40px 16px;text-align:center;color:var(--mute);font-size:12px;border:1px dashed var(--line);border-radius:var(--r-card)}
+
+@media (max-width:760px){
+  .rk-checkout{grid-template-columns:1fr}
+  .rk-pay-methods{grid-template-columns:1fr}
+  .rk-invoice{padding:14px}
+  .rk-cart{width:100vw}
+}
+@media print{
+  .rk-cart,.rk-shop-tabs,.rk-admin-fab,.rk-admin-dock{display:none!important}
+  .rk-invoice{box-shadow:none;border-radius:0}
+}

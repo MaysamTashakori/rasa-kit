@@ -35,6 +35,7 @@
 .hero .vine{height:clamp(80px,13vw,170px);opacity:.9;--m-sw:1.6}
 .hero .vine.l{transform:scaleX(-1)}
 .hero .med{position:relative;width:clamp(220px,min(32vw,48svh),420px);aspect-ratio:1;--k-ink:var(--motif-1);--k-core:var(--motif-1)}
+.hero .med.logo{width:clamp(180px,min(26vw,40svh),330px);aspect-ratio:auto;height:auto;object-fit:contain;filter:drop-shadow(0 30px 70px rgba(216,178,90,.3))}
 .hero .med::before{content:"";position:absolute;inset:18%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in oklch,var(--motif-1) 32%,transparent),transparent);z-index:-1;animation:rk-breathe-glow 5s ease-in-out infinite}
 @keyframes rk-breathe-glow{50%{transform:scale(1.12);opacity:.6}}
 .hero .copy{position:relative;text-align:center;padding-inline:16px}
@@ -111,7 +112,7 @@ footer code .a{color:#8a3aa8}footer code .b{color:#8a5a00}footer code .c{color:#
   <rasa-motif class="bg" kind="girih" tiles="14"></rasa-motif>
   <div class="stage">
     <rasa-motif class="vine l" kind="vine" draw></rasa-motif>
-    <rasa-knot class="med" preset="rasa" outline draw spin label="گره رسا"></rasa-knot>
+    <img class="med logo" src="brand/rasa-symbol-dark.svg" alt="رسا استودیو">
     <rasa-motif class="vine" kind="vine" draw></rasa-motif>
   </div>
   <div class="copy">
@@ -130,6 +131,8 @@ footer code .a{color:#8a3aa8}footer code .b{color:#8a5a00}footer code .c{color:#
     <a class="hub-tile" href="templates/site.html"><b>سایت کامل</b><small>لندینگ + قیمت + FAQ</small></a>
     <a class="hub-tile" href="templates/forms.html"><b>فرم‌ها</b><small>۶ فرم با اعتبارسنجی</small></a>
     <a class="hub-tile" href="templates/report.html"><b>گزارش تعاملی</b><small>نمودار، گانت، اکسل</small></a>
+    <a class="hub-tile" href="templates/agent-store.html"><b>ایجنت‌ها</b><small>۹ ایجنت و لایسنس</small></a>
+    <a class="hub-tile" href="templates/store.html"><b>فروشگاه</b><small>کیف پول و فاکتور</small></a>
     <a class="hub-tile" href="templates/admin.html"><b>سوپر ادمین</b><small>برند، نقش، کاربر</small></a>
     <a class="hub-tile" href="pages/market.html"><b>رسا سنج</b><small>تحلیل خرید و فروش</small></a>
     <a class="hub-tile" href="studio.html"><b>استودیو پرامپت</b><small>پرامپت نهایی</small></a>
