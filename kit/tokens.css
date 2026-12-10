@@ -1,0 +1,97 @@
+/* Rasa Kit · tokens. The ONLY file you edit to rebrand.
+   <html data-theme="light|dark" data-palette="rasa|isfahan|kerman|night|men|women"> */
+
+:root{
+  /* type */
+  --font:"Vazirmatn",system-ui,sans-serif;
+  --font-display:"Vazirmatn",system-ui,sans-serif;
+  --font-mono:ui-monospace,"Cascadia Code",Consolas,monospace;
+
+  /* shape: crisp, not bubbly */
+  --r-chip:999px; --r-in:.75rem; --r-tile:.875rem; --r-card:1rem; --r-hero:1.25rem;
+
+  /* motion: confirms, never decorates */
+  --ease:cubic-bezier(.23,1,.32,1);
+  --ease-in-out:cubic-bezier(.77,0,.175,1);
+  --t-fast:160ms; --t:240ms; --t-slow:600ms;
+
+  /* Rasa Studio brand (fixed, every palette may use them) */
+  --brand-green-deep:#11644C; --brand-green-live:#37EE94; --brand-mint:#DCEFE3;
+  --brand-lime:#BBF467; --brand-yellow:#FBCB2F; --brand-yellow-fg:#24211B;
+
+  /* Iranian art colours (motifs) */
+  --lapis:#1f4fbf; --turquoise:#1fb5b0; --saffron:#e7a33e; --pomegranate:#b8324b; --gold:#d8b25a; --ivory:#f4ead5;
+}
+
+/* ---------- palette: rasa (default) ---------- */
+:root,[data-palette=rasa]{
+  --pri:#11644C; --pri-2:#0f8a5f; --pri-ink:#fff;
+  --live-1:oklch(.58 .12 150); --live-2:oklch(.45 .085 168); --live-3:oklch(.42 .06 200);
+  --accent:var(--brand-yellow); --accent-ink:var(--brand-yellow-fg);
+  --motif-1:var(--gold); --motif-2:var(--turquoise); --motif-3:var(--lapis);
+  --night-0:#04130d; --night-1:#063a27; --night-2:#0f6b48;
+}
+/* Isfahan: lapis + turquoise + gold (Naqsh-e Jahan tiles) */
+[data-palette=isfahan]{
+  --pri:#1f4fbf; --pri-2:#1fb5b0; --pri-ink:#fff;
+  --live-1:#1fb5b0; --live-2:#1f7fd0; --live-3:#1f4fbf;
+  --accent:#e7a33e; --accent-ink:#1b1306;
+  --motif-1:#e7c66a; --motif-2:#1fb5b0; --motif-3:#f4ead5;
+  --night-0:#050b1f; --night-1:#0b1f55; --night-2:#1a3f9a;
+}
+/* Kerman: carpet red + ivory + indigo */
+[data-palette=kerman]{
+  --pri:#9c2238; --pri-2:#c2453a; --pri-ink:#fff;
+  --live-1:#d0603e; --live-2:#b8324b; --live-3:#7a1d3a;
+  --accent:#e7c66a; --accent-ink:#2a0d0d;
+  --motif-1:#e7c66a; --motif-2:#f4ead5; --motif-3:#2b3f8f;
+  --night-0:#14050a; --night-1:#3a0c18; --night-2:#6e1a2c;
+}
+/* Night: black + gold (platform luxury) */
+[data-palette=night]{
+  --pri:#b8913a; --pri-2:#e3c37a; --pri-ink:#140f04;
+  --live-1:#f6e2a2; --live-2:#d8b25a; --live-3:#a87f2c;
+  --accent:#e3c37a; --accent-ink:#140f04;
+  --motif-1:#d8b25a; --motif-2:#f6e2a2; --motif-3:#8a6a2a;
+  --night-0:#000; --night-1:#0d0b07; --night-2:#2a2112;
+}
+/* Men: navy + gold */
+[data-palette=men]{
+  --pri:#1c2f5e; --pri-2:#2d4a8f; --pri-ink:#fff;
+  --live-1:#3a5bb0; --live-2:#1c2f5e; --live-3:#0f1a36;
+  --accent:#d8b25a; --accent-ink:#0f1a36;
+  --motif-1:#d8b25a; --motif-2:#8aa4e0; --motif-3:#f4ead5;
+  --night-0:#050912; --night-1:#0f1a36; --night-2:#1c2f5e;
+}
+/* Women: aubergine + gold */
+[data-palette=women]{
+  --pri:#5a2550; --pri-2:#8a3b78; --pri-ink:#fff;
+  --live-1:#c0609f; --live-2:#8a3b78; --live-3:#5a2550;
+  --accent:#e3c37a; --accent-ink:#2a0f26;
+  --motif-1:#e3c37a; --motif-2:#e8a7c8; --motif-3:#f4ead5;
+  --night-0:#0f050d; --night-1:#2a0f26; --night-2:#5a2550;
+}
+
+/* ---------- light / dark surfaces ---------- */
+:root,[data-theme=light]{
+  --bg:#f5f7f6; --bg-2:#eef2f0; --card:#fff; --line:#e3e9e6; --ink:#0d1714; --mute:#5f6f69;
+  --ok:#16a34a; --warn:#d97706; --bad:#dc2626;
+  --on-live:#fff;
+}
+[data-theme=dark]{
+  --bg:#000; --bg-2:#0a0d0c; --card:#0e1211; --line:#1c2422; --ink:#ecf3ef; --mute:#8b9a94;
+  --ok:#22c55e; --warn:#f59e0b; --bad:#f43f5e;
+  --on-live:#04140c;
+}
+[data-theme=dark][data-palette=rasa],[data-theme=dark]:not([data-palette]){
+  --pri:#37EE94; --pri-2:#1bbf8a; --pri-ink:#04140c;
+  --live-1:#BBF467; --live-2:#37EE94; --live-3:#1fb5a0;
+}
+[data-theme=dark]:is([data-palette=men],[data-palette=women],[data-palette=kerman],[data-palette=isfahan]){ --on-live:#fff }
+html[data-palette=night]{ --on-live:#140f04 }
+
+:root{
+  --grad-live:linear-gradient(100deg,var(--live-1),var(--live-2) 45%,var(--live-3));
+  --grad-night:radial-gradient(120% 90% at 85% 0%,var(--night-2),var(--night-1) 45%,var(--night-0));
+  --glow:color-mix(in oklch,var(--pri) 22%,transparent);
+}

@@ -1,0 +1,29 @@
+/* Rasa Kit · free Persian fonts (all OFL or public domain, see fonts/licenses).
+   Load only the families you use: unused @font-face rules cost nothing until a family is applied. */
+
+/* body + UI (variable) */
+@font-face{font-family:"Vazirmatn";src:url(Vazirmatn-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Estedad";src:url(estedad-variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Sahel";src:url(Sahel-Variable.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:"Noto Kufi Arabic";src:url(noto-kufi-arabic-variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+
+/* body (static) */
+@font-face{font-family:"Samim";src:url(Samim.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Samim";src:url(Samim-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Shabnam";src:url(Shabnam.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Shabnam";src:url(Shabnam-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Tanha";src:url(Tanha.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Gandom";src:url(Gandom.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Parastoo";src:url(Parastoo.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Parastoo";src:url(Parastoo-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+
+/* reading + formal (naskh) */
+@font-face{font-family:"Noto Naskh Arabic";src:url(noto-naskh-arabic-variable.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Markazi Text";src:url(markazi-text-variable.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Amiri";src:url(amiri.woff2) format("woff2");font-weight:400;font-display:swap}
+
+/* display + calligraphic */
+@font-face{font-family:"Lalezar";src:url(lalezar.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Reem Kufi";src:url(reem-kufi-variable.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Aref Ruqaa";src:url(aref-ruqaa-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Noto Nastaliq";src:url(noto-nastaliq.woff2) format("woff2");font-weight:400;font-display:swap}

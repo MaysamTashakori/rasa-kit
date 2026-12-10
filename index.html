@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark" data-palette="rasa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رسا کیت | طراحی زنده‌ی ایرانی</title>
+<meta name="description" content="کیت متن‌باز طراحی وب فارسی: نقش‌های اسلیمی، تقویم شمسی، فونت‌های رایگان، نمودارهای خلاق و برندینگ رسا استودیو">
+<meta name="theme-color" content="#04130d">
+<link rel="icon" href="brand/rasa-symbol-dark.svg">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="kit/tokens.css">
+<link rel="stylesheet" href="kit/kit.css">
+<script src="vendor/echarts.min.js" defer></script>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+<style>
+/* page-only layout (the kit itself lives in kit/) */
+.top{position:sticky;top:0;z-index:50;background:color-mix(in oklch,var(--bg) 78%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .rk-wrap{display:flex;align-items:center;gap:10px;height:62px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:17px;white-space:nowrap}
+.logo img{width:36px;height:36px}
+.logo small{display:block;font-size:11px;font-weight:500;color:var(--mute);line-height:1}
+.sp{flex:1}
+.pal-dots{display:flex;gap:6px}
+.pal-dots button{width:22px;height:22px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
+.pal-dots button[aria-pressed=true]{box-shadow:0 0 0 2px var(--pri)}
+.kbd{display:flex;align-items:center;gap:8px;height:40px;padding-inline:12px;border:1px solid var(--line);border-radius:var(--r-in);background:var(--card);color:var(--mute);font-size:13px;cursor:pointer}
+.kbd kbd{font-family:var(--font-mono);font-size:11px;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+@media (max-width:760px){.pal-dots,.kbd kbd,.logo small{display:none}}
+
+/* hero: «ایران زنده» */
+.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--grad-night);color:#fff;min-height:min(100svh,920px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,3vh,28px);padding:40px 0 96px}
+.hero .bg{position:absolute;inset:0;z-index:-2;opacity:.13;--motif-1:var(--motif-2);-webkit-mask:radial-gradient(closest-side,#000 30%,transparent);mask:radial-gradient(closest-side,#000 30%,transparent);animation:drift 80s linear infinite}
+@keyframes drift{to{transform:translateY(-80px)}}
+.hero .stage{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:min(1300px,100%)}
+.hero .vine{height:clamp(80px,13vw,170px);opacity:.9;--m-sw:1.6}
+.hero .vine.l{transform:scaleX(-1)}
+.hero .med{position:relative;width:clamp(210px,min(30vw,46svh),400px);aspect-ratio:520/660;--m-sw:1.3}
+.hero .med::before{content:"";position:absolute;inset:18%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in oklch,var(--motif-1) 32%,transparent),transparent);z-index:-1;animation:rk-breathe-glow 5s ease-in-out infinite}
+@keyframes rk-breathe-glow{50%{transform:scale(1.12);opacity:.6}}
+.hero .copy{position:relative;text-align:center;padding-inline:16px}
+.hero h1{font-size:clamp(40px,8.5vw,104px);font-weight:900;line-height:1.05;letter-spacing:-.02em;text-shadow:0 6px 40px #0009}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--motif-1),var(--motif-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin-top:10px;font-size:clamp(14px,2vw,18px);opacity:.8}
+.hero .cta{display:flex;justify-content:center;gap:10px;margin-top:20px;flex-wrap:wrap}
+.hero .cta .rk-btn:not(.primary){background:color-mix(in oklch,#fff 8%,transparent);border-color:color-mix(in oklch,#fff 18%,transparent);color:#fff}
+.hero .border{position:absolute;inset-inline:0;bottom:0;height:56px;--motif-2:var(--motif-1)}
+@media (max-width:760px){.hero .stage{grid-template-columns:1fr}.hero .vine{display:none}.hero .med{margin-inline:auto;width:min(66vw,300px)}}
+
+/* motifs gallery */
+.motif-card{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 12px 14px;cursor:pointer;text-align:center}
+.motif-card rasa-motif{width:100%;height:150px}
+.motif-card b{font-size:15px}
+.motif-card small{color:var(--mute);font-size:12px}
+.motif-card.wide rasa-motif{height:150px}
+
+/* fonts */
+.font-card{display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px 14px;text-align:center;cursor:pointer}
+.font-card .sample{font-size:30px;line-height:1.5}
+.font-card b{font-size:13px}
+.font-card[aria-pressed=true]{border-color:var(--pri);box-shadow:0 0 0 3px color-mix(in oklch,var(--pri) 18%,transparent)}
+
+/* charts */
+.chart{height:290px}
+.ch-title{display:flex;justify-content:center;gap:8px;align-items:center;padding:14px 14px 0;font-weight:800;font-size:14px}
+.ch-title small{color:var(--mute);font-weight:500}
+
+/* assistant */
+.ai{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ai .qs{display:grid;gap:8px;padding:14px;align-content:center}
+.ai .qs button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:var(--r-in);border:1px solid var(--line);background:var(--bg-2);font-weight:700;cursor:pointer;transition:border-color var(--t) var(--ease)}
+.ai .qs button:hover{border-color:var(--pri)}
+.ai .ans{padding:22px;line-height:2.1;min-height:240px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.ai .ans b{color:var(--pri)}
+@media (max-width:760px){.ai{grid-template-columns:1fr}}
+
+/* 3D */
+.court{position:relative;height:min(70vh,560px);border-radius:var(--r-hero);overflow:hidden;background:var(--grad-night)}
+.court canvas{position:absolute;inset:0;width:100%;height:100%}
+.court .lbl{position:absolute;inset-inline:0;bottom:16px;display:flex;justify-content:center}
+
+/* catalog */
+.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:16px}
+.filters button{height:36px;padding-inline:14px;border-radius:var(--r-in);border:1px solid var(--line);background:var(--card);color:var(--mute);font-weight:700;font-size:13px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--grad-live);color:var(--on-live);border-color:transparent}
+.cat{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px}
+.cat a{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:16px 12px}
+.cat a b{direction:ltr;font-size:15px}
+.cat a span{font-size:12.5px;color:var(--mute)}
+.cat .meta{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:auto}
+@media (max-width:560px){.cat{grid-template-columns:1fr 1fr;gap:8px}.cat a{padding:12px 8px}.cat a b{font-size:13px}.cat a span{font-size:11.5px}}
+
+footer{border-top:1px solid var(--line);padding-block:28px 34px;color:var(--mute);font-size:13px;text-align:center}
+footer code{direction:ltr;display:inline-block;font-family:var(--font-mono);margin-top:8px}
+footer code .a{color:#c678dd}footer code .b{color:#e5c07b}footer code .c{color:#98c379}footer code .h{color:#e06c75}
+.range-out{display:flex;justify-content:center;gap:10px;padding:0 14px 16px;font-weight:800;font-size:14px}
+</style>
+</head>
+<body class="has-tabbar">
+
+<header class="top"><div class="rk-wrap">
+  <a class="logo" href="#top"><img src="brand/rasa-symbol-dark.svg" alt=""><span>رسا کیت<small>طراحی زنده‌ی ایرانی</small></span></a>
+  <div class="sp"></div>
+  <div class="pal-dots" id="palDots"></div>
+  <button class="kbd" id="openPal" type="button">جست‌وجو <kbd>Ctrl K</kbd></button>
+  <button class="rk-icon-btn" id="themeBtn" type="button" aria-label="تغییر تم"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg></button>
+</div></header>
+
+<!-- ایران زنده -->
+<section class="hero" id="top">
+  <rasa-motif class="bg" kind="girih" tiles="14"></rasa-motif>
+  <div class="stage">
+    <rasa-motif class="vine l" kind="vine" draw></rasa-motif>
+    <rasa-motif class="med" kind="toranj" draw spin label="ترنج"></rasa-motif>
+    <rasa-motif class="vine" kind="vine" draw></rasa-motif>
+  </div>
+  <div class="copy">
+    <h1>ایران، <em>زنده</em></h1>
+    <p>ترنج فرش، اسلیمی اصفهان و شمسه، با داده‌ی زنده</p>
+    <div class="cta"><a class="rk-btn primary" href="#motifs">نقش‌ها</a><a class="rk-btn" href="https://github.com/MaysamTashakori/rasa-kit" target="_blank" rel="noopener">گیت‌هاب</a></div>
+  </div>
+  <rasa-motif class="border" kind="border"></rasa-motif>
+</section>
+
+<main>
+<!-- نقش‌ها -->
+<section class="rk-section rk-wrap" id="motifs">
+  <div class="rk-head"><rasa-motif class="rk-medal" kind="shamseh" spin></rasa-motif><h2>نقش‌های <span class="rk-grad">ایرانی</span></h2><div class="rk-tags"><span class="rk-tag">islimi.js</span><span class="rk-tag plain">SVG · بدون وابستگی</span></div></div>
+  <div class="rk-grid g4" id="motifGrid" data-reveal></div>
+</section>
+
+<div class="rk-wrap"><div class="rk-divider"><rasa-motif kind="shamseh"></rasa-motif></div></div>
+
+<!-- پالت‌ها و کارت‌ها -->
+<section class="rk-section rk-wrap" id="cards">
+  <div class="rk-head"><rasa-motif class="rk-medal" kind="khataei"></rasa-motif><h2>پالت و <span class="rk-grad">کارت</span></h2><div class="rk-tags"><span class="rk-tag">tokens.css</span><span class="rk-tag plain">متقارن</span></div></div>
+  <div class="rk-tiles" id="palTiles" style="margin-bottom:14px"></div>
+  <div class="rk-grid g4" data-reveal>
+    <div class="rk-card rk-kpi rk-live"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg></span><span class="label">رزرو امروز</span><span class="value num" id="kpiLive" data-count="342">۰</span><span class="cmp">▲ ۱۸٪ <small>در برابر دیروز</small></span></div>
+    <div class="rk-card tick rk-kpi"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0114 0M17 11a4 4 0 000-8M22 21a7 7 0 00-5-6.7"/></svg></span><span class="label">مشتری تازه</span><span class="value"><span class="num" data-count="1284">۰</span><span class="unit">نفر</span></span><span class="cmp">▲ ۱۲٪ <small>در برابر آبان</small></span></div>
+    <div class="rk-card tick rk-kpi"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 6.5 7 .9-5.2 4.8 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.4l7-.9z"/></svg></span><span class="label">رضایت</span><span class="value"><span class="num" data-count="4.8" data-dec="1">۰</span><span class="unit">از ۵</span></span><span class="cmp">▲ ۰٫۲ <small>در برابر آبان</small></span></div>
+    <div class="rk-card tick rk-kpi split"><div><span class="label">ظرفیت پر</span><span class="value num" data-count="76">۰</span><span class="cmp"><small>درصد</small></span></div><div><div class="mini" id="ringMini"></div></div></div>
+  </div>
+</section>
+
+<!-- نمودارها -->
+<section class="rk-section rk-wrap" id="charts">
+  <div class="rk-head"><rasa-motif class="rk-medal" kind="shah-abbasi"></rasa-motif><h2>نمودار <span class="rk-grad">خلاق</span></h2><div class="rk-tags"><span class="rk-tag">charts.js</span><span class="rk-tag plain">ECharts 6</span></div></div>
+  <div class="rk-bento" data-reveal>
+    <div class="rk-card w7 wide"><div class="ch-title">درآمد هفته <small>میلیون تومان · این هفته در برابر هفته‌ی قبل</small></div><div class="chart" id="chBars"></div></div>
+    <div class="rk-card w5"><div class="ch-title">سهم خدمات <small>آذر ۱۴۰۵</small></div><div class="chart" id="chRose"></div></div>
+    <div class="rk-card w5"><div class="ch-title">شهرهای برتر <small>رزرو آذر</small></div><div class="chart" id="chRadial"></div></div>
+    <div class="rk-card w7 wide"><div class="ch-title">ساعت‌های شلوغ <small>میانگین رزرو</small></div><div class="chart" id="chHeat"></div></div>
+    <div class="rk-card w12 wide"><div class="ch-title">مسیر مشتری <small>از کانال تا پرداخت</small></div><div class="chart" id="chFlow" style="height:320px"></div></div>
+  </div>
+</section>
+
+<!-- تقویم -->
+<section class="rk-section rk-wrap" id="calendar">
+  <div class="rk-head"><rasa-motif class="rk-medal" kind="boteh"></rasa-motif><h2>تقویم <span class="rk-grad">شمسی</span></h2><div class="rk-tags"><span class="rk-tag">calendar.js</span><span class="rk-tag plain">Intl · بدون جدول تبدیل</span></div></div>
+  <div class="rk-grid g2" data-reveal>
+    <div class="rk-card tick"><rasa-calendar mode="range" id="calRange"></rasa-calendar><div class="range-out" id="rangeOut"><span class="mute">بازه را انتخاب کن</span></div></div>
+    <div class="rk-card tick"><rasa-calendar id="calHeat"></rasa-calendar><div class="range-out"><span class="mute">نقشه‌ی حرارتی رزرو</span></div></div>
+  </div>
+</section>
+
+<!-- فونت‌ها -->
+<section class="rk-section rk-wrap" id="fonts">
+  <div class="rk-head"><rasa-motif class="rk-medal" kind="leaf"></rasa-motif><h2>فونت‌های <span class="rk-grad">رایگان</span></h2><div class="rk-tags"><span class="rk-tag">fonts.css</span><span class="rk-tag plain">OFL · روی سرور خودت</span></div></div>
+  <div class="rk-grid g4" id="fontGrid" data-reveal></div>
+</section>
+
+<!-- فرم -->
+<section class="rk-section rk-wrap" id="forms">
+  <div class="rk-head"><rasa-motif class="rk-medal" kind="khataei"></rasa-motif><h2>فرم <span class="rk-grad">طراحی‌شده</span></h2></div>
+  <div class="rk-grid g2" data-reveal>
+    <div class="rk-card tick" style="padding:16px;display:grid;gap:10px">
+      <label class="rk-field"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg></span><span class="body"><small>نام</small><input value="نگار"></span></label>
+      <label class="rk-field"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/></svg></span><span class="body"><small>پیش‌پرداخت</small><input id="dep" inputmode="numeric" value="۲۵۰٬۰۰۰"></span><span class="unit">تومان</span></label>
+      <div class="mute" style="text-align:center;font-size:13px" id="depWords"></div>
+      <label class="rk-switch rk-field"><span style="font-weight:800">یادآوری پیامکی</span><input type="checkbox" checked><i></i></label>
+    </div>
+    <div class="rk-card tick" style="padding:16px;display:grid;gap:10px;align-content:center">
+      <div class="rk-tiles" role="radiogroup">
+        <label class="rk-tile"><input type="radio" name="k" checked><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg>کوتاهی</label>
+        <label class="rk-tile"><input type="radio" name="k"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3c3 4 5 6.5 5 10a5 5 0 01-10 0c0-3.5 2-6 5-10z"/></svg>رنگ</label>
+        <label class="rk-tile"><input type="radio" name="k"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 5.6L20 8l-4.2 4 1.2 6L12 15l-5 3 1.2-6L4 8l5.6-.4z"/></svg>میکاپ</label>
+        <label class="rk-tile"><input type="radio" name="k"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3h8l-1 7h-6zM9 10l-2 11h10l-2-11"/></svg>ناخن</label>
+      </div>
+      <button class="rk-btn primary block" type="button" id="bookBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>ثبت نوبت</button>
+    </div>
+  </div>
+</section>
+
+<!-- دستیار -->
+<section class="rk-section rk-wrap" id="ai">
+  <div class="rk-head"><rasa-motif class="rk-medal" kind="shamseh"></rasa-motif><h2>دستیار <span class="rk-grad">هوشمند</span></h2><div class="rk-tags"><span class="rk-tag">motion.js · typeInto</span><span class="rk-tag accent">Claude API</span></div></div>
+  <div class="ai" data-reveal>
+    <div class="rk-card qs" id="qs">
+      <button type="button" data-q="0">چرا رزرو شیراز بالا رفت؟</button>
+      <button type="button" data-q="1">شلوغ‌ترین ساعت هفته؟</button>
+      <button type="button" data-q="2">کمپین دی ماه</button>
+    </div>
+    <div class="rk-card tick ans"><div id="ans" class="mute">یک پرسش را انتخاب کن</div></div>
+  </div>
+</section>
+
+<!-- کاشی سه‌بعدی -->
+<section class="rk-section rk-wrap" id="court3d">
+  <div class="rk-head"><rasa-motif class="rk-medal" kind="shamseh" spin></rasa-motif><h2>کاشی <span class="rk-grad">سه‌بعدی</span></h2><div class="rk-tags"><span class="rk-tag">scene3d.js</span><span class="rk-tag plain">Three.js · فقط وقتی دیده شود</span></div></div>
+  <div class="court"><canvas id="court"></canvas><div class="lbl"><button class="rk-btn primary" type="button" id="pulseBtn">رزرو تازه</button></div></div>
+</section>
+
+<!-- ابزارها و ایجنت‌ها -->
+<section class="rk-section rk-wrap" id="tools">
+  <div class="rk-head"><rasa-motif class="rk-medal" kind="shah-abbasi"></rasa-motif><h2>ابزار و <span class="rk-grad">ایجنت</span></h2><div class="rk-tags"><span class="rk-tag">docs/TOOLS.md</span></div></div>
+  <div class="filters" id="filters"></div>
+  <div class="cat" id="cat"></div>
+</section>
+</main>
+
+<footer><div class="rk-wrap">
+  <rasa-motif kind="border" style="height:40px;margin-bottom:18px"></rasa-motif>
+  <div>رسا کیت · کد با مجوز MIT · فونت‌ها OFL · نشان رسا استودیو متعلق به رسا استودیو است · عددها نمایشی‌اند</div>
+  <code><span class="h">&lt;Made</span> <span class="a">with</span>=<span class="b">{♥}</span> <span class="a">by</span>=<span class="c">"Maysam Tashakori"</span> <span class="h">/&gt;</span></code>
+</div></footer>
+
+<nav class="rk-tabbar" aria-label="ناوبری">
+  <a href="#motifs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 5.6L20 8l-4.2 4 1.2 6L12 15l-5 3 1.2-6L4 8l5.6-.4z"/></svg>نقش</a>
+  <a href="#charts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M7 15l4-4 4 4 5-6"/></svg>نمودار</a>
+  <button class="orb" type="button" id="orb" aria-label="جست‌وجو"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
+  <a href="#calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>تقویم</a>
+  <a href="#tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 015 5L12 19l-5-5z"/><path d="M3 21l4-4"/></svg>ابزار</a>
+</nav>
+
+<script type="module">
+import { drawOn, motifSVG } from "./kit/islimi.js";
+import "./kit/calendar.js";
+import { nf, words, enDigits, money } from "./kit/fa.js";
+import { toJalali, formatShort, addDays } from "./kit/jalali.js";
+import { reveal, countUp, pop, toast, themeReveal, typeInto } from "./kit/motion.js";
+import { commandPalette } from "./kit/palette.js";
+import { TOOLS } from "./docs/tools.js";
+
+const $ = (s) => document.querySelector(s), html = document.documentElement;
+
+/* ---------- motifs gallery ---------- */
+const MOTIFS = [["toranj","ترنج","مرکز فرش"],["shamseh","شمسه","خورشید کاشی"],["shah-abbasi","شاه‌عباسی","گل فرش"],["boteh","بته‌جقه","ترمه‌ی یزد"],
+  ["leaf","برگ اسلیمی","دهان اژدری"],["khataei","گل ختایی","گل پنج‌پر"],["girih","گره‌چینی","خاتم هشت‌پر"],["vine","ساقه‌ی اسلیمی","گردان"]];
+$("#motifGrid").innerHTML = MOTIFS.map(([k,n,s]) => `<button type="button" class="rk-card hover tick motif-card" data-k="${k}"><rasa-motif kind="${k}" draw ${k==="shamseh"?"spin":""}></rasa-motif><b>${n}</b><small>${s}</small></button>`).join("");
+$("#motifGrid").addEventListener("click", (e) => { const c = e.target.closest(".motif-card"); if (c) drawOn(c.querySelector("rasa-motif")); });
+
+/* ---------- palettes ---------- */
+const PALS = [["rasa","رسا",["#11644C","#37EE94","#FBCB2F"]],["isfahan","اصفهان",["#1f4fbf","#1fb5b0","#e7c66a"]],["kerman","کرمان",["#9c2238","#f4ead5","#2b3f8f"]],
+  ["night","شب و زر",["#000","#d8b25a","#f6e2a2"]],["men","آقایان",["#1c2f5e","#d8b25a","#8aa4e0"]],["women","بانوان",["#5a2550","#e3c37a","#e8a7c8"]]];
+const setPal = (p) => { html.dataset.palette = p; localStorage.rkPal = p; document.querySelectorAll("[data-pal]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.pal === p)); };
+$("#palTiles").innerHTML = PALS.map(([k,n,c]) => `<button type="button" class="rk-tile" data-pal="${k}"><span class="rk-swatch">${c.map((x)=>`<i style="background:${x}"></i>`).join("")}</span>${n}</button>`).join("");
+$("#palDots").innerHTML = PALS.map(([k,n,c]) => `<button type="button" data-pal="${k}" title="${n}" style="background:linear-gradient(135deg,${c[0]} 50%,${c[1]} 50%)"></button>`).join("");
+document.addEventListener("click", (e) => { const b = e.target.closest("[data-pal]"); if (b) themeReveal(() => setPal(b.dataset.pal), e.clientX, e.clientY); });
+setPal(localStorage.rkPal || "rasa");
+if (localStorage.rkTheme) html.dataset.theme = localStorage.rkTheme;
+const flipTheme = (x, y) => themeReveal(() => { html.dataset.theme = html.dataset.theme === "dark" ? "light" : "dark"; localStorage.rkTheme = html.dataset.theme; }, x, y);
+$("#themeBtn").addEventListener("click", (e) => flipTheme(e.clientX, e.clientY));
+
+/* ---------- fonts ---------- */
+const FONTS = [["Vazirmatn","وزیرمتن","متن و رابط"],["Estedad","استعداد","متن و رابط"],["Sahel","ساحل","متن و رابط"],["Samim","صمیم","متن"],
+  ["Shabnam","شبنم","متن"],["Parastoo","پرستو","متن"],["Tanha","تنها","متن"],["Gandom","گندم","متن"],
+  ["Noto Kufi Arabic","نوتو کوفی","رابط"],["Noto Naskh Arabic","نوتو نسخ","خواندن"],["Markazi Text","مرکزی","خواندن"],["Amiri","امیری","رسمی"],
+  ["Lalezar","لاله‌زار","تیتر"],["Reem Kufi","ریم کوفی","تیتر"],["Aref Ruqaa","عارف رقعه","خوشنویسی"],["Noto Nastaliq","نوتو نستعلیق","نستعلیق"]];
+$("#fontGrid").innerHTML = FONTS.map(([f,n,r]) => `<button type="button" class="rk-card font-card" data-font="${f}"><span class="sample" style="font-family:'${f}'">زیبایی ایران ۱۴۰۵</span><b>${n}</b><span class="rk-tag plain">${r}</span></button>`).join("");
+$("#fontGrid").addEventListener("click", (e) => { const b = e.target.closest("[data-font]"); if (!b) return;
+  html.style.setProperty("--font", `"${b.dataset.font}",Vazirmatn,sans-serif`); document.querySelectorAll("[data-font]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  toast(`فونت صفحه: ${b.querySelector("b").textContent}`); });
+
+/* ---------- charts (after echarts loads) ---------- */
+const WEEK = ["شنبه","یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه"];
+addEventListener("load", async () => {
+  const C = await import("./kit/charts.js");
+  C.bars($("#chBars"), WEEK, [42,58,51,66,73,89,61], [38,45,49,55,60,70,64]);
+  C.rose($("#chRose"), [{name:"رنگ و لایت",value:34},{name:"کوتاهی",value:22},{name:"ناخن",value:18},{name:"پوست",value:12},{name:"میکاپ",value:9},{name:"اصلاح",value:5}]);
+  C.radialBars($("#chRadial"), [{name:"تهران",value:920},{name:"مشهد",value:610},{name:"اصفهان",value:540},{name:"شیراز",value:480},{name:"تبریز",value:350}].reverse());
+  const hours = ["۹","۱۱","۱۳","۱۵","۱۷","۱۹","۲۱"], data = [];
+  WEEK.forEach((_, r) => hours.forEach((_, c) => data.push([c, r, Math.round(10 + 40 * Math.exp(-((c - 4.5) ** 2) / 3) + (r === 5 ? 18 : 0) + ((r * 7 + c * 3) % 9))])));
+  C.heatGrid($("#chHeat"), WEEK, hours, data);
+  C.flow($("#chFlow"), ["اینستاگرام","بله","تلگرام","سایت","مشاوره","رزرو","پرداخت","انصراف"],
+    [{source:"اینستاگرام",target:"مشاوره",value:420},{source:"بله",target:"رزرو",value:260},{source:"تلگرام",target:"رزرو",value:180},{source:"سایت",target:"مشاوره",value:150},
+     {source:"مشاوره",target:"رزرو",value:430},{source:"مشاوره",target:"انصراف",value:140},{source:"رزرو",target:"پرداخت",value:790},{source:"رزرو",target:"انصراف",value:80}]);
+  C.ring($("#ringMini"), 76, "");
+});
+
+/* ---------- calendars ---------- */
+const range = $("#calRange");
+range.addEventListener("change", (e) => { const { start, end } = e.detail;
+  $("#rangeOut").innerHTML = end ? `<span>${formatShort(start)}</span><span class="mute">تا</span><span>${formatShort(end)}</span><span class="rk-tag">${nf(Math.round((end - start) / 864e5) + 1)} روز</span>` : `<span>${formatShort(start)}</span><span class="mute">پایان را انتخاب کن</span>`; });
+const heat = {}, t = toJalali(new Date());
+for (let d = 1; d <= 31; d++) heat[`${t.jy}-${t.jm}-${d}`] = Math.round(20 + 30 * Math.sin(d / 3) ** 2 + (d % 7 === 6 ? 25 : 0));
+$("#calHeat").heat = heat; $("#calHeat").render();
+
+/* ---------- form ---------- */
+const dep = $("#dep"); const showWords = () => { const n = +enDigits(dep.value).replace(/[^0-9]/g, ""); $("#depWords").textContent = n ? words(n) + " تومان" : ""; };
+dep.addEventListener("input", () => { const n = enDigits(dep.value).replace(/[^0-9]/g, ""); dep.value = n ? nf(+n) : ""; showWords(); }); showWords();
+$("#bookBtn").addEventListener("click", () => { toast("نوبت ثبت شد"); bump(); });
+
+/* ---------- live KPI ---------- */
+let kpi = 342; const kEl = $("#kpiLive");
+function bump() { kpi++; kEl.textContent = nf(kpi); pop(kEl); court?.pulse(); }
+setInterval(() => { if (document.visibilityState === "visible") { bump(); toast(`رزرو تازه · ${["شیراز","اصفهان","تبریز","مشهد","یزد","کرمان","رشت"][Math.floor(Math.random()*7)]}`); } }, 9000);
+
+/* ---------- assistant ---------- */
+const ANS = ["رزرو شیراز این هفته <b>۳۴٪</b> بالا رفت. بیشترش از کمپین اینستاگرام آمده و <b>۶۱٪</b> مشتری‌ها تازه‌اند. پنجشنبه‌ها پر است؛ یک نوبت عصر اضافه کن.",
+  "شلوغ‌ترین بازه <b>پنجشنبه ۱۷ تا ۱۹</b> است با میانگین <b>۴۸</b> رزرو. سه‌شنبه صبح خلوت‌ترین زمان است.",
+  "برای دی: «دوستت را بیاور» با هدیه برای هر دو نفر. پیش‌بینی <b>۲۲۰</b> مشتری تازه و بازگشت هزینه در <b>۱۸</b> روز."];
+$("#qs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { $("#ans").classList.remove("mute"); typeInto($("#ans"), ANS[b.dataset.q]); } });
+
+/* ---------- 3D (lazy) ---------- */
+let court = null;
+new IntersectionObserver(async ([e], o) => { if (!e.isIntersecting) return; o.disconnect();
+  const { tileCourt } = await import("./kit/scene3d.js"); court = await tileCourt($("#court")); }, { rootMargin: "200px" }).observe($("#court"));
+$("#pulseBtn").addEventListener("click", () => { for (let i = 0; i < 3; i++) setTimeout(() => court?.pulse(), i * 180); bump(); });
+
+/* ---------- catalog ---------- */
+const cats = ["همه", ...new Set(TOOLS.map((x) => x.cat))];
+$("#filters").innerHTML = cats.map((c, i) => `<button type="button" aria-pressed="${!i}" data-c="${c}">${c} <span class="num" style="opacity:.6">${nf(c === "همه" ? TOOLS.length : TOOLS.filter((x) => x.cat === c).length)}</span></button>`).join("");
+const drawCat = (c) => { $("#cat").innerHTML = TOOLS.filter((x) => c === "همه" || x.cat === c).map((x) =>
+  `<a class="rk-card hover tick" href="${x.url}" target="_blank" rel="noopener"><b>${x.name}</b><span>${x.role}</span><span class="meta"><span class="rk-tag plain latin">${x.lic}</span>${x.inKit ? '<span class="rk-tag accent">در کیت</span>' : ""}</span></a>`).join("");
+  $("#cat").querySelectorAll("a").forEach((a, i) => a.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 400, delay: i * 18, easing: "cubic-bezier(.23,1,.32,1)", fill: "backwards" })); };
+$("#filters").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; $("#filters").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); drawCat(b.dataset.c); });
+drawCat("همه");
+
+/* ---------- palette + reveal ---------- */
+const go = (id) => () => document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+const pal = commandPalette([
+  { label: "نقش‌های ایرانی", hint: "islimi", run: go("motifs") }, { label: "پالت و کارت", hint: "tokens", run: go("cards") },
+  { label: "نمودارها", hint: "charts", run: go("charts") }, { label: "تقویم شمسی", hint: "calendar", run: go("calendar") },
+  { label: "فونت‌ها", hint: "fonts", run: go("fonts") }, { label: "فرم", hint: "forms", run: go("forms") },
+  { label: "دستیار", hint: "ai", run: go("ai") }, { label: "کاشی سه‌بعدی", hint: "3d", run: go("court3d") },
+  { label: "ابزار و ایجنت", hint: "tools", run: go("tools") }, { label: "تغییر تم", hint: "T", run: () => flipTheme() },
+  ...PALS.map(([k, n]) => ({ label: "پالت " + n, keywords: k, run: () => themeReveal(() => setPal(k)) })),
+]);
+$("#openPal").onclick = pal.open; $("#orb").onclick = pal.open;
+reveal();
+</script>
+</body>
+</html>
