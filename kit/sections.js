@@ -20,12 +20,12 @@ export function logo({ name = "رسا", tagline = "", mark = "", href = "#", siz
 }
 
 /** site navigation; collapses to a CSS-only menu on phones */
-export function navbar({ name = "رسا", tagline = "", mark = "", links = [], cta = null, home = "#" } = {}) {
+export function navbar({ name = "رسا", tagline = "", mark = "", links = [], cta = null, home = "#", actions = "" } = {}) {
   return `<header class="rs-nav"><input type="checkbox" id="rsNav" class="rs-nav-cb" hidden>
     <div class="rs-wrap rs-nav-in">
       ${logo({ name, tagline, mark, href: home })}
       <nav class="rs-nav-links" aria-label="ناوبری">${links.map((l) => `<a href="${esc(l.href || "#")}"${l.active ? ' aria-current="page"' : ""}>${esc(l.label)}</a>`).join("")}</nav>
-      <span class="rs-nav-cta">${btn(cta, true)}</span>
+      <span class="rs-nav-cta">${actions}${btn(cta, true)}</span>
       <label for="rsNav" class="rs-nav-burger" aria-label="منو">${rasaIcon("rows", { size: 20 })}</label>
     </div>
     <div class="rs-nav-mobile">${links.map((l) => `<a href="${esc(l.href || "#")}">${esc(l.label)}</a>`).join("")}${btn(cta, true)}</div>

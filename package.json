@@ -1,7 +1,7 @@
 {
   "name": "rasa-kit",
-  "version": "0.4.0",
-  "description": "رسا کیت: the design base for every Rasa Studio product. Persian, Arabic and English web design kit: Iranian motifs, Jalali calendar, fonts, charts, agent store, commerce (wallet, card, invoice), Gantt, risk matrix, XLSX, offline password-locked HTML, 3D and templates. No build step.",
+  "version": "0.5.0",
+  "description": "رسا کیت: the design base for every Rasa Studio product. Persian, Arabic and English web design kit: official gold-and-night logo, Iranian motifs, Jalali calendar, fonts, charts, agent store, commerce, command center, social, bots, skills, motion, Gantt, XLSX and templates. No build step.",
   "license": "MIT",
   "author": "Maysam Tashakori (Rasa Studio)",
   "homepage": "https://github.com/MaysamTashakori/rasa-kit",
@@ -23,6 +23,7 @@
     "./gantt.css": "./kit/gantt.css",
     "./matrix.css": "./kit/matrix.css",
     "./commerce.css": "./kit/commerce.css",
+    "./code.css": "./kit/code.css",
     "./sections.css": "./kit/sections.css",
     "./palettes-extra.css": "./kit/palettes-extra.css",
     "./palettes-iran.css": "./kit/palettes-iran.css",

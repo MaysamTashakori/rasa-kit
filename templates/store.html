@@ -1,5 +1,5 @@
 ﻿<!doctype html>
-<html lang="fa" dir="rtl" data-theme="light" data-palette="zaferan">
+<html lang="fa" dir="rtl" data-theme="light" data-palette="lapis">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="../kit/kit.css">
 <link rel="stylesheet" href="../kit/ui.css">
 <link rel="stylesheet" href="../kit/layout.css">
+<link rel="stylesheet" href="../kit/sections.css">
 <link rel="stylesheet" href="../kit/commerce.css">
 <link rel="stylesheet" href="../kit/branding.css">
 <style>
@@ -75,13 +76,7 @@
 </style>
 </head>
 <body>
-<header class="st-top"><div class="st-wrap in">
-  <a class="st-logo" href="index.html"><span class="rk-brand-mark" data-brand-mark>ر</span><span data-brand>رسا استودیو</span><small>فروشگاه</small></a>
-  <nav class="st-nav"><a href="#shop" data-view="shop">فروشگاه</a><a href="#wallet" data-view="wallet">کیف پول</a><a href="#orders" data-view="orders">سفارش‌ها</a><a href="agent-store.html">ایجنت‌ها</a></nav>
-  <span class="st-sp"></span>
-  <button type="button" class="st-chip" id="walletChip"><i data-ic="wallet"></i><b id="walletMini">۰</b><span>تومان</span></button>
-  <button type="button" class="st-cart" id="cartBtn" aria-label="سبد خرید"><i data-ic="card"></i><i id="cartCount" hidden>۰</i></button>
-</div></header>
+<div data-sitebar></div>
 
 <section class="st-hero"><rasa-motif kind="shamseh" spin></rasa-motif><div class="st-wrap in">
   <div><h1>فروشگاه <em>رسا</em></h1><p>محصولات دیجیتال رسا استودیو: قالب، ایجنت، گزارش، برند و آموزش. کیف پول، پرداخت کارتی، فاکتور و رسید؛ همه در یک جا.</p></div>
@@ -200,6 +195,7 @@ import { hydrateIcons } from "../kit/layout.js";
 import { reveal, toast, pop } from "../kit/motion.js";
 import { modal, confirmModal } from "../kit/modal.js";
 import { superAdmin } from "../kit/branding.js";
+import { sitebar } from "./sitebar.js";
 import { jalali, moneySmart } from "../kit/format.js";
 import { exportXLSX, printBlock, exportPDF } from "../kit/export.js";
 import { qrSVG } from "../kit/qr.js";
@@ -226,6 +222,7 @@ register({
 });
 
 const $ = (s) => document.querySelector(s);
+$("[data-sitebar]").outerHTML = sitebar("store", `<button type="button" class="st-chip" id="walletChip"><i data-ic="wallet"></i><b id="walletMini">۰</b><span>تومان</span></button><button type="button" class="st-cart" id="cartBtn" aria-label="سبد خرید"><i data-ic="card"></i><i id="cartCount" hidden>۰</i></button>`);
 superAdmin({ page: "store" });
 const CAT = catalog();
 let cat = "all", q = "", method = "card", lastOrder = null;
@@ -476,7 +473,6 @@ function show(view) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 document.getElementById("tabs").addEventListener("click", (e) => { const b = e.target.closest("[data-view]"); if (b) show(b.dataset.view); });
-document.querySelector(".st-nav").addEventListener("click", (e) => { const a = e.target.closest("[data-view]"); if (a) { e.preventDefault(); show(a.dataset.view); } });
 
 paintProducts();
 paintWallet(); paintOrders(); paintCart();

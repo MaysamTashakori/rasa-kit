@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark" data-palette="lapis">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مرکز فرماندهی · رسا استودیو</title>
+<meta name="description" content="مرکز کنترل و فرماندهی رسا استودیو: ساعت زنده، درآمد امروز، ایجنت‌های زنده، SLA، گفت‌وگو و رویدادها.">
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../kit/ui.css">
+<link rel="stylesheet" href="../kit/sections.css">
+<link rel="stylesheet" href="../kit/command.css">
+<link rel="stylesheet" href="../kit/branding.css">
+<style>
+  body{background:var(--bg);color:var(--ink)}
+  .cc-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:2px}
+  .cc-bar .rk-tag{font-size:10px}
+  .cc-spark{color:var(--pri)}
+  .cc-card .spark{height:34px;display:flex;align-items:flex-end}
+  .cc-card .spark svg{width:100%;height:34px}
+  .cc-mini{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:var(--mute)}
+  .cc-bar2{display:block;height:5px;border-radius:99px;background:var(--bg-2);overflow:hidden}
+  .cc-bar2 i{display:block;height:100%;width:var(--v,0);border-radius:99px;background:var(--grad-live)}
+  .cc-live-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#37ee94;box-shadow:0 0 0 0 #37ee9466;animation:cc-beat 2.2s infinite}
+  @media (max-width:640px){.cc-head{align-items:flex-start}.cc-cmd{padding:14px}.cc-clock{font-size:30px}}
+  @media (prefers-reduced-motion:reduce){.cc-live-dot{animation:none}}
+</style>
+</head>
+<body>
+<div data-sitebar></div>
+<div class="cc">
+  <div class="cc-wrap">
+
+    <header class="cc-head">
+      <div><h1>مرکز <span class="rk-grad">فرماندهی</span></h1><p id="greet">صبح بخیر، میثم · یک‌نفره، همه‌چیز زیر نظر</p></div>
+      <div class="cc-actions">
+        <span class="rk-tag"><i class="cc-live-dot"></i> زنده</span>
+        <a class="cc-btn" href="agents.html">ایجنت‌ها</a>
+        <a class="cc-btn" href="store.html">فروشگاه</a>
+        <button type="button" class="cc-btn primary" id="pulseBtn"><i data-ic="refresh"></i><span>به‌روزرسانی</span></button>
+      </div>
+    </header>
+
+    <section class="cc-cmd">
+      <rasa-motif class="cc-pat" kind="girih" tiles="10"></rasa-motif>
+      <div class="cc-who">
+        <small>اکنون</small>
+        <div class="cc-clock" id="clock">۰۰:۰۰:۰۰</div>
+        <span id="today">‏</span>
+      </div>
+      <div class="cc-hero">
+        <small>درآمد امروز</small>
+        <b id="heroVal">۰</b>
+        <span id="heroSub">تومان · هدف ۸۲٪</span>
+      </div>
+      <div class="cc-lights">
+        <button type="button" class="cc-light"><span class="ic"><i data-ic="message"></i></span><span><b class="num" data-count="12" data-dec="0"></b><small>تیکت باز</small></span><span class="dot"></span></button>
+        <button type="button" class="cc-light"><span class="ic"><i data-ic="card"></i></span><span><b class="num" data-count="34" data-dec="0"></b><small>سفارش امروز</small></span></button>
+        <button type="button" class="cc-light"><span class="ic"><i data-ic="bot"></i></span><span><b class="num" data-count="9" data-dec="0"></b><small>ایجنت فعال</small></span></button>
+        <button type="button" class="cc-light"><span class="ic"><i data-ic="shield"></i></span><span><b class="num" data-count="2" data-dec="0"></b><small>هشدار</small></span></button>
+      </div>
+      <div class="cc-flow">
+        <div class="cc-node hot" style="--w:.92"><b>درخواست</b><small>۹۲٪ · امروز</small></div>
+        <div class="cc-node" style="--w:.74"><b>بریف</b><small>۶۸ مورد</small></div>
+        <div class="cc-node" style="--w:.61"><b>تولید</b><small>۴۱ جاری</small></div>
+        <div class="cc-node" style="--w:.48"><b>تحویل</b><small>۳۴ بسته</small></div>
+      </div>
+      <div class="cc-pulse">
+        <span class="live"><i></i> همه‌چیز زنده</span>
+        <span class="act" id="act">ایجنت گزارش، فایل تازه‌ای را خواند</span>
+        <span id="queue">صف: ۳</span>
+      </div>
+    </section>
+
+    <section class="cc-kpis">
+      <article class="cc-card"><div class="top"><span>درآمد ماه</span><span class="sq"><i data-ic="wallet"></i></span></div>
+        <div class="v"><b class="num" data-count="186.4" data-dec="1"></b><small>میلیون</small></div><div class="cmp"><b>▲ ۱۸٪</b> در برابر ماه قبل</div><div class="spark" id="sp1"></div></article>
+      <article class="cc-card"><div class="top"><span>سفارش‌ها</span><span class="sq"><i data-ic="card"></i></span></div>
+        <div class="v"><b class="num" data-count="284" data-dec="0"></b><small>این ماه</small></div><div class="cmp"><b>▲ ۱۲٪</b> رشد</div><div class="spark" id="sp2"></div></article>
+      <article class="cc-card"><div class="top"><span>گفت‌وگو</span><span class="sq"><i data-ic="chat"></i></span></div>
+        <div class="v"><b class="num" data-count="46" data-dec="0"></b><small>باز</small></div><div class="cmp"><b>۳</b> منتظر پاسخ</div><div class="spark" id="sp3"></div></article>
+      <article class="cc-card"><div class="top"><span>رضایت</span><span class="sq"><i data-ic="star"></i></span></div>
+        <div class="v"><b class="num" data-count="4.9" data-dec="1"></b><small>از ۵</small></div><div class="cmp"><b>▲ ۰٫۲</b> این ماه</div><div class="spark" id="sp4"></div></article>
+    </section>
+
+    <div class="cc-grid">
+      <section class="cc-panel">
+        <div class="ph"><b>ایجنت‌های زنده</b><small id="agentsMeta">۹ ایجنت · ۳ در حال اجرا</small></div>
+        <div id="agents"></div>
+      </section>
+
+      <section class="cc-panel">
+        <div class="ph"><b>SLA و کارها</b><small>امروز</small></div>
+        <div id="sla"></div>
+      </section>
+
+      <section class="cc-panel">
+        <div class="ph"><b>گفت‌وگو با ایجنت</b><small>آرام · آنلاین</small></div>
+        <div class="cc-chat" id="chat"></div>
+        <form class="cc-form" id="chatForm"><input id="chatIn" placeholder="بنویس…" aria-label="پیام"><button type="submit">ارسال</button></form>
+      </section>
+
+      <section class="cc-panel">
+        <div class="ph"><b>رویدادها</b><small>زنده</small></div>
+        <div class="cc-feed" id="feed"></div>
+      </section>
+    </div>
+
+    <div class="cc-foot">
+      <span class="cc-h"><i></i> سامانه‌ها سالم</span>
+      <span class="cc-h"><i></i> ۳ ایجنت در اجرا</span>
+      <span class="cc-h warn"><i></i> ۲ هشدار</span>
+      <span class="sp"></span>
+      <span id="credit"></span>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { register, num, dateFmt, t } from "../kit/i18n.js";
+import "../kit/islimi.js";
+import { hydrateIcons, credit } from "../kit/layout.js";
+import { countUp, reveal, toast } from "../kit/motion.js";
+import { sparkSVG } from "../kit/spark.js";
+import { superAdmin } from "../kit/branding.js";
+import { sitebar } from "./sitebar.js";
+import { moneySmart } from "../kit/format.js";
+
+register({
+  fa: { ccHello: "صبح بخیر، میثم", ccHello2: "ظهر بخیر، میثم", ccHello3: "عصر بخیر، میثم", ccHello4: "شب بخیر، میثم",
+    ccSub: "یک‌نفره، همه‌چیز زیر نظر", ccSent: "پیام رفت", ccReply: "دریافت شد" },
+  ar: { ccHello: "صباح الخير، ميثم", ccHello2: "طاب يومك، ميثم", ccHello3: "مساء الخير، ميثم", ccHello4: "ليلة سعيدة، ميثم",
+    ccSub: "فرد واحد، كل شيء تحت السيطرة", ccSent: "أُرسلت", ccReply: "تم الاستلام" },
+  en: { ccHello: "Good morning, Maysam", ccHello2: "Good afternoon, Maysam", ccHello3: "Good evening, Maysam", ccHello4: "Good night, Maysam",
+    ccSub: "One person, everything in view", ccSent: "Sent", ccReply: "Received" },
+});
+
+superAdmin({ page: "command" });
+document.querySelector("[data-sitebar]").outerHTML = sitebar("command");
+document.getElementById("credit").innerHTML = credit();
+hydrateIcons();
+
+/* clock + date + greeting */
+function tick() {
+  const d = new Date(), h = d.getHours();
+  document.getElementById("clock").textContent = dateFmt({ hour: "2-digit", minute: "2-digit", second: "2-digit" }).format(d);
+  document.getElementById("today").textContent = dateFmt({ weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(d);
+  document.getElementById("greet").textContent = `${h < 12 ? t("ccHello") : h < 17 ? t("ccHello2") : h < 20 ? t("ccHello3") : t("ccHello4")} · ${t("ccSub")}`;
+}
+tick(); setInterval(tick, 1000);
+
+/* hero money */
+const money = () => {
+  const v = 4820000000 + Math.round((Math.random() - .4) * 12000000);
+  const m = moneySmart(v, { unit: "toman" });
+  document.getElementById("heroVal").textContent = m.value;
+  document.getElementById("heroSub").textContent = `${m.unit} · هدف ۸۲٪`;
+};
+money(); setInterval(() => { if (document.visibilityState === "visible") money(); }, 7000);
+
+/* sparks */
+const series = (seed, n = 16) => Array.from({ length: n }, (_, i) => Math.round(20 + Math.sin(i / 2 + seed) * 10 + Math.random() * 12));
+["sp1", "sp2", "sp3", "sp4"].forEach((id, i) => {
+  const el = document.getElementById(id);
+  el.innerHTML = sparkSVG(series(i + 1), { w: 200, h: 34, color: "currentColor", stroke: 2 });
+  el.classList.add("cc-spark");
+});
+
+/* agents */
+const AG = [
+  ["بریف", "مدیر محصول", "run", 24], ["نویسا", "نویسنده", "run", 18], ["سازنده", "مهندس فرانت", "idle", 12],
+  ["کاوش", "داده", "run", 9], ["گزارش", "گزارش مدیریتی", "idle", 6], ["هویت", "برند", "off", 3],
+  ["پشتیبان", "پشتیبانی", "idle", 21], ["ستاد", "پروژه", "idle", 7], ["فروش", "پیشنهاد", "off", 5],
+];
+const agentsEl = document.getElementById("agents");
+const paintAgents = () => {
+  agentsEl.innerHTML = AG.map(([n, r, st, k]) => `<div class="cc-agent">
+    <span class="st ${st}"></span><span><b>${n}</b><small>${r} · ${st === "run" ? "در حال اجرا" : st === "idle" ? "آماده" : "خاموش"}</small></span>
+    <span class="spark">${sparkSVG(series(n.length, 10), { w: 80, h: 22, color: "currentColor", fill: false, stroke: 1.6 })}</span>
+    <span class="n">${num(k)}</span></div>`).join("");
+};
+paintAgents();
+
+/* SLA */
+const SLA = [["تحویل گزارش هفتگی", 82, "ok"], ["بریف سه پروژه", 64, "warn"], ["بازبینی کد", 48, "ok"], ["پاسخ تیکت‌ها", 91, "ok"], ["فاکتورهای معوق", 37, "bad"]];
+document.getElementById("sla").innerHTML = SLA.map(([n, v, tone]) => `<div style="display:grid;gap:4px;padding:7px 0;border-block-end:1px dashed color-mix(in oklch,var(--line) 60%,transparent)">
+  <div class="cc-mini"><span>${n}</span><b>${num(v)}٪</b></div>
+  <span class="cc-bar2"><i style="--v:${v}%;background:${tone === "bad" ? "var(--bad-fill)" : tone === "warn" ? "var(--warn)" : "var(--grad-live)"}"></i></span></div>`).join("");
+
+/* feed */
+const EV = [["ایجنت گزارش، فایل تازه را خواند", "همین حالا"], ["سفارش RS-1044 ثبت شد", "۲ دقیقه پیش"], ["پالت «فیروزه» روی سایت اعمال شد", "۱۴ دقیقه پیش"], ["ایجنت پشتیبان به تیکت ۱۲ پاسخ داد", "۳۱ دقیقه پیش"], ["پشتیبان‌گیری خودکار انجام شد", "۰۳:۰۰"]];
+const feedEl = document.getElementById("feed");
+const feedHTML = (e) => `<div class="cc-ev"><i></i><b>${e[0]}</b><time>${e[1]}</time></div>`;
+feedEl.innerHTML = EV.map(feedHTML).join("");
+const push = (text) => { EV.unshift([text, "همین حالا"]); feedEl.insertAdjacentHTML("afterbegin", feedHTML([text, "همین حالا"])); if (feedEl.children.length > 7) feedEl.lastElementChild.remove(); };
+
+/* activity ticker */
+const ACTS = ["ایجنت گزارش، فایل تازه‌ای را خواند", "سفارش تازه از تهران ثبت شد", "ایجنت نویسا پیش‌نویس را تحویل داد", "کیف پول شارژ شد", "ایجنت سازنده تست را پاس کرد", "فاکتور جدید صادر شد"];
+let ai = 0;
+setInterval(() => { if (document.visibilityState !== "visible") return; ai = (ai + 1) % ACTS.length; const el = document.getElementById("act"); el.textContent = ACTS[ai]; el.classList.remove("rise"); void el.offsetWidth; el.classList.add("rise"); }, 4200);
+
+/* chat */
+const chat = document.getElementById("chat");
+const add = (txt, me = false) => { chat.insertAdjacentHTML("beforeend", `<div class="cc-msg ${me ? "me" : ""}">${txt}</div>`); chat.scrollTop = chat.scrollHeight; };
+add("سلام میثم. سه کار امروز آماده است: گزارش هفتگی، بازبینی کد و پاسخ تیکت‌ها. از کدام شروع کنیم؟");
+document.getElementById("chatForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const inp = document.getElementById("chatIn"), v = inp.value.trim(); if (!v) return;
+  add(v, true); inp.value = ""; toast(t("ccSent"));
+  chat.insertAdjacentHTML("beforeend", `<div class="cc-msg"><span class="cc-live-dot"></span> در حال نوشتن…</div>`);
+  setTimeout(() => { chat.lastElementChild.remove(); add("انجام شد. گزارش را با نمودار درآمد و سه ریسک آماده کردم؛ فایل در فضای کار است."); }, 900);
+});
+
+/* pulse button */
+document.getElementById("pulseBtn").addEventListener("click", () => {
+  money(); paintAgents(); push("به‌روزرسانی دستی از مرکز فرماندهی");
+  document.querySelectorAll(".cc-light b").forEach((b) => { b.textContent = num(+b.dataset.count + Math.round(Math.random() * 2)); });
+  toast("تازه شد", { text: "همهٔ سامانه‌ها پاسخ دادند" });
+});
+
+reveal();
+</script>
+</body>
+</html>

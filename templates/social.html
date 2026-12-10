@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light" data-palette="lapis">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>شبکه‌های اجتماعی · رسا استودیو</title>
+<meta name="description" content="داشبورد شبکه‌های اجتماعی رسا: حساب‌ها، رشد، بهترین زمان انتشار، صندوق پیام و زمان‌بندی پست.">
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../kit/ui.css">
+<link rel="stylesheet" href="../kit/layout.css">
+<link rel="stylesheet" href="../kit/sections.css">
+<link rel="stylesheet" href="../kit/branding.css">
+<script src="../vendor/echarts.min.js" defer></script>
+<style>
+  .so-wrap{max-width:1180px;margin-inline:auto;padding:16px 16px 60px;display:grid;gap:12px}
+  .so-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .so-top h1{margin:0;font-size:clamp(22px,3.4vw,32px);letter-spacing:-.02em}
+  .so-top p{margin:3px 0 0;color:var(--mute);font-size:12px}
+  .so-actions{display:flex;gap:6px;flex-wrap:wrap}
+  .so-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .so-kpi{padding:13px;display:grid;gap:3px}
+  .so-kpi .top{display:flex;align-items:center;justify-content:space-between;color:var(--mute);font-size:10.5px}
+  .so-kpi .sq{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:color-mix(in oklch,var(--pri) 11%,transparent);color:var(--pri)}
+  .so-kpi .sq svg{width:14px;height:14px}
+  .so-kpi b{font-size:clamp(20px,2.6vw,28px);font-weight:900;font-variant-numeric:tabular-nums;line-height:1.1}
+  .so-kpi small{font-size:10px;color:var(--mute)}
+  .so-kpi em{font-style:normal;font-size:10px;font-weight:800;color:var(--ok)}
+  .so-accounts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+  .so-acc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:7px;align-items:center;padding:9px 10px;border:1px solid var(--line);border-radius:11px;background:var(--card);min-width:0}
+  .so-ava{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:10px;font-weight:900;color:#fff;background:#333}
+  .so-acc b{display:block;font-size:11px;line-height:1.4}
+  .so-acc small{display:block;font-size:9px;color:var(--mute);font-variant-numeric:tabular-nums}
+  .so-acc i{width:6px;height:6px;border-radius:50%;background:var(--ok)}
+  .so-acc i.off{background:var(--mute)}
+  @media (max-width:900px){.so-accounts{grid-template-columns:1fr 1fr}}
+  @media (max-width:520px){.so-kpis{grid-template-columns:1fr 1fr}}
+
+  .so-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:10px}
+  .so-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:12px;display:grid;gap:7px;min-width:0}
+  .so-card>.h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .so-card>.h b{font-size:12px;display:flex;align-items:center;gap:7px}
+  .so-card>.h b::before{content:"";width:14px;height:2px;border-radius:2px;background:var(--accent)}
+  .so-card>.h small{font-size:9.5px;color:var(--mute)}
+  .so-c8{grid-column:span 8}.so-c4{grid-column:span 4}.so-c7{grid-column:span 7}.so-c5{grid-column:span 5}.so-c12{grid-column:span 12}
+  .so-chart{height:210px;min-width:0}
+  @media (max-width:900px){.so-c8,.so-c4,.so-c7,.so-c5{grid-column:span 12}}
+
+  .so-sched{display:grid;gap:6px}
+  .so-post{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 9px;border:1px solid var(--line);border-radius:9px;background:var(--bg-2)}
+  .so-post .plat{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-size:8.5px;font-weight:900;color:#fff}
+  .so-post b{display:block;font-size:11px;line-height:1.6}
+  .so-post small{font-size:9px;color:var(--mute);font-variant-numeric:tabular-nums}
+  .so-post .st{font-size:8.5px;font-weight:800;border-radius:999px;padding:2px 6px;background:color-mix(in oklch,var(--ok) 14%,transparent);color:var(--ok)}
+  .so-post .st.wait{background:color-mix(in oklch,var(--warn) 15%,transparent);color:var(--warn)}
+
+  .so-inbox{display:grid;gap:5px;max-height:270px;overflow:auto}
+  .so-msg{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 8px;border-radius:9px;border:1px solid transparent;cursor:pointer;background:none;text-align:start;font:inherit;color:inherit}
+  .so-msg:hover{background:var(--bg-2);border-color:var(--line)}
+  .so-msg .ava{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:color-mix(in oklch,var(--pri) 12%,transparent);color:var(--pri);font-size:10px;font-weight:900}
+  .so-msg b{display:block;font-size:10.5px}
+  .so-msg small{display:block;font-size:9px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
+  .so-msg time{font-size:8.5px;color:var(--mute)}
+  .so-msg.unread b::after{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--pri);margin-inline-start:4px;vertical-align:middle}
+
+  .so-plats{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+  .so-plat{display:grid;gap:4px;justify-items:center;padding:8px 4px;border:1px solid var(--line);border-radius:9px;background:var(--card);cursor:pointer;font:inherit;color:inherit;font-size:9px}
+  .so-plat .ic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:9px;font-weight:900}
+  .so-plat[aria-pressed=true]{border-color:var(--pri);box-shadow:inset 0 0 0 1px var(--pri);background:color-mix(in oklch,var(--pri) 6%,var(--card))}
+  .so-field{display:grid;gap:3px;font-size:9.5px;color:var(--mute)}
+  .so-field textarea,.so-field input{width:100%;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit;font-size:11.5px;padding:8px 9px;min-width:0}
+  .so-field textarea{min-height:80px;resize:vertical;line-height:1.8}
+  .so-field input{height:36px}
+  .so-note{font-size:9.5px;color:var(--mute);line-height:1.8;margin:0}
+</style>
+</head>
+<body>
+<div data-sitebar></div>
+<main class="so-wrap">
+  <header class="so-top">
+    <div><h1>شبکه‌های <span class="rk-grad">اجتماعی</span></h1><p>پنج حساب، یک صدا · به‌روزرسانی زنده</p></div>
+    <div class="so-actions"><span class="rk-tag"><i class="rk-dot"></i> زنده</span><a class="rk-btn" href="command.html">مرکز فرماندهی</a><button type="button" class="rk-btn primary" id="newPost"><i data-ic="plus"></i><span>پست تازه</span></button></div>
+  </header>
+
+  <section class="so-kpis" data-reveal>
+    <article class="rk-card rk-kpi tick alive so-kpi"><div class="top"><span>دنبال‌کننده</span><span class="sq"><i data-ic="users"></i></span></div><b class="num" data-count="48200" data-dec="0"></b><small>مجموع پنج حساب</small></article>
+    <article class="rk-card rk-kpi tick alive so-kpi"><div class="top"><span>دسترسی ماه</span><span class="sq"><i data-ic="globe"></i></span></div><b class="num" data-count="312000" data-dec="0"></b><small>▲ ۲۴٪</small></article>
+    <article class="rk-card rk-kpi tick alive so-kpi"><div class="top"><span>تعامل</span><span class="sq"><i data-ic="heart"></i></span></div><b class="num" data-count="6.8" data-dec="1"></b><small>درصد · بالاتر از میانگین</small></article>
+    <article class="rk-card rk-kpi tick alive so-kpi"><div class="top"><span>پیام باز</span><span class="sq"><i data-ic="message"></i></span></div><b class="num" data-count="14" data-dec="0"></b><small>۳ فوری</small></article>
+  </section>
+
+  <section class="so-accounts" id="accounts"></section>
+
+  <div class="so-grid">
+    <section class="so-card so-c8"><div class="h"><b>روند دسترسی</b><small>۳۰ روز · هزار</small></div><div class="so-chart" id="chReach"></div></section>
+    <section class="so-card so-c4"><div class="h"><b>سهم پلتفرم</b><small>دنبال‌کننده</small></div><div class="so-chart" id="chShare"></div></section>
+    <section class="so-card so-c7"><div class="h"><b>بهترین زمان انتشار</b><small>تعامل · روز و ساعت</small></div><div class="so-chart" id="chHeat"></div></section>
+    <section class="so-card so-c5"><div class="h"><b>صندوق پیام</b><small id="inboxCount"></small></div><div class="so-inbox" id="inbox"></div></section>
+    <section class="so-card so-c7"><div class="h"><b>زمان‌بندی</b><small id="schedCount"></small></div><div class="so-sched" id="sched"></div></section>
+    <section class="so-card so-c5"><div class="h"><b>شهرها</b><small>دسترسی</small></div><div class="so-chart" id="chCity"></div></section>
+  </div>
+</main>
+
+<script type="module">
+import { register, num, dateFmt, t } from "../kit/i18n.js";
+import { hydrateIcons } from "../kit/layout.js";
+import { reveal, toast } from "../kit/motion.js";
+import { modal } from "../kit/modal.js";
+import { superAdmin } from "../kit/branding.js";
+import { sitebar } from "./sitebar.js";
+import { chart, area, rose, heatGrid, bars } from "../kit/charts.js";
+import { jalali } from "../kit/format.js";
+
+register({
+  fa: { "so.post": "پست تازه", "so.schedule": "زمان‌بندی", "so.saved": "زمان‌بندی شد", "so.platforms": "پلتفرم‌ها", "so.text": "متن",
+    "so.when": "زمان", "so.reply": "پاسخ", "so.replied": "پاسخ ثبت شد", "so.empty": "چیزی نیست", "so.cancel": "انصراف" },
+  ar: { "so.post": "منشور جديد", "so.schedule": "جدولة", "so.saved": "تمت الجدولة", "so.platforms": "المنصات", "so.text": "النص",
+    "so.when": "الوقت", "so.reply": "رد", "so.replied": "تم الرد", "so.empty": "لا شيء", "so.cancel": "إلغاء" },
+  en: { "so.post": "New post", "so.schedule": "Schedule", "so.saved": "Scheduled", "so.platforms": "Platforms", "so.text": "Text",
+    "so.when": "When", "so.reply": "Reply", "so.replied": "Reply saved", "so.empty": "Nothing", "so.cancel": "Cancel" },
+});
+
+superAdmin({ page: "social" });
+document.querySelector("[data-sitebar]").outerHTML = sitebar("social");
+
+const P = [
+  { id: "ig", n: "اینستاگرام", short: "IG", c: "#c13584", f: 18400, g: 4.2, on: true },
+  { id: "tg", n: "تلگرام", short: "TG", c: "#229ED9", f: 12600, g: 6.1, on: true },
+  { id: "bl", n: "بله", short: "BL", c: "#0f8a5f", f: 7200, g: 8.4, on: true },
+  { id: "li", n: "لینکدین", short: "in", c: "#0a66c2", f: 6100, g: 2.8, on: true },
+  { id: "x", n: "ایکس", short: "X", c: "#111", f: 3900, g: 1.4, on: false },
+];
+document.getElementById("accounts").innerHTML = P.map((p) => `<div class="so-acc"><span class="so-ava" style="background:${p.c}">${p.short}</span><span><b>${p.n}</b><small>${num(p.f)} دنبال‌کننده</small></span><i class="${p.on ? "" : "off"}" title="${p.on ? "متصل" : "قطع"}"></i></div>`).join("");
+
+/* charts */
+const DAYS = ["شنبه", "یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه"];
+const HOURS = ["۹", "۱۱", "۱۳", "۱۵", "۱۷", "۱۹", "۲۱"];
+addEventListener("load", () => {
+  area(document.getElementById("chReach"), Array.from({ length: 30 }, (_, i) => num(i + 1)), Array.from({ length: 30 }, (_, i) => Math.round(160 + i * 4 + Math.sin(i / 2) * 30)));
+  rose(document.getElementById("chShare"), P.map((p) => ({ name: p.n, value: p.f })));
+  const data = [];
+  DAYS.forEach((_, r) => HOURS.forEach((_, c) => data.push([c, r, Math.round(18 + 42 * Math.exp(-((c - 4) ** 2) / 3) + (r === 5 ? 16 : 0) + ((r * 3 + c * 7) % 8))])));
+  heatGrid(document.getElementById("chHeat"), DAYS, HOURS, data);
+  bars(document.getElementById("chCity"), ["تهران", "اصفهان", "مشهد", "شیراز", "تبریز"], [920, 540, 480, 350, 240]);
+});
+
+/* schedule */
+let SCHED = [
+  { p: "ig", text: "پشت صحنهٔ ساخت نشان تازهٔ رسا", at: Date.now() + 3600e3, st: "wait" },
+  { p: "tg", text: "سه نکته از گزارش مدیریتی تازه", at: Date.now() + 7200e3, st: "wait" },
+  { p: "bl", text: "اینت نسخهٔ ۰٫۴ منتشر شد", at: Date.now() - 1800e3, st: "ok" },
+];
+const paintSched = () => {
+  document.getElementById("sched").innerHTML = SCHED.map((s) => {
+    const p = P.find((x) => x.id === s.p) || P[0];
+    return `<div class="so-post"><span class="plat" style="background:${p.c}">${p.short}</span>
+      <span><b>${s.text}</b><small>${jalali(new Date(s.at)).long} · ${dateFmt({ hour: "2-digit", minute: "2-digit" }).format(new Date(s.at))}</small></span>
+      <span class="st ${s.st === "wait" ? "wait" : ""}">${s.st === "wait" ? "در صف" : "منتشر شد"}</span></div>`;
+  }).join("") || `<p class="so-note">${t("so.empty")}</p>`;
+  document.getElementById("schedCount").textContent = `${num(SCHED.length)} پست`;
+};
+paintSched();
+
+/* inbox */
+const INBOX = [
+  ["مریم رضایی", "قیمت بستهٔ گزارش سازمانی چقدر است؟", "۲ دقیقه", true],
+  ["علی موسوی", "فایل اکسل را دریافت کردم، ممنون.", "۱۸ دقیقه", false],
+  ["سارا کریمی", "دموی ایجنت‌ها را می‌شود ببینم؟", "۱ ساعت", true],
+  ["رضا احمدی", "فاکتور RS-1043 را می‌فرستید؟", "۳ ساعت", false],
+];
+const inboxEl = document.getElementById("inbox");
+const paintInbox = () => {
+  inboxEl.innerHTML = INBOX.map(([n, m, tm, un], i) => `<button type="button" class="so-msg${un ? " unread" : ""}" data-i="${i}">
+    <span class="ava">${[...n][0]}</span><span><b>${n}</b><small>${m}</small></span><time>${tm}</time></button>`).join("");
+  document.getElementById("inboxCount").textContent = `${num(INBOX.filter((x) => x[3]).length)} خوانده‌نشده`;
+};
+paintInbox();
+inboxEl.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-i]"); if (!b) return;
+  const [n, m] = INBOX[+b.dataset.i];
+  modal({ title: n, icon: "message", size: "sm",
+    body: `<p style="margin:0 0 8px;font-size:12px;line-height:1.9">${m}</p>
+      <label class="so-field"><span>${t("so.reply")}</span><textarea id="soReply" placeholder="پاسخ کوتاه…"></textarea></label>`,
+    actions: [{ label: t("so.cancel") }, { label: t("so.reply"), value: "ok", primary: true }],
+  }).then((v) => { if (v === "ok") { INBOX[+b.dataset.i][3] = false; paintInbox(); toast(t("so.replied")); } });
+});
+
+/* composer */
+document.getElementById("newPost").addEventListener("click", () => {
+  modal({ title: t("so.post"), icon: "send", size: "md",
+    body: `<div style="display:grid;gap:10px">
+      <span class="so-note">${t("so.platforms")}</span>
+      <div class="so-plats" id="soPlats">${P.map((p, i) => `<button type="button" class="so-plat" data-p="${p.id}" aria-pressed="${i < 2}"><span class="ic" style="background:${p.c}">${p.short}</span>${p.n}</button>`).join("")}</div>
+      <label class="so-field"><span>${t("so.text")}</span><textarea id="soText" placeholder="چه چیزی منتشر کنیم؟"></textarea></label>
+      <label class="so-field"><span>${t("so.when")}</span><input id="soWhen" type="datetime-local"></label>
+      <p class="so-note">دمو: پست فقط در همین صفحه زمان‌بندی می‌شود.</p></div>`,
+    actions: [{ label: t("so.cancel") }, { label: t("so.schedule"), value: "ok", primary: true }],
+    onOpen: (b) => b.querySelector("#soPlats").addEventListener("click", (e) => {
+      const x = e.target.closest("[data-p]"); if (x) x.setAttribute("aria-pressed", x.getAttribute("aria-pressed") === "true" ? "false" : "true");
+    }),
+  }).then((v) => {
+    if (v !== "ok") return;
+    const text = document.getElementById("soText")?.value.trim();
+    const when = document.getElementById("soWhen")?.value;
+    const picks = [...document.querySelectorAll("#soPlats [aria-pressed=true]")].map((x) => x.dataset.p);
+    if (!text) { toast("متن خالی است"); return; }
+    const at = when ? new Date(when).getTime() : Date.now() + 3600e3;
+    picks.forEach((p) => SCHED.unshift({ p, text, at, st: "wait" }));
+    paintSched(); toast(t("so.saved"), { text: `${num(picks.length)} پلتفرم` });
+  });
+});
+
+hydrateIcons();
+reveal();
+</script>
+</body>
+</html>

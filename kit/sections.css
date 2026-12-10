@@ -25,7 +25,7 @@
 .rs-nav-links a{display:inline-flex;align-items:center;height:36px;padding-inline:11px;border-radius:9px;font-size:12.5px;font-weight:700;color:var(--mute);text-decoration:none}
 .rs-nav-links a:hover{background:var(--bg-2);color:var(--ink)}
 .rs-nav-links a[aria-current=page]{color:var(--pri);background:color-mix(in oklch,var(--pri) 8%,transparent)}
-.rs-nav-cta{margin-inline-start:auto}
+.rs-nav-cta{margin-inline-start:auto;display:flex;align-items:center;gap:6px}
 .rs-nav-cta .rk-btn{height:38px;font-size:12.5px}
 .rs-nav-burger{display:none;cursor:pointer;color:var(--ink)}
 .rs-nav-mobile{display:none}

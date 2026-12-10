@@ -1,0 +1,46 @@
+/* Rasa Kit · code.css — code blocks, editor chrome and syntax tones. MIT.
+   Load after tokens.css; works in light and dark. Structure is plain HTML. */
+
+.rk-code{position:relative;background:#0c110f;color:#e8efe9;border:1px solid color-mix(in oklch,var(--pri) 18%,#1c2420);border-radius:12px;overflow:clip;direction:ltr;text-align:left;font-family:var(--font-mono);font-size:12px;line-height:1.9}
+.rk-code .bar{display:flex;align-items:center;gap:6px;padding:7px 10px;border-block-end:1px solid #1d2622;background:#0a0e0c;color:#93a099;font-family:var(--font);font-size:10.5px;direction:inherit}
+.rk-code .bar .dot{width:8px;height:8px;border-radius:50%;background:#2b3631}
+.rk-code .bar .dot.r{background:#e06c75}.rk-code .bar .dot.y{background:#e5c07b}.rk-code .bar .dot.g{background:#98c379}
+.rk-code .bar b{font-weight:700;color:#cfd8d2;margin-inline-start:4px}
+.rk-code .bar .sp{flex:1}
+.rk-code .copy{border:1px solid #2a3530;background:#111814;color:#cfd8d2;border-radius:7px;height:26px;padding-inline:9px;font:inherit;font-family:var(--font);font-size:9.5px;cursor:pointer}
+.rk-code .copy:hover{border-color:var(--pri);color:#fff}
+.rk-code pre{margin:0;padding:12px 14px;overflow:auto;max-height:420px;white-space:pre;tab-size:2}
+.rk-code code{font-family:inherit}
+.rk-code .ln{display:inline-block;width:2.2em;color:#46524c;user-select:none;text-align:right;padding-inline-end:10px}
+.rk-code .k{color:#c678dd}.rk-code .s{color:#98c379}.rk-code .c{color:#5c6f66;font-style:italic}.rk-code .n{color:#e5c07b}.rk-code .f{color:#61afef}.rk-code .t{color:#e06c75}.rk-code .o{color:#56b6c2}
+.rk-code footer{display:flex;align-items:center;gap:8px;padding:6px 10px;border-block-start:1px solid #1d2622;color:#6f7d75;font-family:var(--font);font-size:9.5px;direction:inherit}
+
+/* tabs + inline code */
+.rk-codetabs{display:flex;gap:2px;border-block-end:1px solid #1d2622;background:#0a0e0c;padding:4px;direction:inherit}
+.rk-codetabs button{height:26px;padding-inline:10px;border:0;border-radius:6px;background:none;color:#8fa096;font:inherit;font-family:var(--font);font-size:9.5px;cursor:pointer}
+.rk-codetabs button[aria-selected=true]{background:#17201b;color:#fff}
+.rk-inline{background:color-mix(in oklch,var(--pri) 10%,transparent);border:1px solid color-mix(in oklch,var(--pri) 18%,var(--line));border-radius:5px;padding:1px 5px;font-family:var(--font-mono);font-size:.9em;direction:ltr;unicode-bidi:isolate}
+
+/* editor shell */
+.rk-editor{display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:#0a0f0c;border:1px solid #1d2622;border-radius:12px;overflow:clip;min-height:280px}
+.rk-editor .tabs{display:flex;gap:0;border-block-end:1px solid #1d2622;overflow:auto;background:#080c0a}
+.rk-editor .tabs button{height:32px;padding-inline:12px;border:0;border-inline-end:1px solid #1d2622;background:none;color:#7f9188;font:inherit;font-family:var(--font);font-size:10px;cursor:pointer;white-space:nowrap}
+.rk-editor .tabs button[aria-selected=true]{background:#0e1511;color:#fff;box-shadow:inset 0 -2px 0 var(--pri)}
+.rk-editor textarea{width:100%;height:100%;min-height:200px;border:0;background:#0a0f0c;color:#dbe6df;font-family:var(--font-mono);font-size:11.5px;line-height:1.9;padding:10px 12px;resize:none;outline:none;tab-size:2;direction:ltr}
+.rk-editor .out{border-block-start:1px solid #1d2622;padding:8px 10px;color:#8fa096;font-family:var(--font-mono);font-size:10px;direction:ltr;min-height:30px;white-space:pre-wrap}
+.rk-editor .out b{color:#98c379}
+
+/* diff */
+.rk-diff{font-family:var(--font-mono);font-size:10.5px;line-height:1.8;direction:ltr;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.rk-diff div{padding:1px 10px;white-space:pre}
+.rk-diff .add{background:color-mix(in oklch,var(--ok) 12%,transparent);color:color-mix(in oklch,var(--ok) 70%,var(--ink))}
+.rk-diff .del{background:color-mix(in oklch,var(--bad) 12%,transparent);color:color-mix(in oklch,var(--bad) 70%,var(--ink))}
+.rk-diff .ctx{color:var(--mute)}
+
+/* terminal */
+.rk-term{background:#070b09;color:#c8e6d5;border:1px solid #1d2622;border-radius:10px;padding:10px 12px;font-family:var(--font-mono);font-size:10.5px;line-height:1.9;direction:ltr;min-height:80px;white-space:pre-wrap}
+.rk-term .p{color:#37ee94}
+.rk-term .e{color:#e06c75}
+.rk-term .m{color:#8fa096}
+
+@media print{.rk-code{break-inside:avoid}}

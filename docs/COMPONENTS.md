@@ -91,6 +91,11 @@
 | قالب‌های صفحه | `templates/gallery.html`, `prompts.html`, `agents.html`, `mindmap.html`, `colors.html`, `hr.html`, `print.html` | گالری و لایت‌باکس، کتابخانهٔ پرامپت، فضای ایجنت، نقشهٔ فکری SVG، استودیوی رنگ، منابع انسانی، A4 چاپی |
 | فروشگاه | `kit/commerce.js` · `commerce.css` · `templates/store.html` | محصول، سبد، کد تخفیف، مالیات، کیف پول، پرداخت، فاکتور، رسید |
 | ایجنت پولی | `kit/agents.js` · `agents/catalog.json` | کاتالوگ، پلن، قفل، لایسنس نمایشی، خرید GitHub |
+| مرکز فرماندهی | `templates/command.html` · `kit/command.css` | ساعت، KPI، ایجنت‌ها، SLA، چت، رویداد |
+| شبکه‌ها | `templates/social.html` | حساب‌ها، روند، بهترین زمان، پیام، زمان‌بندی |
+| ربات‌ها | `templates/bots.html` | قالب، گام‌ها، ویرایش، شبیه‌ساز |
+| اسکیل/کد | `kit/code.css` · `templates/skills.html` | بلوک کد، ترمینال، دیف، آزمایشگاه |
+| حرکت | `templates/motion.html` | خط، تیلت، گذار، پترن، شمارش |
 | تک‌فایل رمزدار | `scripts/build-offline.mjs` | AES-256-GCM + PBKDF2 |
 
 ## برند و کنترل

@@ -1,0 +1,183 @@
+﻿<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light" data-palette="lapis">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>اسکیل‌ها و کد · رسا استودیو</title>
+<meta name="description" content="کتابخانهٔ اسکیل‌های رسا: قطعه‌کدهای آمادهٔ گانت، QR، اکسل، تم، ایجنت و نمودار؛ با کپی و دموی زنده.">
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../kit/ui.css">
+<link rel="stylesheet" href="../kit/layout.css">
+<link rel="stylesheet" href="../kit/sections.css">
+<link rel="stylesheet" href="../kit/code.css">
+<link rel="stylesheet" href="../kit/branding.css">
+<style>
+  .sk-wrap{max-width:1160px;margin-inline:auto;padding:16px 16px 60px;display:grid;gap:12px}
+  .sk-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .sk-top h1{margin:0;font-size:clamp(22px,3.4vw,32px);letter-spacing:-.02em}
+  .sk-top p{margin:3px 0 0;color:var(--mute);font-size:12px}
+  .sk-bar{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+  .sk-search{display:flex;align-items:center;gap:7px;height:40px;padding-inline:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);flex:1;min-width:200px}
+  .sk-search input{flex:1;min-width:0;border:0;background:none;color:var(--ink);font:inherit;font-size:12px;outline:none}
+  .sk-search svg{width:16px;height:16px;color:var(--mute)}
+  .sk-cats{display:flex;gap:4px;flex-wrap:wrap}
+  .sk-cats button{height:31px;padding-inline:10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mute);font:inherit;font-size:10px;font-weight:800;cursor:pointer}
+  .sk-cats button[aria-pressed=true]{background:var(--grad-live);color:var(--on-live);border-color:transparent}
+
+  .sk-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .sk-card{display:grid;grid-template-rows:auto 1fr;border:1px solid var(--line);border-radius:var(--r-card);background:var(--card);overflow:clip}
+  .sk-card .top{display:flex;align-items:center;gap:7px;padding:10px 11px;border-block-end:1px solid var(--line)}
+  .sk-card .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:color-mix(in oklch,var(--pri) 11%,transparent);color:var(--pri)}
+  .sk-card .ic svg{width:15px;height:15px}
+  .sk-card .top b{font-size:12px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sk-card .top span{font-size:8.5px;font-weight:800;color:var(--pri);background:color-mix(in oklch,var(--pri) 9%,transparent);border-radius:999px;padding:2px 6px;white-space:nowrap}
+  .sk-card .body{padding:9px 11px;display:grid;gap:7px;align-content:start}
+  .sk-card p{margin:0;color:var(--mute);font-size:10.5px;line-height:1.85;min-height:3em}
+  .sk-card .prev{background:#0a0f0c;color:#9fb0a7;border-radius:8px;padding:7px 9px;font-family:var(--font-mono);font-size:9px;line-height:1.8;direction:ltr;text-align:left;max-height:66px;overflow:hidden;white-space:pre-wrap}
+  .sk-card .acts{display:flex;gap:5px}
+  .sk-card .acts .rk-btn{height:29px;font-size:9.5px;flex:1}
+  @media (max-width:950px){.sk-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:600px){.sk-grid{grid-template-columns:1fr}}
+
+  .sk-lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:start}
+  .sk-card2{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:12px;display:grid;gap:8px;min-width:0}
+  .sk-card2>.h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .sk-card2>.h b{font-size:12px}
+  .sk-tabs{display:flex;gap:3px}
+  .sk-tabs button{height:26px;padding-inline:9px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--mute);font:inherit;font-size:9px;font-weight:800;cursor:pointer}
+  .sk-tabs button[aria-pressed=true]{background:var(--grad-live);color:var(--on-live);border-color:transparent}
+  .sk-out{min-height:150px;display:grid;place-items:center;border:1px dashed var(--line);border-radius:10px;background:var(--bg);padding:10px;text-align:center}
+  .sk-out .money{font-size:26px;font-weight:900;letter-spacing:-.02em}
+  .sk-out .money small{display:block;font-size:10px;color:var(--mute);font-weight:600;letter-spacing:0}
+  .sk-form{display:flex;gap:5px}
+  .sk-form input{flex:1;min-width:0;height:34px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:11px;padding:0 8px}
+  .sk-form button{height:34px;padding-inline:11px;border:0;border-radius:8px;background:var(--grad-live);color:var(--on-live);font:inherit;font-size:10px;font-weight:800;cursor:pointer}
+  @media (max-width:820px){.sk-lab{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div data-sitebar></div>
+<main class="sk-wrap">
+  <header class="sk-top">
+    <div><h1>اسکیل‌ها و <span class="rk-grad">کد</span></h1><p>قطعه‌کدهای آزموده: کپی کن، در پروژه بگذار، همان‌جا دمو ببین.</p></div>
+    <div class="sk-actions"><a class="rk-btn" href="prompts.html">پرامپت‌ها</a><a class="rk-btn" href="agents.html">فضای ایجنت</a><a class="rk-btn primary" href="../docs/INSTALL.md">نصب</a></div>
+  </header>
+
+  <div class="sk-bar">
+    <label class="sk-search"><i data-ic="search"></i><input id="q" type="search" placeholder="جست‌وجو: QR، اکسل، گانت…" aria-label="جست‌وجو"></label>
+    <div class="sk-cats" id="cats"></div>
+  </div>
+
+  <section class="sk-lab">
+    <div class="sk-card2">
+      <div class="h"><b>آزمایشگاه زنده</b><div class="sk-tabs" id="labTabs"><button type="button" data-l="qr" aria-pressed="true">QR</button><button type="button" data-l="money" aria-pressed="false">پول</button><button type="button" data-l="spark" aria-pressed="false">جرقه</button></div></div>
+      <div class="sk-out" id="labOut"></div>
+      <div class="sk-form" id="labForm"><input id="labIn" placeholder="متن یا عدد…" value="rasa.studio"><button type="button" id="labRun">اجرا</button></div>
+    </div>
+    <div class="sk-card2">
+      <div class="h"><b>کد همین حالا</b><small>code.css</small></div>
+      <div class="rk-code" id="labCode"><div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><b>rasa.js</b><span class="sp"></span><button type="button" class="copy" id="copyLab">کپی</button></div><pre><code id="labCodeBody"></code></pre></div>
+      <p class="sk-note">همهٔ قطعه‌ها بدون وابستگی‌اند؛ ECharts فقط برای نمودار لازم است.</p>
+    </div>
+  </section>
+
+  <div class="sk-grid" id="grid"></div>
+</main>
+
+<script type="module">
+import { register, num } from "../kit/i18n.js";
+import { hydrateIcons } from "../kit/layout.js";
+import { reveal, toast } from "../kit/motion.js";
+import { modal } from "../kit/modal.js";
+import { superAdmin } from "../kit/branding.js";
+import { sitebar } from "./sitebar.js";
+import { qrSVG } from "../kit/qr.js";
+import { sparkSVG } from "../kit/spark.js";
+import { moneySmart } from "../kit/format.js";
+
+register({
+  fa: { skCopy: "کپی شد", skRun: "اجرا شد", skEmpty: "چیزی پیدا نشد", skInstall: "نصب", skCode: "کد", skDemo: "دمو" },
+  ar: { skCopy: "نُسخ", skRun: "تم", skEmpty: "لا نتائج", skInstall: "تثبيت", skCode: "الكود", skDemo: "عرض" },
+  en: { skCopy: "Copied", skRun: "Ran", skEmpty: "Nothing found", skInstall: "Install", skCode: "Code", skDemo: "Demo" },
+});
+superAdmin({ page: "skills" });
+document.querySelector("[data-sitebar]").outerHTML = sitebar("skills");
+
+const S = [
+  { id: "qr", n: "QR واقعی", c: "کیت", ic: "grid", d: "کد QR قابل اسکن، بدون کتابخانه؛ فارسی و لینک.", code: `import { qrSVG } from "rasa-kit/qr";\nbox.innerHTML = qrSVG("https://rasa.studio", { size: 148 });`, demo: "qr" },
+  { id: "gantt", n: "گانت شمسی", c: "داده", ic: "rows", d: "نوارهای بازه، پیشرفت، نقطهٔ عطف و خط امروز.", code: `import { gantt } from "rasa-kit/gantt";\ngantt(el, { today: new Date(), rows: [\n  { label: "طراحی", start: "2026-12-01", end: "2026-12-12", progress: .6, status: "live" },\n  { label: "انتشار", start: "2026-12-20", end: "2026-12-20", milestone: true },\n]});` },
+  { id: "xlsx", n: "اکسل واقعی", c: "داده", ic: "table", d: "XLSX با شیت راست‌به‌چپ، بدون وابستگی.", code: `import { exportXLSX } from "rasa-kit/export";\nexportXLSX("report", [{ name: "دوره‌ها", rtl: true, cols, rows }]);` },
+  { id: "theme", n: "تم با یک رنگ", c: "کیت", ic: "palette", d: "از یک رنگ، همهٔ توکن‌ها؛ حالت و کنتراست.", code: `import { setTheme } from "rasa-kit/theme";\nsetTheme({ custom: true, seed: "#1c3c96", accent: "#c9a24c", surface: 32, mode: "auto" });` },
+  { id: "money", n: "پول هوشمند", c: "داده", ic: "wallet", d: "تومان، میلیون و میلیارد با ارقام فارسی.", code: `import { moneySmart } from "rasa-kit/format";\nmoneySmart(1_250_000).text; // ۱٫۲۵ میلیون تومان`, demo: "money" },
+  { id: "agent", n: "ایجنت قفل‌شده", c: "هوش مصنوعی", ic: "bot", d: "کاتالوگ، مالکیت لایسنس و خرید GitHub.", code: `import { loadCatalog, owns, openBuy } from "rasa-kit/agents";\nconst cat = await loadCatalog("../agents/catalog.json");\nif (!owns(cat.agents[1])) openBuy(cat.agents[1]);` },
+  { id: "candle", n: "نمودار شمعی", c: "داده", ic: "chart", d: "شمعی، حجم و میانگین متحرک؛ RTL.", code: `import { candles } from "rasa-kit/charts";\ncandles(el, labels, bars, { ma: [5, 20] });` },
+  { id: "modal", n: "مودال و کشو", c: "کیت", ic: "layers", d: "Promise، فوکوس، Esc و انیمیشن خروج.", code: `import { modal, confirmModal } from "rasa-kit/modal";\nif (await confirmModal({ title: "حذف؟", tone: "danger" })) remove();` },
+  { id: "skill", n: "اسکیل Claude", c: "هوش مصنوعی", ic: "book", d: "فایل SKILL.md با دستور، قواعد و نمونه.", code: `# Rasa Kit skill\nname: rasa-kit\nwhen: هر صفحهٔ فارسی/RTL\ndo: توکن‌ها، تقویم، نمودار، گزارش\nrules: بدون CDN · متقارن · بدون اسکرول افقی` },
+];
+
+const cats = ["همه", ...new Set(S.map((x) => x.c))];
+let cat = "همه", q = "";
+const grid = document.getElementById("grid");
+document.getElementById("cats").innerHTML = cats.map((c) => `<button type="button" data-c="${c}" aria-pressed="${c === cat}">${c}</button>`).join("");
+
+const paint = () => {
+  const list = S.filter((x) => (cat === "همه" || x.c === cat) && (!q || (x.n + x.d + x.c).includes(q)));
+  grid.innerHTML = list.map((x) => `<article class="sk-card">
+    <div class="top"><span class="ic"><i data-ic="${x.ic}"></i></span><b>${x.n}</b><span>${x.c}</span></div>
+    <div class="body"><p>${x.d}</p><div class="prev">${x.code.split("\n").slice(0, 3).join("\n")}</div>
+      <div class="acts"><button type="button" class="rk-btn" data-code="${x.id}"><span>${"</>"}</span> ${"کد"}</button>${x.demo ? `<button type="button" class="rk-btn primary" data-demo="${x.demo}">دمو</button>` : ""}</div></div>
+  </article>`).join("") || `<p style="color:var(--mute)">${"چیزی پیدا نشد."}</p>`;
+  hydrateIcons(grid);
+};
+paint();
+document.getElementById("cats").addEventListener("click", (e) => { const b = e.target.closest("[data-c]"); if (!b) return; cat = b.dataset.c; document.querySelectorAll("#cats button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); paint(); });
+document.getElementById("q").addEventListener("input", (e) => { q = e.target.value.trim(); paint(); });
+
+/* modal code */
+function openCode(x) {
+  modal({ title: x.n, icon: x.ic, size: "md",
+    body: `<p style="margin:0 0 8px;color:var(--mute);font-size:11.5px;line-height:1.9">${x.d}</p>
+      <div class="rk-code"><div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><b>${x.id}.js</b><span class="sp"></span><button type="button" class="copy" data-cp>${"کپی"}</button></div><pre><code>${x.code.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]))}</code></pre></div>`,
+    actions: [{ label: "بستن" }],
+  }).then(() => {});
+  setTimeout(() => document.querySelector("[data-cp]")?.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(x.code); toast("کپی شد"); } catch { toast("کپی نشد"); }
+  }), 30);
+}
+grid.addEventListener("click", (e) => {
+  const c = e.target.closest("[data-code]"); if (c) openCode(S.find((x) => x.id === c.dataset.code));
+  const d = e.target.closest("[data-demo]"); if (d) { labMode = d.dataset.demo; paintLab(); }
+});
+
+/* lab */
+let labMode = "qr";
+const labOut = document.getElementById("labOut"), labIn = document.getElementById("labIn"), labCode = document.getElementById("labCodeBody");
+function paintLab() {
+  document.querySelectorAll("#labTabs button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.l === labMode)));
+  const v = labIn.value || "rasa.studio";
+  if (labMode === "money") {
+    const m = moneySmart(+String(v).replace(/\D/g, "") || 1250000);
+    labOut.innerHTML = `<div class="money">${m.value}<small>${m.unit}</small></div>`;
+    labCode.textContent = `moneySmart(${v}).text;\n// ${m.text}`;
+  } else if (labMode === "spark") {
+    labOut.innerHTML = sparkSVG([3, 6, 4, 9, 7, 11, 9, 13], { w: 220, h: 90, color: "var(--pri)", stroke: 3 });
+    labCode.textContent = `sparkSVG([3,6,4,9,7,11,9,13], { w: 220, h: 90 });`;
+  } else {
+    labOut.innerHTML = qrSVG(v, { size: 140, label: "QR" });
+    labCode.textContent = `qrSVG(${JSON.stringify(v)}, { size: 140 });`;
+  }
+}
+paintLab();
+document.getElementById("labTabs").addEventListener("click", (e) => { const b = e.target.closest("[data-l]"); if (b) { labMode = b.dataset.l; paintLab(); } });
+document.getElementById("labRun").addEventListener("click", paintLab);
+labIn.addEventListener("keydown", (e) => { if (e.key === "Enter") paintLab(); });
+document.getElementById("copyLab").addEventListener("click", async () => { try { await navigator.clipboard.writeText(labCode.textContent); toast("کپی شد"); } catch { toast("کپی نشد"); } });
+
+hydrateIcons();
+reveal();
+</script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+﻿<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark" data-palette="lapis">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حرکت و خط · رسا استودیو</title>
+<meta name="description" content="آزمایشگاه حرکت رسا: خطوط زنده، کارت‌های مینیمال، ورود، گذار نما، پترن و شمارش؛ همه با احترام به کاهش حرکت.">
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../kit/layout.css">
+<link rel="stylesheet" href="../kit/sections.css">
+<link rel="stylesheet" href="../kit/branding.css">
+<style>
+  .mo-wrap{max-width:1160px;margin-inline:auto;padding:16px 16px 60px;display:grid;gap:14px}
+  .mo-hero{position:relative;overflow:clip;isolation:isolate;border-radius:var(--r-hero);padding:clamp(28px,5vw,54px);background:var(--grad-night);color:#f6f2e9;display:grid;gap:8px;justify-items:center;text-align:center}
+  .mo-hero svg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;opacity:.55}
+  .mo-hero h1{margin:0;font-size:clamp(30px,5vw,52px);letter-spacing:-.03em;line-height:1.15}
+  .mo-hero h1 em{font-style:normal;background:linear-gradient(100deg,#f6e2a2,#37ee94 55%,#8aa4e0);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .mo-hero p{margin:4px 0 0;color:#cfc8b9;font-size:12.5px;line-height:2;max-width:56ch}
+  .mo-hero .row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:4px}
+  .mo-hero .chips{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;color:#bdb6a7;font-size:10px}
+  .mo-hero .chips span{border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:4px 9px}
+
+  .mo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .mo-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:13px;display:grid;gap:8px;min-width:0}
+  .mo-card>.h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .mo-card>.h b{font-size:12px}
+  .mo-card>.h small{font-size:9.5px;color:var(--mute)}
+  .mo-c12{grid-column:1/-1}
+  @media (max-width:760px){.mo-grid{grid-template-columns:1fr}.mo-c12{grid-column:auto}}
+
+  .mo-lines{width:100%;height:120px;display:block;background:var(--bg);border-radius:10px;border:1px solid var(--line)}
+  .mo-lines path{fill:none;stroke:var(--pri);stroke-width:1.1;stroke-dasharray:6 10;animation:mo-dash 9s linear infinite}
+  .mo-lines path:nth-child(2n){stroke:var(--motif-1)}
+  .mo-lines:hover path{animation-duration:3.5s}
+  @keyframes mo-dash{to{stroke-dashoffset:-160}}
+
+  .mo-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .mo-tilt{position:relative;overflow:clip;border:1px solid var(--line);border-radius:11px;background:linear-gradient(160deg,var(--bg-2),var(--card));padding:12px;display:grid;gap:3px;will-change:transform;transition:transform .25s var(--ease)}
+  .mo-tilt::after{content:"";position:absolute;inset:0;background:radial-gradient(120px 120px at var(--mx,50%) var(--my,50%),color-mix(in oklch,var(--pri) 16%,transparent),transparent 70%);opacity:0;transition:opacity .25s}
+  .mo-tilt:hover::after{opacity:1}
+  .mo-tilt b{font-size:20px;font-weight:900;letter-spacing:-.02em}
+  .mo-tilt small{font-size:9.5px;color:var(--mute)}
+  .mo-tilt i{font-style:normal;font-size:9px;font-weight:800;color:var(--pri)}
+  @media (max-width:520px){.mo-cards{grid-template-columns:1fr}}
+
+  .mo-view{position:relative;height:190px;border:1px solid var(--line);border-radius:11px;background:var(--bg);overflow:clip;display:grid;place-items:center}
+  .mo-panel{width:82%;padding:14px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:grid;gap:4px;text-align:center;transition:background .3s}
+  .mo-panel b{font-size:14px}
+  .mo-panel small{font-size:10px;color:var(--mute)}
+  .mo-panel.alt{background:var(--grad-live);color:var(--on-live);border-color:transparent}
+  .mo-panel.alt small{color:inherit;opacity:.8}
+
+  .mo-reveal{display:grid;gap:5px;max-height:170px;overflow:auto;padding:2px}
+  .mo-item{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg-2);font-size:10.5px;opacity:0;transform:translateY(10px);animation:mo-in .6s var(--ease) forwards;animation-delay:calc(var(--i)*70ms)}
+  @keyframes mo-in{to{opacity:1;transform:none}}
+
+  .mo-pattern{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .mo-pat{aspect-ratio:1;border-radius:10px;background:var(--grad-night);color:var(--motif-1);display:grid;place-items:center;overflow:clip}
+  .mo-pat rasa-motif{width:82%;height:82%}
+
+  .mo-count{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;padding:4px 0}
+  .mo-count div{display:grid;justify-items:center;gap:1px}
+  .mo-count b{font-size:24px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .mo-count small{font-size:9px;color:var(--mute)}
+
+  .mo-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .mo-bar .rk-btn{height:32px;font-size:10.5px}
+  .mo-note{font-size:9.5px;color:var(--mute);line-height:1.9;margin:0}
+  .mo-divider{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:9px}
+  .mo-divider::before,.mo-divider::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--line))}
+  .mo-divider::after{background:linear-gradient(270deg,transparent,var(--line))}
+
+  @media (prefers-reduced-motion:reduce){
+    .mo-lines path,.mo-item{animation:none;opacity:1;transform:none}
+    .mo-tilt{transition:none}
+  }
+</style>
+</head>
+<body>
+<div data-sitebar></div>
+<main class="mo-wrap">
+  <section class="mo-hero">
+    <svg viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
+      <g fill="none" stroke="#d8b25a" stroke-opacity=".35">
+        <path d="M0 300C200 120 400 380 600 200S1000 80 1200 260"><animate attributeName="stroke-dashoffset" from="0" to="-400" dur="12s" repeatCount="indefinite"/></path>
+        <path d="M0 240C180 380 420 100 640 250S980 360 1200 140"><animate attributeName="stroke-dashoffset" from="0" to="400" dur="16s" repeatCount="indefinite"/></path>
+        <path d="M0 180C220 60 380 300 620 160S980 240 1200 80" stroke-opacity=".2"><animate attributeName="stroke-dashoffset" from="0" to="-300" dur="20s" repeatCount="indefinite"/></path>
+      </g>
+      <g fill="#37ee94" opacity=".7"><circle cx="250" cy="180" r="2"><animate attributeName="opacity" values="0.2;1;0.2" dur="4s" repeatCount="indefinite"/></circle><circle cx="760" cy="120" r="2"><animate attributeName="opacity" values="0.2;1;0.2" dur="5s" repeatCount="indefinite"/></circle><circle cx="1030" cy="260" r="2"><animate attributeName="opacity" values="0.2;1;0.2" dur="6s" repeatCount="indefinite"/></circle></g>
+    </svg>
+    <h1>حرکت، <em>نه شلوغی</em></h1>
+    <p>خطوطی که نفس می‌کشند، کارت‌هایی که جواب می‌دهند و گذاری که جهت را نشان می‌دهد. همه کوتاه، قطع‌پذیر و با احترام به کاهش حرکت.</p>
+    <div class="row"><button type="button" class="rk-btn primary" id="calmBtn">حرکت آرام</button><button type="button" class="rk-btn" id="viewBtn">گذار نما</button></div>
+    <div class="chips"><span>خطوط</span><span>کارت</span><span>ورود</span><span>گذار</span><span>پترن</span></div>
+  </section>
+
+  <div class="mo-grid">
+    <section class="mo-card">
+      <div class="h"><b>خطوط زنده</b><small>روی خط‌ها برو</small></div>
+      <svg class="mo-lines" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 60C80 10 160 110 240 60S400 10 480 60S560 110 600 60"/>
+        <path d="M0 40C100 100 200 0 300 40S500 100 600 40"/>
+        <path d="M0 85C120 30 220 120 340 70S520 30 600 80"/>
+        <path d="M0 20C140 80 240 10 360 50S540 90 600 30"/>
+      </svg>
+      <p class="mo-note">dash offset بدون JavaScript؛ فقط CSS. در کاهش حرکت، خطوط ساکن می‌شوند.</p>
+    </section>
+
+    <section class="mo-card">
+      <div class="h"><b>کارت‌های مینیمال</b><small>تیلت و نور</small></div>
+      <div class="mo-cards" id="tilts">
+        <div class="mo-tilt"><b class="num" data-count="24" data-dec="0"></b><small>ماژول</small><i>کیت</i></div>
+        <div class="mo-tilt"><b class="num" data-count="9" data-dec="0"></b><small>ایجنت</small><i>AI</i></div>
+        <div class="mo-tilt"><b class="num" data-count="15" data-dec="0"></b><small>پالت</small><i>رنگ</i></div>
+      </div>
+      <p class="mo-note">نور با مکان اشاره‌گر حرکت می‌کند؛ تیلت فقط ۶ درجه.</p>
+    </section>
+
+    <section class="mo-card">
+      <div class="h"><b>ورود</b><small>یک‌بار، با تأخیر</small></div>
+      <div class="mo-reveal" id="reveal">
+        <div class="mo-item" style="--i:0">ردیف ۱ · ظهور کوتاه</div>
+        <div class="mo-item" style="--i:1">ردیف ۲ · ظهور کوتاه</div>
+        <div class="mo-item" style="--i:2">ردیف ۳ · ظهور کوتاه</div>
+        <div class="mo-item" style="--i:3">ردیف ۴ · ظهور کوتاه</div>
+        <div class="mo-item" style="--i:4">ردیف ۵ · ظهور کوتاه</div>
+      </div>
+      <button type="button" class="rk-btn" id="again" style="height:30px;font-size:10px">دوباره</button>
+    </section>
+
+    <section class="mo-card">
+      <div class="h"><b>گذار نما</b><small>View Transition</small></div>
+      <div class="mo-view"><div class="mo-panel" id="panel"><b>نمای اول</b><small>آرام و روشن</small></div></div>
+      <button type="button" class="rk-btn" id="swap" style="height:30px;font-size:10px">عوض کن</button>
+    </section>
+
+    <section class="mo-card mo-c12">
+      <div class="h"><b>پترن و شمارش</b><small>بدون شلوغی</small></div>
+      <div class="mo-pattern">
+        <div class="mo-pat"><rasa-motif kind="toranj" draw></rasa-motif></div>
+        <div class="mo-pat"><rasa-motif kind="shamseh" draw></rasa-motif></div>
+        <div class="mo-pat"><rasa-motif kind="boteh" draw></rasa-motif></div>
+        <div class="mo-pat"><rasa-motif kind="girih" draw></rasa-motif></div>
+      </div>
+      <div class="mo-divider"><rasa-motif kind="shamseh" spin style="width:22px;height:22px"></rasa-motif></div>
+      <div class="mo-count"><div><b class="num" data-count="136" data-dec="0"></b><small>فایل</small></div><div><b class="num" data-count="9" data-dec="0"></b><small>قالب</small></div><div><b class="num" data-count="15" data-dec="0"></b><small>پالت</small></div><div><b class="num" data-count="4" data-dec="0"></b><small>زبان</small></div></div>
+    </section>
+  </div>
+</main>
+
+<script type="module">
+import { register } from "../kit/i18n.js";
+import "../kit/islimi.js";
+import { hydrateIcons } from "../kit/layout.js";
+import { countUp, reveal, toast } from "../kit/motion.js";
+import { setTheme, themeCfg } from "../kit/theme.js";
+import { superAdmin } from "../kit/branding.js";
+import { sitebar } from "./sitebar.js";
+
+register({ fa: { moCalm: "حرکت آرام روشن شد", moBack: "حرکت کامل", moSwapped: "عوض شد" }, ar: { moCalm: "الحركة الهادئة", moBack: "حركة كاملة", moSwapped: "تم" }, en: { moCalm: "Calm motion on", moBack: "Full motion", moSwapped: "Swapped" } });
+superAdmin({ page: "motion" });
+document.querySelector("[data-sitebar]").outerHTML = sitebar("motion");
+
+/* tilt + spotlight */
+document.querySelectorAll(".mo-tilt").forEach((el) => {
+  el.addEventListener("pointermove", (e) => {
+    const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    el.style.setProperty("--mx", `${x * 100}%`); el.style.setProperty("--my", `${y * 100}%`);
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) el.style.transform = `rotateX(${(0.5 - y) * 6}deg) rotateY(${(x - 0.5) * 6}deg)`;
+  });
+  el.addEventListener("pointerleave", () => { el.style.transform = ""; });
+});
+
+/* reveal replay */
+const revealEl = document.getElementById("reveal");
+document.getElementById("again").addEventListener("click", () => {
+  revealEl.innerHTML = Array.from({ length: 5 }, (_, i) => `<div class="mo-item" style="--i:${i};animation:none;opacity:1">ردیف ${i + 1} · ظهور کوتاه</div>`).join("");
+  requestAnimationFrame(() => {
+    [...revealEl.children].forEach((el, i) => {
+      el.style.animation = ""; el.style.animationDelay = `${i * 70}ms`;
+    });
+  });
+});
+
+/* view transition */
+const panel = document.getElementById("panel");
+let alt = false;
+document.getElementById("swap").addEventListener("click", () => {
+  const flip = () => { alt = !alt; panel.classList.toggle("alt", alt); panel.querySelector("b").textContent = alt ? "نمای دوم" : "نمای اول"; panel.querySelector("small").textContent = alt ? "زنده و پرانرژی" : "آرام و روشن"; };
+  if (document.startViewTransition) document.startViewTransition(flip); else flip();
+});
+document.getElementById("viewBtn").addEventListener("click", () => document.getElementById("swap").click());
+
+/* calm motion */
+document.getElementById("calmBtn").addEventListener("click", (e) => {
+  const calm = themeCfg().motion !== "calm";
+  setTheme({ motion: calm ? "calm" : "full" });
+  document.documentElement.dataset.motion = calm ? "calm" : "";
+  e.target.textContent = calm ? "حرکت کامل" : "حرکت آرام";
+  toast(calm ? "حرکت آرام روشن شد" : "حرکت کامل");
+});
+
+/* counters */
+document.querySelectorAll("[data-count]").forEach((el) => countUp(el, +el.dataset.count, { dec: +el.dataset.dec || 0 }));
+
+hydrateIcons();
+reveal();
+</script>
+</body>
+</html>
