@@ -108,7 +108,16 @@
 | گره | `kit/knot.js` · `knot.html` | `<rasa-knot>` و استودیو |
 | آیکن‌های رسا | `kit/icons-rasa.js` | ۷۵ آیکن ۲۴×۲۴ در شش گروه |
 | سوپر ادمین | `kit/branding.js` · `branding.css` | `superAdmin({ page })`: هویت، رنگ، زبان، خروجی، قفل |
-| قالب‌ها | `templates/` | سایت، فرم‌ها، گزارش، سوپر ادمین |
+| نقشه | `kit/map.js` · `map.css` | `iranMap(el, { provinces, divisions, value, onPick })` · `mapSearch()` · `districts()` · `crumbs()` |
+| سالن | `kit/venue.js` · `venue.css` | `seatMap(el, { kind, rows, cols, prices, taken, onSelect })` · `isoFloor(el, { floors })` · `takenFrom()` |
+| نمودار | `kit/diagram.js` · `diagram.css` | `flowchart()` · `fnPlot()` · `molecule()` · `lesson()` · `periodic()` |
+| برد | `kit/circuit.js` · `circuit.css` | `pcbBoard(el, { links })` · `bootBoards()` |
+| کاور | `kit/cover.js` · `cover.css` | `orb()` · `neural()` · `particles()` · `agentFace(seed)` · `botCard(a)` |
+| CRM | `kit/crm.js` · `crm.css` | `customer360()` · `dealPipeline()` · `socialProfile()` |
+| ناوبری | `kit/nav.js` · `nav.css` | `island()` · `mega()` · `rail()` · `snav()` · `hnav()` · `dock()` · `sheet()` · `bootNav()` |
+| پول | `kit/calc.js` · `calc.css` | `calculator()` · `loanPlan()` · `billSplit()` · `calc(expr)` |
+| کارت‌پیکر | `kit/pick.js` · `pick.css` | `picker(el, { items, onPick })` |
+| قالب‌ها | `templates/` | سایت، فرم‌ها، گزارش، سوپر ادمین، نقشه، آزمایشگاه، ناوبری، مشتری |
 
 ## چه چیزی هنوز نیست (صادقانه)
 

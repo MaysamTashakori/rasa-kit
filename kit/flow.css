@@ -1,0 +1,176 @@
+/* Rasa Kit · flow.css — process flows, roadmaps and 3D depth. MIT.
+   Load after kit.css + tokens.css (rasa.css already orders it).
+   .rp-*  <rasa-process>   a rail that draws itself, one token travelling the steps
+   .rr-*  <rasa-roadmap>   a vertical timeline whose rail fills as you scroll
+   .rk-depth / .rk-cube    layered 3D scene and a spinning motif cube (no WebGL)
+   Every animation stops under prefers-reduced-motion and html[data-motion=calm]. */
+
+/* ==========================================================================
+   1 · process — the rail draws, the token walks, the steps light up
+   ========================================================================== */
+rasa-process{display:block;position:relative}
+.rp{position:relative;padding-block:6px}
+.rp-track{list-style:none;margin:0;padding:0;position:relative;z-index:1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}
+.rp-step{display:grid;justify-items:center;align-content:start;gap:12px;min-width:0;text-align:center}
+
+.rp-node{position:relative;display:grid;place-items:center;width:54px;height:54px;border-radius:17px;
+  border:1.5px solid var(--line);background:var(--card);color:var(--mute);font-weight:900;
+  transition:background var(--t) var(--ease),border-color var(--t) var(--ease),color var(--t) var(--ease),box-shadow var(--t) var(--ease),transform var(--t) var(--ease)}
+.rp-node svg{width:22px;height:22px}
+.rp-no{font-size:17px;line-height:1;font-variant-numeric:tabular-nums}
+.rp-step.done .rp-node{border-color:color-mix(in oklch,var(--pri) 42%,var(--line));background:color-mix(in oklch,var(--pri) 13%,var(--card));color:var(--pri)}
+.rp-step.cur .rp-node{border-color:transparent;background:var(--grad-live);color:var(--on-live);transform:translateY(-2px);
+  box-shadow:0 0 0 6px color-mix(in oklch,var(--pri) 13%,transparent),0 14px 30px -16px var(--glow)}
+.rp-step.cur .rp-node::after{content:"";position:absolute;inset:-1.5px;border-radius:inherit;border:1.5px solid var(--pri);
+  animation:rp-ring 2.6s var(--ease-in-out) infinite;pointer-events:none}
+@keyframes rp-ring{0%{opacity:.7;scale:1}70%,100%{opacity:0;scale:1.35}}
+
+.rp-body{display:grid;gap:3px;min-width:0}
+.rp-body b{font-size:15px;font-weight:800;line-height:1.5}
+.rp-body small{display:block;font-size:13px;color:var(--mute);line-height:1.7}
+.rp-step .rp-time{display:inline-flex;align-items:center;gap:4px;justify-self:center;margin-top:2px;
+  font-size:13px;font-weight:800;color:var(--mute);background:var(--bg-2);border-radius:var(--r-chip);padding:2px 9px}
+.rp-step.done .rp-time,.rp-step.cur .rp-time{color:color-mix(in oklch,var(--pri) 75%,var(--ink))}
+
+.rp-rail{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+.rp-line{fill:none;stroke:var(--line);stroke-width:2;stroke-linecap:round}
+.rp-fill{fill:none;stroke-width:2.5;stroke-linecap:round;filter:drop-shadow(0 0 7px var(--glow))}
+.rp-halo{fill:var(--accent);opacity:0}
+.rp-token{fill:var(--accent);stroke:var(--card);stroke-width:2;opacity:0}
+
+/* vertical on phones: same rail, new direction */
+@media (max-width:720px){
+  .rp-track{grid-auto-flow:row;gap:0}
+  .rp-step{grid-template-columns:54px minmax(0,1fr);justify-items:start;align-items:start;text-align:start;gap:14px;padding-block:14px}
+  .rp-body{padding-top:3px}
+  .rp-step .rp-time{justify-self:start}
+}
+
+/* ==========================================================================
+   2 · roadmap — a timeline whose rail fills as the page moves
+   ========================================================================== */
+rasa-roadmap{display:block}
+.rr-track{--rr-p:0;list-style:none;margin:0;padding:0;position:relative;display:grid;gap:clamp(20px,3vw,36px)}
+.rr-track::before,.rr-track::after{content:"";position:absolute;inset-inline-start:50%;width:2px;border-radius:2px;translate:-1px 0;pointer-events:none}
+.rr-track::before{inset-block:10px;background:var(--line)}
+.rr-track::after{inset-block-start:10px;height:calc(var(--rr-p) * (100% - 20px));
+  background:linear-gradient(var(--pri),var(--live-2) 55%,var(--accent));box-shadow:0 0 10px var(--glow);transition:height .18s linear}
+
+.rr-item{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);align-items:start;
+  opacity:0;translate:0 16px;transition:opacity .55s var(--ease),translate .55s var(--ease)}
+.rr-item.in{opacity:1;translate:0}
+
+.rr-card{grid-column:1;display:grid;gap:6px;padding:16px 18px;border-radius:var(--r-card);
+  border:1px solid var(--line);background:var(--card);margin-inline-end:20px;
+  transition:border-color var(--t) var(--ease),transform var(--t) var(--ease),box-shadow var(--t) var(--ease)}
+.rr-item:nth-child(even) .rr-card{grid-column:3;margin-inline:20px 0}
+.rr-card:hover{border-color:color-mix(in oklch,var(--pri) 42%,var(--line));transform:translateY(-2px);box-shadow:0 20px 44px -34px var(--glow)}
+.rr-when{display:inline-flex;align-items:center;gap:5px;justify-self:start;font-size:13px;font-weight:800;
+  color:color-mix(in oklch,var(--pri) 78%,var(--ink));background:color-mix(in oklch,var(--pri) 12%,transparent);
+  border-radius:var(--r-chip);padding:3px 10px}
+.rr-card b{font-size:16px;font-weight:900;line-height:1.5}
+.rr-card small{font-size:14px;color:var(--mute);line-height:1.85}
+.rr-card .rr-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+
+.rr-dot{grid-column:2;grid-row:1;justify-self:center;position:relative;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;
+  background:var(--card);border:1.5px solid var(--line);color:var(--mute);z-index:1;transition:all var(--t) var(--ease)}
+.rr-dot svg{width:18px;height:18px}
+.rr-item.done .rr-dot{background:color-mix(in oklch,var(--pri) 14%,var(--card));border-color:color-mix(in oklch,var(--pri) 45%,var(--line));color:var(--pri)}
+.rr-item.now .rr-dot{background:var(--grad-live);border-color:transparent;color:var(--on-live);box-shadow:0 0 0 6px color-mix(in oklch,var(--pri) 13%,transparent)}
+.rr-item.now .rr-dot::after{content:"";position:absolute;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--pri);animation:rr-ping 2.8s var(--ease-in-out) infinite}
+@keyframes rr-ping{0%{opacity:.65;scale:1}70%,100%{opacity:0;scale:1.7}}
+.rr-item.next .rr-card{border-style:dashed;background:color-mix(in oklch,var(--card) 60%,transparent)}
+
+@media (max-width:760px){
+  .rr-track::before,.rr-track::after{inset-inline-start:19px}
+  .rr-item{grid-template-columns:40px minmax(0,1fr)}
+  .rr-card,.rr-item:nth-child(even) .rr-card{grid-column:2;margin-inline:16px 0}
+  .rr-dot,.rr-item:nth-child(even) .rr-dot{grid-column:1;grid-row:1}
+}
+
+/* ==========================================================================
+   3 · depth — a layered 3D stage that answers the pointer (CSS only)
+   ========================================================================== */
+.rk-depth{position:relative;isolation:isolate;overflow:clip;display:grid;place-items:center;
+  min-height:clamp(320px,44vw,430px);padding:clamp(20px,4vw,42px);border-radius:var(--r-hero);
+  background:var(--grad-night);perspective:1200px;perspective-origin:50% 42%}
+.rk-depth::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(60% 55% at 50% 18%,color-mix(in oklch,var(--motif-1) 16%,transparent),transparent 70%)}
+.rk-depth-in{position:relative;width:100%;height:100%;display:grid;place-items:center;transform-style:preserve-3d;
+  transform:rotateX(var(--dx,0deg)) rotateY(var(--dy,0deg));transition:transform .45s var(--ease)}
+.rk-depth-in.live{transition:transform .1s linear}
+.rk-depth-grid{position:absolute;inset:-30% -25% -20%;transform:rotateX(64deg) translateZ(-90px);pointer-events:none;opacity:.5;
+  background-image:linear-gradient(color-mix(in oklch,var(--motif-1) 34%,transparent) 1px,transparent 1px),
+                   linear-gradient(90deg,color-mix(in oklch,var(--motif-1) 34%,transparent) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(58% 52% at 50% 58%,#000 10%,transparent 72%);
+  -webkit-mask-image:radial-gradient(58% 52% at 50% 58%,#000 10%,transparent 72%)}
+
+.rk-depth-card{position:relative;--z:1;transform:translateZ(calc(var(--z) * 40px));
+  display:grid;gap:2px;min-width:118px;padding:13px 15px;border-radius:var(--r-tile);
+  background:color-mix(in oklch,var(--card) 14%,transparent);border:1px solid color-mix(in oklch,#fff 22%,transparent);
+  color:#fff;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
+  box-shadow:0 24px 50px -30px #000c;animation:rd-float 9s var(--ease-in-out) infinite;animation-delay:calc(var(--z) * -.9s)}
+.rk-depth-card b{font-size:min(2.4vw,22px);font-weight:900;line-height:1.25;font-variant-numeric:tabular-nums}
+.rk-depth-card small{font-size:13px;opacity:.72}
+.rk-depth-card em{font-style:normal;font-size:13px;color:var(--motif-1);font-weight:800}
+.rk-depth-core{--z:0;transform:translateZ(0);display:grid;place-items:center;gap:8px;text-align:center;color:#f4ead5}
+.rk-depth-core b{font-size:clamp(24px,4vw,40px);font-weight:900;letter-spacing:-.01em;line-height:1.2}
+.rk-depth-core small{font-size:14px;color:#cfc8b9}
+.rk-depth-core rasa-motif{width:64px;height:64px;color:var(--motif-1);filter:drop-shadow(0 0 18px color-mix(in oklch,var(--motif-1) 55%,transparent))}
+@keyframes rd-float{50%{transform:translateZ(calc(var(--z) * 40px)) translateY(-9px)}}
+
+/* absolute placement helper: put a card anywhere on the stage */
+.rk-depth-at{position:absolute}
+.rk-depth-at.tl{inset-block-start:6%;inset-inline-start:4%}
+.rk-depth-at.tr{inset-block-start:12%;inset-inline-end:5%}
+.rk-depth-at.bl{inset-block-end:12%;inset-inline-start:8%}
+.rk-depth-at.br{inset-block-end:7%;inset-inline-end:7%}
+@media (max-width:700px){
+  /* on a phone the corner cards stack under the core instead of colliding with it */
+  .rk-depth{min-height:0;padding-block:clamp(22px,6vw,30px)}
+  .rk-depth-in{grid-auto-rows:auto;gap:12px;justify-items:center}
+  .rk-depth-at{position:static;inset:auto}
+  .rk-depth-at.tr,.rk-depth-at.bl{display:none}
+  .rk-depth-card{min-width:0;width:min(100%,240px);text-align:center;justify-items:center}
+  .rk-depth-card b{font-size:20px}
+  .rk-depth-grid{opacity:.32}
+}
+
+/* ==========================================================================
+   4 · cube — six motif faces, one slow turn, drag to look around
+   ========================================================================== */
+.rk-cube{--size:172px;--rx:-18deg;--ry:24deg;position:relative;width:var(--size);height:var(--size);
+  transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry));touch-action:pan-y;cursor:grab}
+.rk-cube:active{cursor:grabbing}
+.rk-face{position:absolute;inset:0;display:grid;place-items:center;border-radius:14px;
+  border:1px solid color-mix(in oklch,var(--motif-1) 55%,transparent);
+  background:
+    radial-gradient(120% 90% at 20% 10%,color-mix(in oklch,var(--motif-1) 12%,transparent),transparent 60%),
+    linear-gradient(150deg,color-mix(in oklch,var(--pri) 24%,var(--night-1)),var(--night-0));
+  box-shadow:inset 0 0 34px color-mix(in oklch,var(--motif-1) 18%,transparent),0 0 0 1px #0006;backface-visibility:visible}
+.rk-face rasa-motif{width:62%;height:62%;color:var(--motif-1);opacity:.92}
+.rk-face.f0{transform:translateZ(calc(var(--size) / 2))}
+.rk-face.f1{transform:rotateY(180deg) translateZ(calc(var(--size) / 2))}
+.rk-face.f2{transform:rotateY(90deg) translateZ(calc(var(--size) / 2))}
+.rk-face.f3{transform:rotateY(-90deg) translateZ(calc(var(--size) / 2))}
+.rk-face.f4{transform:rotateX(90deg) translateZ(calc(var(--size) / 2))}
+.rk-face.f5{transform:rotateX(-90deg) translateZ(calc(var(--size) / 2))}
+.rk-cube-wrap{display:grid;place-items:center;min-height:240px;perspective:900px}
+
+/* print: everything is already in its final state */
+@media print{
+  .rr-item{opacity:1!important;translate:none!important}
+  .rr-track::after{height:calc(100% - 20px)!important}
+  .rp-fill{stroke-dashoffset:0!important}
+  .rk-depth-card{animation:none!important;box-shadow:none}
+}
+/* calm switch and reduced motion: nothing moves, everything is already true */
+html[data-motion=calm] .rp-step.cur .rp-node::after,
+html[data-motion=calm] .rr-item.now .rr-dot::after,
+html[data-motion=calm] .rk-depth-card{animation:none}
+@media (prefers-reduced-motion:reduce){
+  .rp-step.cur .rp-node::after,.rr-item.now .rr-dot::after,.rk-depth-card{animation:none}
+  .rr-item{opacity:1;translate:0}
+  .rr-track::after{transition:none}
+}

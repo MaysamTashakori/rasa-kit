@@ -97,6 +97,17 @@ const P = {
   lock: '<rect x="4" y="10.5" width="16" height="10.5" rx="2.5"/><path d="M8 10.5V7a4 4 0 018 0v3.5M12 15v2"/>',
   bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
   leaf: '<path d="M20 4c0 9-5.5 15-14 15 0-9 5.5-15 14-15z"/><path d="M4 20L14 10"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  undo: '<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',
+  "arrow-right": '<path d="M5 12h14"/><path d="M13 5l7 7-7 7"/>',
+  "arrow-left": '<path d="M19 12H5"/><path d="M11 5l-7 7 7 7"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  minus: '<path d="M5 12h14"/>',
+  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  close: '<path d="M6 6l12 12M18 6L6 18"/>',
+  "chevron-down": '<path d="M6 9l6 6 6-6"/>',
+  more: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
+  scissors: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.5 15.5M14.5 14.5L20 20"/>',
 };
 
 const FA = {

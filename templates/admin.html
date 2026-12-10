@@ -7,10 +7,7 @@
 <meta name="description" content="کنسول سوپر ادمین رسا کیت: هویت برند، نقش‌ها و دسترسی‌ها، کاربران، پرچم‌های ویژگی و گزارش رویدادها.">
 <link rel="icon" href="../brand/rasa-symbol-light.svg">
 <link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../kit/tokens.css">
-<link rel="stylesheet" href="../kit/kit.css">
-<link rel="stylesheet" href="../kit/layout.css">
-<link rel="stylesheet" href="../kit/branding.css">
+<link rel="stylesheet" href="../kit/rasa.css">
 <style>
   .ad-wrap{max-width:1180px;margin-inline:auto;padding:18px 16px 64px;display:grid;gap:12px}
   .ad-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -20,53 +17,53 @@
 
   .ad-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
   .ad-kpi{padding:14px;display:grid;gap:4px;align-items:start}
-  .ad-kpi .top{display:flex;align-items:center;justify-content:space-between;color:var(--mute);font-size:11.5px}
+  .ad-kpi .top{display:flex;align-items:center;justify-content:space-between;color:var(--mute);font-size:13px}
   .ad-kpi .sq{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:color-mix(in oklch,var(--pri) 10%,transparent);color:var(--pri)}
   .ad-kpi .sq svg{width:15px;height:15px}
   .ad-kpi b{font-size:clamp(22px,2.8vw,30px);font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
-  .ad-kpi small{font-size:11px;color:var(--mute)}
-  .ad-kpi em{font-style:normal;font-size:11px;font-weight:800;color:var(--ok)}
+  .ad-kpi small{font-size:13px;color:var(--mute)}
+  .ad-kpi em{font-style:normal;font-size:13px;font-weight:800;color:var(--ok)}
 
   .ad-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:12px}
   .ad-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:14px;display:grid;gap:10px;min-width:0}
   .ad-card>.h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
   .ad-card>.h b{font-size:13.5px;display:flex;align-items:center;gap:8px}
   .ad-card>.h b::before{content:"";width:16px;height:2px;border-radius:2px;background:var(--accent)}
-  .ad-card>.h small{font-size:11px;color:var(--mute)}
+  .ad-card>.h small{font-size:13px;color:var(--mute)}
 
   .ad-studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
   .ad-form{display:grid;gap:8px}
-  .ad-form label{display:grid;gap:4px;font-size:11px;color:var(--mute)}
+  .ad-form label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
   .ad-form input,.ad-form select{height:38px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:12.5px;padding:0 10px;min-width:0}
   .ad-form input:focus,.ad-form select:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 3px var(--glow)}
   .ad-preview{border:1px solid var(--line);border-radius:14px;overflow:clip;position:relative;display:grid;grid-template-rows:auto 1fr;min-height:206px}
-  .ad-preview .pv-top{display:flex;align-items:center;gap:8px;padding:9px 11px;border-block-end:1px solid var(--line);background:var(--card);font-size:11.5px;font-weight:800}
+  .ad-preview .pv-top{display:flex;align-items:center;gap:8px;padding:9px 11px;border-block-end:1px solid var(--line);background:var(--card);font-size:13px;font-weight:800}
   .ad-preview .pv-body{position:relative;display:grid;place-items:center;text-align:center;gap:5px;padding:18px 14px;background:var(--grad-night);color:#fff;isolation:isolate}
   .ad-preview .pv-body rasa-motif{position:absolute;inset:0;z-index:-1;opacity:.16;color:var(--motif-1)}
   .ad-preview .pv-body h3{margin:0;font-size:clamp(17px,2.4vw,23px);line-height:1.3}
-  .ad-preview .pv-body p{margin:0;font-size:11px;color:#cfc8b9}
+  .ad-preview .pv-body p{margin:0;font-size:13px;color:#cfc8b9}
   .ad-preview .pv-body .row{display:flex;gap:6px;margin-top:6px}
-  .ad-preview .pv-body .rk-btn{height:30px;padding-inline:11px;font-size:11px}
+  .ad-preview .pv-body .rk-btn{height:30px;padding-inline:11px;font-size:13px}
   .ad-pal{display:flex;gap:5px;flex-wrap:wrap}
   .ad-pal button{width:22px;height:22px;border-radius:6px;border:1px solid var(--line);padding:0;cursor:pointer}
   .ad-pal button[aria-pressed=true]{outline:2px solid var(--pri);outline-offset:1px}
 
   .ad-table{width:100%;border-collapse:collapse;font-size:12.5px}
   .ad-table th,.ad-table td{padding:8px 6px;border-block-end:1px solid var(--line);text-align:start;white-space:nowrap}
-  .ad-table th{font-size:10.5px;color:var(--mute);font-weight:600}
-  .ad-table select{height:30px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:11.5px;padding:0 6px}
+  .ad-table th{font-size:13px;color:var(--mute);font-weight:600}
+  .ad-table select{height:30px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:13px;padding:0 6px}
   .ad-user{display:flex;align-items:center;gap:8px}
-  .ad-ava{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:color-mix(in oklch,var(--pri) 12%,transparent);color:var(--pri);font-size:11px;font-weight:900;flex:none}
-  .ad-user b{display:block;font-size:12px}
-  .ad-user small{display:block;font-size:10px;color:var(--mute)}
-  .ad-state{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--ok)}
+  .ad-ava{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:color-mix(in oklch,var(--pri) 12%,transparent);color:var(--pri);font-size:13px;font-weight:900;flex:none}
+  .ad-user b{display:block;font-size:13px}
+  .ad-user small{display:block;font-size:13px;color:var(--mute)}
+  .ad-state{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--ok)}
   .ad-state i{width:6px;height:6px;border-radius:50%;background:currentColor}
   .ad-state.off{color:var(--mute)}
 
   .ad-matrix{display:grid;gap:0;border:1px solid var(--line);border-radius:12px;overflow:clip}
-  .ad-matrix .row{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(4,minmax(0,.6fr));align-items:center;gap:0;padding:8px 10px;font-size:12px;border-block-end:1px solid var(--line)}
+  .ad-matrix .row{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(4,minmax(0,.6fr));align-items:center;gap:0;padding:8px 10px;font-size:13px;border-block-end:1px solid var(--line)}
   .ad-matrix .row:last-child{border-block-end:0}
-  .ad-matrix .row.head{background:var(--bg-2);color:var(--mute);font-size:10.5px}
+  .ad-matrix .row.head{background:var(--bg-2);color:var(--mute);font-size:13px}
   .ad-matrix .row span:not(:first-child){text-align:center}
   .ad-matrix input{appearance:none;width:34px;height:19px;border-radius:99px;background:var(--bg-2);border:1px solid var(--line);position:relative;cursor:pointer;vertical-align:middle}
   .ad-matrix input::after{content:"";position:absolute;top:2px;inset-inline-start:2px;width:13px;height:13px;border-radius:50%;background:var(--mute);transition:transform var(--t) var(--ease),background var(--t) var(--ease)}
@@ -74,7 +71,7 @@
   .ad-matrix input:checked::after{background:var(--on-live);transform:translateX(15px)}
   html[dir=rtl] .ad-matrix input:checked::after{transform:translateX(-15px)}
 
-  .ad-sw{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-block-end:1px dashed color-mix(in oklch,var(--line) 70%,transparent);font-size:12px}
+  .ad-sw{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-block-end:1px dashed color-mix(in oklch,var(--line) 70%,transparent);font-size:13px}
   .ad-sw:last-child{border-block-end:0}
   .ad-sw input{appearance:none;width:38px;height:22px;border-radius:99px;background:var(--bg-2);border:1px solid var(--line);position:relative;cursor:pointer;flex:none}
   .ad-sw input::after{content:"";position:absolute;top:2px;inset-inline-start:2px;width:16px;height:16px;border-radius:50%;background:var(--mute);transition:transform var(--t) var(--ease),background var(--t) var(--ease)}
@@ -82,16 +79,16 @@
   .ad-sw input:checked::after{background:var(--on-live);transform:translateX(16px)}
   html[dir=rtl] .ad-sw input:checked::after{transform:translateX(-16px)}
 
-  .ad-log{display:grid;gap:0;font-size:12px}
+  .ad-log{display:grid;gap:0;font-size:13px}
   .ad-log .ev{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px 0;border-block-end:1px dashed color-mix(in oklch,var(--line) 65%,transparent)}
   .ad-log .ev:last-child{border-block-end:0}
   .ad-log .ev i{width:6px;height:6px;border-radius:50%;background:var(--pri)}
-  .ad-log .ev small{color:var(--mute);font-size:10px}
+  .ad-log .ev small{color:var(--mute);font-size:13px}
   .ad-log .ev b{font-weight:600}
 
   @media (max-width:900px){.ad-grid{grid-template-columns:1fr}.ad-studio{grid-template-columns:1fr}.ad-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media (max-width:560px){
-    .ad-matrix .row{grid-template-columns:minmax(0,1.2fr) repeat(4,minmax(0,.7fr));font-size:11px;padding:7px 8px}
+    .ad-matrix .row{grid-template-columns:minmax(0,1.2fr) repeat(4,minmax(0,.7fr));font-size:13px;padding:7px 8px}
     .ad-table th:nth-child(3),.ad-table td:nth-child(3){display:none}
   }
 </style>

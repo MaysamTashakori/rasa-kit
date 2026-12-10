@@ -12,6 +12,11 @@ export const LINKS = [
   { label: "ربات‌ها", href: "bots.html" },
   { label: "دانش", href: "rag.html" },
   { label: "صندوق", href: "inbox.html" },
+  { label: "حرکت", href: "flow.html" },
+  { label: "نقشه", href: "map.html" },
+  { label: "آزمایشگاه", href: "lab.html" },
+  { label: "ناوبری", href: "nav.html" },
+  { label: "مشتری", href: "crm.html" },
 ];
 
 /** the canonical header; `actions` is trusted HTML (wallet, cart, license) */

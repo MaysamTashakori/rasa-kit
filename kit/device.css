@@ -1,0 +1,166 @@
+/* Rasa Kit · device.css — real frames for app shots: phone (iOS / Android), tablet,
+   browser and watch, plus the primitives of an app screen (status bar, app bar,
+   list rows, tab bar, sheet, bank card). MIT.
+   A frame is a picture of a product, so it never scrolls the page sideways:
+   every width is min(100%, …). */
+
+/* ---------- phone ---------- */
+.rk-phone{position:relative;width:min(100%,318px);aspect-ratio:9 / 19.3;padding:9px;margin-inline:auto;
+  border-radius:46px;isolation:isolate;
+  background:linear-gradient(150deg,#3d434a,#0b0c0e 58%,#22262b);
+  box-shadow:inset 0 0 0 1px #ffffff1c,0 0 0 1px #0009,0 44px 80px -52px #000}
+.rk-phone::after{content:"";position:absolute;inset-block-start:120px;inset-inline-start:-2px;width:2px;height:46px;
+  border-radius:2px;background:#0009}
+.rk-phone-screen{position:relative;height:100%;border-radius:37px;overflow:hidden;background:var(--bg);color:var(--ink);
+  display:flex;flex-direction:column;isolation:isolate}
+.rk-phone.android{border-radius:32px;padding:8px}
+.rk-phone.android .rk-phone-screen{border-radius:25px}
+.rk-phone.small{width:min(100%,252px)}
+
+/* notch / punch hole */
+.rk-island{position:absolute;inset-block-start:7px;inset-inline:50%;translate:-50% 0;width:84px;height:22px;
+  border-radius:14px;background:#000;z-index:12}
+.rk-punch{position:absolute;inset-block-start:9px;inset-inline-start:50%;translate:-50% 0;width:9px;height:9px;
+  border-radius:50%;background:#000;z-index:12}
+.rk-phone.android .rk-island,.rk-phone.android .rk-punch{display:none}
+
+/* ---------- status bar ---------- */
+.rk-status{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 20px 0;
+  font-size:12px;font-weight:800;letter-spacing:.02em;font-variant-numeric:tabular-nums;flex:none;color:inherit}
+.rk-phone.android .rk-status{padding-block-start:8px}
+.rk-status .sig{display:flex;align-items:center;gap:4px}
+.rk-status .sig i{display:block;width:3px;border-radius:1px;background:currentColor}
+.rk-status .sig i:nth-child(1){height:4px}.rk-status .sig i:nth-child(2){height:6px}
+.rk-status .sig i:nth-child(3){height:8px}.rk-status .sig i:nth-child(4){height:10px}
+.rk-status .bat{width:20px;height:10px;border:1.5px solid currentColor;border-radius:3px;position:relative;padding:1px}
+.rk-status .bat::after{content:"";position:absolute;inset-block-start:2px;inset-inline-end:-4px;width:2px;height:4px;
+  border-radius:0 1px 1px 0;background:currentColor}
+.rk-status .bat i{display:block;height:100%;width:72%;border-radius:1px;background:currentColor}
+
+/* ---------- an app inside a frame ---------- */
+.rk-app{position:relative;display:flex;flex-direction:column;flex:1;min-height:0;background:var(--bg);color:var(--ink)}
+.rk-app.live{background:var(--grad-night);color:#f6f2e9}
+.rk-app.live .rk-app-body{color:#f6f2e9}
+.rk-app-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 16px 2px;flex:none}
+.rk-app-head .who{display:grid;gap:1px;min-width:0}
+.rk-app-head .who small{font-size:12px;color:var(--mute)}
+.rk-app.live .rk-app-head .who small{color:#bdb5a3}
+.rk-app-head .who b{font-size:15px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk-app-head .ava{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:color-mix(in oklch,var(--pri) 18%,transparent);color:var(--pri);font-size:13px;font-weight:900}
+.rk-app-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;display:grid;gap:11px;align-content:start;
+  padding:12px 14px 82px;scrollbar-width:none}
+.rk-app-body::-webkit-scrollbar{display:none}
+.rk-app-nav{position:absolute;inset-block-end:0;inset-inline:0;z-index:6;display:grid;grid-auto-flow:column;
+  grid-auto-columns:1fr;gap:2px;padding:7px 6px 16px;border-block-start:1px solid var(--line);
+  background:color-mix(in oklch,var(--card) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.rk-app.live .rk-app-nav{border-color:#ffffff1f;background:color-mix(in oklch,#000 46%,transparent)}
+.rk-app-nav button{display:grid;justify-items:center;gap:3px;padding:5px 2px;border:0;border-radius:10px;
+  background:none;color:var(--mute);font:inherit;font-size:11px;font-weight:700;cursor:pointer;line-height:1.3}
+.rk-app.live .rk-app-nav button{color:#a9a192}
+.rk-app-nav button svg{width:20px;height:20px}
+.rk-app-nav button[aria-current=page]{color:var(--pri);background:color-mix(in oklch,var(--pri) 10%,transparent)}
+.rk-app.live .rk-app-nav button[aria-current=page]{color:var(--motif-1);background:color-mix(in oklch,var(--motif-1) 14%,transparent)}
+.rk-app-home{position:absolute;inset-block-end:6px;inset-inline-start:50%;translate:-50% 0;width:112px;height:4px;
+  border-radius:4px;background:color-mix(in oklch,currentColor 42%,transparent);z-index:7;pointer-events:none}
+.rk-app-fab{position:absolute;inset-block-end:82px;inset-inline-end:14px;z-index:6;width:50px;height:50px;border-radius:17px;
+  display:grid;place-items:center;border:0;background:var(--grad-live);color:var(--on-live);cursor:pointer;
+  box-shadow:0 14px 28px -14px var(--glow)}
+.rk-app-fab svg{width:22px;height:22px}
+
+/* app list rows */
+.rk-row{display:flex;align-items:center;gap:10px;padding:10px;border-radius:var(--r-tile);
+  border:1px solid var(--line);background:var(--card)}
+.rk-app.live .rk-row{border-color:#ffffff1a;background:color-mix(in oklch,#fff 6%,transparent)}
+.rk-row .ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none;
+  background:color-mix(in oklch,var(--pri) 12%,transparent);color:var(--pri)}
+.rk-app.live .rk-row .ic{background:color-mix(in oklch,var(--motif-1) 14%,transparent);color:var(--motif-1)}
+.rk-row .ic svg{width:18px;height:18px}
+.rk-row .txt{flex:1;min-width:0;display:grid;gap:1px}
+.rk-row .txt b{font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk-row .txt small{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk-app.live .rk-row .txt small{color:#b3ab99}
+.rk-row .amt{font-size:14px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* bank card inside the app */
+.rk-bank{position:relative;overflow:clip;border-radius:18px;padding:16px;isolation:isolate;
+  background:linear-gradient(135deg,color-mix(in oklch,var(--pri) 82%,#000),color-mix(in oklch,var(--pri-2) 58%,#000));
+  color:#fff;display:grid;gap:14px;box-shadow:0 18px 34px -22px color-mix(in oklch,var(--pri) 60%,transparent)}
+.rk-bank::after{content:"";position:absolute;inset:-30% -20% auto auto;width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle,color-mix(in oklch,var(--accent) 36%,transparent),transparent 70%)}
+.rk-bank .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rk-bank .top b{font-size:14px;font-weight:800}
+.rk-bank .chip{width:30px;height:22px;border-radius:5px;background:linear-gradient(135deg,#f6d789,#c99a3c);position:relative}
+.rk-bank .chip::before,.rk-bank .chip::after{content:"";position:absolute;background:#00000038}
+.rk-bank .chip::before{inset:6px 0;height:1px;box-shadow:0 5px 0 #00000038}
+.rk-bank .chip::after{inset:0 10px;width:1px}
+.rk-bank .num{font-family:var(--font-mono);font-size:14px;letter-spacing:.14em;direction:ltr;text-align:left;opacity:.96}
+.rk-bank .foot{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;font-size:12px}
+.rk-bank .foot small{opacity:.75;display:block;font-size:11px}
+.rk-bank .foot b{font-size:13px;font-weight:900}
+.rk-bank.gold{background:linear-gradient(135deg,#7a5a16,#c9a244 60%,#8a6a1e);color:#1a1305}
+.rk-bank.gold .foot small{opacity:.7}
+.rk-bank.plain{background:linear-gradient(135deg,var(--night-1),var(--night-0));color:#f6f2e9}
+
+/* quick actions + balance */
+.rk-quick{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+.rk-quick button{display:grid;justify-items:center;gap:6px;padding:10px 4px;border-radius:14px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);font:inherit;font-size:11px;font-weight:700;cursor:pointer}
+.rk-app.live .rk-quick button{border-color:#ffffff1a;background:color-mix(in oklch,#fff 7%,transparent);color:#f6f2e9}
+.rk-quick button svg{width:19px;height:19px;color:var(--pri)}
+.rk-app.live .rk-quick button svg{color:var(--motif-1)}
+.rk-balance{display:grid;gap:2px}
+.rk-balance small{font-size:12px;color:var(--mute)}
+.rk-balance b{font-size:clamp(24px,7vw,30px);font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.rk-balance .u{font-size:12px;color:var(--mute);font-weight:600}
+
+/* segmented control and chips inside the app */
+.rk-seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;padding:3px;border-radius:12px;
+  background:var(--bg-2);border:1px solid var(--line)}
+.rk-seg button{height:32px;border:0;border-radius:9px;background:none;color:var(--mute);font:inherit;
+  font-size:12px;font-weight:800;cursor:pointer}
+.rk-seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 6px -2px #0003}
+.rk-app.live .rk-seg{background:color-mix(in oklch,#fff 8%,transparent);border-color:#ffffff1a}
+.rk-app.live .rk-seg button[aria-pressed=true]{background:color-mix(in oklch,var(--motif-1) 22%,transparent);color:#fff}
+
+/* ---------- tablet ---------- */
+.rk-tablet{position:relative;width:min(100%,560px);aspect-ratio:4 / 3.1;padding:12px;margin-inline:auto;
+  border-radius:26px;background:linear-gradient(150deg,#3d434a,#0b0c0e 60%);isolation:isolate;
+  box-shadow:inset 0 0 0 1px #ffffff14,0 40px 70px -50px #000}
+.rk-tablet-screen{height:100%;border-radius:16px;overflow:hidden;background:var(--bg);color:var(--ink);
+  display:flex;flex-direction:column}
+.rk-tablet .rk-app-body{padding-block-end:16px}
+
+/* ---------- browser ---------- */
+.rk-browser{position:relative;width:100%;border-radius:var(--r-card);overflow:clip;border:1px solid var(--line);
+  background:var(--card);box-shadow:0 30px 60px -46px #000;display:flex;flex-direction:column;min-height:320px}
+.rk-browser-bar{display:flex;align-items:center;gap:9px;padding:9px 12px;background:var(--bg-2);
+  border-block-end:1px solid var(--line);flex:none}
+.rk-lights{display:flex;gap:5px;flex:none}
+.rk-lights i{width:10px;height:10px;border-radius:50%;background:#d0d0cc}
+.rk-lights i:nth-child(1){background:#e0685f}.rk-lights i:nth-child(2){background:#e2b04a}.rk-lights i:nth-child(3){background:#55b76c}
+.rk-url{flex:1;min-width:0;height:28px;border-radius:8px;background:var(--card);border:1px solid var(--line);
+  display:flex;align-items:center;gap:6px;padding-inline:10px;font-size:12px;color:var(--mute);direction:ltr;
+  overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.rk-url svg{width:13px;height:13px;flex:none;color:var(--ok)}
+.rk-browser-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+
+/* ---------- watch ---------- */
+.rk-watch{position:relative;width:150px;aspect-ratio:1 / 1.18;padding:14px 10px;margin-inline:auto;border-radius:40px;
+  background:linear-gradient(150deg,#4a5057,#0d0e10 64%);isolation:isolate;
+  box-shadow:inset 0 0 0 1px #ffffff1a,0 24px 40px -30px #000}
+.rk-watch::after{content:"";position:absolute;inset-block-start:-16px;inset-inline:50%;translate:-50% 0;
+  width:34px;height:22px;border-radius:8px 8px 0 0;background:#20242a}
+.rk-watch-screen{height:100%;border-radius:28px;overflow:hidden;background:#000;color:#fff;
+  display:grid;place-items:center;text-align:center;padding:10px}
+
+/* ---------- a row of devices ---------- */
+.rk-devices{display:flex;align-items:flex-end;justify-content:center;gap:clamp(14px,4vw,40px);flex-wrap:wrap}
+
+@media (max-width:520px){
+  .rk-phone{width:100%;max-width:290px}
+  .rk-phone.small{max-width:230px}
+  .rk-tablet{aspect-ratio:4 / 3.4}
+  .rk-devices{gap:16px}
+}
+@media (prefers-reduced-motion:reduce){.rk-app-body{scroll-behavior:auto}}

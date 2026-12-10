@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark" data-palette="lapis">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حرکت و فرایند · رسا استودیو</title>
+<meta name="description" content="حرکت رسا: خط فرایند که خودش کشیده می‌شود، نقشهٔ راه که با اسکرول پر می‌شود و صحنهٔ سه‌بعدی که به اشاره‌گر پاسخ می‌دهد.">
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/rasa.css">
+<style>
+  .fl-wrap{max-width:1200px;margin-inline:auto;padding:16px 16px 72px;display:grid;gap:clamp(30px,5vw,58px)}
+  .fl-hero{position:relative;overflow:clip;isolation:isolate;border-radius:var(--r-hero);padding:clamp(34px,6vw,68px) clamp(20px,4vw,44px);
+    display:grid;gap:12px;justify-items:center;text-align:center;background:var(--grad-night);color:#f6f2e9}
+  .fl-hero rasa-motif{position:absolute;inset:0;z-index:-1;opacity:.15;color:var(--motif-1)}
+  .fl-hero h1{margin:0;font-size:clamp(30px,5.4vw,54px);line-height:1.15;letter-spacing:-.02em}
+  .fl-hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--motif-1),var(--motif-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .fl-hero p{margin:0;max-width:62ch;color:#cfc8b9;font-size:15px;line-height:2}
+  .fl-hero .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+
+  .fl-sec{display:grid;gap:14px;scroll-margin-top:84px}
+  .fl-stage{padding:clamp(16px,3vw,26px);display:grid;gap:16px}
+  .fl-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .fl-bar .t{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px}
+  .fl-bar .acts{display:flex;gap:6px;flex-wrap:wrap}
+  .fl-bar .acts .rk-btn{height:36px;padding-inline:12px;font-size:13px}
+  .fl-bar .acts .rk-btn[aria-pressed=true]{background:var(--grad-live);color:var(--on-live);border-color:transparent}
+
+  .fl-note{font-size:14px;color:var(--mute);line-height:2;margin:0}
+  .fl-code{margin:0;padding:14px;background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r-tile);
+    overflow:auto;font-family:var(--font-mono);font-size:13px;line-height:1.9;direction:ltr;text-align:left;color:var(--ink)}
+  .fl-code b{color:var(--pri);font-weight:800}
+  .fl-side{display:grid;gap:12px;align-content:start}
+  .fl-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .fl-list li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;font-size:14px;line-height:1.9;color:var(--mute)}
+  .fl-list li b{color:var(--ink);font-weight:800;display:block}
+  .fl-list .ic{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:color-mix(in oklch,var(--pri) 13%,transparent);color:var(--pri)}
+  .fl-list .ic svg{width:18px;height:18px}
+  .fl-cube{align-items:center;justify-items:center;text-align:center;gap:14px;padding-block:22px}
+  .fl-cube small{font-size:13px;color:var(--mute)}
+  @media (max-width:720px){.fl-hero{border-radius:var(--r-tile)}}
+</style>
+</head>
+<body>
+<div data-sitebar></div>
+<main class="fl-wrap">
+
+  <section class="fl-hero">
+    <rasa-motif kind="girih" tiles="12"></rasa-motif>
+    <span class="rk-tag accent">حرکت</span>
+    <h1>حرکتی که <em>معنا</em> می‌دهد</h1>
+    <p>سه جزء تازه در کیت: خط فرایند که خودش کشیده می‌شود، نقشهٔ راهی که با اسکرول پر می‌شود، و صحنهٔ سه‌بعدی که به اشاره‌گر پاسخ می‌دهد. بدون کتابخانه، بدون ویدیو، بدون هزینه.</p>
+    <div class="row">
+      <a class="rk-btn primary" href="#process">خط فرایند</a>
+      <a class="rk-btn" href="#roadmap">نقشهٔ راه</a>
+      <a class="rk-btn" href="#depth">صحنهٔ سه‌بعدی</a>
+    </div>
+  </section>
+
+  <section class="fl-sec" id="process">
+    <div class="rk-head">
+      <rasa-motif class="rk-medal" kind="shamseh"></rasa-motif>
+      <h2>یک خط، شش گام</h2>
+      <p>خط از دل گام‌ها رد می‌شود، تا جای رسیدن پر می‌شود و یک نشان طلایی جلو می‌رود. خودش می‌چرخد، با هاور می‌ایستد و در حالت آرام ساکن می‌شود.</p>
+    </div>
+
+    <div class="rk-card fl-stage">
+      <div class="fl-bar">
+        <span class="t"><i class="rk-dot"></i> چرخهٔ سفارش</span>
+        <span class="acts">
+          <button type="button" class="rk-btn" data-act="prev">گام قبل</button>
+          <button type="button" class="rk-btn" data-act="next">گام بعد</button>
+          <button type="button" class="rk-btn" data-act="replay">اجرای دوباره</button>
+          <button type="button" class="rk-btn" data-act="calm" aria-pressed="false">حالت آرام</button>
+        </span>
+      </div>
+
+      <rasa-process id="cycle" autoplay="5400">
+        <ol>
+          <li data-icon="chat" data-time="۱ دقیقه"><b>گفت‌وگو</b><small>مشتری می‌نویسد، ایجنت پاسخ می‌دهد</small></li>
+          <li data-icon="card" data-time="۲ دقیقه"><b>سفارش</b><small>خدمت و زمان انتخاب می‌شود</small></li>
+          <li data-icon="wallet" data-time="۱ دقیقه"><b>پرداخت</b><small>درگاه، بیعانه یا کیف پول</small></li>
+          <li data-icon="gift" data-time="۱ روز"><b>آماده‌سازی</b><small>کارشناس، کارت و یادآوری</small></li>
+          <li data-icon="rocket" data-time="۱۵ دقیقه"><b>ارسال</b><small>فاکتور و رسید با کیو‌آر</small></li>
+          <li data-icon="star" data-time="۳ روز"><b>بازخورد</b><small>امتیاز و دعوت به بازگشت</small></li>
+        </ol>
+      </rasa-process>
+    </div>
+  </section>
+
+  <section class="fl-sec">
+    <div class="rk-grid g2">
+      <div class="rk-card fl-stage">
+        <div class="fl-bar"><span class="t"><i class="rk-dot"></i> چهار گام، با اسکرول</span></div>
+        <rasa-process id="review">
+          <ol>
+            <li data-icon="upload"><b>بارگذاری</b><small>سند یا داده وارد می‌شود</small></li>
+            <li data-icon="search"><b>بررسی</b><small>اعتبار و تکرار سنجیده می‌شود</small></li>
+            <li data-icon="check-badge"><b>تأیید</b><small>مسئول تأیید می‌کند</small></li>
+            <li data-icon="bolt"><b>اجرا</b><small>نتیجه ثبت و اعلام می‌شود</small></li>
+          </ol>
+        </rasa-process>
+        <p class="fl-note">این خط خودش حرکت نمی‌کند؛ با اسکرول پر می‌شود تا کاربر بداند کجای مسیر است.</p>
+      </div>
+
+      <div class="rk-card fl-stage">
+        <div class="fl-bar"><span class="t">همین را کپی کن</span><span class="rk-tag plain">بدون وابستگی</span></div>
+        <pre class="fl-code">&lt;link rel="stylesheet" href="kit/rasa.css"&gt;
+
+&lt;rasa-process autoplay="5400"&gt;
+  &lt;ol&gt;
+    &lt;li data-icon="chat" data-time="۱ دقیقه"&gt;
+      &lt;b&gt;گفت‌وگو&lt;/b&gt;&lt;small&gt;…&lt;/small&gt;
+    &lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/rasa-process&gt;</pre>
+        <ul class="fl-list">
+          <li><span class="ic" data-i="clock"></span><span><b>سه حالت</b>خودکار، با اسکرول، یا ثابت روی گام <span class="latin">current</span></span></li>
+          <li><span class="ic" data-i="check-badge"></span><span><b>دسترس‌پذیر</b>هر گام <span class="latin">aria-current</span> می‌گیرد و کلیک‌پذیر است</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="fl-sec" id="roadmap">
+    <div class="rk-head">
+      <rasa-motif class="rk-medal" kind="eslimi"></rasa-motif>
+      <h2>نقشهٔ راه</h2>
+      <p>خط زمانی با ریل مرکزی: هر کارت با ورود به قاب بالا می‌آید و ریل به‌اندازهٔ دیده‌شدن پر می‌شود. گام انجام‌شده، گام جاری و گام آینده سه حالت روشن دارند.</p>
+    </div>
+
+    <rasa-roadmap>
+      <ol>
+        <li data-when="فروردین ۱۴۰۴" data-icon="flag" data-state="done">
+          <b>پایهٔ کیت</b><small>توکن، رنگ، تایپوگرافی و شش پالت ایرانی روی یک قرارداد.</small>
+          <div class="rr-tags"><span class="rk-tag plain">توکن</span><span class="rk-tag plain">RTL</span></div>
+        </li>
+        <li data-when="خرداد ۱۴۰۴" data-icon="layers" data-state="done">
+          <b>موتور داشبورد</b><small>کارت متقارن، نمودار، جدول هوشمند و گانت شمسی.</small>
+          <div class="rr-tags"><span class="rk-tag plain">نمودار</span><span class="rk-tag plain">گانت</span></div>
+        </li>
+        <li data-when="شهریور ۱۴۰۴" data-icon="bot" data-state="done">
+          <b>ایجنت و فروشگاه</b><small>فروشگاه ایجنت، لایسنس امضاشده و سرور پرداخت.</small>
+          <div class="rr-tags"><span class="rk-tag plain">لایسنس</span><span class="rk-tag plain">پرداخت</span></div>
+        </li>
+        <li data-when="آذر ۱۴۰۴" data-icon="flow" data-state="now">
+          <b>حرکت و فرایند</b><small>همین صفحه: خط فرایند، نقشهٔ راه، عمق سه‌بعدی و مکعب شمسه.</small>
+          <div class="rr-tags"><span class="rk-tag plain">انیمیشن</span><span class="rk-tag">امروز</span></div>
+        </li>
+        <li data-when="اسفند ۱۴۰۴" data-icon="globe" data-state="next">
+          <b>چندزبانه و بازار</b><small>فارسی، عربی، انگلیسی با فونت خودمیزبان و قیمت‌گذاری محلی.</small>
+          <div class="rr-tags"><span class="rk-tag plain">fa</span><span class="rk-tag plain">ar</span><span class="rk-tag plain">en</span></div>
+        </li>
+        <li data-when="تابستان ۱۴۰۵" data-icon="rocket" data-state="next">
+          <b>نشر عمومی</b><small>نصب با یک فرمان، مستندات کامل و نمونه‌های آمادهٔ هر محصول.</small>
+          <div class="rr-tags"><span class="rk-tag plain">npm</span><span class="rk-tag plain">مستندات</span></div>
+        </li>
+      </ol>
+    </rasa-roadmap>
+  </section>
+
+  <section class="fl-sec" id="depth">
+    <div class="rk-head">
+      <rasa-motif class="rk-medal" kind="girih"></rasa-motif>
+      <h2>صحنهٔ سه‌بعدی</h2>
+      <p>شش لایه با فاصلهٔ واقعی در محور عمق، زمین شبکه‌ای که تا افق می‌رود و تیلتی که با حرکت نشانگر جواب می‌دهد. همه با CSS؛ چیزی برای دانلود نیست.</p>
+    </div>
+
+    <div class="rk-grid g2">
+      <div class="rk-depth" data-tilt="11">
+        <div class="rk-depth-in">
+          <div class="rk-depth-grid" aria-hidden="true"></div>
+          <div class="rk-depth-core">
+            <rasa-motif kind="shamseh"></rasa-motif>
+            <b>رسا</b>
+            <small>یک کیت، همهٔ محصولات</small>
+          </div>
+          <article class="rk-depth-card rk-depth-at tl" style="--z:1.6"><em>امروز</em><b>۱۲٬۴۸۰</b><small>بازدید</small></article>
+          <article class="rk-depth-card rk-depth-at tr" style="--z:2.4"><em>فروش</em><b>۳۲۴</b><small>سفارش</small></article>
+          <article class="rk-depth-card rk-depth-at bl" style="--z:2"><em>رضایت</em><b>۹۲٪</b><small>امتیاز</small></article>
+          <article class="rk-depth-card rk-depth-at br" style="--z:1.2"><em>پاسخ</em><b>۱٫۴s</b><small>میانگین</small></article>
+        </div>
+      </div>
+
+      <div class="rk-card fl-stage fl-cube">
+        <div class="rk-cube-wrap"><rasa-cube kinds="toranj,shamseh,girih,eslimi,boteh,khataei"></rasa-cube></div>
+        <b>مکعب شمسه</b>
+        <small>با انگشت یا ماوس بچرخان؛ رها که کنی، آرام ادامه می‌دهد.</small>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script type="module">
+import { register } from "../kit/i18n.js";
+import { reveal } from "../kit/motion.js";
+import { superAdmin } from "../kit/branding.js";
+import { rasaIcon } from "../kit/icons-rasa.js";
+import { sitebar } from "./sitebar.js";
+import "../kit/islimi.js";
+import "../kit/flow.js";
+
+register({ fa: {}, ar: {}, en: {} });
+superAdmin({ page: "flow" });
+document.querySelector("[data-sitebar]").outerHTML = sitebar("flow");
+
+for (const el of document.querySelectorAll(".fl-list .ic[data-i]")) {
+  el.innerHTML = rasaIcon(el.dataset.i, { size: 18 });
+}
+
+const cycle = document.getElementById("cycle");
+const cur = () => (cycle._active || 0);
+document.querySelector('[data-act="next"]').addEventListener("click", () => cycle.go(cur() + 1));
+document.querySelector('[data-act="prev"]').addEventListener("click", () => cycle.go(cur() - 1));
+document.querySelector('[data-act="replay"]').addEventListener("click", () => cycle.go(0));
+
+const calmBtn = document.querySelector('[data-act="calm"]');
+calmBtn.addEventListener("click", () => {
+  const calm = document.documentElement.dataset.motion === "calm";
+  if (calm) delete document.documentElement.dataset.motion;
+  else document.documentElement.dataset.motion = "calm";
+  calmBtn.setAttribute("aria-pressed", String(!calm));
+});
+
+reveal(document);
+</script>
+</body>
+</html>

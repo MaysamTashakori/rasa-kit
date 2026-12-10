@@ -7,28 +7,23 @@
 <meta name="description" content="فروشگاه رسا کیت: محصولات دسته‌بندی‌شده، سبد خرید، کیف پول، پرداخت کارتی، فاکتور و رسید؛ همه با ارقام فارسی.">
 <link rel="icon" href="../brand/rasa-symbol-light.svg">
 <link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../kit/tokens.css">
-<link rel="stylesheet" href="../kit/kit.css">
-<link rel="stylesheet" href="../kit/ui.css">
-<link rel="stylesheet" href="../kit/layout.css">
-<link rel="stylesheet" href="../kit/sections.css">
+<link rel="stylesheet" href="../kit/rasa.css">
 <link rel="stylesheet" href="../kit/commerce.css">
-<link rel="stylesheet" href="../kit/branding.css">
 <style>
   body{overflow-x:clip}
   .st-wrap{max-width:1200px;margin-inline:auto;padding-inline:clamp(14px,4vw,28px)}
   .st-top{position:sticky;top:0;z-index:70;background:color-mix(in oklch,var(--bg) 86%,transparent);backdrop-filter:blur(12px);border-block-end:1px solid var(--line)}
   .st-top .in{display:flex;align-items:center;gap:10px;height:64px}
   .st-logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:900;white-space:nowrap}
-  .st-logo small{display:block;font-size:9.5px;color:var(--mute);font-weight:600}
+  .st-logo small{display:block;font-size:13px;color:var(--mute);font-weight:600}
   .st-nav{display:flex;gap:2px;margin-inline-start:6px}
-  .st-nav a{height:34px;display:inline-flex;align-items:center;padding-inline:10px;border-radius:8px;color:var(--mute);text-decoration:none;font-size:11.5px;font-weight:700}
+  .st-nav a{height:34px;display:inline-flex;align-items:center;padding-inline:10px;border-radius:8px;color:var(--mute);text-decoration:none;font-size:13px;font-weight:700}
   .st-nav a:hover{background:var(--bg-2);color:var(--ink)}
   .st-sp{flex:1}
-  .st-chip{display:inline-flex;align-items:center;gap:5px;height:34px;padding-inline:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-size:10.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+  .st-chip{display:inline-flex;align-items:center;gap:5px;height:34px;padding-inline:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap}
   .st-chip b{font-variant-numeric:tabular-nums}
   .st-cart{position:relative;width:40px;height:40px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center}
-  .st-cart i{position:absolute;inset-block-start:-5px;inset-inline-end:-5px;min-width:17px;height:17px;border-radius:999px;background:var(--bad-fill);color:#fff;font-style:normal;font-size:9px;font-weight:900;display:grid;place-items:center;padding-inline:3px}
+  .st-cart i{position:absolute;inset-block-start:-5px;inset-inline-end:-5px;min-width:17px;height:17px;border-radius:999px;background:var(--bad-fill);color:#fff;font-style:normal;font-size:13px;font-weight:900;display:grid;place-items:center;padding-inline:3px}
   @media (max-width:800px){.st-nav{display:none}.st-logo small{display:none}}
 
   .st-hero{position:relative;overflow:clip;isolation:isolate;background:var(--grad-night);color:#f6f2e9;border-radius:0 0 var(--r-hero) var(--r-hero);padding-block:clamp(26px,4.5vw,48px)}
@@ -37,16 +32,16 @@
   .st-hero h1{margin:0;font-size:clamp(26px,4.2vw,44px);letter-spacing:-.025em;line-height:1.15}
   .st-hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--motif-2),var(--motif-1));-webkit-background-clip:text;background-clip:text;color:transparent}
   .st-hero p{margin:8px 0 0;color:#cfc8b9;font-size:12.5px;line-height:2;max-width:55ch}
-  .st-hero .facts{display:flex;gap:18px;flex-wrap:wrap;color:#cfc8b9;font-size:10.5px}
+  .st-hero .facts{display:flex;gap:18px;flex-wrap:wrap;color:#cfc8b9;font-size:13px}
   .st-hero .facts b{display:block;color:#fff;font-size:15px;font-weight:900}
 
   .st-main{padding-block:18px 56px;display:grid;gap:14px}
   .st-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
   .st-search{display:flex;align-items:center;gap:7px;height:40px;padding-inline:11px;border:1px solid var(--line);border-radius:10px;background:var(--card);flex:1;min-width:190px}
-  .st-search input{flex:1;min-width:0;border:0;background:none;color:var(--ink);font:inherit;font-size:12px;outline:none}
+  .st-search input{flex:1;min-width:0;border:0;background:none;color:var(--ink);font:inherit;font-size:13px;outline:none}
   .st-search svg{width:16px;height:16px;color:var(--mute)}
   .st-cats{display:flex;gap:5px;flex-wrap:wrap}
-  .st-cats button{height:32px;padding-inline:11px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mute);font:inherit;font-size:10.5px;font-weight:800;cursor:pointer}
+  .st-cats button{height:32px;padding-inline:11px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mute);font:inherit;font-size:13px;font-weight:800;cursor:pointer}
   .st-cats button[aria-pressed=true]{background:var(--grad-live);color:var(--on-live);border-color:transparent}
   .st-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
   @media (max-width:960px){.st-grid{grid-template-columns:1fr 1fr}}
@@ -57,19 +52,19 @@
   .st-card>.h{display:flex;align-items:center;justify-content:space-between;gap:8px}
   .st-card>.h b{font-size:12.5px;display:flex;align-items:center;gap:7px}
   .st-card>.h b::before{content:"";width:15px;height:2px;border-radius:2px;background:var(--accent)}
-  .st-card>.h small{font-size:10px;color:var(--mute)}
+  .st-card>.h small{font-size:13px;color:var(--mute)}
   .st-orders{display:grid;gap:7px}
-  .st-order{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:9px;align-items:center;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg-2);font-size:11px}
+  .st-order{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:9px;align-items:center;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg-2);font-size:13px}
   .st-order .id{font-weight:900;font-variant-numeric:tabular-nums}
-  .st-order small{display:block;color:var(--mute);font-size:9.5px}
+  .st-order small{display:block;color:var(--mute);font-size:13px}
   .st-order .amt{font-weight:900;font-variant-numeric:tabular-nums}
-  .st-pill{display:inline-flex;align-items:center;gap:4px;font-size:9px;font-weight:800;border-radius:999px;padding:3px 7px;background:color-mix(in oklch,var(--ok) 14%,transparent);color:var(--ok)}
+  .st-pill{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:800;border-radius:999px;padding:3px 7px;background:color-mix(in oklch,var(--ok) 14%,transparent);color:var(--ok)}
   @media (max-width:760px){.st-wallet-grid{grid-template-columns:1fr}.st-order{grid-template-columns:1fr 1fr;gap:5px}}
 
-  .st-note{color:var(--mute);font-size:10.5px;line-height:1.9}
-  .st-demo{display:inline-flex;align-items:center;gap:5px;font-size:9.5px;font-weight:800;color:var(--warn);border:1px dashed color-mix(in oklch,var(--warn) 45%,var(--line));border-radius:999px;padding:3px 8px}
+  .st-note{color:var(--mute);font-size:13px;line-height:1.9}
+  .st-demo{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:800;color:var(--warn);border:1px dashed color-mix(in oklch,var(--warn) 45%,var(--line));border-radius:999px;padding:3px 8px}
 
-  .st-empty{padding:34px 14px;text-align:center;color:var(--mute);font-size:12px;border:1px dashed var(--line);border-radius:var(--r-card)}
+  .st-empty{padding:34px 14px;text-align:center;color:var(--mute);font-size:13px;border:1px dashed var(--line);border-radius:var(--r-card)}
   dialog.rk-dialog.st-checkout{width:min(860px,calc(100vw - 20px))}
   dialog.rk-dialog.st-receipt{width:min(760px,calc(100vw - 20px))}
   @media print{.st-top,.st-hero,.st-main,.st-cart,.rk-credit{display:none!important}}
@@ -337,7 +332,7 @@ function paintOrders() {
     <span class="id">${o.id}</span>
     <span><b>${jalali(new Date(o.at)).long}</b><small>${o.method === "wallet" ? t("sh.wallet") : t("sh.card")} · ${num(o.items.length)} قلم</small></span>
     <span class="amt">${toman(o.total)}</span>
-    <button type="button" class="rk-btn" style="height:28px;font-size:10px" data-inv="${o.id}">فاکتور</button></div>`).join("");
+    <button type="button" class="rk-btn" style="height:28px;font-size:13px" data-inv="${o.id}">فاکتور</button></div>`).join("");
 }
 $("#orders").addEventListener("click", (e) => {
   const b = e.target.closest("[data-inv]"); if (!b) return;
@@ -413,10 +408,10 @@ $("#payBtn").addEventListener("click", () => {
 function invoiceHTML(o) {
   const inv = invoice(o), j = jalali(new Date(o.at));
   return `<div class="rk-invoice" id="invoiceEl">
-    <div class="top"><div class="brand"><span class="mark">ر</span><span>رسا استودیو<small style="display:block;font-size:8px;color:#666;font-weight:600">Rasa Studio · خدمات نرم‌افزاری</small></span></div>
+    <div class="top"><div class="brand"><span class="mark">ر</span><span>رسا استودیو<small style="display:block;font-size:13px;color:#666;font-weight:600">Rasa Studio · خدمات نرم‌افزاری</small></span></div>
       <div class="meta"><b>${t("sh.invoice")} · ${inv.no}</b>${j.long} · ${dateFmt({ hour: "2-digit", minute: "2-digit" }).format(new Date(o.at))}<br>وضعیت: ${inv.status}</div></div>
     <h2>${t("sh.invoice")}</h2>
-    <div style="display:flex;justify-content:space-between;gap:12px;font-size:9px;color:#555">
+    <div style="display:flex;justify-content:space-between;gap:12px;font-size:13px;color:#555">
       <div>فروشنده: <b style="color:#161616">${inv.seller.name}</b><br>شناسهٔ مالیاتی: ${inv.seller.tax}<br>${inv.seller.address}</div>
       <div>خریدار: <b style="color:#161616">${o.buyer?.name || "مشتری"}</b><br>${o.buyer?.phone || ""}<br>${o.buyer?.email || ""}</div>
     </div>
@@ -441,7 +436,7 @@ function openReceipt(o, success = true) {
       <div><small>تعداد</small><b>${num(o.items.reduce((s, x) => s + x.qty, 0))} قلم</b></div><div><small>${t("sh.total")}</small><b>${tomanText(o.total)}</b></div></div>
     <div class="lines">${o.items.map((x) => `<div class="it"><span>${x.name} × ${num(x.qty)}</span><b>${toman(x.price * x.qty)}</b></div>`).join("")}</div>
     <div class="qr">${qrSVG(o.id, { size: 84, label: o.id })}</div>
-    <details><summary style="cursor:pointer;font-size:10.5px;color:var(--mute)">${t("sh.invoice")}</summary><div style="margin-top:8px">${invoiceHTML(o)}</div></details>
+    <details><summary style="cursor:pointer;font-size:13px;color:var(--mute)">${t("sh.invoice")}</summary><div style="margin-top:8px">${invoiceHTML(o)}</div></details>
     <div style="display:flex;gap:6px;flex-wrap:wrap">
       <button type="button" class="rk-btn primary" data-rp style="flex:1">${t("sh.print")}</button>
       <button type="button" class="rk-btn" data-rpdf style="flex:1">${t("sh.pdf")}</button>

@@ -8,8 +8,7 @@
 <meta name="theme-color" content="#04130d">
 <link rel="icon" href="brand/rasa-symbol-dark.svg">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="kit/tokens.css">
-<link rel="stylesheet" href="kit/kit.css">
+<link rel="stylesheet" href="kit/rasa.css">
 <script src="vendor/echarts.min.js" defer></script>
 <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
 <style>
@@ -18,13 +17,13 @@
 .top .rk-wrap{display:flex;align-items:center;gap:10px;height:62px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:17px;white-space:nowrap}
 .logo img{width:36px;height:36px}
-.logo small{display:block;font-size:11px;font-weight:500;color:var(--mute);line-height:1}
+.logo small{display:block;font-size:13px;font-weight:500;color:var(--mute);line-height:1}
 .sp{flex:1}
 .pal-dots{display:flex;gap:6px}
 .pal-dots button{width:22px;height:22px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
 .pal-dots button[aria-pressed=true]{box-shadow:0 0 0 2px var(--pri)}
 .kbd{display:flex;align-items:center;gap:8px;height:40px;padding-inline:12px;border:1px solid var(--line);border-radius:var(--r-in);background:var(--card);color:var(--mute);font-size:13px;cursor:pointer}
-.kbd kbd{font-family:var(--font-mono);font-size:11px;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.kbd kbd{font-family:var(--font-mono);font-size:13px;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
 @media (max-width:760px){.pal-dots,.kbd kbd,.logo small{display:none}}
 
 /* hero: «ایران زنده» */
@@ -53,7 +52,7 @@
 .motif-card{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 12px 14px;cursor:pointer;text-align:center}
 .motif-card rasa-motif{width:100%;height:150px}
 .motif-card b{font-size:15px}
-.motif-card small{color:var(--mute);font-size:12px}
+.motif-card small{color:var(--mute);font-size:13px}
 .motif-card.wide rasa-motif{height:150px}
 
 /* fonts */
@@ -90,7 +89,7 @@
 .cat a b{direction:ltr;font-size:15px}
 .cat a span{font-size:12.5px;color:var(--mute)}
 .cat .meta{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:auto}
-@media (max-width:560px){.cat{grid-template-columns:1fr 1fr;gap:8px}.cat a{padding:12px 8px}.cat a b{font-size:13px}.cat a span{font-size:11.5px}}
+@media (max-width:560px){.cat{grid-template-columns:1fr 1fr;gap:8px}.cat a{padding:12px 8px}.cat a b{font-size:13px}.cat a span{font-size:13px}}
 
 footer{border-top:1px solid var(--line);padding-block:28px 34px;color:var(--mute);font-size:13px;text-align:center}
 footer code{direction:ltr;display:inline-block;font-family:var(--font-mono);margin-top:8px}
@@ -141,6 +140,11 @@ footer code .a{color:#8a3aa8}footer code .b{color:#8a5a00}footer code .c{color:#
     <a class="hub-tile" href="templates/motion.html"><b>حرکت</b><small>خط، پترن، گذار</small></a>
     <a class="hub-tile" href="templates/rag.html"><b>فضای دانش</b><small>RAG و ارجاع</small></a>
     <a class="hub-tile" href="templates/inbox.html"><b>صندوق</b><small>CRM و قیف</small></a>
+    <a class="hub-tile" href="templates/map.html"><b>نقشهٔ ایران</b><small>استان، شهر، صندلی</small></a>
+    <a class="hub-tile" href="templates/lab.html"><b>آزمایشگاه</b><small>کاور، ربات، نمودار</small></a>
+    <a class="hub-tile" href="templates/nav.html"><b>ناوبری</b><small>هدر، منو، سایدبار</small></a>
+    <a class="hub-tile" href="templates/crm.html"><b>مشتری ۳۶۰</b><small>پرونده و گانت</small></a>
+    <a class="hub-tile" href="templates/flow.html"><b>حرکت</b><small>فرایند و نقشهٔ راه</small></a>
     <a class="hub-tile" href="templates/store.html"><b>فروشگاه</b><small>کیف پول و فاکتور</small></a>
     <a class="hub-tile" href="templates/admin.html"><b>سوپر ادمین</b><small>برند، نقش، کاربر</small></a>
     <a class="hub-tile" href="pages/market.html"><b>رسا سنج</b><small>تحلیل خرید و فروش</small></a>
@@ -157,7 +161,7 @@ footer code .a{color:#8a3aa8}footer code .b{color:#8a5a00}footer code .c{color:#
 .hub-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:96px;padding:16px;text-align:center;
   border:1px solid var(--line);border-radius:var(--r-card);background:var(--card);transition:transform var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease)}
 .hub-tile:hover{transform:translateY(-2px);border-color:var(--pri)}
-.hub-tile b{font-size:18px;font-weight:900}.hub-tile small{color:var(--mute);font-size:12px}
+.hub-tile b{font-size:18px;font-weight:900}.hub-tile small{color:var(--mute);font-size:13px}
 .hub-tile.live{background:var(--grad-live);color:var(--on-live);border-color:transparent}.hub-tile.live small{color:inherit}
 </style>
 <!-- نقش‌ها -->
@@ -259,7 +263,7 @@ footer code .a{color:#8a3aa8}footer code .b{color:#8a5a00}footer code .c{color:#
 <footer><div class="rk-wrap">
   <rasa-motif kind="border" style="height:40px;margin-bottom:18px"></rasa-motif>
   <div>رسا کیت · کد با مجوز MIT · فونت‌ها OFL · نشان رسا استودیو متعلق به رسا استودیو است · عددها نمایشی‌اند</div>
-  <code lang="en" dir="ltr"><span class="h">&lt;Made</span> <span class="a">with</span>=<span class="b">{♥}</span> <span class="a">by</span>=<span class="c">"Maysam Tashakori"</span> <span class="h">/&gt;</span></code>
+  <span class="rk-credit" dir="ltr" lang="en" title="Made with ♥ by Maysam Tashakori"><span class="rk-credit-in"><span class="made">Made with</span><i class="heart" aria-hidden="true">♥</i><span class="by">by</span><b class="name">Maysam Tashakori</b></span><span class="sr">Made with love by Maysam Tashakori</span></span>
 </div></footer>
 
 <nav class="rk-tabbar" aria-label="ناوبری">

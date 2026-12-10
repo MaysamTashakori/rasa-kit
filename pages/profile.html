@@ -6,9 +6,7 @@
 <title>پروفایل · رسا کیت</title>
 <link rel="icon" href="../brand/rasa-symbol-light.svg">
 <link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../kit/tokens.css">
-<link rel="stylesheet" href="../kit/kit.css">
-<link rel="stylesheet" href="../kit/layout.css">
+<link rel="stylesheet" href="../kit/rasa.css">
 <style>
 /* cover: night surface, faint girih, a toranj, the person centred on one axis */
 .cover{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-hero);background:var(--grad-night);color:#fff;padding:clamp(26px,4vw,40px) 18px 22px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
@@ -22,7 +20,7 @@
 .cover .role{display:flex;align-items:center;gap:8px;font-size:13px;opacity:.85}
 .cover .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(640px,100%);margin-top:16px}
 .cover .stats div{display:flex;flex-direction:column;align-items:center;padding:10px 4px;border-radius:var(--r-tile);background:color-mix(in oklch,#fff 7%,transparent);border:1px solid color-mix(in oklch,#fff 12%,transparent)}
-.cover .stats b{font-size:clamp(20px,2.6vw,28px);line-height:1.15}.cover .stats small{font-size:11px;opacity:.9}
+.cover .stats b{font-size:clamp(20px,2.6vw,28px);line-height:1.15}.cover .stats small{font-size:13px;opacity:.9}
 .cover .acts{display:flex;gap:8px;margin-top:14px}
 .cover .acts .rk-btn:not(.primary){background:color-mix(in oklch,#fff 8%,transparent);border-color:color-mix(in oklch,#fff 18%,transparent);color:#fff}
 @media (max-width:760px){.cover .med{display:none}.cover .stats{grid-template-columns:repeat(2,1fr)}}
@@ -36,7 +34,7 @@
 @media (max-width:900px) and (min-width:561px){.contact{grid-template-columns:repeat(4,1fr)}}
 .contact a:hover{border-color:var(--pri)}
 .contact .rk-ic{width:22px;height:22px;color:var(--pri)}
-.contact small{font-weight:500;color:var(--mute);font-size:11.5px}
+.contact small{font-weight:500;color:var(--mute);font-size:13px}
 /* week hours: seven bars, today glows */
 .rk-bento>.rk-card{display:flex;flex-direction:column}
 .week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;flex:1 0 170px;padding:12px 16px 16px}
@@ -44,8 +42,8 @@
 .week i{width:100%;max-width:34px;border-radius:8px 8px 4px 4px;background:color-mix(in oklch,var(--pri) 22%,var(--bg-2));animation:up .8s var(--ease) both}
 .week .today i{background:var(--grad-live)}
 .week .off i{background:var(--bg-2);height:6px!important}
-.week small{font-size:11px;color:var(--mute);font-weight:700}
-.week b{font-size:12px}
+.week small{font-size:13px;color:var(--mute);font-weight:700}
+.week b{font-size:13px}
 @keyframes up{from{transform:scaleY(0);transform-origin:bottom}}
 /* portfolio: motif tiles stand in for photos */
 .works{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px 16px 16px}
@@ -53,7 +51,7 @@
 .works button:nth-child(2n){background:var(--grad-live);color:var(--on-live)}
 .works button rasa-motif{width:100%;height:100%;transition:transform .5s var(--ease)}
 .works button:hover rasa-motif{transform:scale(1.08) rotate(-4deg)}
-.works button>span{position:absolute;inset-inline:8px;bottom:8px;display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:800}
+.works button>span{position:absolute;inset-inline:8px;bottom:8px;display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:800}
 .works button>span .rk-ic{width:14px;height:14px}
 @media (max-width:560px){.works{grid-template-columns:repeat(2,1fr)}}
 /* activity */
@@ -62,7 +60,7 @@
 .feed li:hover{background:var(--bg-2)}
 .feed .ic{display:grid;place-items:center;width:36px;height:36px;border-radius:var(--r-in);background:color-mix(in oklch,var(--pri) 12%,transparent);color:var(--pri)}
 .feed .ic .rk-ic{width:17px;height:17px}
-.feed b{font-size:13px}.feed small{font-size:11px;color:var(--mute)}
+.feed b{font-size:13px}.feed small{font-size:13px;color:var(--mute)}
 .feed .v{font-weight:900;font-size:14px}
 </style>
 </head>

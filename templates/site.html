@@ -7,23 +7,20 @@
 <meta name="description" content="قالب کامل سایت با رسا کیت: هیروی شبانه با نقش ایرانی، بخش‌های متقارن، قیمت‌گذاری، نظرات، پرسش‌های رایج و فوتر فرش.">
 <link rel="icon" href="../brand/rasa-symbol-light.svg">
 <link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../kit/tokens.css">
-<link rel="stylesheet" href="../kit/kit.css">
-<link rel="stylesheet" href="../kit/layout.css">
-<link rel="stylesheet" href="../kit/branding.css">
+<link rel="stylesheet" href="../kit/rasa.css">
 <style>
   /* ---------- hero: a night arch with an islimi field ---------- */
   .lz-hero{position:relative;isolation:isolate;overflow:clip;background:var(--grad-night);color:#f6f2e9;padding-block:clamp(46px,7vw,86px) clamp(60px,9vw,110px)}
   .lz-hero .field{position:absolute;inset:0;z-index:-2;color:var(--motif-1);opacity:.13;-webkit-mask:radial-gradient(72% 78% at 26% 40%,#000 12%,transparent 72%);mask:radial-gradient(72% 78% at 26% 40%,#000 12%,transparent 72%)}
   .lz-hero .wrap{max-width:1240px;margin-inline:auto;padding-inline:clamp(14px,4vw,32px);display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(22px,4vw,56px);align-items:center}
-  .lz-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:#d9d2c4;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.055);border-radius:999px;padding:6px 12px;backdrop-filter:blur(6px)}
+  .lz-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#d9d2c4;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.055);border-radius:999px;padding:6px 12px;backdrop-filter:blur(6px)}
   .lz-hero h1{font-size:clamp(38px,6.2vw,76px);line-height:1.1;letter-spacing:-.025em;font-weight:900;margin:16px 0 0}
   .lz-hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--motif-2),var(--motif-1) 60%,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
   .lz-hero p.lead{font-size:clamp(14px,1.5vw,16.5px);line-height:2;color:#cfc8b9;max-width:52ch;margin:14px 0 0}
   .lz-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
   .lz-cta .rk-btn{height:52px;padding-inline:22px;font-size:15px}
   .lz-cta .ghost{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:#f6f2e9}
-  .lz-proof{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;color:#bdb6a7;font-size:12px;align-items:center}
+  .lz-proof{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;color:#bdb6a7;font-size:13px;align-items:center}
   .lz-proof span{display:inline-flex;align-items:center;gap:7px}
   .lz-proof i{width:7px;height:7px;border-radius:50%;background:var(--motif-1)}
 
@@ -38,9 +35,9 @@
   }
   .lz-arch::before{content:"";position:absolute;inset:10px;border:1px solid rgba(255,255,255,.1);border-radius:inherit;pointer-events:none}
   .lz-arch rasa-motif{width:78%;height:auto;color:var(--motif-1);--m-sw:1.2}
-  .lz-arch .cap{position:absolute;inset-inline:0;bottom:0;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.55));font-size:11.5px;color:#e6dcc6}
+  .lz-arch .cap{position:absolute;inset-inline:0;bottom:0;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.55));font-size:13px;color:#e6dcc6}
   .lz-arch .cap b{font-size:13px}
-  .lz-float{position:absolute;display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:14px;background:rgba(10,10,10,.42);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);font-size:11.5px;white-space:nowrap;box-shadow:0 18px 40px -22px #000}
+  .lz-float{position:absolute;display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:14px;background:rgba(10,10,10,.42);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);font-size:13px;white-space:nowrap;box-shadow:0 18px 40px -22px #000}
   .lz-float b{display:block;font-size:16px;line-height:1.1}
   .lz-float .ic{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:rgba(231,195,122,.16);color:var(--motif-1)}
   .lz-float .ic svg{width:15px;height:15px}
@@ -61,7 +58,7 @@
   .lz-sec{padding-block:clamp(52px,8vw,100px)}
   .lz-sec.tint{background:var(--bg-2);border-block:1px solid var(--line)}
   .lz-head{display:grid;justify-items:center;text-align:center;gap:8px;margin-bottom:clamp(22px,4vw,40px)}
-  .lz-head .kicker{font-size:12px;font-weight:800;color:var(--pri);letter-spacing:.02em}
+  .lz-head .kicker{font-size:13px;font-weight:800;color:var(--pri);letter-spacing:.02em}
   .lz-head h2{font-size:clamp(26px,4.4vw,44px);font-weight:900;line-height:1.2;letter-spacing:-.015em}
   .lz-head p{color:var(--mute);font-size:14px;line-height:2;max-width:60ch}
 
@@ -70,7 +67,7 @@
   .lz-figures div{display:grid;justify-items:center;gap:2px;padding:22px 10px;text-align:center}
   .lz-figures div+div{border-inline-start:1px solid var(--line)}
   .lz-figures b{font-size:clamp(24px,3.4vw,38px);font-weight:900;font-variant-numeric:tabular-nums;line-height:1.1}
-  .lz-figures small{font-size:11.5px;color:var(--mute)}
+  .lz-figures small{font-size:13px;color:var(--mute)}
   @media (max-width:640px){.lz-figures{grid-template-columns:repeat(2,minmax(0,1fr))}.lz-figures div:nth-child(3){border-inline-start:0}.lz-figures div:nth-child(n+3){border-top:1px solid var(--line)}}
 
   /* ---------- services ---------- */
@@ -81,7 +78,7 @@
   .lz-svc .ic svg{width:22px;height:22px}
   .lz-svc b{font-size:16px}
   .lz-svc p{margin:0;color:var(--mute);font-size:13px;line-height:1.95}
-  .lz-svc .more{display:inline-flex;align-items:center;gap:6px;color:var(--pri);font-size:12px;font-weight:800;margin-top:4px}
+  .lz-svc .more{display:inline-flex;align-items:center;gap:6px;color:var(--pri);font-size:13px;font-weight:800;margin-top:4px}
   @media (max-width:820px){.lz-svc{grid-template-columns:1fr 1fr}}
   @media (max-width:560px){.lz-svc{grid-template-columns:1fr}}
 
@@ -90,7 +87,7 @@
   .lz-step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:18px 14px;display:grid;gap:6px;text-align:center}
   .lz-step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;margin:0 auto 4px;border-radius:11px;background:var(--grad-live);color:var(--on-live);font-weight:900;font-size:14px}
   .lz-step b{font-size:14px}
-  .lz-step small{color:var(--mute);font-size:12px;line-height:1.85}
+  .lz-step small{color:var(--mute);font-size:13px;line-height:1.85}
   @media (max-width:760px){.lz-steps{grid-template-columns:1fr 1fr}}
   @media (max-width:420px){.lz-steps{grid-template-columns:1fr}}
 
@@ -106,7 +103,7 @@
   .lz-shot .art::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 40%,color-mix(in oklch,var(--motif-1) 18%,transparent),transparent 70%)}
   .lz-shot .meta{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 13px;font-size:12.5px}
   .lz-shot .meta b{font-size:13px}
-  .lz-shot .meta span{color:var(--mute);font-size:11px}
+  .lz-shot .meta span{color:var(--mute);font-size:13px}
   @media (max-width:820px){.lz-gallery{grid-template-columns:1fr 1fr}}
   @media (max-width:520px){.lz-gallery{grid-template-columns:1fr}}
 
@@ -117,10 +114,10 @@
   .lz-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch}
   .lz-plan{display:grid;gap:8px;padding:22px 18px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);position:relative}
   .lz-plan.hot{border-color:var(--pri);box-shadow:inset 0 0 0 1px var(--pri)}
-  .lz-plan .flag{position:absolute;inset-block-start:-10px;inset-inline-start:18px;background:var(--grad-live);color:var(--on-live);font-size:10.5px;font-weight:800;padding:3px 10px;border-radius:999px}
+  .lz-plan .flag{position:absolute;inset-block-start:-10px;inset-inline-start:18px;background:var(--grad-live);color:var(--on-live);font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px}
   .lz-plan h3{margin:0;font-size:15px}
   .lz-plan .price{display:flex;align-items:baseline;gap:5px;font-size:34px;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-  .lz-plan .price small{font-size:12px;font-weight:600;color:var(--mute)}
+  .lz-plan .price small{font-size:13px;font-weight:600;color:var(--mute)}
   .lz-plan ul{list-style:none;margin:4px 0 8px;padding:0;display:grid;gap:6px;color:var(--mute);font-size:12.5px}
   .lz-plan li{display:flex;align-items:flex-start;gap:7px}
   .lz-plan li svg{width:15px;height:15px;color:var(--pri);flex:none;margin-top:3px}
@@ -136,7 +133,7 @@
   .lz-quote .who{display:flex;align-items:center;gap:9px;margin-top:4px}
   .lz-quote .ava{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:color-mix(in oklch,var(--pri) 12%,transparent);color:var(--pri);font-weight:900}
   .lz-quote .who b{display:block;font-size:12.5px}
-  .lz-quote .who small{color:var(--mute);font-size:11px}
+  .lz-quote .who small{color:var(--mute);font-size:13px}
   @media (max-width:820px){.lz-quotes{grid-template-columns:1fr}}
 
   /* ---------- faq ---------- */
@@ -312,7 +309,7 @@
           <a class="rk-btn" href="report.html">دیدن قالب</a>
         </article>
       </div>
-      <p class="mute" style="text-align:center;font-size:11.5px;margin-block-start:14px">قیمت‌ها نمونهٔ قالب است؛ پیش از انتشار با ارقام واقعی جایگزین کن.</p>
+      <p class="mute" style="text-align:center;font-size:13px;margin-block-start:14px">قیمت‌ها نمونهٔ قالب است؛ پیش از انتشار با ارقام واقعی جایگزین کن.</p>
     </div>
   </section>
 

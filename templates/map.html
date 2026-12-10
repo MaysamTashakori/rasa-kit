@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark" data-palette="lapis">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نقشهٔ ایران · رسا کیت</title>
+<meta name="description" content="نقشهٔ تعاملی ایران: ۳۱ استان با شکل واقعی، کد ISO، مرکز و شهرها؛ انتخاب، بزرگ‌نمایی، رنگ‌آمیزی داده و جست‌وجوی استان و شهر.">
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/rasa.css">
+<style>
+  .mp-wrap{max-width:1200px;margin-inline:auto;padding:16px 16px 72px;display:grid;gap:clamp(22px,4vw,40px)}
+  .mp-hero{position:relative;overflow:clip;isolation:isolate;border-radius:var(--r-hero);
+    display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(16px,3vw,40px);align-items:center;
+    padding:clamp(24px,4.6vw,52px);background:var(--grad-night);color:#f6f2e9;
+    border:1px solid color-mix(in oklch,var(--motif-1) 22%,transparent)}
+  .mp-hero rasa-motif{position:absolute;inset:0;z-index:-1;opacity:.16;color:var(--motif-1);pointer-events:none}
+  .mp-hero h1{margin:0;font-size:clamp(27px,4.6vw,50px);line-height:1.14;letter-spacing:-.025em}
+  .mp-hero h1 em{font-style:normal;color:var(--motif-1)}
+  .mp-hero p{margin:8px 0 0;max-width:56ch;font-size:15px;line-height:2;color:#cdc5b4}
+  .mp-hero-art{position:relative;display:grid;place-items:center;min-height:230px}
+  .mp-hero-art .halo{position:absolute;width:min(90%,320px);aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle,color-mix(in oklch,var(--pri) 46%,transparent),transparent 66%);filter:blur(18px)}
+  .mp-stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .mp-stat{display:grid;gap:0;padding:8px 12px;border-radius:12px;border:1px solid #ffffff1f;background:#ffffff0d}
+  .mp-stat b{font-size:17px;font-weight:900;font-variant-numeric:tabular-nums}
+  .mp-stat small{font-size:12px;color:#b3ab99}
+
+  .mp-sec{display:grid;gap:12px;scroll-margin-top:80px}
+  .mp-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:14px;align-items:start}
+  .mp-panel{display:grid;gap:12px;padding:14px;border-radius:var(--r-card);border:1px solid var(--line);background:var(--card)}
+  .mp-panel>.h{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .mp-panel>.h b{font-size:15px;font-weight:900}
+  .mp-panel>.h small{font-size:13px;color:var(--mute)}
+  .mp-side{display:grid;gap:12px}
+  .mp-empty{display:grid;place-items:center;gap:6px;min-height:120px;text-align:center;color:var(--mute);
+    font-size:13px;border:1px dashed var(--line);border-radius:var(--r-tile);padding:16px}
+  .mp-legend{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:var(--mute)}
+  .mp-legend .bar{display:flex;gap:2px}
+  .mp-legend .bar i{width:22px;height:10px;border-radius:3px}
+  .mp-note{font-size:13px;line-height:2;color:var(--mute);margin:0}
+  .mp-code{margin:0;padding:13px;background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r-tile);
+    overflow:auto;font-family:var(--font-mono);font-size:13px;line-height:1.9;direction:ltr;text-align:left;color:var(--ink)}
+  .mp-code b{color:var(--pri);font-weight:800}
+  .mp-tabs{display:flex;gap:6px;flex-wrap:wrap}
+  .mp-tabs .rk-btn{height:36px;font-size:13px;padding-inline:12px}
+  .mp-tabs .rk-btn[aria-pressed=true]{background:var(--grad-live);color:var(--on-live);border-color:transparent}
+  .mp-hall{display:grid;gap:14px}
+  .mp-floors{display:grid;gap:8px}
+  .mp-floors button{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;
+    border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;
+    font-size:13px;font-weight:700;cursor:pointer;text-align:start}
+  .mp-floors button[aria-pressed=true]{border-color:var(--pri);background:color-mix(in oklch,var(--pri) 9%,var(--card))}
+  @media (max-width:900px){.mp-grid{grid-template-columns:1fr}.mp-hero{grid-template-columns:1fr}.mp-hero-art{order:-1;min-height:190px}}
+</style>
+</head>
+<body>
+<div data-sitebar></div>
+<main class="mp-wrap">
+
+  <section class="mp-hero">
+    <rasa-motif kind="girih" tiles="10"></rasa-motif>
+    <div>
+      <span class="rk-cover-eyebrow"><i class="rk-dot"></i> نقشه</span>
+      <h1>ایران، <em>لمس‌شدنی</em></h1>
+      <p>۳۱ استان با شکل واقعی، کد بین‌المللی و مرکز؛ انتخاب با کلیک یا کلید، بزرگ‌نمایی، رنگ‌آمیزی با داده و جست‌وجوی استان و شهر. همه آفلاین، بدون کتابخانهٔ نقشه.</p>
+      <div class="mp-stats">
+        <span class="mp-stat"><b>۳۱</b><small>استان</small></span>
+        <span class="mp-stat"><b>۷۰+</b><small>شهر</small></span>
+        <span class="mp-stat"><b>۰</b><small>درخواست بیرونی</small></span>
+      </div>
+    </div>
+    <div class="mp-hero-art">
+      <span class="halo"></span>
+      <rasa-motif kind="shamseh"></rasa-motif>
+    </div>
+  </section>
+
+  <section class="mp-sec" id="map">
+    <div class="rk-head">
+      <rasa-motif class="rk-medal" kind="girih"></rasa-motif>
+      <h2>نقشهٔ تعاملی</h2>
+      <p>استان را انتخاب کن تا مرکز، کد ISO و شهرهایش را ببینی. رنگ‌آمیزی با یک تابع داده انجام می‌شود؛ همین نقشه برای گزارش فروش هم کار می‌کند.</p>
+    </div>
+
+    <div class="mp-grid">
+      <div class="mp-panel">
+        <div class="h">
+          <b>ایران · ۳۱ استان</b>
+          <span class="mp-tabs">
+            <button type="button" class="rk-btn" data-mode="plain" aria-pressed="true">ساده</button>
+            <button type="button" class="rk-btn" data-mode="data" aria-pressed="false">با داده</button>
+            <button type="button" class="rk-btn" data-mode="pins" aria-pressed="false">شهرها</button>
+          </span>
+        </div>
+        <div id="mapHost"></div>
+        <div class="mp-legend">
+          <span>رنگ روشن‌تر = مقدار بیشتر</span>
+          <span class="bar" aria-hidden="true">
+            <i style="background:color-mix(in oklch,var(--pri) 8%,var(--card))"></i>
+            <i style="background:color-mix(in oklch,var(--pri) 22%,var(--card))"></i>
+            <i style="background:color-mix(in oklch,var(--pri) 38%,var(--card))"></i>
+            <i style="background:color-mix(in oklch,var(--pri) 56%,var(--card))"></i>
+            <i style="background:color-mix(in oklch,var(--pri) 74%,var(--card))"></i>
+          </span>
+        </div>
+      </div>
+
+      <aside class="mp-side">
+        <div class="mp-panel">
+          <div class="h"><b>جست‌وجو</b><small>استان یا شهر</small></div>
+          <div id="searchHost"></div>
+          <div id="crumbsHost"></div>
+        </div>
+        <div class="mp-panel" id="detail">
+          <div class="mp-empty">یک استان را روی نقشه انتخاب کن</div>
+        </div>
+        <div class="mp-panel">
+          <div class="h"><b>در کد</b><span class="rk-tag plain">۲ خط</span></div>
+<pre class="mp-code">&lt;div id="map"&gt;&lt;/div&gt;
+&lt;script type="module"&gt;
+import { iranMap } from "../kit/map.js";
+const map = await iranMap(document.getElementById("map"), {
+  provinces: "data/iran-provinces.json",
+  divisions: "data/iran-divisions.json",
+  <b>onPick</b>: (p) =&gt; console.log(p.iso, p.capital),
+});
+&lt;/script&gt;</pre>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="mp-sec" id="place">
+    <div class="rk-head">
+      <rasa-motif class="rk-medal" kind="arch"></rasa-motif>
+      <h2>جای‌ها: سالن، زمین، طبقه</h2>
+      <p>سه طرحِ مکان در یک بخش: نقشهٔ صندلی سینما و تئاتر، ورزشگاه دایره‌ای، و نقشهٔ ایزومتریک ساختمان که با اشاره‌گر می‌چرخد.</p>
+    </div>
+
+    <div class="mp-grid">
+      <div class="mp-panel">
+        <div class="h">
+          <b id="hallTitle">سالن تئاتر</b>
+          <span class="mp-tabs">
+            <button type="button" class="rk-btn" data-hall="theatre" aria-pressed="true">تئاتر</button>
+            <button type="button" class="rk-btn" data-hall="cinema" aria-pressed="false">سینما</button>
+            <button type="button" class="rk-btn" data-hall="stadium" aria-pressed="false">ورزشگاه</button>
+          </span>
+        </div>
+        <div id="hallHost"></div>
+      </div>
+
+      <aside class="mp-side">
+        <div class="mp-panel">
+          <div class="h"><b>انتخاب شما</b><span class="rk-tag plain" id="hallCount">۰ صندلی</span></div>
+          <div class="hv-chips" id="chips"></div>
+          <div class="hv-sum">
+            <div class="row"><span>جمع</span><b id="total">۰</b></div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button type="button" class="rk-btn" id="best">بهترین ۲ صندلی</button>
+            <button type="button" class="rk-btn" id="clearSel">پاک کردن</button>
+          </div>
+        </div>
+        <div class="mp-panel">
+          <div class="h"><b>طبقه‌ها</b><small>ایزومتریک</small></div>
+          <div id="isoHost" class="mp-floors"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+</main>
+
+<script type="module">
+import { register, num, t } from "../kit/i18n.js";
+import { hydrateIcons } from "../kit/layout.js";
+import { reveal } from "../kit/motion.js";
+import { superAdmin } from "../kit/branding.js";
+import { sitebar } from "./sitebar.js";
+import { iranMap, mapSearch, crumbs } from "../kit/map.js";
+import { seatMap, isoFloor, takenFrom } from "../kit/venue.js";
+import { moneySmart, group } from "../kit/format.js";
+
+register({
+  fa: { mTitle: "نقشهٔ ایران", mLead: "۳۱ استان، کد، مرکز و شهر" },
+  ar: { mTitle: "خريطة إيران", mLead: "٣١ محافظة ورموز ومدن" },
+  en: { mTitle: "Map of Iran", mLead: "31 provinces, codes, capitals, cities" },
+});
+
+superAdmin({ page: "map" });
+document.querySelector("[data-sitebar]").outerHTML = sitebar("flow");
+hydrateIcons(document);
+
+/* ── data sandbox: a stable demo value per province (never random) ── */
+const demo = (k) => (Math.abs([...k].reduce((a, c) => a + c.charCodeAt(0), 0) * 37) % 940) + 60;
+
+const map = await iranMap(document.getElementById("mapHost"), {
+  provinces: "../data/iran-provinces.json",
+  divisions: "../data/iran-divisions.json",
+  onPick: showProvince,
+});
+map.setPins(false);
+
+const search = mapSearch(document.getElementById("searchHost"), {
+  provinces: [...map.meta.values()],
+  onPick: (k) => map.zoomTo(k),
+});
+
+const crumbsHost = document.getElementById("crumbsHost");
+crumbs(crumbsHost, [{ label: "ایران" }], () => { map.reset(); map.select(null); showProvince(null); });
+
+function showProvince(p) {
+  const box = document.getElementById("detail");
+  if (!p) {
+    box.innerHTML = `<div class="mp-empty">یک استان را روی نقشه انتخاب کن</div>`;
+    crumbs(crumbsHost, [{ label: "ایران" }], () => { map.reset(); map.select(null); showProvince(null); });
+    return;
+  }
+  const cities = (p.cities || []).map((c) => `<span class="rk-tag plain">${c.fa}</span>`).join("");
+  box.innerHTML = `
+    <div class="h"><b>${p.fa}</b><span class="rk-tag">${p.iso || ""}</span></div>
+    <dl class="kv" style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 10px;font-size:13px;margin:0">
+      <dt style="color:var(--mute)">مرکز</dt><dd style="margin:0;font-weight:800">${p.capital?.fa || "…"}</dd>
+      <dt style="color:var(--mute)">کد</dt><dd style="margin:0;font-weight:800">${p.iso || "…"}</dd>
+      <dt style="color:var(--mute)">منطقه</dt><dd style="margin:0;font-weight:800">${p.region || "…"}</dd>
+    </dl>
+    <div class="chips" style="display:flex;flex-wrap:wrap;gap:5px">${cities || `<span class="rk-tag plain">شهر ثبت‌نشده</span>`}</div>
+    <button type="button" class="rk-btn" data-zoom="${p.k}">بزرگ‌نمایی این استان</button>`;
+  box.querySelector("[data-zoom]")?.addEventListener("click", () => map.zoomTo(p.k));
+  crumbs(crumbsHost, [{ label: "ایران" }, { label: p.fa }], (i) => {
+    if (i === 0) { map.reset(); map.select(null); showProvince(null); }
+  });
+}
+
+document.querySelectorAll("[data-mode]").forEach((b) => {
+  b.addEventListener("click", () => {
+    document.querySelectorAll("[data-mode]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    const m = b.dataset.mode;
+    map.setPins(m === "pins");
+    map.setValues(m === "data" ? (p) => demo(p.k) : null);
+  });
+});
+
+/* ── hall ── */
+const hallHost = document.getElementById("hallHost");
+const chips = document.getElementById("chips");
+const totalEl = document.getElementById("total");
+const countEl = document.getElementById("hallCount");
+let hall;
+
+function buildHall(kind) {
+  const isStadium = kind === "stadium";
+  hall = seatMap(hallHost, {
+    kind,
+    rows: isStadium ? 0 : kind === "cinema" ? 7 : 8,
+    cols: isStadium ? 0 : kind === "cinema" ? 12 : 14,
+    aisles: isStadium ? [] : kind === "cinema" ? [6] : [5, 9],
+    taken: isStadium ? [] : takenFrom(8, 14, 0.28),
+    label: kind === "cinema" ? "سالن ۳ · نمایش ۲۰:۳۰" : kind === "theatre" ? "تالار اصلی" : "ورزشگاه آزادی",
+    onSelect: (picked) => {
+      chips.innerHTML = picked.length
+        ? picked.map((s) => `<span class="hv-chip">${s.label}<button type="button" aria-label="حذف">×</button></span>`).join("")
+        : `<span class="mute" style="font-size:13px;color:var(--mute)">هنوز صندلی‌ای انتخاب نشده</span>`;
+      const sum = picked.reduce((a, s) => a + s.price, 0);
+      totalEl.textContent = sum ? moneySmart(sum).text : "۰";
+      countEl.textContent = `${num(picked.length)} صندلی`;
+    },
+  });
+  document.getElementById("hallTitle").textContent =
+    kind === "cinema" ? "سالن سینما" : kind === "theatre" ? "سالن تئاتر" : "ورزشگاه";
+}
+buildHall("theatre");
+
+document.querySelectorAll("[data-hall]").forEach((b) => {
+  b.addEventListener("click", () => {
+    document.querySelectorAll("[data-hall]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    buildHall(b.dataset.hall);
+    chips.innerHTML = "";
+    totalEl.textContent = "۰";
+    countEl.textContent = "۰ صندلی";
+  });
+});
+document.getElementById("best").addEventListener("click", () => hall.best(2));
+document.getElementById("clearSel").addEventListener("click", () => hall.clear());
+
+/* ── isometric floors ── */
+const FLOORS = [
+  { name: "همکف", rooms: [
+    { x: 8, y: 10, w: 38, h: 34, height: 22, name: "پذیرش" },
+    { x: 52, y: 10, w: 40, h: 34, height: 16, name: "فروشگاه" },
+    { x: 8, y: 52, w: 30, h: 38, height: 12, name: "کافه" },
+    { x: 44, y: 52, w: 48, h: 38, height: 26, name: "سالن" },
+  ] },
+  { name: "طبقهٔ ۱", rooms: [
+    { x: 10, y: 12, w: 76, h: 30, height: 18, name: "کلاس A" },
+    { x: 10, y: 50, w: 36, h: 38, height: 18, name: "کلاس B" },
+    { x: 52, y: 50, w: 34, h: 38, height: 24, name: "استودیو" },
+  ] },
+  { name: "بام", rooms: [
+    { x: 14, y: 14, w: 72, h: 72, height: 8, name: "روف‌گاردن" },
+  ] },
+];
+const isoHost = document.getElementById("isoHost");
+const isoStage = document.createElement("div");
+const floorBtns = document.createElement("div");
+isoHost.append(isoStage, floorBtns);
+const iso = isoFloor(isoStage, { floors: FLOORS, onPick: (r) => console.info(r.name) });
+floorBtns.className = "mp-floors";
+floorBtns.innerHTML = FLOORS.map((f, i) =>
+  `<button type="button" data-f="${i}" aria-pressed="${i === 0}">${f.name}<small style="color:var(--mute);font-size:12px">${f.rooms.length} فضا</small></button>`).join("");
+floorBtns.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-f]");
+  if (!b) return;
+  floorBtns.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  iso.show(Number(b.dataset.f));
+});
+
+reveal(document);
+</script>
+</body>
+</html>

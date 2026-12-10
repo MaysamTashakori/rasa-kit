@@ -7,12 +7,7 @@
 <meta name="description" content="استودیوی رنگ رسا کیت: پله‌های رنگ، کنتراست AA/AAA، اعمال سراسری، تاریخ شمسی و پول هوشمند.">
 <link rel="icon" href="../brand/rasa-symbol-light.svg">
 <link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../kit/tokens.css">
-<link rel="stylesheet" href="../kit/kit.css">
-<link rel="stylesheet" href="../kit/ui.css">
-<link rel="stylesheet" href="../kit/layout.css">
-<link rel="stylesheet" href="../kit/sections.css">
-<link rel="stylesheet" href="../kit/branding.css">
+<link rel="stylesheet" href="../kit/rasa.css">
 <style>
   .co-wrap{max-width:1180px;margin-inline:auto;padding:24px 16px 64px;display:grid;gap:14px}
   .co-head h1{margin:0;font-size:clamp(26px,4vw,40px);letter-spacing:-.02em}
@@ -21,34 +16,34 @@
   .co-card>.h{display:flex;align-items:center;justify-content:space-between;gap:8px}
   .co-card>.h b{font-size:13.5px;display:flex;align-items:center;gap:8px}
   .co-card>.h b::before{content:"";width:16px;height:2px;border-radius:2px;background:var(--accent)}
-  .co-card>.h small{font-size:11px;color:var(--mute)}
+  .co-card>.h small{font-size:13px;color:var(--mute)}
   .co-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
   .co-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-  .co-row label{display:grid;gap:4px;font-size:10.5px;color:var(--mute)}
+  .co-row label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
   input[type=color]{width:52px;height:42px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:4px;cursor:pointer}
-  .co-hex{height:42px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-family:var(--font-mono);font-size:12px;padding:0 10px;width:110px;direction:ltr}
+  .co-hex{height:42px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-family:var(--font-mono);font-size:13px;padding:0 10px;width:110px;direction:ltr}
   .co-shades{display:grid;grid-template-columns:repeat(11,1fr);gap:4px}
-  .co-shade{aspect-ratio:1/2;border-radius:8px;border:1px solid var(--line);display:grid;align-items:end;justify-items:center;padding-block-end:4px;cursor:pointer;font-size:8px;font-weight:800;color:#fff;text-shadow:0 1px 2px #0008}
+  .co-shade{aspect-ratio:1/2;border-radius:8px;border:1px solid var(--line);display:grid;align-items:end;justify-items:center;padding-block-end:4px;cursor:pointer;font-size:13px;font-weight:800;color:#fff;text-shadow:0 1px 2px #0008}
   .co-pals{display:flex;flex-wrap:wrap;gap:6px}
-  .co-pals button{display:inline-flex;align-items:center;gap:6px;height:34px;padding-inline:8px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-size:11px;cursor:pointer}
+  .co-pals button{display:inline-flex;align-items:center;gap:6px;height:34px;padding-inline:8px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
   .co-pals button i{width:18px;height:18px;border-radius:6px;display:block;background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%)}
   .co-pals button[aria-pressed=true]{border-color:var(--pri);box-shadow:inset 0 0 0 1px var(--pri)}
   .co-contrast{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .co-demo{border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center;display:grid;gap:2px}
   .co-demo b{font-size:18px;font-weight:900}
-  .co-demo small{font-size:10.5px}
+  .co-demo small{font-size:13px}
   .co-ratio{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   .co-ratio b{font-size:24px;font-weight:900;font-variant-numeric:tabular-nums}
-  .co-badge{font-size:10px;font-weight:800;border-radius:999px;padding:3px 8px;background:color-mix(in oklch,var(--bad) 14%,transparent);color:var(--bad)}
+  .co-badge{font-size:13px;font-weight:800;border-radius:999px;padding:3px 8px;background:color-mix(in oklch,var(--bad) 14%,transparent);color:var(--bad)}
   .co-badge.ok{background:color-mix(in oklch,var(--ok) 16%,transparent);color:var(--ok)}
-  .co-gridcal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;font-size:10.5px}
+  .co-gridcal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;font-size:13px}
   .co-gridcal span{padding:5px 0;border-radius:7px;color:var(--mute)}
   .co-gridcal .day{background:var(--bg-2);color:var(--ink);font-variant-numeric:tabular-nums}
   .co-gridcal .today{background:var(--grad-live);color:var(--on-live);font-weight:900}
   .co-gridcal .head{font-weight:800;color:var(--mute)}
-  .co-nums{display:grid;gap:6px;font-size:12px}
+  .co-nums{display:grid;gap:6px;font-size:13px}
   .co-nums .r{display:flex;justify-content:space-between;gap:10px;padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:var(--bg-2);min-width:0}
-  .co-nums code{font-family:var(--font-mono);font-size:10px;color:var(--mute);direction:ltr;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .co-nums code{font-family:var(--font-mono);font-size:13px;color:var(--mute);direction:ltr;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .co-nums b{flex:none;white-space:nowrap}
   .co-pats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;min-width:0}
   .co-pat{aspect-ratio:1;border-radius:12px;background:var(--grad-night);color:var(--motif-1);display:grid;place-items:center;overflow:clip;min-width:0}
@@ -88,7 +83,7 @@
         <label class="co-demo" id="demoA" style="background:#0b6f76;color:#fff"><b>متن نمونه</b><small>روی رنگ</small></label>
         <label class="co-demo" id="demoB" style="background:#f4ead5;color:#141414"><b>متن نمونه</b><small>روی زمینه</small></label>
       </div>
-      <div class="co-ratio"><b id="ratio">—</b><span id="badge" class="co-badge">—</span><span class="mute" style="font-size:11px" id="ratioNote"></span></div>
+      <div class="co-ratio"><b id="ratio">—</b><span id="badge" class="co-badge">—</span><span class="mute" style="font-size:13px" id="ratioNote"></span></div>
       <div class="co-row">
         <label>متن<input type="color" id="c1" value="#0b6f76" aria-label="رنگ متن"></label>
         <label>زمینه<input type="color" id="c2" value="#ffffff" aria-label="رنگ زمینه"></label>

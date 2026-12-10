@@ -115,14 +115,17 @@ export function gantt(el, o = {}) {
       const range = `${f.format(s)} تا ${f.format(e)}`;
       const label = r.label || "";
       const aria = `${label}، ${range}${prog ? `، ${t("gProgress")} ${num(prog)}٪` : ""}${r.milestone ? `، ${t("gMilestone")}` : ""}`;
+      const base = r.baseline
+        ? `<span class="g-base" style="--s:${pos(asDate(r.baseline.start)).toFixed(2)};--w:${Math.max((diff(asDate(r.baseline.start), asDate(r.baseline.end || r.baseline.start)) + 1) / total * 100, 0.6).toFixed(2)}" aria-hidden="true"></span>`
+        : "";
       const mark = r.milestone
         ? `<span class="g-mile" style="--s:${left.toFixed(2)}" title="${esc(`${label} · ${f.format(s)} · ${t("gMilestone")}`)}" aria-hidden="true"></span>`
-        : `<span class="g-bar ${tone}" style="--s:${left.toFixed(2)};--w:${width.toFixed(2)};--p:${prog}" title="${esc(`${label} · ${range} · ${t("gProgress")} ${num(prog)}٪`)}" aria-hidden="true">
+        : `<span class="g-bar ${tone}${r.critical ? " crit" : ""}${opts.draggable ? " grabbable" : ""}" style="--s:${left.toFixed(2)};--w:${width.toFixed(2)};--p:${prog}" title="${esc(`${label} · ${range} · ${t("gProgress")} ${num(prog)}٪`)}" aria-hidden="true">
             <i class="g-fill"></i>${width > 14 ? `<em class="g-pct">${num(prog)}٪</em>` : ""}${tone === "live" ? '<i class="g-beat"></i>' : ""}
           </span>`;
-      return `<div class="g-row${tone ? " " + tone : ""}" role="listitem" data-i="${i}" tabindex="0" aria-label="${esc(aria)}">
+      return `<div class="g-row${tone ? " " + tone : ""}" role="listitem" data-i="${i}"${r.id != null ? ` data-id="${esc(r.id)}"` : ""}${opts.draggable ? ' data-drag="1"' : ""} tabindex="0" aria-label="${esc(aria)}">
         <div class="g-label"><b>${esc(label)}</b>${r.owner || r.note ? `<small>${esc(r.owner || r.note)}</small>` : ""}</div>
-        <div class="g-track">${mark}</div></div>`;
+        <div class="g-track">${base}${mark}</div></div>`;
     }).join("");
 
     el.innerHTML = `${head}<div class="g-body"><div class="g-lines" aria-hidden="true">${monthCells.map((m) => `<i style="--n:${m.days}"></i>`).join("")}</div>${body}
@@ -154,6 +157,7 @@ export function gantt(el, o = {}) {
     });
 
     el.onclick = (ev) => {
+      if (el.dataset.dragged === "1") { delete el.dataset.dragged; return; }
       const row = ev.target.closest(".g-row[data-i]");
       if (row && opts.onPick) opts.onPick(rows[+row.dataset.i], ev);
     };
@@ -164,6 +168,94 @@ export function gantt(el, o = {}) {
       ev.preventDefault();
       opts.onPick?.(rows[+row.dataset.i], ev);
     };
+
+    /* ── dependencies: one connector per link, redrawn on resize ── */
+    const deps = (opts.deps || []).filter((d) => Array.isArray(d) && d.length >= 2);
+    if (deps.length) {
+      const layer = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      layer.setAttribute("class", "g-deps");
+      layer.setAttribute("aria-hidden", "true");
+      const body = el.querySelector(".g-body");
+      body.prepend(layer);
+      const draw = () => {
+        const box = body.getBoundingClientRect();
+        // only redraw when the width really changed: writing height back into the
+        // stage would otherwise feed a ResizeObserver loop
+        if (layer.dataset.w === String(Math.round(box.width))) return;
+        layer.dataset.w = String(Math.round(box.width));
+        const h = body.scrollHeight;
+        layer.setAttribute("viewBox", `0 0 ${box.width} ${h}`);
+        layer.style.width = `${box.width}px`;
+        layer.style.height = `${h}px`;
+        const rtl = getComputedStyle(el).direction === "rtl";
+        layer.replaceChildren();
+        const rowOf = (id) => el.querySelector(`.g-row[data-id="${String(id).replace(/"/g, '\\"')}"]`);
+        for (const [a, b] of deps) {
+          const ra = rowOf(a), rb = rowOf(b);
+          const ba = ra?.querySelector(".g-bar, .g-mile"), bb = rb?.querySelector(".g-bar, .g-mile");
+          if (!ba || !bb) continue;
+          const A = ba.getBoundingClientRect(), B = bb.getBoundingClientRect();
+          const x1 = (rtl ? A.left : A.right) - box.left;
+          const y1 = A.top + A.height / 2 - box.top;
+          const x2 = (rtl ? B.right : B.left) - box.left;
+          const y2 = B.top + B.height / 2 - box.top;
+          const mid = x1 + (rtl ? -8 : 8);
+          const d = `M${x1} ${y1} H${mid} V${y2} H${x2}`;
+          const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          p.setAttribute("d", d);
+          p.setAttribute("class", "g-dep");
+          layer.append(p);
+          const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+          dot.setAttribute("cx", x2); dot.setAttribute("cy", y2); dot.setAttribute("r", "2.6");
+          dot.setAttribute("class", "g-dep-dot");
+          layer.append(dot);
+        }
+      };
+      draw();
+      if (typeof ResizeObserver !== "undefined") {
+        let t0 = 0;
+        new ResizeObserver(() => { clearTimeout(t0); t0 = setTimeout(() => { delete layer.dataset.w; draw(); }, 90); }).observe(body);
+      }
+      requestAnimationFrame(draw);
+    }
+
+    /* ── drag a bar to reschedule; the caller decides whether to keep it ── */
+    if (opts.draggable) {
+      el.querySelectorAll('.g-row[data-drag] .g-bar').forEach((bar) => {
+        bar.addEventListener("pointerdown", (ev) => {
+          const rowEl = bar.closest(".g-row");
+          const row = rows[+rowEl.dataset.i];
+          if (!row || row.milestone) return;
+          const track = bar.parentElement.getBoundingClientRect();
+          const startX = ev.clientX;
+          const perDay = track.width / total;
+          let days = 0;
+          bar.setPointerCapture?.(ev.pointerId);
+          const move = (e) => {
+            days = Math.round((e.clientX - startX) / perDay) * (getComputedStyle(el).direction === "rtl" ? -1 : 1);
+            bar.style.translate = `${e.clientX - startX}px 0`;
+            bar.dataset.days = String(days);
+          };
+          const up = () => {
+            bar.removeEventListener("pointermove", move);
+            bar.removeEventListener("pointerup", up);
+            bar.removeEventListener("pointercancel", up);
+            bar.style.translate = "";
+            if (!days) return;
+            const s = asDate(row.start), e = asDate(row.end || row.start);
+            const next = { ...row, start: addDays(s, days), end: addDays(e, days) };
+            rows[+rowEl.dataset.i] = next;
+            el.dataset.dragged = "1";
+            setTimeout(() => { delete el.dataset.dragged; }, 0);
+            opts.onMove?.(next, { days, from: s, to: addDays(s, days) });
+            render();
+          };
+          bar.addEventListener("pointermove", move);
+          bar.addEventListener("pointerup", up);
+          bar.addEventListener("pointercancel", up);
+        });
+      });
+    }
   };
 
   const onLang = () => render();

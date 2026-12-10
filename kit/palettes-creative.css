@@ -1,0 +1,113 @@
+/* Rasa Kit · palettes-creative.css — six more palettes, same token contract. MIT.
+   Imported by tokens.css. Use <html data-palette="aurora|kish|tabriz|neon|dusk|shiraz">.
+   Each one follows 60 · 30 · 10: a calm base, one brand colour, one light accent
+   used only for ticks, marks and a single spark. Dark values are tuned so --pri
+   still passes 4.5:1 as text on near-black. */
+
+/* ---------- aurora · teal night + violet light ---------- */
+html[data-palette="aurora"]{
+  --pri:#0e7f86; --pri-2:#14a3a8; --pri-ink:#fff;
+  --live-1:#12a3a8; --live-2:#0e7f86; --live-3:#0a5a60;
+  --accent:#a78bfa; --accent-ink:#160b33;
+  --motif-1:#8ff0e2; --motif-2:#a78bfa; --motif-3:#f4ead5;
+  --night-0:#02080c; --night-1:#06333a; --night-2:#0b5e66;
+  --c60:var(--bg); --c30:var(--pri); --c10:var(--accent);
+  --k-ink:var(--pri); --k-core:var(--accent);
+}
+html[data-palette="aurora"][data-theme="dark"]{
+  --pri:#5eead4; --pri-2:#2dd4bf; --pri-ink:#04211f;
+  --live-1:#5eead4; --live-2:#2dd4bf; --live-3:#14b8a6;
+  --accent:#b9a2ff; --accent-ink:#160b33;
+  --motif-1:#8ff0e2; --motif-2:#b9a2ff; --motif-3:#f4ead5;
+  --on-live:#04211f; --k-ink:#5eead4; --k-core:#b9a2ff;
+}
+
+/* ---------- kish · coral sunset + turquoise water ---------- */
+html[data-palette="kish"]{
+  --pri:#c2410c; --pri-2:#ea580c; --pri-ink:#fff;
+  --live-1:#ea580c; --live-2:#c2410c; --live-3:#9a3412;
+  --accent:#2dd4bf; --accent-ink:#04211f;
+  --motif-1:#f7b267; --motif-2:#2dd4bf; --motif-3:#fff1e6;
+  --night-0:#120402; --night-1:#3a0f06; --night-2:#7a2410;
+  --c60:var(--bg); --c30:var(--pri); --c10:var(--accent);
+  --k-ink:var(--pri); --k-core:var(--accent);
+}
+html[data-palette="kish"][data-theme="dark"]{
+  --pri:#fb923c; --pri-2:#f97316; --pri-ink:#1a0a03;
+  --live-1:#fb923c; --live-2:#f97316; --live-3:#ea580c;
+  --accent:#5eead4; --accent-ink:#04211f;
+  --motif-1:#fcd0a1; --motif-2:#5eead4; --motif-3:#fff1e6;
+  --on-live:#1a0a03; --k-ink:#fb923c; --k-core:#5eead4;
+}
+
+/* ---------- tabriz · turquoise dome + copper ---------- */
+html[data-palette="tabriz"]{
+  --pri:#0f766e; --pri-2:#0d9488; --pri-ink:#fff;
+  --live-1:#0d9488; --live-2:#0f766e; --live-3:#115e59;
+  --accent:#d97706; --accent-ink:#231003;
+  --motif-1:#e8b36a; --motif-2:#2dd4bf; --motif-3:#f6f2e9;
+  --night-0:#02090a; --night-1:#04302d; --night-2:#06514c;
+  --c60:var(--bg); --c30:var(--pri); --c10:var(--accent);
+  --k-ink:var(--pri); --k-core:var(--accent);
+}
+html[data-palette="tabriz"][data-theme="dark"]{
+  --pri:#5eead4; --pri-2:#2dd4bf; --pri-ink:#04201d;
+  --live-1:#5eead4; --live-2:#2dd4bf; --live-3:#14b8a6;
+  --accent:#f0b45e; --accent-ink:#231003;
+  --motif-1:#eac489; --motif-2:#5eead4; --motif-3:#f6f2e9;
+  --on-live:#04201d; --k-ink:#5eead4; --k-core:#f0b45e;
+}
+
+/* ---------- neon · violet + magenta + lime spark ---------- */
+html[data-palette="neon"]{
+  --pri:#7c3aed; --pri-2:#db2777; --pri-ink:#fff;
+  --live-1:#8b5cf6; --live-2:#db2777; --live-3:#6d28d9;
+  --accent:#a3e635; --accent-ink:#14200a;
+  --motif-1:#c4b5fd; --motif-2:#f472b6; --motif-3:#f5f3ff;
+  --night-0:#05010d; --night-1:#1a0733; --night-2:#3b0f6b;
+  --c60:var(--bg); --c30:var(--pri); --c10:var(--accent);
+  --k-ink:var(--pri); --k-core:var(--accent);
+}
+html[data-palette="neon"][data-theme="dark"]{
+  --pri:#c4b5fd; --pri-2:#f472b6; --pri-ink:#12031f;
+  --live-1:#c4b5fd; --live-2:#f472b6; --live-3:#8b5cf6;
+  --accent:#bef264; --accent-ink:#14200a;
+  --motif-1:#ddd6fe; --motif-2:#f9a8d4; --motif-3:#f5f3ff;
+  --on-live:#12031f; --k-ink:#c4b5fd; --k-core:#bef264;
+}
+
+/* ---------- dusk · violet hour + peach ---------- */
+html[data-palette="dusk"]{
+  --pri:#5b21b6; --pri-2:#7c3aed; --pri-ink:#fff;
+  --live-1:#7c3aed; --live-2:#5b21b6; --live-3:#4c1d95;
+  --accent:#fdba74; --accent-ink:#2a1405;
+  --motif-1:#fbcfe8; --motif-2:#c4b5fd; --motif-3:#fff7ed;
+  --night-0:#0a0414; --night-1:#2a0b4d; --night-2:#4c1d95;
+  --c60:var(--bg); --c30:var(--pri); --c10:var(--accent);
+  --k-ink:var(--pri); --k-core:var(--accent);
+}
+html[data-palette="dusk"][data-theme="dark"]{
+  --pri:#c4b5fd; --pri-2:#a78bfa; --pri-ink:#140727;
+  --live-1:#c4b5fd; --live-2:#a78bfa; --live-3:#7c3aed;
+  --accent:#fdba74; --accent-ink:#2a1405;
+  --motif-1:#fbcfe8; --motif-2:#ddd6fe; --motif-3:#fff7ed;
+  --on-live:#140727; --k-ink:#c4b5fd; --k-core:#fdba74;
+}
+
+/* ---------- shiraz · orange blossom + rose ---------- */
+html[data-palette="shiraz"]{
+  --pri:#b45309; --pri-2:#d97706; --pri-ink:#fff;
+  --live-1:#d97706; --live-2:#b45309; --live-3:#92400e;
+  --accent:#fb7185; --accent-ink:#2c0710;
+  --motif-1:#fcd9a0; --motif-2:#fb7185; --motif-3:#fff6e9;
+  --night-0:#120701; --night-1:#3d1a05; --night-2:#7c3208;
+  --c60:var(--bg); --c30:var(--pri); --c10:var(--accent);
+  --k-ink:var(--pri); --k-core:var(--accent);
+}
+html[data-palette="shiraz"][data-theme="dark"]{
+  --pri:#fbbf24; --pri-2:#f59e0b; --pri-ink:#1a1203;
+  --live-1:#fbbf24; --live-2:#f59e0b; --live-3:#d97706;
+  --accent:#fda4af; --accent-ink:#2c0710;
+  --motif-1:#fde3b3; --motif-2:#fda4af; --motif-3:#fff6e9;
+  --on-live:#1a1203; --k-ink:#fbbf24; --k-core:#fda4af;
+}

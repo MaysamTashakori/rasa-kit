@@ -7,17 +7,15 @@
 <meta name="description" content="قالب چاپی A4 رسا کیت: سربرگ، KPI، جدول، امضا و خروجی PDF؛ با تاریخ شمسی و ارقام فارسی.">
 <link rel="icon" href="../brand/rasa-symbol-light.svg">
 <link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../kit/tokens.css">
-<link rel="stylesheet" href="../kit/kit.css">
-<link rel="stylesheet" href="../kit/branding.css">
+<link rel="stylesheet" href="../kit/rasa.css">
 <style>
   :root{--paper:#ffffff;--paper-ink:#161616;--paper-mute:#6a6a6a;--paper-line:#dcdcdc;--paper-soft:#f4f2ee}
   body{background:#23252a;min-height:100dvh;margin:0}
   .pt-bar{position:fixed;inset-block-start:0;inset-inline:0;z-index:20;display:flex;align-items:center;gap:8px;height:56px;padding-inline:14px;background:#141518;color:#e9e9e9;border-block-end:1px solid #2c2e34}
   .pt-bar b{font-size:13px}
-  .pt-bar small{color:#9a9a9a;font-size:10.5px}
+  .pt-bar small{color:#9a9a9a;font-size:13px}
   .pt-bar .sp{flex:1}
-  .pt-bar .rk-btn{height:36px;font-size:11.5px;background:transparent;color:#e9e9e9;border-color:#36383f}
+  .pt-bar .rk-btn{height:36px;font-size:13px;background:transparent;color:#e9e9e9;border-color:#36383f}
   .pt-bar .rk-btn.primary{background:var(--pri);color:#fff;border:0}
   .pt-wrap{padding:78px 16px 42px;display:grid;justify-items:center}
 
@@ -31,42 +29,42 @@
   .pt-logo{display:flex;align-items:center;gap:8px}
   .pt-mark{width:13mm;height:13mm;border-radius:3mm;display:grid;place-items:center;background:var(--pri);color:#fff;font-size:22px;font-weight:900}
   .pt-logo b{display:block;font-size:16px;line-height:1.3}
-  .pt-logo small{display:block;font-size:8.5px;color:var(--paper-mute)}
-  .pt-meta{text-align:end;font-size:8.5px;color:var(--paper-mute);line-height:2}
-  .pt-meta b{display:block;color:var(--paper-ink);font-size:9.5px}
+  .pt-logo small{display:block;font-size:13px;color:var(--paper-mute)}
+  .pt-meta{text-align:end;font-size:13px;color:var(--paper-mute);line-height:2}
+  .pt-meta b{display:block;color:var(--paper-ink);font-size:13px}
 
   .pt-title{display:grid;gap:2mm}
   .pt-title h1{margin:0;font-size:24px;line-height:1.25;letter-spacing:-.02em}
-  .pt-title p{margin:0;font-size:9.5px;color:var(--paper-mute);line-height:1.9;max-width:150mm}
+  .pt-title p{margin:0;font-size:13px;color:var(--paper-mute);line-height:1.9;max-width:150mm}
 
   .pt-kpis{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--paper-line);border-radius:2mm;overflow:clip}
   .pt-kpi{padding:4mm 3mm;display:grid;gap:1mm;text-align:center}
   .pt-kpi+.pt-kpi{border-inline-start:1px solid var(--paper-line)}
   .pt-kpi b{font-size:17px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
-  .pt-kpi small{font-size:8px;color:var(--paper-mute)}
-  .pt-kpi em{font-style:normal;font-size:8px;font-weight:800;color:#1a7a4a}
+  .pt-kpi small{font-size:13px;color:var(--paper-mute)}
+  .pt-kpi em{font-style:normal;font-size:13px;font-weight:800;color:#1a7a4a}
 
   .pt-body{display:grid;gap:5mm;align-content:start}
-  .pt-h{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:900;margin:0 0 2.5mm}
+  .pt-h{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:900;margin:0 0 2.5mm}
   .pt-h::before{content:"";width:4mm;height:2px;background:var(--pri)}
-  .pt-p{margin:0;font-size:9.5px;line-height:2;color:#2b2b2b;text-align:justify}
-  table.pt-table{width:100%;border-collapse:collapse;font-size:8.5px}
+  .pt-p{margin:0;font-size:13px;line-height:2;color:#2b2b2b;text-align:justify}
+  table.pt-table{width:100%;border-collapse:collapse;font-size:13px}
   .pt-table th,.pt-table td{padding:2.2mm 2mm;border-block-end:1px solid var(--paper-line);text-align:start;white-space:nowrap}
-  .pt-table th{font-size:7.5px;color:var(--paper-mute);font-weight:700;background:var(--paper-soft)}
+  .pt-table th{font-size:13px;color:var(--paper-mute);font-weight:700;background:var(--paper-soft)}
   .pt-table td.n{font-variant-numeric:tabular-nums;font-weight:800}
   .pt-table tr:last-child td{border-block-end:2px solid var(--paper-ink)}
   .pt-table .up{color:#1a7a4a}.pt-table .down{color:#b3323f}
   .pt-chart{display:flex;align-items:flex-end;gap:1.5mm;height:24mm;border:1px solid var(--paper-line);border-radius:2mm;padding:2mm;background:var(--paper-soft)}
   .pt-chart i{flex:1;background:var(--pri);border-radius:1mm 1mm 0 0;min-height:2mm;opacity:.85}
   .pt-two{display:grid;grid-template-columns:1.2fr .8fr;gap:6mm}
-  .pt-notes{list-style:none;margin:0;padding:0;display:grid;gap:1.6mm;font-size:8.5px;color:#2b2b2b}
+  .pt-notes{list-style:none;margin:0;padding:0;display:grid;gap:1.6mm;font-size:13px;color:#2b2b2b}
   .pt-notes li{display:flex;gap:2mm;line-height:1.8}
   .pt-notes li::before{content:"";width:1.4mm;height:1.4mm;border-radius:50%;background:var(--pri);margin-top:2mm;flex:none}
   .pt-sign{display:grid;grid-template-columns:1fr 1fr;gap:12mm;margin-top:2mm}
-  .pt-sign div{border-block-start:1px solid var(--paper-line);padding-block-start:2mm;font-size:8px;color:var(--paper-mute);text-align:center}
-  .pt-sign b{display:block;color:var(--paper-ink);font-size:9px;margin-bottom:8mm}
-  .pt-foot{display:flex;align-items:center;justify-content:space-between;gap:6mm;border-block-start:1px solid var(--paper-line);padding-block-start:2.5mm;font-size:7px;color:var(--paper-mute)}
-  .pt-foot b{color:var(--paper-ink);font-size:7.5px}
+  .pt-sign div{border-block-start:1px solid var(--paper-line);padding-block-start:2mm;font-size:13px;color:var(--paper-mute);text-align:center}
+  .pt-sign b{display:block;color:var(--paper-ink);font-size:13px;margin-bottom:8mm}
+  .pt-foot{display:flex;align-items:center;justify-content:space-between;gap:6mm;border-block-start:1px solid var(--paper-line);padding-block-start:2.5mm;font-size:13px;color:var(--paper-mute)}
+  .pt-foot b{color:var(--paper-ink);font-size:13px}
   .pt-watermark{position:absolute;inset-block-start:38%;inset-inline-start:50%;transform:translate(-50%,-50%) rotate(-28deg);font-size:60px;font-weight:900;color:rgba(0,0,0,.03);pointer-events:none;white-space:nowrap}
 
   @media (max-width:820px){

@@ -10,7 +10,7 @@
 }
 html[data-theme=dark] .rk-brand-mark{background-image:url("../brand/rasa-symbol-dark.svg")}
 .rk-brand-mark.lg{width:44px;height:44px;border-radius:13px;background-size:contain}
-.rk-brand-chip small{display:block;font-size:10.5px;font-weight:600;color:var(--mute);line-height:1.2}
+.rk-brand-chip small{display:block;font-size:13px;font-weight:600;color:var(--mute);line-height:1.2}
 
 /* ---------- the dock ---------- */
 .rk-admin-fab{
@@ -39,23 +39,23 @@ html[dir=rtl] .rk-admin-dock.open{transform:none}
 
 .rk-admin-head{display:flex;align-items:center;gap:10px;padding:14px 14px 10px;border-block-end:1px solid var(--line)}
 .rk-admin-head b{font-size:14px}
-.rk-admin-head small{display:block;font-size:10.5px;color:var(--mute)}
+.rk-admin-head small{display:block;font-size:13px;color:var(--mute)}
 .rk-admin-head .sp{flex:1}
 
 .rk-admin-tabs{display:flex;gap:2px;padding:8px 10px;border-block-end:1px solid var(--line);overflow:auto}
 .rk-admin-tabs button{
   flex:1;min-width:0;height:34px;padding-inline:8px;border:0;border-radius:9px;background:none;
-  color:var(--mute);font:inherit;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap
+  color:var(--mute);font:inherit;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap
 }
 .rk-admin-tabs button[aria-selected=true]{background:var(--bg-2);color:var(--pri)}
 
 .rk-admin-body{padding:14px;overflow:auto;display:grid;gap:14px;align-content:start}
 .rk-admin-sec{display:grid;gap:8px}
-.rk-admin-sec>h3{margin:0;font-size:11px;font-weight:800;color:var(--mute);letter-spacing:.02em;display:flex;align-items:center;gap:7px}
+.rk-admin-sec>h3{margin:0;font-size:13px;font-weight:800;color:var(--mute);letter-spacing:.02em;display:flex;align-items:center;gap:7px}
 .rk-admin-sec>h3::after{content:"";flex:1;height:1px;background:var(--line)}
 
 .rk-admin-field{display:grid;gap:4px}
-.rk-admin-field>span{font-size:11px;color:var(--mute)}
+.rk-admin-field>span{font-size:13px;color:var(--mute)}
 .rk-admin-field input[type=text],.rk-admin-field input[type=email],.rk-admin-field select,.rk-admin-field textarea{
   width:100%;min-width:0;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--bg);
   color:var(--ink);font:inherit;font-size:13px;padding:0 10px
@@ -87,8 +87,8 @@ html[dir=rtl] .rk-admin-sw input:checked::after{transform:translateX(-18px)}
 .rk-admin-swatches button[aria-pressed=true]{outline:2px solid var(--pri);outline-offset:1px}
 
 .rk-admin-foot{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px;border-block-start:1px solid var(--line);background:var(--bg-2)}
-.rk-admin-foot .rk-btn{height:38px;font-size:12px;flex:1;min-width:90px}
-.rk-admin-hint{font-size:10.5px;color:var(--mute);line-height:1.8}
+.rk-admin-foot .rk-btn{height:38px;font-size:13px;flex:1;min-width:90px}
+.rk-admin-hint{font-size:13px;color:var(--mute);line-height:1.8}
 
 .rk-admin-lock{
   position:fixed;inset-block-end:18px;inset-inline-end:18px;z-index:120;width:38px;height:38px;

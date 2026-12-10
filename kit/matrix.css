@@ -7,17 +7,17 @@
 }
 .rk-mx .mx-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .rk-mx .mx-title b{font-size:14px;color:var(--ink)}
-.rk-mx .mx-title small{color:var(--mute);font-size:12px}
+.rk-mx .mx-title small{color:var(--mute);font-size:13px}
 
 .rk-mx .mx-wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px;align-items:stretch;min-width:0}
 .rk-mx .mx-yaxis{
   writing-mode:vertical-rl;transform:rotate(180deg);
-  display:grid;place-items:center;color:var(--mute);font-size:11.5px;letter-spacing:.02em
+  display:grid;place-items:center;color:var(--mute);font-size:13px;letter-spacing:.02em
 }
 .rk-mx .mx-plot{display:grid;grid-template-rows:auto repeat(5,minmax(34px,1fr));gap:4px;min-width:0}
 
 .rk-mx .mx-xrow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
-.rk-mx .mx-xrow span{text-align:center;font-size:11.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk-mx .mx-xrow span{text-align:center;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rk-mx .mx-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
 
 .rk-mx .mx-cell{
@@ -47,9 +47,9 @@
   background:color-mix(in oklch,var(--pri) 7%,transparent);border:1px solid var(--line);color:var(--ink);
   max-width:100%
 }
-.rk-mx .mx-detail li em{font-style:normal;color:var(--mute);font-size:11.5px}
+.rk-mx .mx-detail li em{font-style:normal;color:var(--mute);font-size:13px}
 
-.rk-mx .mx-key{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--mute);font-size:11.5px}
+.rk-mx .mx-key{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--mute);font-size:13px}
 .rk-mx .mx-key span{display:inline-flex;align-items:center;gap:6px}
 .rk-mx .mx-key i{width:10px;height:10px;border-radius:3px;background:var(--ok)}
 .rk-mx .mx-key .mid{background:var(--warn)}

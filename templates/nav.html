@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark" data-palette="lapis">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>منو و ناوبری · رسا کیت</title>
+<meta name="description" content="هدر شناور، مگامنو، ریل عمودی، سایدبار تاشو، نوار افقی با قرص لغزان، داک پایین، فوتر بزرگ و منوی موبایل.">
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/rasa.css">
+<style>
+  .nv{max-width:1180px;margin-inline:auto;padding:16px 16px 120px;display:grid;gap:clamp(26px,4.5vw,48px)}
+  .nv-sec{display:grid;gap:12px;scroll-margin-top:90px}
+  .nv-sec>.h{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .nv-sec>.h h2{margin:0;font-size:clamp(19px,2.7vw,26px);font-weight:900;letter-spacing:-.02em}
+  .nv-sec>.h p{margin:2px 0 0;font-size:14px;color:var(--mute);line-height:1.9;max-width:62ch}
+  .nv-demo{position:relative;border-radius:var(--r-card);border:1px solid var(--line);overflow:clip;background:var(--bg-2)}
+  .nv-demo>.pad{padding:14px;display:grid;gap:10px}
+  .nv-lbl{position:absolute;inset-block-start:8px;inset-inline-start:10px;z-index:5;font-size:11px;font-weight:800;
+    padding:2px 8px;border-radius:6px;background:var(--card);border:1px solid var(--line);color:var(--mute);pointer-events:none}
+  .nv-push{padding-block-end:14px}
+  .nv-note{font-size:13px;line-height:2;color:var(--mute);margin:0}
+  .nv-code{margin:0;padding:13px;background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r-tile);
+    overflow:auto;font-family:var(--font-mono);font-size:13px;line-height:1.9;direction:ltr;text-align:left;color:var(--ink);max-height:250px}
+  .nv-code b{color:var(--pri);font-weight:800}
+  .nv-side{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0;border:1px solid var(--line);
+    border-radius:var(--r-card);overflow:clip;background:var(--card);min-height:420px}
+  .nv-side .rk-snav{position:relative;height:auto;min-height:420px}
+  .nv-side .fake{padding:16px;display:grid;gap:10px;align-content:start;background:var(--bg-2)}
+  .nv-fake-row{height:12px;border-radius:6px;background:color-mix(in oklch,var(--ink) 9%,transparent)}
+  .nv-fake-row.w60{width:60%}.nv-fake-row.w80{width:80%}.nv-fake-row.w40{width:40%}
+  .nv-fake-card{height:86px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+  .nv-foot-wrap{border-radius:var(--r-card);overflow:clip;border:1px solid var(--line)}
+  .nv-foot-wrap .rk-fmega{margin:0;border:0}
+  @media (max-width:900px){.nv-side{grid-template-columns:1fr}.nv-side .rk-snav{width:100%;height:auto;border-inline-end:0;border-block-end:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<div data-sitebar></div>
+<main class="nv">
+
+  <section class="nv-sec" id="hero">
+    <div class="rk-hero-ai" style="padding:clamp(20px,4vw,44px)">
+      <div class="copy">
+        <span class="rk-cover-eyebrow" style="color:var(--motif-1)"><i class="rk-dot"></i> ناوبری</span>
+        <h1 style="font-size:clamp(26px,4vw,44px)">هر راهی به <em style="font-style:normal;color:var(--accent)">مقصد</em> می‌رسد</h1>
+        <p>هشت الگوی ناوبری برای هدر، منو، سایدبار و فوتر؛ همه با یک مجموعه توکن، بدون کتابخانه و بدون اسکرول افقی.</p>
+      </div>
+      <div class="art"><div id="orbHost"></div></div>
+    </div>
+  </section>
+
+  <!-- island -->
+  <section class="nv-sec" id="island">
+    <div class="h"><div><h2>هدر شناور</h2><p>یک قرص شیشه‌ای که با اسکرول جمع می‌شود و همیشه بالای صفحه می‌ماند.</p></div>
+      <span class="rk-tag plain">.rk-island</span></div>
+    <div class="nv-demo" style="height:230px;overflow:hidden">
+      <span class="nv-lbl">island</span>
+      <div style="height:100%;overflow:auto" data-scrollbox>
+        <div style="height:900px;padding:80px 14px 14px;display:grid;gap:10px;align-content:start">
+          <div class="rk-island" data-island>
+            <a class="brand" href="#"><img src="../brand/rasa-symbol-light.svg" alt="">رسا</a>
+            <nav class="links">
+              <a href="#" aria-current="page" data-i="grid">خانه</a>
+              <a href="#" data-i="chart">گزارش</a>
+              <a href="#" data-i="users">مشتری</a>
+              <a href="#" data-i="calendar">نوبت</a>
+            </nav>
+            <span class="end">
+              <button type="button" class="rk-icon-btn" aria-label="تم"><span data-i="moon"></span></button>
+              <button type="button" class="rk-btn primary" style="height:38px;font-size:13px">ورود</button>
+            </span>
+          </div>
+          <div class="nv-fake-card"></div><div class="nv-fake-card"></div><div class="nv-fake-card"></div>
+        </div>
+      </div>
+    </div>
+    <p class="nv-note">در این کادر اسکرول کن تا حالت جمع‌شده را ببینی. کلاس <span class="latin">compact</span> با ۴۰ پیکسل اسکرول اضافه می‌شود.</p>
+  </section>
+
+  <!-- mega -->
+  <section class="nv-sec" id="mega">
+    <div class="h"><div><h2>مگامنو</h2><p>پنل تمام‌عرض با چهار ستون، آیکن، توضیح کوتاه و یک کارت پیشنهاد. فقط یک پنل در هر لحظه باز است.</p></div>
+      <span class="rk-tag plain">.rk-mega</span></div>
+    <div class="nv-demo" style="min-height:380px">
+      <span class="nv-lbl">mega</span>
+      <div class="rk-mega" data-mega>
+        <div class="rk-mega-bar">
+          <a class="brand" href="#"><img src="../brand/rasa-symbol-light.svg" alt="">رسا استودیو</a>
+          <div class="rk-mega-menu">
+            <button type="button" class="rk-mega-trigger" aria-expanded="false" aria-controls="pm1">
+              محصول <span data-i="chevron-down"></span></button>
+            <button type="button" class="rk-mega-trigger" aria-expanded="false" aria-controls="pm2">
+              منابع <span data-i="chevron-down"></span></button>
+            <a href="#" style="text-decoration:none;color:var(--mute);font-size:13px;font-weight:800;padding:0 12px">قیمت</a>
+          </div>
+          <button type="button" class="rk-btn primary" style="height:38px;font-size:13px">شروع</button>
+        </div>
+        <div class="rk-mega-panel" id="pm1">
+          <div class="rk-mega-grid">
+            <div class="rk-mega-col">
+              <span class="h">محصول</span>
+              <a href="#"><span class="ic" data-i="calendar"></span><span>رزرو<small>تقویم شمسی و نوبت</small></span></a>
+              <a href="#"><span class="ic" data-i="chat"></span><span>پیام<small>صندوق چندکاناله</small></span></a>
+            </div>
+            <div class="rk-mega-col">
+              <span class="h">داده</span>
+              <a href="#"><span class="ic" data-i="chart"></span><span>گزارش<small>نمودار و جدول</small></span></a>
+              <a href="#"><span class="ic" data-i="table"></span><span>جدول<small>فیلتر و خروجی</small></span></a>
+            </div>
+            <div class="rk-mega-col">
+              <span class="h">ایجنت</span>
+              <a href="#"><span class="ic" data-i="bot"></span><span>ربات<small>گفت‌وگوی خودکار</small></span></a>
+              <a href="#"><span class="ic" data-i="brain"></span><span>هوش<small>RAG و حافظه</small></span></a>
+            </div>
+            <div class="rk-mega-col">
+              <span class="h">محتوا</span>
+              <a href="#"><span class="ic" data-i="pen"></span><span>نوشته<small>وبلاگ و خبر</small></span></a>
+              <a href="#"><span class="ic" data-i="gallery"></span><span>گالری<small>تصویر و ویدیو</small></span></a>
+            </div>
+            <a class="rk-mega-promo" href="#">
+              <rasa-motif kind="shamseh" style="width:60px;height:60px;opacity:.5"></rasa-motif>
+              <b>کیت کامل، یک فایل</b>
+              <small>همهٔ توکن‌ها، اجزا و نمودارها در یک استایل‌شیت.</small>
+              <span class="rk-tag" style="background:#ffffff1f;color:#fff">شروع</span>
+            </a>
+          </div>
+        </div>
+        <div class="rk-mega-panel" id="pm2">
+          <div class="rk-mega-grid">
+            <div class="rk-mega-col">
+              <span class="h">راهنما</span>
+              <a href="#"><span class="ic" data-i="book"></span><span>شروع سریع</span></a>
+              <a href="#"><span class="ic" data-i="puzzle"></span><span>اجزا</span></a>
+            </div>
+            <div class="rk-mega-col">
+              <span class="h">کد</span>
+              <a href="#"><span class="ic" data-i="code"></span><span>نمونه‌ها</span></a>
+              <a href="#"><span class="ic" data-i="terminal"></span><span>نصب</span></a>
+            </div>
+            <div class="rk-mega-col"><span class="h">جامعه</span>
+              <a href="#"><span class="ic" data-i="users"></span><span>پرسش و پاسخ</span></a></div>
+            <div class="rk-mega-col"><span class="h">درباره</span>
+              <a href="#"><span class="ic" data-i="flag"></span><span>مجوز و اعتبار</span></a></div>
+            <a class="rk-mega-promo" href="#" style="background:linear-gradient(150deg,#0b3b2e,#04130d)">
+              <b>تازه</b><small>پالت‌های تازه و درسنامهٔ تعاملی.</small>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- rail -->
+  <section class="nv-sec" id="rail">
+    <div class="h"><div><h2>ریل عمودی</h2><p>فقط آیکن، با هاور باز می‌شود و نام‌ها را نشان می‌دهد. مناسب پنل‌های پرصفحه.</p></div>
+      <span class="rk-tag plain">.rk-rail</span></div>
+    <div class="nv-demo" style="height:360px;overflow:hidden">
+      <span class="nv-lbl">rail (هاور کن)</span>
+      <div class="rk-rail" data-rail style="position:absolute;inset-block:0;inset-inline-start:0">
+        <a class="brand" href="#"><img src="../brand/rasa-symbol-light.svg" alt="">رسا</a>
+        <div class="grp">
+          <small>کار</small>
+          <a href="#" aria-current="page"><span data-i="grid"></span><b>داشبورد</b></a>
+          <a href="#"><span data-i="calendar"></span><b>نوبت‌ها</b><span class="n">۴</span></a>
+          <a href="#"><span data-i="users"></span><b>مشتری</b></a>
+        </div>
+        <div class="grp">
+          <small>داده</small>
+          <a href="#"><span data-i="chart"></span><b>گزارش</b></a>
+          <a href="#"><span data-i="table"></span><b>جدول</b></a>
+        </div>
+        <div class="grp" style="margin-top:auto">
+          <a href="#"><span data-i="settings"></span><b>تنظیمات</b></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- snav -->
+  <section class="nv-sec" id="snav">
+    <div class="h"><div><h2>سایدبار کامل</h2><p>گروه، نشان عددی، جست‌وجو و دکمهٔ تاشو که در حافظهٔ مرورگر می‌ماند.</p></div>
+      <span class="rk-tag plain">.rk-snav</span></div>
+    <div class="nv-side">
+      <aside class="rk-snav" data-snav>
+        <div class="head">
+          <a class="brand" href="#"><img src="../brand/rasa-symbol-light.svg" alt=""><span>الماس</span></a>
+          <button type="button" class="toggle" data-collapse aria-label="جمع کردن"><span data-i="arrow-left"></span></button>
+        </div>
+        <label class="search"><span data-i="search"></span><input placeholder="جست‌وجو" aria-label="جست‌وجو"></label>
+        <nav class="nav">
+          <small>اصلی</small>
+          <a href="#" aria-current="page"><span data-i="grid"></span><b>داشبورد</b></a>
+          <a href="#"><span data-i="calendar"></span><b>نوبت‌ها</b><span class="n">۴</span></a>
+          <a href="#"><span data-i="users"></span><b>مشتریان</b></a>
+          <small>مالی</small>
+          <a href="#"><span data-i="wallet"></span><b>پرداخت</b></a>
+          <a href="#"><span data-i="chart"></span><b>گزارش</b></a>
+        </nav>
+        <div class="foot">
+          <a href="#"><span data-i="settings"></span><b>تنظیمات</b></a>
+        </div>
+      </aside>
+      <div class="fake">
+        <div class="nv-fake-row w40"></div>
+        <div class="nv-fake-card"></div>
+        <div class="nv-fake-row w80"></div>
+        <div class="nv-fake-row w60"></div>
+        <div class="nv-fake-card"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- hnav -->
+  <section class="nv-sec" id="hnav">
+    <div class="h"><div><h2>نوار افقی با قرص لغزان</h2><p>قرصِ فعال با انیمیشن زیر پیوند می‌رود؛ روی موبایل با لبه‌های محو اسکرول می‌شود.</p></div>
+      <span class="rk-tag plain">.rk-hnav</span></div>
+    <div class="nv-demo"><div class="pad">
+      <nav class="rk-hnav" data-hnav aria-label="بخش‌ها">
+        <a href="#" aria-current="page">همه</a>
+        <a href="#">نوبت</a>
+        <a href="#">مشتری</a>
+        <a href="#">گزارش</a>
+        <a href="#">پیام</a>
+        <a href="#">تنظیمات</a>
+      </nav>
+      <div class="rk-crumbbar">
+        <div class="path"><a href="#">خانه</a><span data-i="arrow-left"></span><a href="#">مشتری</a><span data-i="arrow-left"></span><b>الماس سالن</b></div>
+        <div class="views"><button type="button" aria-pressed="true" aria-label="فهرست"><span data-i="table"></span></button>
+          <button type="button" aria-pressed="false" aria-label="کارت"><span data-i="grid"></span></button></div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- dock + sheet -->
+  <section class="nv-sec" id="dock">
+    <div class="h"><div><h2>داک و منوی موبایل</h2><p>داک پایین با بزرگ‌نمایی و راهنمای کلید، و شیت موبایل با تلهٔ فوکوس و Escape.</p></div>
+      <span class="rk-tag plain">.rk-dock · .rk-sheet</span></div>
+    <div class="nv-demo" style="height:230px;overflow:hidden">
+      <span class="nv-lbl">dock</span>
+      <div class="rk-dock" data-dock style="position:absolute;inset-block-end:14px">
+        <button type="button" aria-label="خانه" aria-current="page"><span data-i="grid"></span><span class="tip">خانه</span></button>
+        <button type="button" aria-label="گزارش"><span data-i="chart"></span><span class="tip">گزارش</span></button>
+        <button type="button" aria-label="نوبت"><span data-i="calendar"></span><span class="tip">نوبت</span></button>
+        <button type="button" aria-label="پیام"><span data-i="chat"></span><span class="tip">پیام</span></button>
+        <button type="button" aria-label="تنظیم"><span data-i="settings"></span><span class="tip">تنظیم</span></button>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="rk-btn" data-sheet-open>باز کردن منوی موبایل</button>
+    </div>
+  </section>
+
+  <!-- footer -->
+  <section class="nv-sec" id="footer">
+    <div class="h"><div><h2>فوتر بزرگ</h2><p>برند، چهار ستون، خبرنامه و نوار حقوقی؛ با الگوی فرش در پایین.</p></div>
+      <span class="rk-tag plain">.rk-fmega</span></div>
+    <div class="nv-foot-wrap">
+      <footer class="rk-fmega">
+        <div class="rk-fmega-in">
+          <div class="brand">
+            <div class="top"><img src="../brand/rasa-symbol-light.svg" alt="">رسا استودیو</div>
+            <p>یک کیت طراحی برای همهٔ محصولات: توکن، جزء، نمودار و حرکت. آفلاین و بدون وابستگی.</p>
+            <div class="socials">
+              <a href="#" aria-label="گیت‌هاب"><span data-i="code"></span></a>
+              <a href="#" aria-label="ایمیل"><span data-i="mail"></span></a>
+              <a href="#" aria-label="تلگرام"><span data-i="send"></span></a>
+            </div>
+          </div>
+          <div class="col"><b>محصول</b><a href="#">رزرو</a><a href="#">پیام</a><a href="#">گزارش</a></div>
+          <div class="col"><b>منابع</b><a href="#">شروع</a><a href="#">اجزا</a><a href="#">نمونه‌ها</a></div>
+          <div class="col"><b>شرکت</b><a href="#">درباره</a><a href="#">تماس</a><a href="#">مجوز</a></div>
+          <div class="col"><b>قانونی</b><a href="#">حریم</a><a href="#">شرایط</a></div>
+          <div class="news">
+            <div><b>ماه‌نامهٔ محصول</b><p>یک ایمیل در ماه، فقط چیزهایی که ساخته‌ایم.</p></div>
+            <form onsubmit="return false"><input type="email" placeholder="ایمیل" aria-label="ایمیل"><button type="button" class="rk-btn primary">عضویت</button></form>
+          </div>
+          <div class="legal">
+            <span>رسا کیت · MIT</span>
+            <span class="links"><a href="#">حریم</a><a href="#">شرایط</a><a href="#">وضعیت</a></span>
+          </div>
+          <div class="band"><rasa-motif kind="border" style="height:36px;display:block"></rasa-motif></div>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <section class="nv-sec">
+    <div class="h"><div><h2>در کد</h2><p>هر الگو یک کلاس است؛ اسکریپت فقط آن را زنده می‌کند.</p></div></div>
+<pre class="nv-code">&lt;link rel="stylesheet" href="kit/rasa.css"&gt;
+&lt;script type="module"&gt;
+<b>import</b> { bootNav, hnav, sheet } from "../kit/nav.js";
+bootNav();  // island, mega, rail, snav, hnav, dock, crumbs
+&lt;/script&gt;
+
+&lt;div class="rk-island" data-island&gt;…&lt;/div&gt;
+&lt;div class="rk-mega" data-mega&gt;…&lt;/div&gt;
+&lt;nav class="rk-hnav" data-hnav&gt;…&lt;/nav&gt;</pre>
+  </section>
+
+</main>
+
+<!-- the phone sheet lives outside main -->
+<div class="rk-sheet" data-sheet role="dialog" aria-modal="true" aria-label="منو">
+  <div class="scrim"></div>
+  <div class="panel">
+    <div class="grab"></div>
+    <a href="#" data-close><span data-i="grid"></span>داشبورد</a>
+    <a href="#" data-close><span data-i="calendar"></span>نوبت‌ها</a>
+    <a href="#" data-close><span data-i="users"></span>مشتریان</a>
+    <a href="#" data-close><span data-i="chart"></span>گزارش</a>
+    <a href="#" data-close><span data-i="settings"></span>تنظیمات</a>
+  </div>
+</div>
+
+<script type="module">
+import { register } from "../kit/i18n.js";
+import { hydrateIcons } from "../kit/layout.js";
+import { reveal } from "../kit/motion.js";
+import { superAdmin } from "../kit/branding.js";
+import { sitebar } from "./sitebar.js";
+import { orb } from "../kit/cover.js";
+import { bootNav } from "../kit/nav.js";
+import "../kit/islimi.js";
+
+register({ fa: { nvT: "ناوبری" }, ar: { nvT: "التنقل" }, en: { nvT: "Navigation" } });
+superAdmin({ page: "flow" });
+document.querySelector("[data-sitebar]").outerHTML = sitebar("flow");
+hydrateIcons(document);
+orb(document.getElementById("orbHost"));
+
+/* the island inside the demo box watches its own scroller */
+const box = document.querySelector("[data-scrollbox]");
+const isl = document.querySelector("[data-island]");
+box?.addEventListener("scroll", () => isl.classList.toggle("compact", box.scrollTop > 30), { passive: true });
+
+bootNav(document);
+reveal(document);
+</script>
+</body>
+</html>

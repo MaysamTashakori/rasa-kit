@@ -1,0 +1,122 @@
+﻿/* Rasa Kit Â· map.css â€” interactive maps: Iran provinces, cities, districts. MIT.
+   <rasa-map> draws the country from data/iran-provinces.json, colours provinces by
+   value, zooms to a province, drops city pins and shows a details panel.
+   A neighbourhood list is data, not geometry: .rk-districts renders it as tiles. */
+
+.rk-map{position:relative;display:grid;gap:12px;isolation:isolate}
+.rk-map-stage{position:relative;overflow:clip;border-radius:var(--r-hero);
+  background:
+    radial-gradient(120% 90% at 20% 0%,color-mix(in oklch,var(--pri) 12%,transparent),transparent 62%),
+    var(--bg-2);
+  border:1px solid var(--line);min-height:min(56vw,420px);touch-action:pan-y}
+.rk-map-stage svg{display:block;width:100%;height:auto;overflow:visible}
+
+/* province shapes */
+.rk-mp{fill:color-mix(in oklch,var(--pri) 10%,var(--card));stroke:var(--card);stroke-width:.9;
+  transition:fill var(--t-fast) var(--ease),stroke var(--t-fast) var(--ease),filter var(--t-fast) var(--ease);cursor:pointer}
+.rk-mp:hover{fill:color-mix(in oklch,var(--pri) 26%,var(--card));stroke:color-mix(in oklch,var(--pri) 50%,var(--card))}
+.rk-mp.on{fill:color-mix(in oklch,var(--pri) 62%,var(--card));stroke:var(--pri)}
+.rk-mp.off{opacity:.35}
+.rk-mp.dim{fill:color-mix(in oklch,var(--mute) 8%,var(--card))}
+.rk-mp:focus-visible{outline:none;stroke:var(--accent);stroke-width:2}
+.rk-map-stage svg.zoomed{transition:transform .55s var(--ease);transform-origin:center}
+
+/* labels on the map */
+.rk-ml{fill:var(--mute);font-size:11px;font-weight:700;font-family:var(--font);pointer-events:none;
+  paint-order:stroke;stroke:var(--bg-2);stroke-width:2.6px;stroke-linejoin:round}
+.rk-ml.big{fill:var(--ink);font-size:12px;font-weight:900}
+.rk-map-stage.dense .rk-ml{display:none}
+
+/* city pins */
+.rk-pin{cursor:pointer}
+.rk-pin circle{fill:var(--card);stroke:var(--pri);stroke-width:1.6;transition:r var(--t-fast) var(--ease)}
+.rk-pin:hover circle,.rk-pin.on circle{fill:var(--pri);stroke:var(--card);r:7}
+.rk-pin.cap circle{fill:var(--accent);stroke:color-mix(in oklch,var(--accent) 40%,var(--ink))}
+.rk-pin text{fill:var(--ink);font-size:11px;font-weight:800;font-family:var(--font);paint-order:stroke;
+  stroke:var(--bg-2);stroke-width:2.4px;pointer-events:none}
+.rk-pin .halo{fill:none;stroke:var(--pri);stroke-width:1;opacity:.55;animation:pin-ping 2.8s var(--ease) infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pin-ping{0%{scale:.6;opacity:.6}70%{scale:2.1;opacity:0}100%{opacity:0}}
+
+/* overlay controls */
+.rk-map-tools{position:absolute;inset-block-start:10px;inset-inline-end:10px;z-index:5;display:grid;gap:6px}
+.rk-map-tools button{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);
+  background:color-mix(in oklch,var(--card) 88%,transparent);backdrop-filter:blur(8px);color:var(--ink);
+  display:grid;place-items:center;cursor:pointer;font:inherit;font-size:15px;font-weight:900;line-height:1}
+.rk-map-tools button:hover{border-color:var(--pri);color:var(--pri)}
+.rk-map-tools button svg{width:16px;height:16px}
+.rk-map-legend{position:absolute;inset-block-end:10px;inset-inline-start:10px;z-index:5;display:grid;gap:5px;
+  padding:9px 11px;border-radius:12px;border:1px solid var(--line);
+  background:color-mix(in oklch,var(--card) 90%,transparent);backdrop-filter:blur(8px);font-size:11px;color:var(--mute)}
+.rk-map-legend .bar{display:flex;height:7px;border-radius:4px;overflow:hidden;min-width:110px}
+.rk-map-legend .bar i{flex:1}
+.rk-map-legend .row{display:flex;justify-content:space-between;gap:10px;font-variant-numeric:tabular-nums}
+.rk-map-legend b{color:var(--ink);font-weight:800}
+
+/* tooltip */
+.rk-map-tip{position:absolute;z-index:20;pointer-events:none;padding:7px 10px;border-radius:10px;
+  border:1px solid color-mix(in oklch,var(--pri) 30%,var(--line));background:var(--card);color:var(--ink);
+  box-shadow:0 14px 30px -18px #0009;font-size:12px;line-height:1.7;opacity:0;translate:0 6px;
+  transition:opacity var(--t-fast) var(--ease),translate var(--t-fast) var(--ease);max-width:220px}
+.rk-map-tip.on{opacity:1;translate:0 0}
+.rk-map-tip b{display:block;font-size:13px;font-weight:900;margin-bottom:1px}
+.rk-map-tip small{color:var(--mute);font-size:11px}
+
+/* selected province panel */
+.rk-map-side{display:grid;gap:10px;align-content:start}
+.rk-map-side .tile{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;
+  padding:11px;border-radius:var(--r-tile);border:1px solid var(--line);background:var(--card)}
+.rk-map-side .tile .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none;
+  background:color-mix(in oklch,var(--pri) 12%,transparent);color:var(--pri);font-size:12px;font-weight:900}
+.rk-map-side .tile b{display:block;font-size:14px;font-weight:900;line-height:1.5}
+.rk-map-side .tile small{font-size:12px;color:var(--mute)}
+.rk-map-side .kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 10px;font-size:13px}
+.rk-map-side .kv dt{color:var(--mute)}
+.rk-map-side .kv dd{margin:0;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.rk-map-side .chips{display:flex;flex-wrap:wrap;gap:5px}
+
+/* province search list */
+.rk-map-search{position:relative}
+.rk-map-search input{width:100%;height:40px;border-radius:11px;border:1px solid var(--line);background:var(--card);
+  padding-inline:38px 12px;font:inherit;font-size:13px;color:var(--ink);outline:none}
+.rk-map-search input:focus{border-color:var(--pri);box-shadow:0 0 0 3px color-mix(in oklch,var(--pri) 14%,transparent)}
+.rk-map-search svg{position:absolute;inset-block-start:50%;inset-inline-start:12px;translate:0 -50%;width:16px;height:16px;color:var(--mute)}
+.rk-map-hits{display:grid;gap:3px;max-height:220px;overflow:auto;margin-top:6px;scrollbar-width:thin}
+.rk-map-hits button{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;
+  border-radius:9px;border:1px solid transparent;background:none;color:var(--ink);font:inherit;font-size:13px;
+  font-weight:700;text-align:start;cursor:pointer}
+.rk-map-hits button:hover{background:var(--bg-2);border-color:var(--line)}
+.rk-map-hits button small{color:var(--mute);font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+
+/* choropleth ramp */
+.rk-map-ramp{display:flex;gap:2px}
+.rk-map-ramp i{width:16px;height:16px;border-radius:4px;display:block}
+
+/* â”€â”€ districts / neighbourhood tiles â”€â”€ */
+.rk-districts{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.rk-dist{display:grid;gap:2px;padding:11px 12px;border-radius:var(--r-tile);border:1px solid var(--line);
+  background:var(--card);color:var(--ink);text-align:start;font:inherit;cursor:pointer;
+  transition:border-color var(--t-fast) var(--ease),background var(--t-fast) var(--ease),transform var(--t-fast) var(--ease)}
+.rk-dist:hover{border-color:var(--pri);transform:translateY(-1px)}
+.rk-dist[aria-pressed=true]{border-color:var(--pri);background:color-mix(in oklch,var(--pri) 9%,var(--card))}
+.rk-dist b{font-size:14px;font-weight:800}
+.rk-dist small{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+
+/* breadcrumb: Ú©Ø´ÙˆØ± â€º Ø§Ø³ØªØ§Ù† â€º Ø´Ù‡Ø± â€º Ù…Ø­Ù„Ù‡ */
+.rk-crumbs{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:12px;color:var(--mute)}
+.rk-crumbs button{border:0;background:none;color:var(--mute);font:inherit;font-size:12px;padding:2px 4px;
+  border-radius:6px;cursor:pointer}
+.rk-crumbs button:hover,.rk-crumbs button[aria-current=page]{color:var(--pri);background:color-mix(in oklch,var(--pri) 9%,transparent)}
+.rk-crumbs svg{width:12px;height:12px;opacity:.6}
+.rk-crumbs .sep{opacity:.5}
+
+@media (max-width:760px){
+  .rk-map-stage{min-height:300px}
+  .rk-map-legend{font-size:11px;padding:7px 9px}
+  .rk-map-tools button{width:30px;height:30px}
+  .rk-ml{font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){
+  .rk-pin .halo{animation:none;opacity:.35}
+  .rk-map-stage svg.zoomed{transition:none}
+}
+html[data-motion=calm] .rk-pin .halo{animation:none}

@@ -1,0 +1,92 @@
+/* Rasa Kit · venue.css — halls, seat maps and floors. MIT.
+   .rk-hall (cinema | theatre | stadium) + .hv-* seats · .rk-iso floors.
+   Seats are buttons: aria-pressed is the selection, the price lives in aria-label. */
+
+/* ---------- hall ---------- */
+.rk-hall{position:relative;display:grid;gap:14px;--s:26px;--gap:4px;--ink-on:var(--ink)}
+.hv-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hv-head b{font-size:15px;font-weight:900}
+.hv-head small{color:var(--mute);font-size:13px}
+
+/* screen / stage / pitch */
+.hv-stage{position:relative;display:grid;place-items:center;height:26px;margin-inline:6%;
+  border-radius:0 0 120% 120% / 0 0 320% 320%;
+  background:linear-gradient(180deg,color-mix(in oklch,var(--pri) 55%,transparent),transparent);
+  box-shadow:0 14px 40px -22px var(--glow)}
+.hv-stage span{position:absolute;inset-block-start:-22px;font-size:13px;font-weight:800;color:var(--mute);letter-spacing:.06em}
+.hv-pitch{position:absolute;inset-block-start:50%;inset-inline-start:50%;translate:-50% -50%;
+  width:38%;aspect-ratio:16/9;border-radius:6px;border:1px solid color-mix(in oklch,var(--pri) 40%,var(--line));
+  background:repeating-linear-gradient(90deg,color-mix(in oklch,var(--pri) 10%,transparent) 0 12%,transparent 12% 24%)}
+.hv-pitch::after{content:"";position:absolute;inset-block-start:50%;inset-inline-start:50%;translate:-50% -50%;width:18%;aspect-ratio:1;border-radius:50%;border:1px solid color-mix(in oklch,var(--pri) 40%,var(--line))}
+
+/* seats */
+.hv-plan{position:relative;width:100%}
+.hv-seat{position:absolute;left:0;top:0;display:grid;place-items:center;width:var(--s);height:var(--s);padding:0;
+  border-radius:calc(var(--s) * .24);border:1px solid var(--line);background:var(--card);color:var(--mute);
+  font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;cursor:pointer;transform:translate(-50%,-50%);
+  transition:background var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease),transform var(--t-fast) var(--ease),box-shadow var(--t-fast) var(--ease)}
+.hv-seat.vip{border-color:color-mix(in oklch,var(--accent) 62%,var(--line));background:color-mix(in oklch,var(--accent) 10%,var(--card));color:color-mix(in oklch,var(--accent) 40%,var(--ink))}
+.hv-seat.a{border-color:color-mix(in oklch,var(--pri) 34%,var(--line));background:color-mix(in oklch,var(--pri) 6%,var(--card))}
+.hv-seat:hover{transform:translate(-50%,-50%) scale(1.14);border-color:var(--pri);z-index:2}
+.hv-seat:focus-visible{z-index:3;outline:2px solid var(--pri);outline-offset:2px}
+.hv-seat.gone{background:var(--bg-2);border-style:dashed;color:color-mix(in oklch,var(--mute) 70%,transparent);cursor:not-allowed}
+.hv-seat.gone::after{content:"";position:absolute;width:60%;height:1.5px;background:currentColor;rotate:-45deg;opacity:.6}
+.hv-seat.gone:hover{transform:translate(-50%,-50%)}
+.hv-seat[aria-pressed=true]{background:var(--grad-live);border-color:transparent;color:var(--on-live);
+  box-shadow:0 0 0 3px color-mix(in oklch,var(--pri) 22%,transparent),0 10px 22px -12px var(--glow)}
+.hv-seat.pulse{animation:hv-pulse .6s var(--ease)}
+@keyframes hv-pulse{50%{scale:1.25}}
+
+/* stadium: round seats turned toward the pitch */
+.hv-stadium .hv-seat{border-radius:50%}
+.hv-stadium .hv-plan{overscroll-behavior:contain}
+
+/* legend + summary */
+.hv-legend{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px;color:var(--mute);justify-content:center}
+.hv-legend span{display:inline-flex;align-items:center;gap:6px}
+.hv-legend i{width:14px;height:14px;border-radius:4px;border:1px solid var(--line);background:var(--card);display:inline-block}
+.hv-legend i.vip{border-color:color-mix(in oklch,var(--accent) 62%,var(--line));background:color-mix(in oklch,var(--accent) 14%,var(--card))}
+.hv-legend i.a{border-color:color-mix(in oklch,var(--pri) 34%,var(--line));background:color-mix(in oklch,var(--pri) 8%,var(--card))}
+.hv-legend i.gone{background:var(--bg-2);border-style:dashed}
+.hv-legend i.on{background:var(--grad-live);border-color:transparent}
+
+.hv-sum{display:grid;gap:10px}
+.hv-sum .row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:14px}
+.hv-sum .row b{font-weight:900}
+.hv-sum .total{font-size:clamp(22px,3vw,28px);font-weight:900;letter-spacing:-.02em}
+.hv-chips{display:flex;flex-wrap:wrap;gap:5px;min-height:34px;align-content:flex-start}
+.hv-chip{display:inline-flex;align-items:center;gap:4px;height:30px;padding-inline:9px;border-radius:var(--r-chip);
+  background:color-mix(in oklch,var(--pri) 9%,transparent);border:1px solid color-mix(in oklch,var(--pri) 22%,var(--line));
+  font-size:13px;font-weight:800;color:color-mix(in oklch,var(--pri) 76%,var(--ink))}
+.hv-chip button{border:0;background:none;color:inherit;cursor:pointer;font:inherit;line-height:1;opacity:.65;padding:0 2px}
+.hv-chip button:hover{opacity:1}
+.hv-empty{display:grid;place-items:center;gap:4px;min-height:70px;text-align:center;color:var(--mute);font-size:13px;
+  border:1px dashed var(--line);border-radius:var(--r-tile)}
+
+/* ---------- isometric floors ---------- */
+.rk-iso{position:relative;display:grid;place-items:center;min-height:clamp(280px,38vw,380px);padding:clamp(10px,3vw,26px);
+  perspective:1100px;perspective-origin:50% 42%;border-radius:var(--r-hero);background:var(--grad-night);color:#f4ead5;overflow:clip;isolation:isolate}
+.rk-iso-in{position:relative;width:min(100%,440px);aspect-ratio:1;transform-style:preserve-3d;
+  transform:rotateX(58deg) rotateZ(-42deg);transition:transform .6s var(--ease)}
+.rk-iso-in.live{transition:transform .12s linear}
+.rk-iso-floor{position:absolute;inset:0;transform-style:preserve-3d;display:none}
+.rk-iso-floor.on{display:block}
+.rk-iso-slab{position:absolute;inset:0;border-radius:10px;transform:translateZ(-14px);
+  background:linear-gradient(150deg,color-mix(in oklch,var(--night-2) 85%,#fff 4%),var(--night-1));
+  border:1px solid color-mix(in oklch,var(--motif-1) 30%,transparent);box-shadow:0 40px 80px -50px #000}
+.rk-iso-room{position:absolute;display:grid;place-items:center;border-radius:7px;cursor:pointer;
+  transform:translateZ(calc(var(--h) * 1px));transform-style:preserve-3d;
+  background:linear-gradient(160deg,color-mix(in oklch,var(--motif-1) 26%,var(--night-2)),color-mix(in oklch,var(--pri) 30%,var(--night-1)));
+  border:1px solid color-mix(in oklch,var(--motif-1) 45%,transparent);
+  box-shadow:0 0 0 1px #0004,0 18px 30px -22px #000;
+  transition:transform var(--t) var(--ease),background var(--t) var(--ease)}
+.rk-iso-room::after{content:"";position:absolute;inset:0;border-radius:inherit;
+  background:linear-gradient(160deg,color-mix(in oklch,#fff 22%,transparent),transparent 46%);opacity:.5}
+.rk-iso-room b{transform:rotateZ(42deg) rotateX(-58deg);font-size:13px;font-weight:800;color:#fff;text-shadow:0 1px 3px #000a;white-space:nowrap;pointer-events:none}
+.rk-iso-room:hover,.rk-iso-room[aria-pressed=true]{transform:translateZ(calc(var(--h) * 1px + 8px));border-color:var(--motif-1);
+  box-shadow:0 0 0 1px color-mix(in oklch,var(--motif-1) 60%,transparent),0 22px 34px -22px #000}
+.rk-iso-legend{position:absolute;inset-block-end:12px;inset-inline:12px;display:flex;justify-content:space-between;gap:8px;
+  font-size:13px;color:#f6f2e9;pointer-events:none}
+.rk-iso-legend b{font-size:13px;font-weight:800;background:color-mix(in oklch,#000 40%,transparent);border-radius:var(--r-chip);padding:3px 10px}
+
+@media (prefers-reduced-motion:reduce){.hv-seat.pulse{animation:none}}

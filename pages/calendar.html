@@ -6,9 +6,7 @@
 <title>تقویم · رسا کیت</title>
 <link rel="icon" href="../brand/rasa-symbol-light.svg">
 <link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../kit/tokens.css">
-<link rel="stylesheet" href="../kit/kit.css">
-<link rel="stylesheet" href="../kit/layout.css">
+<link rel="stylesheet" href="../kit/rasa.css">
 <style>
 :root{--c1:var(--pri);--c2:var(--motif-2);--c3:var(--motif-1);--c4:var(--live-3)}
 .cal{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:var(--rk-gap);align-items:start}
@@ -17,10 +15,10 @@
 .bar h2{font-size:20px;font-weight:900;min-width:150px;text-align:center}
 .bar h2 span{color:var(--mute);font-weight:700}
 .legend{display:flex;flex-wrap:wrap;gap:6px}
-.legend span{display:flex;align-items:center;gap:6px;padding:4px 10px;border-radius:var(--r-chip);background:var(--bg-2);font-size:12px;font-weight:700}
+.legend span{display:flex;align-items:center;gap:6px;padding:4px 10px;border-radius:var(--r-chip);background:var(--bg-2);font-size:13px;font-weight:700}
 .legend i{width:8px;height:8px;border-radius:50%;background:var(--c)}
 .week{display:grid;grid-template-columns:repeat(7,1fr);border-bottom:1px solid var(--line)}
-.week span{padding:8px 4px;text-align:center;font-size:12px;font-weight:800;color:var(--mute)}
+.week span{padding:8px 4px;text-align:center;font-size:13px;font-weight:800;color:var(--mute)}
 .week span.off{color:var(--mute)}
 .grid{display:grid;grid-template-columns:repeat(7,1fr)}
 .cell{position:relative;display:flex;flex-direction:column;gap:3px;min-height:112px;padding:6px;border:0;border-inline-end:1px solid var(--line);border-bottom:1px solid var(--line);background:none;text-align:start;cursor:pointer;min-width:0;transition:background var(--t-fast) var(--ease)}
@@ -31,21 +29,21 @@
 .cell.off .d{color:var(--mute)}
 .cell.today .d{background:var(--grad-live);color:var(--on-live)}
 .cell.sel{box-shadow:inset 0 0 0 2px var(--pri)}
-.ev{display:flex;align-items:center;gap:5px;min-width:0;padding:3px 6px;border-radius:6px;background:color-mix(in oklch,var(--c) 14%,transparent);font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden}
+.ev{display:flex;align-items:center;gap:5px;min-width:0;padding:3px 6px;border-radius:6px;background:color-mix(in oklch,var(--c) 14%,transparent);font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden}
 .ev i{flex:none;width:6px;height:6px;border-radius:50%;background:var(--c)}
 .ev span{overflow:hidden;text-overflow:clip}
-.more{font-size:10.5px;font-weight:800;color:var(--mute);padding-inline:6px}
+.more{font-size:13px;font-weight:800;color:var(--mute);padding-inline:6px}
 /* side: the chosen day */
 .side{position:sticky;top:calc(var(--rk-top) + 14px);display:flex;flex-direction:column}
 .dayhead{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:2px;padding:20px 14px;text-align:center}
 .dayhead b{font-size:56px;line-height:1}
 .dayhead span{font-size:14px;font-weight:800}
-.dayhead small{font-size:12px}
+.dayhead small{font-size:13px}
 .agenda{list-style:none;margin:0;padding:12px;display:flex;flex-direction:column;gap:6px}
 .agenda li{display:grid;grid-template-columns:52px 4px 1fr;align-items:center;gap:10px;padding:10px;border-radius:var(--r-in);background:var(--bg-2)}
 .agenda time{font-weight:900;font-size:14px;text-align:center}
 .agenda .line{width:4px;height:100%;min-height:34px;border-radius:4px;background:var(--c)}
-.agenda b{display:block;font-size:13.5px;line-height:1.4}.agenda small{font-size:11.5px;color:var(--mute)}
+.agenda b{display:block;font-size:13.5px;line-height:1.4}.agenda small{font-size:13px;color:var(--mute)}
 .empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:26px 10px;color:var(--mute);font-size:13px}
 .empty rasa-motif{width:70px;height:70px;opacity:.6}
 .side .rk-btn{margin:0 12px 12px}
@@ -59,7 +57,7 @@
   .strip h2{text-align:center;font-size:16px;font-weight:900}
   .days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:0 10px 12px}
   .days button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;border:1px solid var(--line);border-radius:var(--r-tile);background:var(--card);cursor:pointer;min-width:0}
-  .days button small{font-size:10px;color:var(--mute);font-weight:700}
+  .days button small{font-size:13px;color:var(--mute);font-weight:700}
   .days button b{font-size:16px}
   .days button .dots{display:flex;gap:2px;height:5px}
   .days button .dots i{width:5px;height:5px;border-radius:50%;background:var(--c)}

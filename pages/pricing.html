@@ -6,9 +6,7 @@
 <title>پلن‌ها · رسا کیت</title>
 <link rel="icon" href="../brand/rasa-symbol-light.svg">
 <link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../kit/tokens.css">
-<link rel="stylesheet" href="../kit/kit.css">
-<link rel="stylesheet" href="../kit/layout.css">
+<link rel="stylesheet" href="../kit/rasa.css">
 <style>
 .top{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;padding-block:clamp(36px,6vw,64px) 26px}
 .top h1{font-size:clamp(32px,5vw,56px);font-weight:900;line-height:1.15}
@@ -17,7 +15,7 @@
 .seg button[aria-pressed=true]{color:var(--on-live)}
 .seg .thumb{position:absolute;top:4px;bottom:4px;inset-inline-start:4px;width:calc(50% - 4px);border-radius:var(--r-in);background:var(--grad-live);transition:inset-inline-start var(--t) var(--ease)}
 .seg[data-y] .thumb{inset-inline-start:50%}
-.seg .gift{font-size:10px;padding:2px 6px;border-radius:var(--r-chip);background:color-mix(in oklch,var(--pri) 14%,transparent);color:var(--pri)}
+.seg .gift{font-size:13px;padding:2px 6px;border-radius:var(--r-chip);background:color-mix(in oklch,var(--pri) 14%,transparent);color:var(--pri)}
 .seg button[aria-pressed=true] .gift{background:color-mix(in oklch,var(--on-live) 18%,transparent);color:inherit}
 /* plans */
 .plans{align-items:stretch}
@@ -28,16 +26,16 @@
 .plan h2{font-size:20px;font-weight:900}
 .plan .price{display:flex;align-items:baseline;justify-content:center;gap:6px}
 .plan .price b{font-size:clamp(44px,5vw,56px);line-height:1}
-.plan .price small,.plan .per{font-size:12px;color:var(--mute)}
+.plan .price small,.plan .per{font-size:13px;color:var(--mute)}
 .plan.rk-live .price small,.plan.rk-live .per{color:inherit}
 .plan .facts{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;margin-block:10px 4px}
 .plan .facts div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:var(--r-in);background:var(--bg-2)}
 .plan.rk-live .facts div{background:color-mix(in oklch,var(--on-live) 12%,transparent)}
-.plan .facts b{font-size:18px;line-height:1.2}.plan .facts small{font-size:11px;opacity:.75}
+.plan .facts b{font-size:18px;line-height:1.2}.plan .facts small{font-size:13px;opacity:.75}
 .plan .facts .rk-ic{width:16px;height:16px;opacity:.8}
 .plan .rk-btn{width:100%;margin-top:auto;height:50px}
 .plan.rk-live .rk-btn{background:var(--on-live);color:var(--pri);border:0}
-.plan .spark{position:absolute;top:14px;inset-inline-end:14px;display:flex;align-items:center;gap:4px;padding:4px 10px;border-radius:var(--r-chip);background:var(--brand-yellow);color:var(--brand-yellow-fg);font-size:11px;font-weight:900}
+.plan .spark{position:absolute;top:14px;inset-inline-end:14px;display:flex;align-items:center;gap:4px;padding:4px 10px;border-radius:var(--r-chip);background:var(--brand-yellow);color:var(--brand-yellow-fg);font-size:13px;font-weight:900}
 .plan .spark .rk-ic{width:13px;height:13px}
 .plan.rk-live{transform:translateY(-8px);box-shadow:0 30px 60px -30px var(--glow)}
 @media (max-width:980px){.plan.rk-live{transform:none}}
@@ -62,7 +60,7 @@
   .cmp tr{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:12px;border:1px solid var(--line);border-radius:var(--r-tile);background:var(--card)}
   .cmp td{padding:6px 2px;border:0;display:flex;flex-direction:column;align-items:center;gap:4px}
   .cmp td:first-child{grid-column:1/-1;flex-direction:row;justify-content:center;padding-bottom:8px;border-bottom:1px solid var(--line)}
-  .cmp td:not(:first-child)::before{content:attr(data-plan);font-size:11px;color:var(--mute);font-weight:700}
+  .cmp td:not(:first-child)::before{content:attr(data-plan);font-size:13px;color:var(--mute);font-weight:700}
   .cmp td.hot{border-radius:var(--r-in)}
 }
 .trust{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin-top:28px;color:var(--mute);font-size:13px;font-weight:700}

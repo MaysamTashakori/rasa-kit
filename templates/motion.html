@@ -7,11 +7,7 @@
 <meta name="description" content="آزمایشگاه حرکت رسا: خطوط زنده، کارت‌های مینیمال، ورود، گذار نما، پترن و شمارش؛ همه با احترام به کاهش حرکت.">
 <link rel="icon" href="../brand/rasa-symbol-light.svg">
 <link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../kit/tokens.css">
-<link rel="stylesheet" href="../kit/kit.css">
-<link rel="stylesheet" href="../kit/layout.css">
-<link rel="stylesheet" href="../kit/sections.css">
-<link rel="stylesheet" href="../kit/branding.css">
+<link rel="stylesheet" href="../kit/rasa.css">
 <style>
   .mo-wrap{max-width:1160px;margin-inline:auto;padding:16px 16px 60px;display:grid;gap:14px}
   .mo-hero{position:relative;overflow:clip;isolation:isolate;border-radius:var(--r-hero);padding:clamp(28px,5vw,54px);background:var(--grad-night);color:#f6f2e9;display:grid;gap:8px;justify-items:center;text-align:center}
@@ -21,14 +17,14 @@
   .mo-hero p{margin:4px 0 0;color:#cfc8b9;font-size:12.5px;line-height:2;max-width:56ch}
   .mo-hero .row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:4px}
   .mo-hero .rk-btn:not(.primary){background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#f6f2e9}
-  .mo-hero .chips{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;color:#bdb6a7;font-size:10px}
+  .mo-hero .chips{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;color:#bdb6a7;font-size:13px}
   .mo-hero .chips span{border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:4px 9px}
 
   .mo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .mo-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:13px;display:grid;gap:8px;min-width:0}
   .mo-card>.h{display:flex;align-items:center;justify-content:space-between;gap:8px}
-  .mo-card>.h b{font-size:12px}
-  .mo-card>.h small{font-size:9.5px;color:var(--mute)}
+  .mo-card>.h b{font-size:13px}
+  .mo-card>.h small{font-size:13px;color:var(--mute)}
   .mo-c12{grid-column:1/-1}
   @media (max-width:760px){.mo-grid{grid-template-columns:1fr}.mo-c12{grid-column:auto}}
 
@@ -43,19 +39,19 @@
   .mo-tilt::after{content:"";position:absolute;inset:0;background:radial-gradient(120px 120px at var(--mx,50%) var(--my,50%),color-mix(in oklch,var(--pri) 16%,transparent),transparent 70%);opacity:0;transition:opacity .25s}
   .mo-tilt:hover::after{opacity:1}
   .mo-tilt b{font-size:20px;font-weight:900;letter-spacing:-.02em}
-  .mo-tilt small{font-size:9.5px;color:var(--mute)}
-  .mo-tilt i{font-style:normal;font-size:9px;font-weight:800;color:var(--pri)}
+  .mo-tilt small{font-size:13px;color:var(--mute)}
+  .mo-tilt i{font-style:normal;font-size:13px;font-weight:800;color:var(--pri)}
   @media (max-width:520px){.mo-cards{grid-template-columns:1fr}}
 
   .mo-view{position:relative;height:190px;border:1px solid var(--line);border-radius:11px;background:var(--bg);overflow:clip;display:grid;place-items:center}
   .mo-panel{width:82%;padding:14px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:grid;gap:4px;text-align:center;transition:background .3s}
   .mo-panel b{font-size:14px}
-  .mo-panel small{font-size:10px;color:var(--mute)}
+  .mo-panel small{font-size:13px;color:var(--mute)}
   .mo-panel.alt{background:var(--grad-live);color:var(--on-live);border-color:transparent}
   .mo-panel.alt small{color:inherit;opacity:.8}
 
   .mo-reveal{display:grid;gap:5px;max-height:170px;overflow:auto;padding:2px}
-  .mo-item{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg-2);font-size:10.5px;opacity:0;transform:translateY(10px);animation:mo-in .6s var(--ease) forwards;animation-delay:calc(var(--i)*70ms)}
+  .mo-item{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg-2);font-size:13px;opacity:0;transform:translateY(10px);animation:mo-in .6s var(--ease) forwards;animation-delay:calc(var(--i)*70ms)}
   @keyframes mo-in{to{opacity:1;transform:none}}
 
   .mo-pattern{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
@@ -65,12 +61,12 @@
   .mo-count{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;padding:4px 0}
   .mo-count div{display:grid;justify-items:center;gap:1px}
   .mo-count b{font-size:24px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-  .mo-count small{font-size:9px;color:var(--mute)}
+  .mo-count small{font-size:13px;color:var(--mute)}
 
   .mo-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-  .mo-bar .rk-btn{height:32px;font-size:10.5px}
-  .mo-note{font-size:9.5px;color:var(--mute);line-height:1.9;margin:0}
-  .mo-divider{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:9px}
+  .mo-bar .rk-btn{height:32px;font-size:13px}
+  .mo-note{font-size:13px;color:var(--mute);line-height:1.9;margin:0}
+  .mo-divider{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:13px}
   .mo-divider::before,.mo-divider::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--line))}
   .mo-divider::after{background:linear-gradient(270deg,transparent,var(--line))}
 
@@ -129,13 +125,13 @@
         <div class="mo-item" style="--i:3">ردیف ۴ · ظهور کوتاه</div>
         <div class="mo-item" style="--i:4">ردیف ۵ · ظهور کوتاه</div>
       </div>
-      <button type="button" class="rk-btn" id="again" style="height:30px;font-size:10px">دوباره</button>
+      <button type="button" class="rk-btn" id="again" style="height:30px;font-size:13px">دوباره</button>
     </section>
 
     <section class="mo-card">
       <div class="h"><b>گذار نما</b><small>View Transition</small></div>
       <div class="mo-view"><div class="mo-panel" id="panel"><b>نمای اول</b><small>آرام و روشن</small></div></div>
-      <button type="button" class="rk-btn" id="swap" style="height:30px;font-size:10px">عوض کن</button>
+      <button type="button" class="rk-btn" id="swap" style="height:30px;font-size:13px">عوض کن</button>
     </section>
 
     <section class="mo-card mo-c12">

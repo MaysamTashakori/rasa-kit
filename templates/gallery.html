@@ -7,19 +7,14 @@
 <meta name="description" content="گالری تصاویر و ویدیوی رسا کیت: فیلتر، چیدمان آبشاری، لایت‌باکس با صفحه‌کلید و پشتیبانی تصویر واقعی.">
 <link rel="icon" href="../brand/rasa-symbol-light.svg">
 <link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../kit/tokens.css">
-<link rel="stylesheet" href="../kit/kit.css">
-<link rel="stylesheet" href="../kit/ui.css">
-<link rel="stylesheet" href="../kit/layout.css">
-<link rel="stylesheet" href="../kit/sections.css">
-<link rel="stylesheet" href="../kit/branding.css">
+<link rel="stylesheet" href="../kit/rasa.css">
 <style>
   .gl-wrap{max-width:1180px;margin-inline:auto;padding:24px 16px 64px;display:grid;gap:16px}
   .gl-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .gl-head h1{margin:0;font-size:clamp(26px,4vw,40px);letter-spacing:-.02em}
   .gl-head p{margin:4px 0 0;color:var(--mute);font-size:13px}
   .gl-filters{display:flex;flex-wrap:wrap;gap:6px}
-  .gl-filters button{height:36px;padding-inline:13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mute);font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+  .gl-filters button{height:36px;padding-inline:13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mute);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
   .gl-filters button[aria-pressed=true]{background:var(--grad-live);color:var(--on-live);border-color:transparent}
 
   .gl-mason{columns:4;column-gap:10px}
@@ -33,16 +28,16 @@
   .gl-art rasa-motif{width:64%;height:72%;transition:transform var(--t-slow) var(--ease)}
   .gl-item:hover .gl-art rasa-motif{transform:scale(1.05)}
   .gl-art::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 42%,color-mix(in oklch,var(--motif-1) 18%,transparent),transparent 72%)}
-  .gl-art .kind{position:absolute;inset-block-start:8px;inset-inline-start:8px;z-index:1;font-size:9.5px;font-weight:800;color:#f6f2e9;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:3px 8px;backdrop-filter:blur(6px)}
+  .gl-art .kind{position:absolute;inset-block-start:8px;inset-inline-start:8px;z-index:1;font-size:13px;font-weight:800;color:#f6f2e9;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:3px 8px;backdrop-filter:blur(6px)}
   .gl-art .play{position:absolute;z-index:1;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#fff;backdrop-filter:blur(6px)}
-  .gl-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;font-size:11.5px}
+  .gl-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;font-size:13px}
   .gl-meta b{font-size:12.5px}
   .gl-meta span{color:var(--mute)}
 
   dialog.gl-lb{border:0;padding:0;background:transparent;color:#f6f2e9;max-width:none;width:100vw;height:100dvh;margin:0}
   dialog.gl-lb::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(6px)}
   .gl-lb-in{height:100%;display:grid;grid-template-rows:auto 1fr auto;padding:14px;gap:10px}
-  .gl-lb-top{display:flex;align-items:center;gap:8px;color:#cfc8b9;font-size:12px}
+  .gl-lb-top{display:flex;align-items:center;gap:8px;color:#cfc8b9;font-size:13px}
   .gl-lb-top b{color:#fff;font-size:13px}
   .gl-lb-top .sp{flex:1}
   .gl-lb-stage{display:grid;place-items:center;min-height:0}
@@ -51,7 +46,7 @@
   .gl-lb-art img{max-width:100%;max-height:100%;object-fit:contain;display:block}
   .gl-lb-bottom{display:flex;align-items:center;justify-content:center;gap:10px}
   .gl-lb-bottom button{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;display:grid;place-items:center}
-  .gl-lb-bottom span{font-size:11.5px;color:#cfc8b9;min-width:60px;text-align:center;font-variant-numeric:tabular-nums}
+  .gl-lb-bottom span{font-size:13px;color:#cfc8b9;min-width:60px;text-align:center;font-variant-numeric:tabular-nums}
   .gl-lb-close{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center}
   .gl-empty{padding:40px 0;text-align:center;color:var(--mute);font-size:13px}
 </style>

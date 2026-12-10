@@ -1,0 +1,190 @@
+/* Rasa Kit · cover.css — covers, AI hero art, robots and agent cards. MIT.
+   .rk-cover        a deck / page cover (16:9, sheen, frame, motif art)
+   .rk-orb          a living AI orb (rings, core, halo)
+   .rk-net          a neural field (svg built by cover.js)
+   .rk-particles    a slow particle field
+   .rk-bot          a robot / agent card with a generated avatar
+   Everything is drawn in CSS + inline SVG: no image file, no CDN. */
+
+/* ═══════════════════════ cover ═══════════════════════ */
+.rk-cover{position:relative;isolation:isolate;overflow:clip;display:grid;align-content:end;gap:12px;
+  aspect-ratio:16 / 9;min-height:300px;padding:clamp(22px,4.4vw,54px);border-radius:var(--r-hero);
+  color:#f7f2e6;background:var(--grad-night);
+  border:1px solid color-mix(in oklch,var(--motif-1) 24%,transparent)}
+.rk-cover::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.6;
+  background:
+    radial-gradient(80% 60% at 12% 6%,color-mix(in oklch,var(--pri) 42%,transparent),transparent 66%),
+    radial-gradient(70% 60% at 96% 108%,color-mix(in oklch,var(--motif-1) 22%,transparent),transparent 64%),
+    repeating-linear-gradient(115deg,#ffffff06 0 1px,transparent 1px 46px)}
+.rk-cover::after{content:"";position:absolute;inset:-60% -30% auto auto;width:520px;height:520px;z-index:-1;
+  border-radius:50%;border:1px solid color-mix(in oklch,var(--motif-1) 22%,transparent)}
+.rk-cover.live{background:linear-gradient(135deg,color-mix(in oklch,var(--pri) 88%,#000),color-mix(in oklch,var(--pri-2) 62%,#000));
+  color:var(--pri-ink);border-color:transparent}
+.rk-cover.live::before{opacity:.4;background:
+  radial-gradient(70% 60% at 90% 0%,color-mix(in oklch,var(--accent) 40%,transparent),transparent 60%),
+  repeating-linear-gradient(115deg,#ffffff12 0 1px,transparent 1px 46px)}
+.rk-cover.paper{background:linear-gradient(160deg,#fffdf8,#f2ecdf);color:#171410;
+  border-color:color-mix(in oklch,var(--pri) 18%,#e6ddcb)}
+.rk-cover.paper::before{opacity:.5;background:
+  radial-gradient(70% 60% at 8% 0%,color-mix(in oklch,var(--pri) 16%,transparent),transparent 60%),
+  radial-gradient(60% 50% at 100% 100%,color-mix(in oklch,var(--accent) 22%,transparent),transparent 60%)}
+.rk-cover.paper::after{border-color:color-mix(in oklch,var(--pri) 16%,transparent)}
+
+.rk-cover-eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:800;
+  letter-spacing:.08em;color:color-mix(in oklch,var(--motif-1) 72%,#fff);text-transform:uppercase}
+.rk-cover.paper .rk-cover-eyebrow{color:var(--pri)}
+.rk-cover-eyebrow .rk-dot{background:currentColor}
+.rk-cover h1,.rk-cover .t1{margin:0;font-size:clamp(28px,4.6vw,58px);line-height:1.12;font-weight:900;letter-spacing:-.025em;max-width:18ch}
+.rk-cover h1 em,.rk-cover .t1 em{font-style:normal;color:var(--motif-1)}
+.rk-cover.live h1 em,.rk-cover.live .t1 em{color:var(--accent)}
+.rk-cover p,.rk-cover .lead{margin:0;max-width:52ch;font-size:clamp(14px,1.5vw,17px);line-height:2;
+  color:#cdc5b4}
+.rk-cover.paper p,.rk-cover.paper .lead{color:#5b5346}
+.rk-cover.live p,.rk-cover.live .lead{color:color-mix(in oklch,var(--pri-ink) 82%,transparent)}
+.rk-cover-meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:6px;font-size:13px;color:#b7ae9d}
+.rk-cover.paper .rk-cover-meta{color:#6b6252}
+.rk-cover-meta b{color:#f7f2e6;font-weight:800}
+.rk-cover.paper .rk-cover-meta b{color:#171410}
+.rk-cover-split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(16px,3vw,40px);
+  align-items:center;align-content:center}
+.rk-cover-split .rk-cover-copy{display:grid;gap:12px;align-content:center}
+.rk-cover-split aside{display:grid;place-items:center}
+
+/* framed cover: hairline inset + corner ticks */
+.rk-cover.framed{padding:clamp(26px,5vw,64px)}
+.rk-cover.framed .frame{position:absolute;inset:14px;border:1px solid color-mix(in oklch,var(--motif-1) 26%,transparent);border-radius:calc(var(--r-hero) - 6px);pointer-events:none}
+.rk-cover.framed .frame i{position:absolute;width:14px;height:14px;border:2px solid var(--motif-1)}
+.rk-cover.framed .frame i:nth-child(1){inset-block-start:-1px;inset-inline-start:-1px;border-inline-end:0;border-block-end:0;border-start-start-radius:6px}
+.rk-cover.framed .frame i:nth-child(2){inset-block-start:-1px;inset-inline-end:-1px;border-inline-start:0;border-block-end:0;border-start-end-radius:6px}
+.rk-cover.framed .frame i:nth-child(3){inset-block-end:-1px;inset-inline-start:-1px;border-inline-end:0;border-block-start:0;border-end-start-radius:6px}
+.rk-cover.framed .frame i:nth-child(4){inset-block-end:-1px;inset-inline-end:-1px;border-inline-start:0;border-block-start:0;border-end-end-radius:6px}
+
+/* the sheen sweep runs once every few seconds, never in a loop that distracts */
+.rk-cover .sheen{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:clip;border-radius:inherit}
+.rk-cover .sheen::after{content:"";position:absolute;inset-block:-40%;width:36%;inset-inline-start:-46%;
+  background:linear-gradient(100deg,transparent,#ffffff1f,transparent);rotate:8deg;
+  animation:rk-sheen 7.5s var(--ease) infinite}
+@keyframes rk-sheen{0%,72%{inset-inline-start:-46%}100%{inset-inline-start:126%}}
+
+/* cover art: a halo of generative rings */
+.rk-cover-art{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:clip;border-radius:inherit}
+.rk-cover-art .halo{position:absolute;inset-block-start:50%;inset-inline-end:-8%;translate:0 -50%;
+  width:min(58%,460px);aspect-ratio:1;border-radius:50%;
+  background:conic-gradient(from 210deg,transparent,color-mix(in oklch,var(--motif-1) 26%,transparent),transparent 62%);
+  mask-image:radial-gradient(circle,#000 34%,transparent 68%);animation:rk-spin 34s linear infinite}
+.rk-cover-art .halo:nth-child(2){inset-inline-end:8%;width:min(44%,340px);animation-duration:46s;animation-direction:reverse;
+  background:conic-gradient(from 20deg,transparent,color-mix(in oklch,var(--pri) 34%,transparent),transparent 58%)}
+@keyframes rk-spin{to{rotate:360deg}}
+
+/* ═══════════════════════ AI orb ═══════════════════════ */
+.rk-orb{position:relative;width:min(64vw,300px);aspect-ratio:1;display:grid;place-items:center;isolation:isolate}
+.rk-orb::before{content:"";position:absolute;inset:-14%;border-radius:50%;z-index:-1;
+  background:radial-gradient(circle,color-mix(in oklch,var(--pri) 40%,transparent),transparent 66%);
+  filter:blur(22px);animation:orb-halo 7s ease-in-out infinite alternate}
+.rk-orb-core{position:relative;width:42%;aspect-ratio:1;border-radius:50%;z-index:2;
+  background:radial-gradient(circle at 32% 26%,#fff 0 6%,var(--motif-2) 20%,var(--pri) 52%,var(--night-1) 88%);
+  box-shadow:inset -10px -14px 34px #0008,0 0 46px color-mix(in oklch,var(--pri) 45%,transparent);
+  animation:orb-breath 6s var(--ease-in-out) infinite}
+.rk-orb-core::after{content:"";position:absolute;inset:18%;border-radius:50%;
+  background:radial-gradient(circle at 58% 64%,color-mix(in oklch,var(--accent) 60%,transparent),transparent 62%);opacity:.7}
+.rk-orb-rings{position:absolute;inset:0;display:grid;place-items:center;transform-style:preserve-3d}
+.rk-orb-rings i{position:absolute;width:88%;aspect-ratio:1;border-radius:50%;border:1px solid color-mix(in oklch,var(--motif-1) 42%,transparent);
+  border-block-start-color:color-mix(in oklch,var(--motif-2) 70%,transparent);border-block-end-color:transparent;
+  animation:orb-tilt 13s linear infinite}
+.rk-orb-rings i:nth-child(2){width:70%;animation-duration:9s;animation-direction:reverse;
+  border-inline-start-color:color-mix(in oklch,var(--pri) 70%,transparent);border-inline-end-color:transparent}
+.rk-orb-rings i:nth-child(3){width:100%;animation-duration:21s;border-color:color-mix(in oklch,var(--motif-2) 30%,transparent);
+  border-block-end-color:color-mix(in oklch,var(--accent) 70%,transparent)}
+.rk-orb-rings i::after{content:"";position:absolute;width:6px;height:6px;border-radius:50%;
+  inset-block-start:-3px;inset-inline-start:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+@keyframes orb-breath{50%{scale:1.06;box-shadow:inset -10px -14px 34px #0008,0 0 68px color-mix(in oklch,var(--pri) 60%,transparent)}}
+@keyframes orb-tilt{0%{transform:rotateX(72deg) rotateZ(0)}100%{transform:rotateX(72deg) rotateZ(360deg)}}
+@keyframes orb-halo{to{opacity:.55;scale:1.08}}
+
+/* ═══════════════════════ AI hero layout ═══════════════════════ */
+.rk-hero-ai{position:relative;isolation:isolate;overflow:clip;display:grid;
+  grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(18px,4vw,52px);align-items:center;
+  padding:clamp(24px,5vw,64px);border-radius:var(--r-hero);color:#f7f2e6;
+  background:var(--grad-night);border:1px solid color-mix(in oklch,var(--motif-1) 20%,transparent)}
+.rk-hero-ai::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.75;
+  background:radial-gradient(70% 60% at 10% 0%,color-mix(in oklch,var(--pri) 40%,transparent),transparent 62%),
+    radial-gradient(50% 60% at 96% 100%,color-mix(in oklch,var(--motif-2) 20%,transparent),transparent 64%)}
+.rk-hero-ai .copy{display:grid;gap:12px;align-content:center;position:relative;z-index:2}
+.rk-hero-ai h1{margin:0;font-size:clamp(28px,4.4vw,52px);font-weight:900;line-height:1.14;letter-spacing:-.025em}
+.rk-hero-ai p{margin:0;font-size:15px;line-height:2;color:#cdc5b4;max-width:46ch}
+.rk-hero-ai .art{position:relative;display:grid;place-items:center;min-height:280px}
+.rk-hero-ai .tagline{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+
+/* ═══════════════════════ neural field ═══════════════════════ */
+.rk-net{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.rk-net .n-line{stroke:color-mix(in oklch,var(--motif-2) 34%,transparent);stroke-width:1;
+  stroke-dasharray:5 9;animation:net-flow 5s linear infinite}
+.rk-net .n-line.b{stroke:color-mix(in oklch,var(--pri) 40%,transparent);animation-duration:7s;animation-direction:reverse}
+.rk-net .n-node{fill:color-mix(in oklch,var(--motif-1) 80%,#fff);animation:net-pulse 3.6s ease-in-out infinite;
+  transform-box:fill-box;transform-origin:center}
+.rk-net .n-node.b{fill:var(--accent);animation-delay:-1.4s}
+@keyframes net-flow{to{stroke-dashoffset:-140}}
+@keyframes net-pulse{50%{opacity:.45;scale:.72}}
+
+/* ═══════════════════════ particles ═══════════════════════ */
+.rk-particles{position:absolute;inset:0;overflow:clip;pointer-events:none}
+.rk-particles i{position:absolute;inset-inline-start:var(--x);inset-block-start:var(--y);width:var(--s,3px);height:var(--s,3px);
+  border-radius:50%;background:color-mix(in oklch,var(--motif-1) 70%,#fff);opacity:var(--o,.5);
+  animation:part-float var(--d,9s) ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
+@keyframes part-float{to{translate:var(--tx,10px) var(--ty,-18px);opacity:calc(var(--o,.5) * .35)}}
+
+/* ═══════════════════════ robot / agent card ═══════════════════════ */
+.rk-agent-grid{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.rk-bot{position:relative;isolation:isolate;overflow:clip;display:grid;gap:12px;align-content:start;
+  padding:16px;border-radius:var(--r-card);border:1px solid var(--line);background:var(--card);
+  transition:transform var(--t) var(--ease),border-color var(--t) var(--ease),box-shadow var(--t) var(--ease)}
+.rk-bot::before{content:"";position:absolute;inset:-40% 40% auto -20%;height:150px;z-index:-1;
+  background:radial-gradient(circle,color-mix(in oklch,var(--pri) 22%,transparent),transparent 70%);opacity:.8}
+.rk-bot:hover{transform:translateY(-3px);border-color:color-mix(in oklch,var(--pri) 42%,var(--line));
+  box-shadow:0 20px 44px -32px var(--glow)}
+.rk-bot-top{display:flex;align-items:center;gap:11px;min-width:0}
+.rk-bot-ava{position:relative;flex:none;width:52px;height:52px;border-radius:15px;overflow:clip;
+  display:grid;place-items:center;background:color-mix(in oklch,var(--pri) 10%,transparent);
+  border:1px solid color-mix(in oklch,var(--pri) 22%,var(--line))}
+.rk-bot-ava svg{width:100%;height:100%;display:block}
+.rk-bot-id{flex:1;min-width:0;display:grid;gap:1px}
+.rk-bot-id b{font-size:15px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk-bot-id small{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk-bot .state{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:var(--ok);flex:none}
+.rk-bot .state i{width:7px;height:7px;border-radius:50%;background:currentColor;animation:rk-breathe 2.4s infinite}
+.rk-bot .state.off{color:var(--mute)}
+.rk-bot .state.busy{color:var(--accent)}
+.rk-bot-desc{margin:0;font-size:13px;line-height:1.9;color:var(--mute);min-height:2.6em}
+.rk-bot-skills{display:flex;flex-wrap:wrap;gap:5px}
+.rk-bot-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding-block-start:10px;border-block-start:1px solid var(--line);font-size:13px;color:var(--mute)}
+.rk-bot-foot b{color:var(--ink);font-weight:900}
+.rk-bot-bar{display:flex;gap:3px;align-items:flex-end;height:22px}
+.rk-bot-bar i{width:4px;border-radius:2px;background:color-mix(in oklch,var(--pri) 55%,transparent);animation:eq 1.4s ease-in-out infinite}
+.rk-bot-bar i:nth-child(2){animation-delay:.18s}.rk-bot-bar i:nth-child(3){animation-delay:.36s}
+.rk-bot-bar i:nth-child(4){animation-delay:.54s}.rk-bot-bar i:nth-child(5){animation-delay:.72s}
+@keyframes eq{50%{height:80%}}
+
+/* the big agent orb used on a detail panel */
+.rk-agent-orb{position:relative;width:min(100%,190px);aspect-ratio:1;margin-inline:auto;display:grid;place-items:center}
+.rk-agent-orb svg{width:100%;height:100%;overflow:visible}
+
+@media (max-width:900px){
+  .rk-agent-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rk-hero-ai{grid-template-columns:1fr}
+  .rk-hero-ai .art{order:-1;min-height:230px}
+}
+@media (max-width:620px){
+  .rk-agent-grid{grid-template-columns:1fr}
+  .rk-cover{aspect-ratio:auto;min-height:340px;align-content:center}
+  .rk-cover-split{grid-template-columns:1fr}
+  .rk-cover-split aside{order:-1}
+  .rk-cover h1,.rk-cover .t1{max-width:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .rk-cover .sheen::after,.rk-cover-art .halo,.rk-orb::before,.rk-orb-core,.rk-orb-rings i,
+  .rk-net .n-line,.rk-net .n-node,.rk-particles i,.rk-bot-bar i{animation:none}
+}
+html[data-motion=calm] .rk-cover .sheen::after,html[data-motion=calm] .rk-orb-core,
+html[data-motion=calm] .rk-orb-rings i,html[data-motion=calm] .rk-net .n-line,
+html[data-motion=calm] .rk-particles i{animation:none}

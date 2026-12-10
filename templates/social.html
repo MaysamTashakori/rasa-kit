@@ -7,32 +7,27 @@
 <meta name="description" content="داشبورد شبکه‌های اجتماعی رسا: حساب‌ها، رشد، بهترین زمان انتشار، صندوق پیام و زمان‌بندی پست.">
 <link rel="icon" href="../brand/rasa-symbol-light.svg">
 <link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../kit/tokens.css">
-<link rel="stylesheet" href="../kit/kit.css">
-<link rel="stylesheet" href="../kit/ui.css">
-<link rel="stylesheet" href="../kit/layout.css">
-<link rel="stylesheet" href="../kit/sections.css">
-<link rel="stylesheet" href="../kit/branding.css">
+<link rel="stylesheet" href="../kit/rasa.css">
 <script src="../vendor/echarts.min.js" defer></script>
 <style>
   .so-wrap{max-width:1180px;margin-inline:auto;padding:16px 16px 60px;display:grid;gap:12px}
   .so-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .so-top h1{margin:0;font-size:clamp(22px,3.4vw,32px);letter-spacing:-.02em}
-  .so-top p{margin:3px 0 0;color:var(--mute);font-size:12px}
+  .so-top p{margin:3px 0 0;color:var(--mute);font-size:13px}
   .so-actions{display:flex;gap:6px;flex-wrap:wrap}
   .so-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
   .so-kpi{padding:13px;display:grid;gap:3px}
-  .so-kpi .top{display:flex;align-items:center;justify-content:space-between;color:var(--mute);font-size:10.5px}
+  .so-kpi .top{display:flex;align-items:center;justify-content:space-between;color:var(--mute);font-size:13px}
   .so-kpi .sq{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:color-mix(in oklch,var(--pri) 11%,transparent);color:var(--pri)}
   .so-kpi .sq svg{width:14px;height:14px}
   .so-kpi b{font-size:clamp(20px,2.6vw,28px);font-weight:900;font-variant-numeric:tabular-nums;line-height:1.1}
-  .so-kpi small{font-size:10px;color:var(--mute)}
-  .so-kpi em{font-style:normal;font-size:10px;font-weight:800;color:var(--ok)}
+  .so-kpi small{font-size:13px;color:var(--mute)}
+  .so-kpi em{font-style:normal;font-size:13px;font-weight:800;color:var(--ok)}
   .so-accounts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
   .so-acc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:7px;align-items:center;padding:9px 10px;border:1px solid var(--line);border-radius:11px;background:var(--card);min-width:0}
-  .so-ava{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:10px;font-weight:900;color:#fff;background:#333}
-  .so-acc b{display:block;font-size:11px;line-height:1.4}
-  .so-acc small{display:block;font-size:9px;color:var(--mute);font-variant-numeric:tabular-nums}
+  .so-ava{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:13px;font-weight:900;color:#fff;background:#333}
+  .so-acc b{display:block;font-size:13px;line-height:1.4}
+  .so-acc small{display:block;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
   .so-acc i{width:6px;height:6px;border-radius:50%;background:var(--ok)}
   .so-acc i.off{background:var(--mute)}
   @media (max-width:900px){.so-accounts{grid-template-columns:1fr 1fr}}
@@ -41,39 +36,39 @@
   .so-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:10px}
   .so-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:12px;display:grid;gap:7px;min-width:0}
   .so-card>.h{display:flex;align-items:center;justify-content:space-between;gap:8px}
-  .so-card>.h b{font-size:12px;display:flex;align-items:center;gap:7px}
+  .so-card>.h b{font-size:13px;display:flex;align-items:center;gap:7px}
   .so-card>.h b::before{content:"";width:14px;height:2px;border-radius:2px;background:var(--accent)}
-  .so-card>.h small{font-size:9.5px;color:var(--mute)}
+  .so-card>.h small{font-size:13px;color:var(--mute)}
   .so-c8{grid-column:span 8}.so-c4{grid-column:span 4}.so-c7{grid-column:span 7}.so-c5{grid-column:span 5}.so-c12{grid-column:span 12}
   .so-chart{height:210px;min-width:0}
   @media (max-width:900px){.so-c8,.so-c4,.so-c7,.so-c5{grid-column:span 12}}
 
   .so-sched{display:grid;gap:6px}
   .so-post{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 9px;border:1px solid var(--line);border-radius:9px;background:var(--bg-2)}
-  .so-post .plat{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-size:8.5px;font-weight:900;color:#fff}
-  .so-post b{display:block;font-size:11px;line-height:1.6}
-  .so-post small{font-size:9px;color:var(--mute);font-variant-numeric:tabular-nums}
-  .so-post .st{font-size:8.5px;font-weight:800;border-radius:999px;padding:2px 6px;background:color-mix(in oklch,var(--ok) 14%,transparent);color:var(--ok)}
+  .so-post .plat{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-size:13px;font-weight:900;color:#fff}
+  .so-post b{display:block;font-size:13px;line-height:1.6}
+  .so-post small{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+  .so-post .st{font-size:13px;font-weight:800;border-radius:999px;padding:2px 6px;background:color-mix(in oklch,var(--ok) 14%,transparent);color:var(--ok)}
   .so-post .st.wait{background:color-mix(in oklch,var(--warn) 15%,transparent);color:var(--warn)}
 
   .so-inbox{display:grid;gap:5px;max-height:270px;overflow:auto}
   .so-msg{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 8px;border-radius:9px;border:1px solid transparent;cursor:pointer;background:none;text-align:start;font:inherit;color:inherit}
   .so-msg:hover{background:var(--bg-2);border-color:var(--line)}
-  .so-msg .ava{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:color-mix(in oklch,var(--pri) 12%,transparent);color:var(--pri);font-size:10px;font-weight:900}
-  .so-msg b{display:block;font-size:10.5px}
-  .so-msg small{display:block;font-size:9px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
-  .so-msg time{font-size:8.5px;color:var(--mute)}
+  .so-msg .ava{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:color-mix(in oklch,var(--pri) 12%,transparent);color:var(--pri);font-size:13px;font-weight:900}
+  .so-msg b{display:block;font-size:13px}
+  .so-msg small{display:block;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
+  .so-msg time{font-size:13px;color:var(--mute)}
   .so-msg.unread b::after{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--pri);margin-inline-start:4px;vertical-align:middle}
 
   .so-plats{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
-  .so-plat{display:grid;gap:4px;justify-items:center;padding:8px 4px;border:1px solid var(--line);border-radius:9px;background:var(--card);cursor:pointer;font:inherit;color:inherit;font-size:9px}
-  .so-plat .ic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:9px;font-weight:900}
+  .so-plat{display:grid;gap:4px;justify-items:center;padding:8px 4px;border:1px solid var(--line);border-radius:9px;background:var(--card);cursor:pointer;font:inherit;color:inherit;font-size:13px}
+  .so-plat .ic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:900}
   .so-plat[aria-pressed=true]{border-color:var(--pri);box-shadow:inset 0 0 0 1px var(--pri);background:color-mix(in oklch,var(--pri) 6%,var(--card))}
-  .so-field{display:grid;gap:3px;font-size:9.5px;color:var(--mute)}
-  .so-field textarea,.so-field input{width:100%;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit;font-size:11.5px;padding:8px 9px;min-width:0}
+  .so-field{display:grid;gap:3px;font-size:13px;color:var(--mute)}
+  .so-field textarea,.so-field input{width:100%;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit;font-size:13px;padding:8px 9px;min-width:0}
   .so-field textarea{min-height:80px;resize:vertical;line-height:1.8}
   .so-field input{height:36px}
-  .so-note{font-size:9.5px;color:var(--mute);line-height:1.8;margin:0}
+  .so-note{font-size:13px;color:var(--mute);line-height:1.8;margin:0}
 </style>
 </head>
 <body>
@@ -181,7 +176,7 @@ inboxEl.addEventListener("click", (e) => {
   const b = e.target.closest("[data-i]"); if (!b) return;
   const [n, m] = INBOX[+b.dataset.i];
   modal({ title: n, icon: "message", size: "sm",
-    body: `<p style="margin:0 0 8px;font-size:12px;line-height:1.9">${m}</p>
+    body: `<p style="margin:0 0 8px;font-size:13px;line-height:1.9">${m}</p>
       <label class="so-field"><span>${t("so.reply")}</span><textarea id="soReply" placeholder="پاسخ کوتاه…"></textarea></label>`,
     actions: [{ label: t("so.cancel") }, { label: t("so.reply"), value: "ok", primary: true }],
   }).then((v) => { if (v === "ok") { INBOX[+b.dataset.i][3] = false; paintInbox(); toast(t("so.replied")); } });

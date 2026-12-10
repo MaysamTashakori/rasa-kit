@@ -309,8 +309,8 @@ export const NAV = [
 const label = (it) => it.key || "rk.nav." + it.id;
 const flat = (nav) => nav.flatMap((g) => g.items);
 
-/** «<Made with={♥} by="Maysam Tashakori" />» — a designed signature, not raw code */
-export const credit = () => `<span class="rk-credit" dir="ltr" lang="en" title="Made with ♥ by Maysam Tashakori"><span class="rk-credit-in"><span class="t">&lt;Made</span><span class="a"> with</span><span class="e">=</span><span class="b">{<i aria-hidden="true">♥</i>}</span><span class="a"> by</span><span class="e">=</span><span class="s">"Maysam Tashakori"</span><span class="t"> /&gt;</span></span><span class="sr">Made with love by Maysam Tashakori</span></span>`;
+/** the owner's signature: a designed line, never raw JSX on the page */
+export const credit = () => `<span class="rk-credit" dir="ltr" lang="en" title="Made with ♥ by Maysam Tashakori"><span class="rk-credit-in"><span class="made">Made with</span><i class="heart" aria-hidden="true">♥</i><span class="by">by</span><b class="name">Maysam Tashakori</b></span><span class="sr">Made with love by Maysam Tashakori</span></span>`;
 const logo = () => `<img class="rk-logo-l" src="${BRAND}rasa-symbol-light.svg" alt=""><img class="rk-logo-d" src="${BRAND}rasa-symbol-dark.svg" alt="">`;
 
 let palette;

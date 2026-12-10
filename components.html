@@ -7,9 +7,7 @@
 <meta name="description" content="کامپوننت‌های رسا کیت: جدول پیشرفته، فرم، ویزارد، پنجره، منو و همه‌ی اجزای رابط برای فارسی، عربی و انگلیسی">
 <link rel="icon" href="brand/rasa-symbol-dark.svg">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="kit/tokens.css">
-<link rel="stylesheet" href="kit/kit.css">
-<link rel="stylesheet" href="kit/ui.css">
+<link rel="stylesheet" href="kit/rasa.css">
 <style>
 /* page-only layout */
 body{--rk-sticky:62px}
@@ -17,7 +15,7 @@ body{--rk-sticky:62px}
 .top .rk-wrap{display:flex;align-items:center;gap:10px;height:62px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:17px;white-space:nowrap}
 .logo img{width:36px;height:36px}
-.logo small{display:block;font-size:11px;font-weight:500;color:var(--mute);line-height:1}
+.logo small{display:block;font-size:13px;font-weight:500;color:var(--mute);line-height:1}
 .sp{flex:1}
 .pal-dots{display:flex;gap:6px}
 .pal-dots button{width:22px;height:22px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
@@ -42,19 +40,19 @@ body{--rk-sticky:62px}
 @media (max-width:700px){.demos,.demos.three{grid-template-columns:minmax(0,1fr)}}
 .demo{display:flex;flex-direction:column;min-width:0}
 .demo>h3{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 14px 0;font-size:13px;font-weight:800;color:var(--mute)}
-.demo>h3 .latin{font-size:11px;font-weight:700;color:var(--pri);background:color-mix(in oklch,var(--pri) 10%,transparent);padding:1px 8px;border-radius:var(--r-chip)}
+.demo>h3 .latin{font-size:13px;font-weight:700;color:var(--pri);background:color-mix(in oklch,var(--pri) 10%,transparent);padding:1px 8px;border-radius:var(--r-chip)}
 .demo .stage{flex:1;display:grid;gap:12px;align-content:center;padding:16px;min-width:0}
 .demo .stage.center{justify-items:center;text-align:center}
 .demo .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
 .snip{border-top:1px solid var(--line)}
-.snip summary{display:flex;align-items:center;justify-content:center;gap:6px;height:38px;cursor:pointer;list-style:none;font-size:12px;font-weight:800;color:var(--mute);transition:color var(--t) var(--ease)}
+.snip summary{display:flex;align-items:center;justify-content:center;gap:6px;height:38px;cursor:pointer;list-style:none;font-size:13px;font-weight:800;color:var(--mute);transition:color var(--t) var(--ease)}
 .snip summary::-webkit-details-marker{display:none}
 .snip summary:hover,.snip[open] summary{color:var(--pri)}
 .snip pre{margin:0;padding:12px 14px 14px;max-height:280px;overflow-y:auto;overflow-x:hidden;background:var(--bg-2);font:12px/1.7 var(--font-mono);white-space:pre-wrap;overflow-wrap:anywhere;direction:ltr;text-align:left;color:var(--ink)}
 .tabp{display:flex;justify-content:center;gap:clamp(14px,5vw,40px);padding:8px 0;text-align:center}
 .tabp>div{display:grid}
 .tabp b{font-size:clamp(26px,4vw,36px);line-height:1.2}
-.tabp small{font-size:12px;color:var(--mute)}
+.tabp small{font-size:13px;color:var(--mute)}
 .skel-card{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:var(--r-tile)}
 .skel-card div{display:grid;gap:8px}
 .pop-mini{display:grid;justify-items:center;gap:8px;text-align:center;min-width:200px}
@@ -457,7 +455,7 @@ table.rows = [{ id: 1, name: 'نگار رضایی', phone: '09121234567', city: 
 <footer><div class="rk-wrap">
   <rasa-motif kind="border" style="height:40px;margin-bottom:18px"></rasa-motif>
   <div data-i18n="foot">رسا کیت · کد با مجوز MIT · داده‌ها نمایشی‌اند</div>
-  <code lang="en" dir="ltr"><span class="h">&lt;Made</span> <span class="a">with</span>=<span class="b">{♥}</span> <span class="a">by</span>=<span class="c">"Maysam Tashakori"</span> <span class="h">/&gt;</span></code>
+  <span class="rk-credit" dir="ltr" lang="en" title="Made with ♥ by Maysam Tashakori"><span class="rk-credit-in"><span class="made">Made with</span><i class="heart" aria-hidden="true">♥</i><span class="by">by</span><b class="name">Maysam Tashakori</b></span><span class="sr">Made with love by Maysam Tashakori</span></span>
 </div></footer>
 
 <script>

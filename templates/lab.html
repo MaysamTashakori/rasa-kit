@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark" data-palette="lapis">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>آزمایشگاه خلاقیت · رسا کیت</title>
+<meta name="description" content="کاور، هیرو هوش مصنوعی، ربات و ایجنت، قاب موبایل و اپلیکیشن بانک، برد مداری، نمودار تابع، مولکول، درسنامهٔ تعاملی و اسکرول خلاق.">
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/rasa.css">
+<style>
+  .lb{max-width:1200px;margin-inline:auto;padding:16px 16px 80px;display:grid;gap:clamp(34px,6vw,72px)}
+  .lb-sec{display:grid;gap:14px;scroll-margin-top:84px}
+  .lb-sec>.h{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .lb-sec>.h h2{margin:0;font-size:clamp(21px,3vw,30px);font-weight:900;letter-spacing:-.02em}
+  .lb-sec>.h p{margin:2px 0 0;font-size:14px;color:var(--mute);line-height:1.9;max-width:64ch}
+  .lb-sec>.h .idx{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;flex:none;
+    background:color-mix(in oklch,var(--pri) 12%,transparent);color:var(--pri);font-size:13px;font-weight:900}
+  .lb-sec>.h .ttl{display:flex;align-items:center;gap:10px}
+  .lb-cover-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+  .lb-cover-grid .rk-cover{aspect-ratio:16/10;min-height:0;padding:clamp(18px,2.6vw,30px)}
+  .lb-cover-grid .rk-cover h1{font-size:clamp(22px,2.8vw,32px)}
+  .lb-cover-grid .rk-cover p{font-size:13.5px;line-height:1.9}
+  .lb-note{font-size:13px;line-height:2;color:var(--mute);margin:0}
+  .lb-code{margin:0;padding:13px;background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r-tile);
+    overflow:auto;font-family:var(--font-mono);font-size:13px;line-height:1.9;direction:ltr;text-align:left;color:var(--ink);max-height:280px}
+  .lb-code b{color:var(--pri);font-weight:800}
+  .lb-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+  .lb-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+  .lb-card{padding:14px;border-radius:var(--r-card);border:1px solid var(--line);background:var(--card);display:grid;gap:10px;min-width:0}
+  .lb-card>.h{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .lb-card>.h b{font-size:14px;font-weight:900}
+  .lb-card>.h small{font-size:12px;color:var(--mute)}
+  .lb-pcb{min-height:340px}
+  .lb-pcb .board-in{display:grid;gap:6px}
+  .lb-app-row{display:flex;gap:clamp(14px,3vw,32px);justify-content:center;flex-wrap:wrap;align-items:flex-start}
+  .lb-cap{font-size:12px;color:var(--mute);text-align:center;margin:6px 0 0}
+  @media (max-width:900px){.lb-2,.lb-3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div data-sitebar></div>
+<main class="lb">
+
+  <!-- ═══ 1 · hero ═══ -->
+  <section class="rk-hero-ai" id="hero">
+    <div class="copy">
+      <span class="rk-cover-eyebrow" style="color:var(--motif-1)"><i class="rk-dot"></i> آزمایشگاه</span>
+      <h1>هر چیزی که یک<br>محصول <em style="font-style:normal;color:var(--accent)">زنده</em> لازم دارد</h1>
+      <p>کاور، هیروی هوش مصنوعی، ربات و ایجنت، قاب موبایل و اپلیکیشن بانک، برد مداری، نمودار تابع، مولکول، درسنامهٔ تعاملی و اسکرول خلاق. همه با CSS و SVG، بدون یک تصویر یا کتابخانه.</p>
+      <div class="tagline">
+        <span class="rk-tag plain">بدون تصویر</span>
+        <span class="rk-tag plain">بدون CDN</span>
+        <span class="rk-tag plain">آفلاین</span>
+        <span class="rk-tag">RTL</span>
+      </div>
+    </div>
+    <div class="art" id="heroArt">
+      <div id="orbHost"></div>
+    </div>
+  </section>
+
+  <!-- ═══ 2 · covers ═══ -->
+  <section class="lb-sec" id="covers">
+    <div class="h">
+      <div class="ttl"><span class="idx">۱</span><div><h2>کاور</h2><p>سه حالت: شب، رنگ برند و کاغذ. هر سه با نسبت ۱۶:۹، درخششِ یک‌باره و هنرِ تولیدی در گوشه.</p></div></div>
+      <span class="rk-tag plain">.rk-cover</span>
+    </div>
+    <div class="lb-cover-grid">
+      <article class="rk-cover framed">
+        <span class="sheen"></span>
+        <span class="frame"><i></i><i></i><i></i><i></i></span>
+        <div class="rk-cover-art"><span class="halo"></span><span class="halo"></span></div>
+        <span class="rk-cover-eyebrow"><i class="rk-dot"></i> گزارش ۱۴۰۵</span>
+        <h1>رشد <em>پایدار</em></h1>
+        <p>سه فصل، یک مسیر: درآمد، حاشیه، سرمایه.</p>
+        <div class="rk-cover-meta"><span><b>۳۲</b> اسلاید</span><span>دی ۱۴۰۵</span></div>
+      </article>
+      <article class="rk-cover live">
+        <span class="sheen"></span>
+        <span class="rk-cover-eyebrow" style="color:var(--accent)"><i class="rk-dot"></i> محصول</span>
+        <h1 style="color:var(--pri-ink)">رزرو، <em>بی‌دردسر</em></h1>
+        <p>از پیام تا نوبت، در چهار گام.</p>
+        <div class="rk-cover-meta" style="color:color-mix(in oklch,var(--pri-ink) 78%,transparent)">
+          <span><b style="color:var(--pri-ink)">۴</b> گام</span><span>نسخهٔ ۲</span>
+        </div>
+      </article>
+      <article class="rk-cover paper">
+        <span class="rk-cover-eyebrow"><i class="rk-dot"></i> درسنامه</span>
+        <h1>فیزیک <em>دهم</em></h1>
+        <p>حرکت، نیرو، انرژی: با شکل، فرمول و پرسش.</p>
+        <div class="rk-cover-meta"><span><b>۱۲</b> فصل</span><span>مهر ۱۴۰۴</span></div>
+      </article>
+    </div>
+    <p class="lb-note">کاور را با یک کلاس بساز: <span class="latin">rk-cover</span> + <span class="latin">framed</span> یا <span class="latin">live</span> یا <span class="latin">paper</span>. در چاپ، درخشش و چرخش خاموش می‌شوند.</p>
+  </section>
+
+  <!-- ═══ 3 · agents ═══ -->
+  <section class="lb-sec" id="agents">
+    <div class="h">
+      <div class="ttl"><span class="idx">۲</span><div><h2>ایجنت‌ها</h2><p>چهرهٔ هر ایجنت از نامش ساخته می‌شود: یک نام، همیشه همان چهره. شش طرح هندسی، بدون فایل تصویر.</p></div></div>
+      <span class="rk-tag plain">cover.js</span>
+    </div>
+    <div class="rk-agent-grid" id="agentGrid"></div>
+
+    <div class="lb-2">
+      <div class="lb-card">
+        <div class="h"><b>بردِ خط تولید ایجنت</b><small>circuit.js</small></div>
+        <div class="rk-pcb lb-pcb" data-pcb>
+          <div class="pcb-head">
+            <span class="t"><i class="rk-dot"></i> Pipeline</span>
+            <span class="pins"><i></i><i></i><i></i><i></i></span>
+          </div>
+          <button type="button" class="pcb-node" style="--x:18%;--y:22%">
+            <span class="ic" data-i="chat"></span><b>پیام</b><small>کاربر می‌نویسد</small>
+          </button>
+          <button type="button" class="pcb-node" style="--x:76%;--y:22%">
+            <span class="ic" data-i="brain"></span><b>فهم</b><small>قصد و موجودیت</small>
+          </button>
+          <button type="button" class="pcb-node" style="--x:76%;--y:66%">
+            <span class="ic" data-i="flow"></span><b>اجرا</b><small>ابزار و API</small>
+          </button>
+          <button type="button" class="pcb-node" style="--x:18%;--y:66%">
+            <span class="ic" data-i="check-badge"></span><b>پاسخ</b><small>تأیید و ارسال</small>
+          </button>
+          <span class="pcb-silk">RK-PIPE-04</span>
+        </div>
+      </div>
+      <div class="lb-card">
+        <div class="h"><b>همین را کپی کن</b><span class="rk-tag plain">۲ تابع</span></div>
+        <pre class="lb-code"><b>import</b> { botCard, agentFace } from "../kit/cover.js";
+
+grid.innerHTML = [
+  { name: "رسا", role: "هماهنگ‌کننده" },
+  { name: "فاکتور", role: "مالی" },
+].map(botCard).join("");
+
+<b>import</b> { pcbBoard } from "../kit/circuit.js";
+pcbBoard(document.querySelector("[data-pcb]"));</pre>
+        <ul class="fl-list" style="list-style:none;margin:0;padding:0;display:grid;gap:8px">
+          <li style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px;font-size:13px;line-height:1.9;color:var(--mute)">
+            <span class="rk-tag">۱</span><span><b style="color:var(--ink)">چهرهٔ ثابت</b> هش نام، شش طرح؛ اسکرین‌شات و آزمون همیشه یکسان</span></li>
+          <li style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px;font-size:13px;line-height:1.9;color:var(--mute)">
+            <span class="rk-tag">۲</span><span><b style="color:var(--ink)">مسیرِ خودکار</b> برد، گره‌ها را به هم می‌دوزد؛ کافی است جای هر گره را بدهی</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 4 · app frames ═══ -->
+  <section class="lb-sec" id="apps">
+    <div class="h">
+      <div class="ttl"><span class="idx">۳</span><div><h2>اپ در قاب واقعی</h2><p>قاب آیفون و اندروید، نوار وضعیت، تب‌بار، دکمهٔ شناور، کارت بانک و ردیف‌های لیست. یک تصویر هم لازم نیست.</p></div></div>
+      <span class="rk-tag plain">device.css</span>
+    </div>
+    <div class="lb-app-row">
+      <div>
+        <div class="rk-phone">
+          <div class="rk-phone-screen">
+            <span class="rk-island" aria-hidden="true"></span>
+            <div class="rk-status" aria-hidden="true">
+              <span>۹:۴۱</span>
+              <span class="sig"><i></i><i></i><i></i><i></i></span>
+              <span class="bat"><i></i></span>
+            </div>
+            <div class="rk-app">
+              <div class="rk-app-head">
+                <span class="ava">م</span>
+                <span class="who"><small>سلام</small><b>میثم</b></span>
+              </div>
+              <div class="rk-app-body">
+                <div class="rk-bank">
+                  <div class="top"><b>رسا بانک</b><span class="chip" aria-hidden="true"></span></div>
+                  <div class="num" dir="ltr">•••• •••• •••• ۴۰۲۱</div>
+                  <div class="foot">
+                    <span><small>موجودی</small><b>۱۲٬۴۸۰٬۰۰۰</b></span>
+                    <span><small>انقضا</small><b dir="ltr">۰۸/۲۹</b></span>
+                  </div>
+                </div>
+                <div class="rk-quick">
+                  <button type="button"><span data-i="card"></span>کارت</button>
+                  <button type="button"><span data-i="upload"></span>انتقال</button>
+                  <button type="button"><span data-i="qr"></span>پرداخت</button>
+                  <button type="button"><span data-i="chart"></span>گزارش</button>
+                </div>
+                <div class="rk-seg" role="group" aria-label="بازه">
+                  <button type="button" aria-pressed="true">هفته</button>
+                  <button type="button" aria-pressed="false">ماه</button>
+                  <button type="button" aria-pressed="false">سال</button>
+                </div>
+                <div class="rk-balance">
+                  <small>خرج این ماه</small>
+                  <b>۳٬۲۴۰<span class="u"> هزار</span></b>
+                </div>
+                <div class="rk-row">
+                  <span class="ic" data-i="wallet"></span>
+                  <span class="txt"><b>سوپرمارکت</b><small>امروز · ۱۸:۰۴</small></span>
+                  <span class="amt">−۴۸۰٬۰۰۰</span>
+                </div>
+                <div class="rk-row">
+                  <span class="ic" data-i="gift"></span>
+                  <span class="txt"><b>کافه</b><small>دیروز · ۱۰:۲۲</small></span>
+                  <span class="amt">−۱۲۵٬۰۰۰</span>
+                </div>
+              </div>
+              <button type="button" class="rk-app-fab" aria-label="پرداخت تازه"><span data-i="bolt"></span></button>
+              <nav class="rk-app-nav" aria-label="تب‌ها">
+                <button type="button" aria-current="page"><span data-i="grid"></span>خانه</button>
+                <button type="button"><span data-i="chart"></span>گزارش</button>
+                <button type="button"><span data-i="wallet"></span>کارت</button>
+                <button type="button"><span data-i="user"></span>من</button>
+              </nav>
+              <span class="rk-app-home" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+        <p class="lb-cap">iOS</p>
+      </div>
+
+      <div>
+        <div class="rk-phone android">
+          <div class="rk-phone-screen">
+            <span class="rk-punch" aria-hidden="true"></span>
+            <div class="rk-status" aria-hidden="true">
+              <span>۹:۴۱</span>
+              <span class="sig"><i></i><i></i><i></i><i></i></span>
+              <span class="bat"><i></i></span>
+            </div>
+            <div class="rk-app live">
+              <div class="rk-app-head">
+                <span class="ava">ر</span>
+                <span class="who"><small>رسا استودیو</small><b>سالن الماس</b></span>
+              </div>
+              <div class="rk-app-body">
+                <div class="rk-balance">
+                  <small>نوبت بعدی</small>
+                  <b>۱۸:۳۰</b>
+                  <span class="u">کوتاهی و اصلاح</span>
+                </div>
+                <div class="rk-seg" role="group" aria-label="روز">
+                  <button type="button" aria-pressed="true">امروز</button>
+                  <button type="button" aria-pressed="false">فردا</button>
+                </div>
+                <div class="rk-row">
+                  <span class="ic" data-i="clock"></span>
+                  <span class="txt"><b>۱۰:۰۰</b><small>رنگ · سارا</small></span>
+                  <span class="amt">۲</span>
+                </div>
+                <div class="rk-row">
+                  <span class="ic" data-i="clock"></span>
+                  <span class="txt"><b>۱۲:۳۰</b><small>کوتاهی · رضا</small></span>
+                  <span class="amt">۱</span>
+                </div>
+                <div class="rk-row">
+                  <span class="ic" data-i="star"></span>
+                  <span class="txt"><b>امتیاز سالن</b><small>از ۲۴۸ نظر</small></span>
+                  <span class="amt">۴٫۸</span>
+                </div>
+              </div>
+              <nav class="rk-app-nav" aria-label="تب‌ها">
+                <button type="button" aria-current="page"><span data-i="calendar"></span>نوبت</button>
+                <button type="button"><span data-i="users"></span>مشتری</button>
+                <button type="button"><span data-i="chart"></span>گزارش</button>
+                <button type="button"><span data-i="settings"></span>تنظیم</button>
+              </nav>
+              <span class="rk-app-home" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+        <p class="lb-cap">Android</p>
+      </div>
+
+      <div style="flex:1;min-width:min(100%,300px);display:grid;gap:12px;align-content:start">
+        <div class="rk-browser">
+          <div class="rk-browser-bar">
+            <span class="rk-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="rk-url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>rasa-studio.ir/dashboard</span>
+          </div>
+          <div class="rk-browser-body" style="padding:14px;display:grid;gap:10px">
+            <div class="rk-grid g3">
+              <div class="rk-kpi"><span class="ic" data-i="users"></span><span class="label">مشتری</span><span class="value">۲٬۴۸۰</span></div>
+              <div class="rk-kpi"><span class="ic" data-i="calendar"></span><span class="label">نوبت</span><span class="value">۳۲۴</span></div>
+              <div class="rk-kpi"><span class="ic" data-i="wallet"></span><span class="label">درآمد</span><span class="value">۹۲</span></div>
+            </div>
+            <p class="lb-note" style="margin:0">قاب مرورگر برای اسکرین‌شات محصول و صفحهٔ فرود.</p>
+          </div>
+        </div>
+        <div class="rk-watch">
+          <div class="rk-watch-screen">
+            <div style="display:grid;gap:2px">
+              <b style="font-size:22px;font-weight:900">۱۸:۳۰</b>
+              <small style="font-size:11px;opacity:.7">نوبت بعدی</small>
+            </div>
+          </div>
+        </div>
+        <p class="lb-cap">ساعت</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 5 · diagrams ═══ -->
+  <section class="lb-sec" id="diagrams">
+    <div class="h">
+      <div class="ttl"><span class="idx">۴</span><div><h2>نمودار، تابع، مولکول</h2><p>فلوچارت با تصمیم و برچسب، نمودار تابع با محور و مساحت زیر منحنی، و مولکول با پیوند دوگانه.</p></div></div>
+      <span class="rk-tag plain">diagram.js</span>
+    </div>
+
+    <div class="lb-2">
+      <div class="lb-card">
+        <div class="h"><b>فلوچارت سفارش</b><small>با تصمیم</small></div>
+        <div id="flowHost"></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button type="button" class="rk-btn" id="flowPlay" style="height:34px;font-size:13px">اجرا</button>
+          <button type="button" class="rk-btn" id="flowStop" style="height:34px;font-size:13px">توقف</button>
+        </div>
+      </div>
+
+      <div class="lb-card">
+        <div class="h"><b>نمودار تابع</b><small>ریاضی</small></div>
+        <div id="fnHost"></div>
+        <p class="lb-note">منحنی، محور، نقطه و مساحت زیر نمودار؛ همه با <span class="latin">sample</span> یک تابع ساده.</p>
+      </div>
+    </div>
+
+    <div class="lb-3">
+      <div class="lb-card">
+        <div class="h"><b>بنزن</b><small>شیمی</small></div>
+        <div id="mol1"></div>
+      </div>
+      <div class="lb-card">
+        <div class="h"><b>آب</b><small>قطبی</small></div>
+        <div id="mol2"></div>
+      </div>
+      <div class="lb-card">
+        <div class="h"><b>اتانول</b><small>الکل</small></div>
+        <div id="mol3"></div>
+      </div>
+    </div>
+
+    <div class="lb-card">
+      <div class="h"><b>جدول تناوبی فشرده</b><small>۲۹ عنصر پرکاربرد</small></div>
+      <div id="periodicHost"></div>
+      <p class="lb-note" id="elInfo">روی یک عنصر بزن تا نام و دستهٔ آن را ببینی.</p>
+    </div>
+  </section>
+
+  <!-- ═══ 6 · lesson ═══ -->
+  <section class="lb-sec" id="lesson">
+    <div class="h">
+      <div class="ttl"><span class="idx">۵</span><div><h2>درسنامهٔ تعاملی</h2><p>یک تخته برای هر مفهوم: متن کوتاه، شکل، فرمول و یک پرسش با بازخورد فوری. برای فیزیک، ریاضی و شیمی.</p></div></div>
+      <span class="rk-tag plain">lesson()</span>
+    </div>
+    <div class="lb-2">
+      <div id="lesson1"></div>
+      <div class="lb-card">
+        <div class="h"><b>در کد</b><span class="rk-tag plain">یک فراخوانی</span></div>
+        <pre class="lb-code">lesson(el, {
+  eyebrow: "فیزیک دهم · فصل ۱",
+  title: "حرکت با شتاب ثابت",
+  body: "&lt;p&gt;سرعت …&lt;/p&gt;",
+  formula: "&lt;var&gt;v&lt;/var&gt; = &lt;var&gt;v&lt;sub&gt;۰&lt;/sub&gt;&lt;/var&gt; + &lt;b&gt;a t&lt;/b&gt;",
+  steps: ["شتاب را پیدا کن", "زمان را …"],
+  figure: chartMarkup,
+  question: { q: "…", options: ["…"], ok: 1, why: "…" },
+});</pre>
+        <p class="lb-note">پرسش، <span class="latin">lesson:answer</span> را با <span class="latin">{ ok: true }</span> منتشر می‌کند؛ نمره‌دهی را به خودت وصل کن.</p>
+      </div>
+    </div>
+
+    <div id="lesson2"></div>
+  </section>
+
+  <!-- ═══ 7 · scroll ═══ -->
+  <section class="lb-sec" id="scroll">
+    <div class="h">
+      <div class="ttl"><span class="idx">۶</span><div><h2>اسکرول خلاق</h2><p>خط خواندن، صحنهٔ میخ‌شده، ریل افقی، کارت‌های روی هم و داستان با تصویر ثابت.</p></div></div>
+      <span class="rk-tag plain">scroll.js</span>
+    </div>
+
+    <div class="rk-hrail" data-hrail>
+      <div class="rk-hrail-in">
+        <div class="rk-hrail-head">
+          <div><b>ریل افقی</b><br><small>اسکرول عمودی، حرکت افقی</small></div>
+          <small class="mute" id="railP">۰٪</small>
+        </div>
+        <div class="rk-hrail-track" id="railTrack">
+          <article class="rk-hcard"><span class="num">۰۱</span><span class="rk-tag">گام</span><b>پیام</b><small>کاربر می‌نویسد؛ ایجنت در یک ثانیه پاسخ می‌دهد.</small></article>
+          <article class="rk-hcard"><span class="num">۰۲</span><span class="rk-tag">گام</span><b>نوبت</b><small>خدمت، روز و ساعت از تقویم شمسی.</small></article>
+          <article class="rk-hcard"><span class="num">۰۳</span><span class="rk-tag">گام</span><b>بیعانه</b><small>درگاه یا کیف پول، با رسید.</small></article>
+          <article class="rk-hcard"><span class="num">۰۴</span><span class="rk-tag">گام</span><b>یادآوری</b><small>پیامک صبح روز نوبت.</small></article>
+          <article class="rk-hcard"><span class="num">۰۵</span><span class="rk-tag">گام</span><b>بازخورد</b><small>امتیاز و دعوت به بازگشت.</small></article>
+        </div>
+        <div class="rk-hrail-bar" aria-hidden="true"><i></i></div>
+      </div>
+    </div>
+
+    <div class="rk-story" data-story>
+      <div class="rk-story-vis">
+        <div class="rk-card" style="padding:18px;display:grid;gap:10px;place-items:center;min-height:280px">
+          <div class="rk-orb" style="width:min(60%,190px)"><div class="rk-orb-rings" aria-hidden="true"><i></i><i></i><i></i></div><div class="rk-orb-core" aria-hidden="true"></div></div>
+          <b style="font-size:15px">هستهٔ ایجنت</b>
+          <small style="font-size:13px;color:var(--mute)">با هر گام، یک لایه روشن می‌شود</small>
+        </div>
+      </div>
+      <div class="rk-story-steps">
+        <div class="rk-story-step"><span class="n">۱</span><b>گوش دادن</b><p>پیام را می‌گیرد، زبان و قصد را می‌فهمد و اگر لازم بود سؤال می‌پرسد.</p></div>
+        <div class="rk-story-step"><span class="n">۲</span><b>تصمیم</b><p>ابزار درست را انتخاب می‌کند: تقویم، قیمت، موجودی یا ارجاع به انسان.</p></div>
+        <div class="rk-story-step"><span class="n">۳</span><b>اجرا</b><p>کار را انجام می‌دهد و نتیجه را با یک جملهٔ کوتاه برمی‌گرداند.</p></div>
+        <div class="rk-story-step"><span class="n">۴</span><b>یادگیری</b><p>هر پاسخ و بازخورد در حافظه می‌ماند تا پاسخ بعدی دقیق‌تر باشد.</p></div>
+      </div>
+    </div>
+
+    <div class="rk-stack">
+      <div class="rk-stack-item" style="--i:0"><div class="rk-stack-card"><span class="tag">۰۱ · توکن</span><h3>یک فایل، همهٔ رنگ‌ها</h3><p>شش پالت ایرانی و شش پالت تازه، روشن و تاریک، همه با یک قرارداد نام.</p></div></div>
+      <div class="rk-stack-item" style="--i:1"><div class="rk-stack-card"><span class="tag">۰۲ · تایپ</span><h3>فارسی، درست خوانده می‌شود</h3><p>مقیاس نوع از ۱۳ پیکسل شروع می‌شود؛ زیر آن فقط گلیف داخل نشان.</p></div></div>
+      <div class="rk-stack-item" style="--i:2"><div class="rk-stack-card"><span class="tag">۰۳ · حرکت</span><h3>حرکت، تأیید است نه تزئین</h3><p>هر انیمیشن یک خبر می‌دهد و با <span class="latin">prefers-reduced-motion</span> ساکت می‌شود.</p></div></div>
+    </div>
+  </section>
+
+</main>
+
+<script type="module">
+import { register, num, t } from "../kit/i18n.js";
+import { hydrateIcons } from "../kit/layout.js";
+import { reveal } from "../kit/motion.js";
+import { superAdmin } from "../kit/branding.js";
+import { sitebar } from "./sitebar.js";
+import { orb, botCard, neural, particles } from "../kit/cover.js";
+import { pcbBoard } from "../kit/circuit.js";
+import { flowchart, fnPlot, molecule, lesson, periodic } from "../kit/diagram.js";
+import { bootScroll } from "../kit/scroll.js";
+import "../kit/islimi.js";
+
+register({
+  fa: { lbA: "ایجنت‌ها", lbB: "همه‌چیز" },
+  ar: { lbA: "الوكلاء", lbB: "كل شيء" },
+  en: { lbA: "Agents", lbB: "Everything" },
+});
+
+superAdmin({ page: "flow" });
+document.querySelector("[data-sitebar]").outerHTML = sitebar("flow");
+hydrateIcons(document);
+
+/* hero art */
+orb(document.getElementById("orbHost"), { label: "هوش مصنوعی رسا" });
+neural(document.getElementById("heroArt"), { nodes: 16, links: 26, seed: 5 });
+particles(document.getElementById("heroArt"), 16, 9);
+
+/* agents */
+const AGENTS = [
+  { name: "رسا", role: "هماهنگ‌کننده", desc: "کار را میان ایجنت‌ها تقسیم می‌کند و پاسخ نهایی را می‌نویسد.", skills: ["مسیریابی", "حافظه"], meta: "۴۲ ابزار" },
+  { name: "فاکتور", role: "مالی", desc: "فاکتور، بیعانه و تسویه؛ همه با عدد صحیح تومان.", skills: ["فاکتور", "درگاه"], meta: "۱۲ ابزار" },
+  { name: "نوبت‌ده", role: "رزرو", desc: "تقویم شمسی، تداخل، لغو و یادآوری را می‌داند.", skills: ["تقویم", "پیامک"], meta: "۸ ابزار" },
+  { name: "میزبان", role: "پشتیبانی", desc: "پرسش‌های رایج را از دانش‌نامه پاسخ می‌دهد و در صورت نیاز ارجاع می‌دهد.", skills: ["RAG", "ارجاع"], meta: "۲۴ سند" },
+  { name: "نگهبان", role: "امنیت", desc: "نرخ خطا، تلاش ورود و مصرف را می‌پاید و هشدار می‌دهد.", skills: ["پایش", "هشدار"], meta: "زنده", state: "busy", stateLabel: "در حال کار" },
+  { name: "مترجم", role: "چندزبانه", desc: "فارسی، عربی و انگلیسی را با لحن یکسان برمی‌گرداند.", skills: ["fa", "ar", "en"], meta: "۳ زبان", state: "off", stateLabel: "خاموش" },
+];
+document.getElementById("agentGrid").innerHTML = AGENTS.map(botCard).join("");
+
+pcbBoard(document.querySelector("[data-pcb]"));
+
+/* flowchart */
+const fc = flowchart(document.getElementById("flowHost"), {
+  dir: "ttb",
+  label: "جریان سفارش",
+  nodes: [
+    { id: "a", label: "شروع گفت‌وگو", kind: "start" },
+    { id: "b", label: "تشخیص قصد", hint: "زبان و نیت", kind: "step" },
+    { id: "c", label: "موجود است؟", kind: "decision" },
+    { id: "d", label: "ثبت نوبت", hint: "تقویم شمسی", kind: "step" },
+    { id: "e", label: "پیشنهاد زمان دیگر", kind: "step" },
+    { id: "f", label: "پایان", kind: "end" },
+  ],
+  edges: [
+    { from: "a", to: "b" },
+    { from: "b", to: "c" },
+    { from: "c", to: "d", label: "بله" },
+    { from: "c", to: "e", label: "خیر" },
+    { from: "e", to: "c" },
+    { from: "d", to: "f" },
+  ],
+});
+let run;
+document.getElementById("flowPlay").addEventListener("click", () => { run?.stop(); run = fc.play(820); });
+document.getElementById("flowStop").addEventListener("click", () => run?.stop());
+
+/* function plot: a parabola with a shaded area and a moving point */
+const f1 = (x) => -0.18 * x * x + 2.4;
+const f2 = (x) => Math.sin(x) * 1.6;
+fnPlot(document.getElementById("fnHost"), {
+  xMin: -6, xMax: 6, yMin: -3, yMax: 4,
+  label: "نمودار تابع",
+  fns: [
+    { f: f1, label: "f(x) = −۰٫۱۸x² + ۲٫۴", area: [-2.4, 2.4] },
+    { f: f2, label: "g(x) = ۱٫۶ sin x", tone: "c2" },
+  ],
+  point: { x: 1.6, f: f1 },
+});
+
+/* molecules */
+molecule(document.getElementById("mol1"), { preset: "benzene", caption: "<b>بنزن</b> حلقهٔ آروماتیک با شش کربن" });
+molecule(document.getElementById("mol2"), { preset: "water", caption: "<b>آب</b> زاویهٔ ۱۰۴٫۵ درجه" });
+molecule(document.getElementById("mol3"), { preset: "ethanol", caption: "<b>اتانول</b> گروه هیدروکسیل" });
+
+/* periodic */
+periodic(document.getElementById("periodicHost"), {
+  pick: (e) => {
+    document.getElementById("elInfo").innerHTML = `<b>${e.name}</b> · نماد ${e.sym} · عدد اتمی ${num(e.z)} · دسته ${e.cat}`;
+  },
+});
+
+/* lessons */
+const fig = document.createElement("div");
+fig.id = "lessonFig";
+lesson(document.getElementById("lesson1"), {
+  eyebrow: "فیزیک دهم · فصل ۱",
+  time: "۶ دقیقه",
+  title: "حرکت با شتاب ثابت",
+  body: `<p>وقتی شتاب ثابت است، سرعت <strong>خطی</strong> بالا می‌رود و جابه‌جایی با توان دوم زمان رشد می‌کند. همین دو رابطه، پایهٔ بیشتر مسائل این فصل است.</p>`,
+  steps: ["شتاب را از تغییر سرعت بر زمان حساب کن", "سرعت را در لحظهٔ خواسته‌شده بنویس", "جابه‌جایی را با رابطهٔ درجه دو به‌دست آور"],
+  formula: `<var>v</var> = <var>v<sub>۰</sub></var> + <b>a t</b> &nbsp;·&nbsp; <var>x</var> = <var>v<sub>۰</sub> t</var> + ½<b>a t²</b> <small>یکا: متر بر ثانیه</small>`,
+  figure: `<div id="lessonGraph" style="width:100%"></div>`,
+  question: {
+    q: "اگر شتاب صفر باشد، سرعت چه می‌شود؟",
+    options: ["صفر می‌شود", "ثابت می‌ماند", "دوبرابر می‌شود"],
+    ok: 1,
+    hint: "به رابطهٔ v = v₀ + a t نگاه کن.",
+    why: "با a = ۰ سرعت برابر v₀ می‌ماند؛ جسم با سرعت ثابت جلو می‌رود.",
+  },
+});
+const t1 = (x) => 0.5 * x * x;
+fnPlot(document.getElementById("lessonGraph"), {
+  xMin: 0, xMax: 5, yMin: 0, yMax: 6, fns: [{ f: t1, label: "x = ½ a t²" }], point: { x: 3, f: t1 },
+});
+
+lesson(document.getElementById("lesson2"), {
+  eyebrow: "شیمی یازدهم · پیوند",
+  time: "۵ دقیقه",
+  flip: true,
+  title: "چرا آب قطبی است؟",
+  body: `<p>اکسیژن الکترونگاتیوی بیشتری دارد، پس ابر الکترونی به سمت آن کشیده می‌شود. نتیجه دو قطب جزئی است و مولکول، زاویه می‌گیرد: <strong>۱۰۴٫۵ درجه</strong>. همین قطبیت، آب را حل‌کنندهٔ خوبی می‌کند.</p>`,
+  steps: ["الکترونگاتیوی را مقایسه کن", "شکل هندسی را از دافعهٔ جفت‌ها پیدا کن", "قطبیت را از مجموع بردارها بخوان"],
+  formula: `<var>ΔEN</var> = <b>۳٫۴۴ − ۲٫۲۰</b> = ۱٫۲۴ <small>پیوند قطبی</small>`,
+  figure: `<div id="lessonMol"></div>`,
+  question: {
+    q: "کدام مولکول با وجود پیوند قطبی، در مجموع ناقطبی است؟",
+    options: ["CO₂", "H₂O", "NH₃"],
+    ok: 0,
+    hint: "به تقارن هندسه فکر کن.",
+    why: "CO₂ خطی است و دو بردار مساوی در جهت مخالف، یکدیگر را حذف می‌کنند.",
+  },
+});
+molecule(document.getElementById("lessonMol"), { preset: "water" });
+
+/* scroll */
+bootScroll(document);
+const rail = document.querySelector("[data-hrail]");
+const railP = document.getElementById("railP");
+addEventListener("scroll", () => {
+  const p = getComputedStyle(rail).getPropertyValue("--p").trim() || "0";
+  railP.textContent = `${num(Math.round(Number(p) * 100))}٪`;
+}, { passive: true });
+
+reveal(document);
+</script>
+</body>
+</html>

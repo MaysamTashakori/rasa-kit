@@ -1,0 +1,67 @@
+/* Rasa Kit · calc.css — calculators people actually use. MIT.
+   .rk-calc     a keypad calculator with history and keyboard input
+   .rk-loan     an instalment (اقساط) planner: amount, rate, months, result table
+   .rk-split    a bill splitter with people and tip
+   Persian digits everywhere through i18n; every field is a real input with a label. */
+
+.rk-calc{display:grid;gap:10px;padding:14px;border-radius:var(--r-card);border:1px solid var(--line);
+  background:var(--card);max-width:360px;margin-inline:auto}
+.rk-calc-screen{display:grid;gap:2px;justify-items:end;padding:12px 14px;border-radius:var(--r-tile);
+  background:var(--bg-2);border:1px solid var(--line);min-height:78px;align-content:end}
+.rk-calc-screen .expr{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;direction:ltr;
+  min-height:1.4em;word-break:break-all;text-align:end}
+.rk-calc-screen .out{font-size:clamp(26px,6vw,34px);font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums;
+  direction:ltr;line-height:1.15;word-break:break-all}
+.rk-calc-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.rk-calc-keys button{height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  font:inherit;font-size:17px;font-weight:800;cursor:pointer;transition:transform var(--t-fast) var(--ease),background var(--t-fast) var(--ease)}
+.rk-calc-keys button:hover{background:var(--bg-2)}
+.rk-calc-keys button:active{transform:scale(.96)}
+.rk-calc-keys button.op{color:var(--pri);background:color-mix(in oklch,var(--pri) 8%,var(--card));border-color:color-mix(in oklch,var(--pri) 22%,var(--line))}
+.rk-calc-keys button.eq{background:var(--grad-live);color:var(--on-live);border-color:transparent}
+.rk-calc-keys button.wide{grid-column:span 2}
+.rk-calc-keys button.fn{font-size:14px;color:var(--mute)}
+.rk-calc-hist{display:grid;gap:3px;max-height:110px;overflow:auto;font-size:12px;color:var(--mute);scrollbar-width:thin}
+.rk-calc-hist button{display:flex;justify-content:space-between;gap:8px;border:0;background:none;color:inherit;
+  font:inherit;font-size:12px;padding:4px 6px;border-radius:7px;cursor:pointer;text-align:start}
+.rk-calc-hist button:hover{background:var(--bg-2);color:var(--ink)}
+
+/* ── instalment planner ── */
+.rk-loan{display:grid;gap:12px;padding:14px;border-radius:var(--r-card);border:1px solid var(--line);background:var(--card)}
+.rk-loan .fields{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.rk-loan label{display:grid;gap:4px;font-size:12px;color:var(--mute);font-weight:700}
+.rk-loan input,.rk-loan select{height:42px;border-radius:11px;border:1px solid var(--line);background:var(--bg-2);
+  padding-inline:11px;font:inherit;font-size:14px;font-weight:800;color:var(--ink);outline:none;width:100%}
+.rk-loan input:focus,.rk-loan select:focus{border-color:var(--pri);box-shadow:0 0 0 3px color-mix(in oklch,var(--pri) 13%,transparent)}
+.rk-loan .out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rk-loan .big{grid-column:1 / -1;display:grid;gap:2px;padding:14px;border-radius:var(--r-tile);
+  background:color-mix(in oklch,var(--pri) 8%,var(--card));border:1px solid color-mix(in oklch,var(--pri) 20%,var(--line))}
+.rk-loan .big small{font-size:12px;color:var(--mute)}
+.rk-loan .big b{font-size:clamp(22px,4vw,30px);font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--pri)}
+.rk-loan .kv{display:grid;gap:2px;padding:10px;border-radius:10px;background:var(--bg-2);border:1px solid var(--line)}
+.rk-loan .kv small{font-size:11px;color:var(--mute)}
+.rk-loan .kv b{font-size:15px;font-weight:900;font-variant-numeric:tabular-nums}
+.rk-loan .rows{display:grid;gap:0;font-size:12px;border:1px solid var(--line);border-radius:10px;overflow:clip}
+.rk-loan .rows .r{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:8px;padding:7px 10px;align-items:center}
+.rk-loan .rows .r:nth-child(odd){background:var(--bg-2)}
+.rk-loan .rows .r.h{font-weight:900;color:var(--mute);font-size:11px;background:var(--card);position:sticky;top:0}
+.rk-loan .rows b{font-weight:800;font-variant-numeric:tabular-nums;text-align:end}
+.rk-loan .rows span{text-align:end;font-variant-numeric:tabular-nums;color:var(--mute)}
+
+/* ── split ── */
+.rk-split{display:grid;gap:10px;padding:14px;border-radius:var(--r-card);border:1px solid var(--line);background:var(--card)}
+.rk-split .stepper{display:flex;align-items:center;gap:8px;justify-content:space-between;
+  padding:8px 10px;border-radius:11px;border:1px solid var(--line);background:var(--bg-2)}
+.rk-split .stepper button{width:34px;height:34px;border-radius:9px;border:0;background:var(--card);color:var(--ink);
+  font:inherit;font-size:18px;font-weight:900;cursor:pointer}
+.rk-split .stepper b{font-size:16px;font-weight:900;font-variant-numeric:tabular-nums}
+.rk-split .each{display:grid;gap:2px;place-items:center;padding:12px;border-radius:var(--r-tile);
+  background:color-mix(in oklch,var(--pri) 8%,var(--card));border:1px solid color-mix(in oklch,var(--pri) 20%,var(--line))}
+.rk-split .each small{font-size:12px;color:var(--mute)}
+.rk-split .each b{font-size:clamp(20px,4vw,26px);font-weight:900;color:var(--pri);font-variant-numeric:tabular-nums}
+
+@media (max-width:560px){
+  .rk-loan .fields{grid-template-columns:1fr 1fr}
+  .rk-loan .rows .r{grid-template-columns:auto 1fr 1fr;font-size:11px}
+  .rk-loan .rows .r span:nth-child(2){display:none}
+}

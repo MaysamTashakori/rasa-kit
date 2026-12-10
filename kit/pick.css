@@ -1,0 +1,59 @@
+/* Rasa Kit · pick.css — a card picker you can swipe, with a stack behind it. MIT.
+   <rasa-pick> holds .pick-card children; the top one is draggable. Keyboard: ←/→ or 1/2.
+
+   .rk-pick        the stage
+   .rk-pick-card   a card; data-state="like|pass|skip"
+   .rk-pick-hint   the like / pass stamps that appear while dragging
+   .rk-pick-acts   the three round buttons under the stack */
+
+.rk-pick{position:relative;display:grid;gap:14px;justify-items:center;max-width:420px;margin-inline:auto}
+.rk-pick-stage{position:relative;width:100%;aspect-ratio:3 / 4;max-height:min(64vh,520px);touch-action:pan-y}
+.rk-pick-card{position:absolute;inset:0;border-radius:var(--r-hero);overflow:clip;isolation:isolate;
+  display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:18px;color:#f6f2e9;
+  background:var(--grad-night);border:1px solid color-mix(in oklch,var(--motif-1) 28%,transparent);
+  box-shadow:0 30px 60px -44px #000;will-change:transform;
+  transition:transform .35s var(--ease),opacity .35s var(--ease)}
+.rk-pick-card[data-i="1"]{scale:.955;translate:0 12px;filter:brightness(.92)}
+.rk-pick-card[data-i="2"]{scale:.91;translate:0 24px;filter:brightness(.84)}
+.rk-pick-card[data-i="3"]{scale:.87;translate:0 34px;filter:brightness(.78)}
+.rk-pick-card.drag{transition:none}
+.rk-pick-card.out{transform:translate(var(--tx,0),var(--ty,0)) rotate(var(--rot,0deg));opacity:0}
+.rk-pick-card::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.75;
+  background:radial-gradient(90% 60% at 20% 0%,color-mix(in oklch,var(--pri) 44%,transparent),transparent 66%),
+    radial-gradient(70% 60% at 100% 100%,color-mix(in oklch,var(--motif-1) 22%,transparent),transparent 64%)}
+.rk-pick-card .art{position:absolute;inset:0;display:grid;place-items:center;z-index:0;opacity:.28;pointer-events:none}
+.rk-pick-card .art svg{width:52%;height:52%}
+.rk-pick-card>*:not(.art){position:relative;z-index:1}
+.rk-pick-card .kicker{font-size:12px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;
+  color:color-mix(in oklch,var(--motif-1) 74%,#fff)}
+.rk-pick-card h3{margin:0;font-size:clamp(20px,3.2vw,26px);font-weight:900;line-height:1.35;letter-spacing:-.01em}
+.rk-pick-card p{margin:0;font-size:13px;line-height:1.9;color:#c9c1b0}
+.rk-pick-card .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.rk-pick-hint{position:absolute;z-index:4;inset-block-start:20px;padding:5px 12px;border-radius:10px;
+  border:2px solid currentColor;font-size:14px;font-weight:900;letter-spacing:.06em;opacity:0;transition:opacity .12s linear;
+  background:color-mix(in oklch,var(--night-0) 40%,transparent);backdrop-filter:blur(4px)}
+.rk-pick-hint.like{inset-inline-start:18px;color:#4ade80;rotate:-8deg}
+.rk-pick-hint.pass{inset-inline-end:18px;color:#fb7185;rotate:8deg}
+.rk-pick[data-dir=like] .rk-pick-hint.like,.rk-pick[data-dir=pass] .rk-pick-hint.pass{opacity:1}
+.rk-pick-acts{display:flex;align-items:center;gap:14px}
+.rk-pick-acts button{width:58px;height:58px;border-radius:50%;border:1px solid var(--line);background:var(--card);
+  color:var(--mute);display:grid;place-items:center;cursor:pointer;transition:transform var(--t-fast) var(--ease),color var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease)}
+.rk-pick-acts button svg{width:24px;height:24px}
+.rk-pick-acts button:hover{transform:translateY(-2px)}
+.rk-pick-acts button[data-a=pass]:hover{color:var(--bad);border-color:var(--bad)}
+.rk-pick-acts button[data-a=like]:hover{color:var(--ok);border-color:var(--ok)}
+.rk-pick-acts button[data-a=skip]{width:46px;height:46px;color:var(--mute)}
+.rk-pick-acts button[data-a=like]{background:var(--grad-live);color:var(--on-live);border-color:transparent;
+  box-shadow:0 14px 30px -18px var(--glow)}
+.rk-pick-count{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.rk-pick-done{display:grid;gap:6px;place-items:center;text-align:center;padding:40px 16px;color:var(--mute);font-size:14px}
+.rk-pick-done b{color:var(--ink);font-size:17px}
+
+@media (max-width:520px){
+  .rk-pick-stage{aspect-ratio:4 / 5}
+  .rk-pick-acts button{width:52px;height:52px}
+}
+@media (prefers-reduced-motion:reduce){
+  .rk-pick-card{transition:none}
+}
+html[data-motion=calm] .rk-pick-card{transition:none}

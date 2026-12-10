@@ -6,9 +6,7 @@
 <title>کارها · رسا کیت</title>
 <link rel="icon" href="../brand/rasa-symbol-light.svg">
 <link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../kit/tokens.css">
-<link rel="stylesheet" href="../kit/kit.css">
-<link rel="stylesheet" href="../kit/layout.css">
+<link rel="stylesheet" href="../kit/rasa.css">
 <style>
 .board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--rk-gap);align-items:start}
 .col{display:flex;flex-direction:column;min-height:200px;background:color-mix(in oklch,var(--bg-2) 70%,transparent);border:1px solid var(--line);border-radius:var(--r-card);transition:border-color var(--t) var(--ease),background var(--t) var(--ease)}
@@ -18,7 +16,7 @@
 .col:last-child>header .ic{background:var(--grad-live);color:var(--on-live);border:0}
 .col>header .ic .rk-ic{width:17px;height:17px}
 .col>header b{flex:1;font-size:14px}
-.col>header .cnt{min-width:26px;height:24px;padding-inline:7px;display:grid;place-items:center;border-radius:var(--r-chip);background:var(--card);font-size:12px;border:1px solid var(--line)}
+.col>header .cnt{min-width:26px;height:24px;padding-inline:7px;display:grid;place-items:center;border-radius:var(--r-chip);background:var(--card);font-size:13px;border:1px solid var(--line)}
 .col>header .rk-icon-btn{width:32px;height:32px;background:transparent;border-color:transparent}
 .col>header .rk-icon-btn:hover{background:var(--card);border-color:var(--line)}
 .list{display:flex;flex-direction:column;gap:8px;padding:4px 10px 12px;flex:1;min-height:60px}
@@ -33,9 +31,9 @@
 .card .top .grip .rk-ic{width:16px;height:16px}
 .card b{font-size:14px;line-height:1.5}
 .card .prog{height:4px;border-radius:4px;background:var(--bg-2);overflow:hidden}.card .prog i{display:block;height:100%;background:var(--grad-live);border-radius:4px}
-.card .meta{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--mute)}
+.card .meta{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute)}
 .card .meta span{display:flex;align-items:center;gap:4px}.card .meta .rk-ic{width:14px;height:14px}
-.avs{display:flex}.card .meta .avs span{display:grid;gap:0;position:relative;place-items:center;width:24px;height:24px;border-radius:8px;background:var(--grad-live);color:var(--on-live);font-size:11px;font-weight:900;box-shadow:0 0 0 2px var(--card)}
+.avs{display:flex}.card .meta .avs span{display:grid;gap:0;position:relative;place-items:center;width:24px;height:24px;border-radius:8px;background:var(--grad-live);color:var(--on-live);font-size:13px;font-weight:900;box-shadow:0 0 0 2px var(--card)}
 .avs span:first-child{z-index:1}
 .card .meta .avs span+span{margin-inline-start:-6px;background:color-mix(in oklch,var(--motif-1) 70%,var(--card));color:#1b1306}
 .move{position:absolute;top:8px;inset-inline-end:8px;display:none;width:30px;height:30px}
@@ -45,8 +43,8 @@
 .adder input:focus{border-color:var(--pri)}
 .adder .rk-icon-btn{flex:none}
 .done-col .card b{text-decoration:line-through;text-decoration-color:color-mix(in oklch,var(--mute) 60%,transparent)}
-.hint{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;font-size:12px;color:var(--mute)}
-.hint kbd{font-family:var(--font-mono);font-size:11px;border:1px solid var(--line);border-radius:6px;padding:1px 6px;background:var(--card)}
+.hint{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;font-size:13px;color:var(--mute)}
+.hint kbd{font-family:var(--font-mono);font-size:13px;border:1px solid var(--line);border-radius:6px;padding:1px 6px;background:var(--card)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .movebox{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 @media (max-width:1100px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}

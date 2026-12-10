@@ -23,7 +23,7 @@ html[dir=rtl] .mk-tape-track{animation-name:mk-scroll-rtl}
 /* ---------- order book ---------- */
 .mk-book{display:grid;gap:2px;font-size:12.5px;min-width:0}
 .mk-book-head,.mk-book-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:8px;align-items:center}
-.mk-book-head{font-size:11px;color:var(--mute);padding-block:0 4px}
+.mk-book-head{font-size:13px;color:var(--mute);padding-block:0 4px}
 .mk-book-head span:last-child{text-align:end}
 .mk-book-side{display:grid;gap:2px}
 .mk-book-row{position:relative;padding:4px 6px;border-radius:7px;cursor:pointer;isolation:isolate}
@@ -40,8 +40,8 @@ html[dir=rtl] .mk-tape-track{animation-name:mk-scroll-rtl}
   margin-block:5px;padding:7px 9px;border-radius:9px;background:var(--bg-2);border:1px solid var(--line)
 }
 .mk-book-mid b{font-size:16px;font-weight:900;font-variant-numeric:tabular-nums}
-.mk-book-mid small{font-size:10.5px;color:var(--mute)}
-.mk-empty{margin:0;padding:6px;color:var(--mute);font-size:11.5px;text-align:center}
+.mk-book-mid small{font-size:13px;color:var(--mute)}
+.mk-empty{margin:0;padding:6px;color:var(--mute);font-size:13px;text-align:center}
 
 /* ---------- sector heat ---------- */
 .mk-heat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
@@ -53,8 +53,8 @@ html[dir=rtl] .mk-tape-track{animation-name:mk-scroll-rtl}
 }
 .mk-heat-cell.up{background:color-mix(in oklch,var(--ok) calc(var(--a,0.1) * 42%),var(--card))}
 .mk-heat-cell.down{background:color-mix(in oklch,var(--bad) calc(var(--a,0.1) * 42%),var(--card))}
-.mk-heat-cell b{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mk-heat-cell em{font-style:normal;font-size:12px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--mute)}
+.mk-heat-cell b{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk-heat-cell em{font-style:normal;font-size:13px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--mute)}
 .mk-heat-cell.up em{color:var(--ok)}
 .mk-heat-cell.down em{color:var(--bad)}
 .mk-heat .mk-heat-cell:first-child{grid-column:span 2}

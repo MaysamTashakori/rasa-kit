@@ -7,11 +7,7 @@
 <meta name="description" content="همهٔ فرم‌های آمادهٔ رسا کیت: ورود، ثبت‌نام، تسویه، نظرسنجی، ویزارد و تنظیمات؛ با اعتبارسنجی فارسی و کنترل‌های طراحی‌شده.">
 <link rel="icon" href="../brand/rasa-symbol-light.svg">
 <link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../kit/tokens.css">
-<link rel="stylesheet" href="../kit/kit.css">
-<link rel="stylesheet" href="../kit/ui.css">
-<link rel="stylesheet" href="../kit/layout.css">
-<link rel="stylesheet" href="../kit/branding.css">
+<link rel="stylesheet" href="../kit/rasa.css">
 <style>
   .fm-wrap{max-width:1180px;margin-inline:auto;padding:20px 16px 70px;display:grid;gap:14px}
   .fm-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -24,43 +20,43 @@
   .fm-card>.h{display:flex;align-items:center;justify-content:space-between;gap:8px}
   .fm-card>.h b{font-size:14px;display:flex;align-items:center;gap:8px}
   .fm-card>.h b::before{content:"";width:16px;height:2px;border-radius:2px;background:var(--accent)}
-  .fm-card>.h small{color:var(--mute);font-size:11px}
-  .fm-card .note{margin:0;color:var(--mute);font-size:11.5px;line-height:1.9}
+  .fm-card>.h small{color:var(--mute);font-size:13px}
+  .fm-card .note{margin:0;color:var(--mute);font-size:13px;line-height:1.9}
 
   .fm-form{display:grid;gap:10px}
   .fm-form .rk-field{padding:7px 11px}
   .fm-form .rk-field .ic{width:36px;height:36px;border-radius:10px}
   .fm-form .rk-field input{height:32px;font-size:14px;font-weight:700}
-  .fm-form .rk-field small{font-size:10.5px}
+  .fm-form .rk-field small{font-size:13px}
   .fm-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .fm-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:2px}
   .fm-actions .rk-btn{height:44px;flex:1;min-width:120px}
-  .rk-field .unit .rk-link{font-size:10.5px;white-space:nowrap}
+  .rk-field .unit .rk-link{font-size:13px;white-space:nowrap}
   .rk-field select{width:100%;min-width:0;height:32px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:14px;font-weight:700;outline:none}
   .rk-field select:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
-  .fm-link{font-size:11.5px;color:var(--pri);font-weight:800}
-  .fm-hint{font-size:10.5px;color:var(--mute);line-height:1.8}
+  .fm-link{font-size:13px;color:var(--pri);font-weight:800}
+  .fm-hint{font-size:13px;color:var(--mute);line-height:1.8}
 
-  .fm-sep{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:10.5px}
+  .fm-sep{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:13px}
   .fm-sep::before,.fm-sep::after{content:"";height:1px;flex:1;background:var(--line)}
   .fm-social{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-  .fm-social .rk-btn{height:38px;font-size:12px;justify-content:center}
+  .fm-social .rk-btn{height:38px;font-size:13px;justify-content:center}
 
   .fm-meter{display:grid;gap:4px}
   .fm-meter .track{height:6px;border-radius:99px;background:var(--bg-2);overflow:hidden}
   .fm-meter .track i{display:block;height:100%;width:0;border-radius:99px;background:var(--bad-fill);transition:width var(--t) var(--ease),background var(--t) var(--ease)}
-  .fm-meter small{font-size:10.5px;color:var(--mute)}
+  .fm-meter small{font-size:13px;color:var(--mute)}
 
   .fm-plans{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .fm-plan{position:relative;border:1px solid var(--line);border-radius:var(--r-in);background:var(--card);padding:10px;display:grid;gap:2px;cursor:pointer;font-size:12px}
+  .fm-plan{position:relative;border:1px solid var(--line);border-radius:var(--r-in);background:var(--card);padding:10px;display:grid;gap:2px;cursor:pointer;font-size:13px}
   .fm-plan input{position:absolute;opacity:0;pointer-events:none}
   .fm-plan b{font-size:12.5px}
-  .fm-plan small{color:var(--mute);font-size:10.5px}
+  .fm-plan small{color:var(--mute);font-size:13px}
   .fm-plan .p{font-weight:900;font-variant-numeric:tabular-nums;margin-top:2px}
   .fm-plan:has(input:checked){border-color:var(--pri);box-shadow:inset 0 0 0 1px var(--pri);background:color-mix(in oklch,var(--pri) 6%,var(--card))}
   .fm-plan:has(input:focus-visible){outline:2px solid var(--pri);outline-offset:2px}
 
-  .fm-summary{border:1px solid var(--line);border-radius:var(--r-in);background:var(--bg-2);padding:10px 12px;display:grid;gap:6px;font-size:12px}
+  .fm-summary{border:1px solid var(--line);border-radius:var(--r-in);background:var(--bg-2);padding:10px 12px;display:grid;gap:6px;font-size:13px}
   .fm-summary .r{display:flex;justify-content:space-between;gap:8px}
   .fm-summary .r span{color:var(--mute)}
   .fm-summary .r.total{border-block-start:1px dashed var(--line);padding-block-start:6px;font-weight:900}
@@ -72,8 +68,8 @@
 
   .fm-wizard{grid-column:1/-1}
   .fm-steps{display:flex;gap:0;align-items:center;margin-bottom:4px}
-  .fm-step{display:flex;align-items:center;gap:7px;flex:1;font-size:11.5px;color:var(--mute);font-weight:700;min-width:0}
-  .fm-step i{width:24px;height:24px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--bg-2);font-style:normal;font-size:11px;font-weight:900}
+  .fm-step{display:flex;align-items:center;gap:7px;flex:1;font-size:13px;color:var(--mute);font-weight:700;min-width:0}
+  .fm-step i{width:24px;height:24px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--bg-2);font-style:normal;font-size:13px;font-weight:900}
   .fm-step.on{color:var(--pri)}
   .fm-step.on i{background:var(--grad-live);color:var(--on-live)}
   .fm-step.done i{background:color-mix(in oklch,var(--pri) 16%,transparent);color:var(--pri)}
@@ -91,14 +87,14 @@
   .fm-checks{display:grid;gap:7px;font-size:12.5px}
   .fm-checks label{display:flex;align-items:center;gap:8px;cursor:pointer}
   .fm-chips{display:flex;gap:6px;flex-wrap:wrap}
-  .fm-chip{display:inline-flex;align-items:center;gap:5px;height:28px;padding-inline:10px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:11.5px;color:var(--mute);cursor:pointer}
+  .fm-chip{display:inline-flex;align-items:center;gap:5px;height:28px;padding-inline:10px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:13px;color:var(--mute);cursor:pointer}
   .fm-chip:has(input:checked){background:var(--grad-live);color:var(--on-live);border-color:transparent}
   .fm-chip input{position:absolute;opacity:0;pointer-events:none}
 
   @media (max-width:900px){.fm-grid{grid-template-columns:1fr}.fm-wizard{grid-column:auto}}
   @media (max-width:640px){
     .fm-top .acts{width:100%}
-    .fm-top .acts .rk-btn{flex:1;min-width:0;padding-inline:10px;font-size:12px}
+    .fm-top .acts .rk-btn{flex:1;min-width:0;padding-inline:10px;font-size:13px}
   }
   @media (max-width:520px){.fm-row{grid-template-columns:1fr}.fm-social{grid-template-columns:1fr}}
 </style>
@@ -208,7 +204,7 @@
         </div>
         <div class="fm-pane" data-pane="1">
           <label class="rk-field"><span class="ic"><i data-ic="briefcase"></i></span><span class="body"><small>نام فضای کاری</small><input name="wname" required minlength="3" placeholder="تیم طراحی"></span></label>
-          <p class="q" style="font-size:12px">اندازهٔ تیم</p>
+          <p class="q" style="font-size:13px">اندازهٔ تیم</p>
           <div class="fm-plans">
             <label class="fm-plan"><input type="radio" name="size" value="s" checked><b>۱ تا ۵</b><small>کوچک</small></label>
             <label class="fm-plan"><input type="radio" name="size" value="m"><b>۶ تا ۲۰</b><small>میانه</small></label>
@@ -232,7 +228,7 @@
         <div class="fm-checks">
           <label><input class="rk-check" type="checkbox" checked> انتخاب‌شده</label>
           <label><input class="rk-check" type="checkbox" indeterminate> نیمه</label>
-          <label class="rk-switch" style="gap:8px"><span style="font-size:12px">اعلان زنده</span><input type="checkbox" checked><i></i></label>
+          <label class="rk-switch" style="gap:8px"><span style="font-size:13px">اعلان زنده</span><input type="checkbox" checked><i></i></label>
         </div>
       </div>
       <div class="fm-ctl">

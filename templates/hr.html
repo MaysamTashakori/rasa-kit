@@ -7,45 +7,41 @@
 <meta name="description" content="داشبورد منابع انسانی رسا کیت: سرشماری، استخدام، سازمان، پروندهٔ همکاران و مرخصی.">
 <link rel="icon" href="../brand/rasa-symbol-light.svg">
 <link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../kit/tokens.css">
-<link rel="stylesheet" href="../kit/kit.css">
-<link rel="stylesheet" href="../kit/ui.css">
-<link rel="stylesheet" href="../kit/layout.css">
-<link rel="stylesheet" href="../kit/branding.css">
+<link rel="stylesheet" href="../kit/rasa.css">
 <script src="../vendor/echarts.min.js" defer></script>
 <style>
   .hr-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
   .hr-kpi{padding:14px;display:grid;gap:3px}
-  .hr-kpi .top{display:flex;align-items:center;justify-content:space-between;color:var(--mute);font-size:11px}
+  .hr-kpi .top{display:flex;align-items:center;justify-content:space-between;color:var(--mute);font-size:13px}
   .hr-kpi .sq{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:color-mix(in oklch,var(--pri) 11%,transparent);color:var(--pri)}
   .hr-kpi .sq svg{width:15px;height:15px}
   .hr-kpi b{font-size:clamp(22px,2.8vw,30px);font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
-  .hr-kpi small{font-size:10.5px;color:var(--mute)}
-  .hr-kpi em{font-style:normal;font-size:10.5px;font-weight:800;color:var(--ok)}
+  .hr-kpi small{font-size:13px;color:var(--mute)}
+  .hr-kpi em{font-style:normal;font-size:13px;font-weight:800;color:var(--ok)}
   .hr-kpi em.down{color:var(--bad)}
 
   .hr-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
   .hr-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:14px;display:grid;gap:8px;min-width:0}
   .hr-card>.h{display:flex;align-items:center;justify-content:space-between;gap:8px}
   .hr-card>.h b{font-size:13px}
-  .hr-card>.h small{font-size:10.5px;color:var(--mute)}
+  .hr-card>.h small{font-size:13px;color:var(--mute)}
   .hr-chart{height:220px;min-width:0}
   .hr-c8{grid-column:span 8}.hr-c4{grid-column:span 4}.hr-c6{grid-column:span 6}.hr-c12{grid-column:span 12}
 
   .hr-funnel{display:grid;gap:7px}
-  .hr-frow{display:grid;grid-template-columns:70px minmax(0,1fr) 40px;gap:8px;align-items:center;font-size:11.5px}
+  .hr-frow{display:grid;grid-template-columns:70px minmax(0,1fr) 40px;gap:8px;align-items:center;font-size:13px}
   .hr-frow span{color:var(--mute)}
   .hr-frow .bar{height:9px;border-radius:99px;background:var(--bg-2);overflow:hidden}
   .hr-frow .bar i{display:block;height:100%;border-radius:99px;background:var(--grad-live)}
-  .hr-frow b{font-size:11px;text-align:end;font-variant-numeric:tabular-nums}
+  .hr-frow b{font-size:13px;text-align:end;font-variant-numeric:tabular-nums}
 
   .hr-org{display:grid;gap:14px;justify-items:center;padding-block:4px}
   .hr-level{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative;width:100%}
   .hr-level+.hr-level{padding-block-start:14px}
   .hr-level+.hr-level::before{content:"";position:absolute;inset-block-start:0;inset-inline-start:50%;width:1px;height:10px;background:var(--line)}
-  .hr-node{background:var(--bg-2);border:1px solid var(--line);border-radius:10px;padding:7px 11px;text-align:center;min-width:96px;font-size:11px}
-  .hr-node b{display:block;font-size:11.5px}
-  .hr-node small{color:var(--mute);font-size:9.5px}
+  .hr-node{background:var(--bg-2);border:1px solid var(--line);border-radius:10px;padding:7px 11px;text-align:center;min-width:96px;font-size:13px}
+  .hr-node b{display:block;font-size:13px}
+  .hr-node small{color:var(--mute);font-size:13px}
   .hr-node.top{background:var(--grad-live);color:var(--on-live);border-color:transparent}
   .hr-node.top small{color:inherit;opacity:.8}
 
@@ -54,8 +50,8 @@
   .hr-person:hover{border-color:color-mix(in oklch,var(--pri) 45%,var(--line))}
   .hr-ava{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:color-mix(in oklch,var(--pri) 13%,transparent);color:var(--pri);font-weight:900;font-size:13px}
   .hr-person b{display:block;font-size:12.5px}
-  .hr-person small{display:block;font-size:10px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .hr-person i{font-style:normal;font-size:9.5px;color:var(--pri);display:block;margin-top:1px}
+  .hr-person small{display:block;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hr-person i{font-style:normal;font-size:13px;color:var(--pri);display:block;margin-top:1px}
   @media (max-width:1000px){.hr-c8,.hr-c4,.hr-c6{grid-column:span 12}.hr-team{grid-template-columns:1fr 1fr}}
   @media (max-width:640px){.hr-kpis{grid-template-columns:1fr 1fr}.hr-team{grid-template-columns:1fr}}
 </style>
@@ -154,16 +150,16 @@ const dossier = (p) => modal({
   title: p.n, icon: "user", size: "md",
   body: `<div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center">
       <span class="hr-ava" style="width:58px;height:58px;font-size:20px">${[...p.n][0]}</span>
-      <div><b style="font-size:14px">${p.r}</b><div class="mute" style="font-size:11.5px">${p.d} · ${t("hr.since")} ${p.y}</div></div>
+      <div><b style="font-size:14px">${p.r}</b><div class="mute" style="font-size:13px">${p.d} · ${t("hr.since")} ${p.y}</div></div>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-block:10px">
       <div class="hr-node" style="text-align:start"><small>${t("hr.leave")}</small><b>${num(p.l)} ${t("hr.day")}</b></div>
       <div class="hr-node" style="text-align:start"><small>${t("hr.perf")}</small><b>${num(p.p)} / ۱۰۰</b></div>
     </div>
-    <div style="display:grid;gap:3px;font-size:12px"><span class="mute">${t("hr.mail")}</span><b dir="ltr" style="font-weight:600">${p.mail}</b>
+    <div style="display:grid;gap:3px;font-size:13px"><span class="mute">${t("hr.mail")}</span><b dir="ltr" style="font-weight:600">${p.mail}</b>
       <span class="mute" style="margin-top:6px">${t("hr.phone")}</span><b style="font-weight:600">${p.ph}</b></div>
-    <div style="margin-top:10px"><span class="mute" style="font-size:11px">${t("hr.skills")}</span>
-      <div class="ag-mem" style="display:flex;gap:5px;flex-wrap:wrap;margin-top:5px">${p.sk.map((s) => `<span style="font-size:10px;padding:4px 9px;border-radius:999px;background:var(--bg-2);border:1px solid var(--line);color:var(--mute)">${s}</span>`).join("")}</div></div>`,
+    <div style="margin-top:10px"><span class="mute" style="font-size:13px">${t("hr.skills")}</span>
+      <div class="ag-mem" style="display:flex;gap:5px;flex-wrap:wrap;margin-top:5px">${p.sk.map((s) => `<span style="font-size:13px;padding:4px 9px;border-radius:999px;background:var(--bg-2);border:1px solid var(--line);color:var(--mute)">${s}</span>`).join("")}</div></div>`,
   actions: [{ label: t("hr.close"), primary: true }],
 });
 team.addEventListener("click", (e) => { const b = e.target.closest("[data-i]"); if (b) dossier(PEOPLE[+b.dataset.i]); });

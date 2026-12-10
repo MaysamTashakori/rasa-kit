@@ -22,7 +22,7 @@
   position:sticky;inset-block-start:0;z-index:3;
   background:color-mix(in oklch,var(--card) 88%,var(--pri));
   border-block-end:1px solid var(--line);
-  font-size:12px;color:var(--mute)
+  font-size:13px;color:var(--mute)
 }
 .rk-gantt .g-head > .g-label{padding:10px 14px;font-weight:700;color:var(--ink)}
 .rk-gantt .g-months{display:flex;min-width:0}
@@ -64,7 +64,7 @@
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap
 }
 .rk-gantt .g-label b{font-weight:700;color:var(--ink)}
-.rk-gantt .g-label small{display:block;color:var(--mute);font-size:11.5px;overflow:hidden;text-overflow:ellipsis}
+.rk-gantt .g-label small{display:block;color:var(--mute);font-size:13px;overflow:hidden;text-overflow:ellipsis}
 
 .rk-gantt .g-track{position:relative;min-height:var(--g-row);min-width:0}
 .rk-gantt .g-bar{
@@ -91,7 +91,7 @@ html[dir=ltr] .rk-gantt .g-bar{animation-name:g-grow-ltr}
   pointer-events:none
 }
 .rk-gantt .g-bar .g-pct{
-  position:relative;z-index:1;font-style:normal;font-size:10.5px;font-weight:800;color:var(--pri-ink);
+  position:relative;z-index:1;font-style:normal;font-size:13px;font-weight:800;color:var(--pri-ink);
   opacity:.9;letter-spacing:.01em;white-space:nowrap;pointer-events:none
 }
 .rk-gantt .g-bar.ok{background:linear-gradient(90deg,var(--ok),color-mix(in oklch,var(--ok) 70%,var(--pri)))}
@@ -143,7 +143,7 @@ html[dir=ltr] .rk-gantt .g-bar{animation-name:g-grow-ltr}
 @keyframes g-today{0%{box-shadow:0 0 0 0 color-mix(in oklch,var(--bad-fill) 45%,transparent)}70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
 .rk-gantt .g-now b{
   position:absolute;inset-block-start:6px;inset-inline-start:50%;transform:translateX(-50%);
-  background:var(--bad-fill);color:#fff;font-size:9.5px;font-weight:800;line-height:1;
+  background:var(--bad-fill);color:#fff;font-size:13px;font-weight:800;line-height:1;
   padding:3px 6px;border-radius:6px;white-space:nowrap
 }
 
@@ -153,19 +153,19 @@ html[dir=ltr] .rk-gantt .g-bar{animation-name:g-grow-ltr}
   transform:translate(-50%, 12px);pointer-events:none;width:min(230px,70vw);
   display:grid;gap:3px;padding:10px 11px;border-radius:12px;
   background:var(--card);border:1px solid var(--line);
-  box-shadow:0 22px 50px -26px rgba(0,0,0,.6);font-size:11.5px;color:var(--mute)
+  box-shadow:0 22px 50px -26px rgba(0,0,0,.6);font-size:13px;color:var(--mute)
 }
 .rk-gantt .g-tip[hidden]{display:none}
 .rk-gantt .g-tip b{font-size:12.5px;color:var(--ink)}
 .rk-gantt .g-tip span{white-space:nowrap}
 .rk-gantt .g-tip .bar{display:block;height:5px;border-radius:99px;background:var(--bg-2);overflow:hidden}
 .rk-gantt .g-tip .bar i{display:block;height:100%;width:var(--v,0);border-radius:99px;background:var(--grad-live)}
-.rk-gantt .g-tip small{font-size:10.5px}
+.rk-gantt .g-tip small{font-size:13px}
 
 .rk-gantt .g-foot{
   display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;
   padding:10px 14px;border-block-start:1px solid var(--line);
-  color:var(--mute);font-size:12px
+  color:var(--mute);font-size:13px
 }
 .rk-gantt .g-key{display:inline-flex;align-items:center;gap:6px}
 .rk-gantt .g-key i{width:16px;height:8px;border-radius:4px;background:var(--pri)}
@@ -182,12 +182,12 @@ html[dir=ltr] .rk-gantt .g-bar{animation-name:g-grow-ltr}
     padding:0 12px 6px;white-space:normal;
     font-size:12.5px;line-height:1.4;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap
   }
-  .rk-gantt .g-label small{display:inline;font-size:11px}
+  .rk-gantt .g-label small{display:inline;font-size:13px}
   .rk-gantt .g-track{min-height:26px}
   .rk-gantt .g-bar{top:4px;height:18px}
   .rk-gantt .g-lines{inset-inline-start:0}
   .rk-gantt .g-nowlayer{inset-inline-start:0}
-  .rk-gantt .g-months > span{font-size:11px;padding:8px 4px}
+  .rk-gantt .g-months > span{font-size:13px;padding:8px 4px}
   .rk-gantt .g-months > span:nth-child(even){visibility:hidden}
   .rk-gantt .g-tip{display:none}
 }
@@ -204,3 +204,16 @@ html[dir=ltr] .rk-gantt .g-bar{animation-name:g-grow-ltr}
   .rk-gantt .g-tip{display:none}
   .rk-gantt .g-bar,.rk-gantt .g-mile{animation:none}
 }
+
+/* ── advanced: baseline, dependency arrows, drag ── */
+.rk-gantt .g-base{position:absolute;inset-block-start:50%;translate:0 -50%;height:6px;border-radius:3px;
+  inset-inline-start:calc(var(--s) * 1%);width:calc(var(--w) * 1%);
+  background:color-mix(in oklch,var(--mute) 26%,transparent);z-index:0}
+.rk-gantt .g-bar{position:relative;z-index:1}
+.rk-gantt .g-bar.crit{box-shadow:0 0 0 1.5px color-mix(in oklch,var(--bad) 55%,transparent)}
+.rk-gantt .g-bar.grabbable{cursor:grab;touch-action:pan-y}
+.rk-gantt .g-bar.grabbable:active{cursor:grabbing}
+.rk-gantt .g-deps{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:visible}
+.rk-gantt .g-dep{fill:none;stroke:color-mix(in oklch,var(--pri) 58%,transparent);stroke-width:1.4;stroke-linejoin:round;stroke-dasharray:4 3}
+.rk-gantt .g-dep-dot{fill:var(--pri)}
+@media print{.rk-gantt .g-deps{display:none}}

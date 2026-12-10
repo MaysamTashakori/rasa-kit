@@ -6,12 +6,27 @@
 @import url("palettes-extra.css"); /* lapis */
 @import url("palettes-iran.css"); /* firouzeh, zaferan, anar, pesteh, yazd, gol */
 @import url("palettes-business.css"); /* jahesh, sepah */
+@import url("palettes-creative.css"); /* aurora, kish, tabriz, neon, dusk, shiraz */
 
 :root{
   /* type */
   --font:"Vazirmatn",system-ui,sans-serif;
   --font-display:"Vazirmatn",system-ui,sans-serif;
   --font-mono:ui-monospace,"Cascadia Code",Consolas,monospace;
+
+  /* type scale — one ladder for the whole kit (docs/TYPOGRAPHY.md).
+     13px is the floor for anything a person has to read; Persian needs more
+     x-height than Latin, so the small end starts at 13, not 11. */
+  --fs-2xs:.8125rem;   /* 13 · badges, table meta, tick labels */
+  --fs-xs:.875rem;     /* 14 · captions, chips, form hints */
+  --fs-sm:.9375rem;    /* 15 · dense body, list rows */
+  --fs-md:1rem;        /* 16 · body */
+  --fs-lg:1.125rem;    /* 18 · lead, card title */
+  --fs-xl:1.5rem;      /* 24 · panel title */
+  --fs-2xl:1.875rem;   /* 30 · section head */
+  --fs-3xl:2.25rem;    /* 36 · page head */
+  --fs-4xl:3rem;       /* 48 · hero */
+  --lh-tight:1.35; --lh:1.75; --lh-loose:2;
 
   /* shape: crisp, not bubbly */
   --r-chip:999px; --r-in:.75rem; --r-tile:.875rem; --r-card:1rem; --r-hero:1.25rem;

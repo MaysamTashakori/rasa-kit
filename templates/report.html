@@ -7,12 +7,9 @@
 <meta name="description" content="قالب گزارش تعاملی رسا کیت: خلاصهٔ مدیریتی، نمودار، پل سود، ماتریس ریسک، گانت شمسی، سناریوساز و خروجی اکسل.">
 <link rel="icon" href="../brand/rasa-symbol-light.svg">
 <link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../kit/tokens.css">
-<link rel="stylesheet" href="../kit/kit.css">
-<link rel="stylesheet" href="../kit/layout.css">
+<link rel="stylesheet" href="../kit/rasa.css">
 <link rel="stylesheet" href="../kit/gantt.css">
 <link rel="stylesheet" href="../kit/matrix.css">
-<link rel="stylesheet" href="../kit/branding.css">
 <script src="../vendor/echarts.min.js" defer></script>
 <style>
   .rp-cover{display:grid;gap:14px;justify-items:center;text-align:center;padding-block:clamp(26px,5vw,54px) 8px}
@@ -20,7 +17,7 @@
   .rp-cover h1{font-size:clamp(30px,5vw,54px);font-weight:900;line-height:1.15;letter-spacing:-.02em}
   .rp-cover .sub{color:var(--mute);font-size:13.5px}
   .rp-meta{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:2px}
-  .rp-meta .rk-tag{font-size:11px}
+  .rp-meta .rk-tag{font-size:13px}
 
   .rp-big{display:grid;justify-items:center;gap:2px;text-align:center;padding-block:10px 18px}
   .rp-big b{font-size:clamp(46px,8vw,84px);line-height:1;font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
@@ -31,18 +28,18 @@
   .rp-kpis>div{display:grid;justify-items:center;gap:2px;padding:18px 8px;text-align:center}
   .rp-kpis>div+div{border-inline-start:1px solid var(--line)}
   .rp-kpis b{font-size:clamp(22px,3vw,32px);font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
-  .rp-kpis small{font-size:11.5px;color:var(--mute)}
-  .rp-kpis em{font-style:normal;font-size:11px;font-weight:800;color:var(--pri)}
+  .rp-kpis small{font-size:13px;color:var(--mute)}
+  .rp-kpis em{font-style:normal;font-size:13px;font-weight:800;color:var(--pri)}
   @media (max-width:640px){.rp-kpis{grid-template-columns:1fr 1fr}.rp-kpis>div:nth-child(3){border-inline-start:0}.rp-kpis>div:nth-child(n+3){border-top:1px solid var(--line)}}
 
   .rp-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:16px;display:grid;gap:10px;min-width:0}
   .rp-card>.h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
   .rp-card>.h b{font-size:14px}
-  .rp-card>.h small{color:var(--mute);font-size:11.5px}
+  .rp-card>.h small{color:var(--mute);font-size:13px}
   .rp-chart{height:300px;min-width:0}
 
   .rp-period{display:inline-flex;gap:3px;padding:3px;border-radius:11px;background:var(--bg-2);border:1px solid var(--line)}
-  .rp-period button{height:28px;padding-inline:10px;border:0;border-radius:8px;background:none;color:var(--mute);font:inherit;font-size:11.5px;font-weight:700;cursor:pointer}
+  .rp-period button{height:28px;padding-inline:10px;border:0;border-radius:8px;background:none;color:var(--mute);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
   .rp-period button[aria-pressed=true]{background:var(--card);color:var(--pri);box-shadow:0 1px 3px rgba(0,0,0,.1)}
 
   .rp-two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:12px}
@@ -51,7 +48,7 @@
 
   .rp-table{width:100%;border-collapse:collapse;font-size:12.5px}
   .rp-table th,.rp-table td{padding:8px 6px;border-block-end:1px solid var(--line);text-align:start;white-space:nowrap}
-  .rp-table th{font-size:11px;color:var(--mute);font-weight:600}
+  .rp-table th{font-size:13px;color:var(--mute);font-weight:600}
   .rp-table td.n{font-variant-numeric:tabular-nums;font-weight:800}
   .rp-table td.up{color:var(--pri);font-weight:800}
   .rp-table td.down{color:var(--bad);font-weight:800}
@@ -63,20 +60,20 @@
 
   .rp-scn{display:grid;gap:12px}
   .rp-slider{display:grid;gap:4px}
-  .rp-slider .lab{display:flex;justify-content:space-between;gap:8px;font-size:12px}
+  .rp-slider .lab{display:flex;justify-content:space-between;gap:8px;font-size:13px}
   .rp-slider .lab b{font-size:12.5px}
   .rp-slider .lab span{color:var(--mute);font-variant-numeric:tabular-nums}
   .rp-slider input[type=range]{width:100%;accent-color:var(--pri);height:22px}
   .rp-out{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
   .rp-out div{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r-in);padding:10px;text-align:center}
   .rp-out b{display:block;font-size:20px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.2}
-  .rp-out small{color:var(--mute);font-size:11px}
+  .rp-out small{color:var(--mute);font-size:13px}
 
   .rp-insight{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;padding:11px 12px;border:1px solid var(--line);border-radius:var(--r-in);background:var(--bg-2)}
   .rp-insight .ic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:color-mix(in oklch,var(--pri) 12%,transparent);color:var(--pri)}
   .rp-insight .ic svg{width:15px;height:15px}
   .rp-insight b{display:block;font-size:12.5px}
-  .rp-insight p{margin:2px 0 0;font-size:12px;color:var(--mute);line-height:1.9}
+  .rp-insight p{margin:2px 0 0;font-size:13px;color:var(--mute);line-height:1.9}
 
   .rp-tools{position:fixed;inset-block-end:18px;inset-inline-start:18px;z-index:60;display:flex;gap:6px;padding:6px;border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:0 18px 40px -20px rgba(0,0,0,.4)}
   .rp-tools .rk-icon-btn{width:36px;height:36px;border:0;background:transparent}
@@ -193,9 +190,9 @@
       <div class="rp-two even">
         <div class="rp-card"><div class="h"><b data-i18n="rp.take">سه نکته</b></div>
           <ol class="sum" style="counter-reset:none;padding:0;margin:0;list-style:none;display:grid;gap:8px">
-            <li style="display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center"><span class="n" style="width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:var(--grad-live);color:var(--on-live);font-weight:900">۱</span><span><b style="font-size:13px" data-i18n="rp.t1x">رشد پایدار</b><br><small style="color:var(--mute);font-size:12px" data-i18n="rp.t1p">سه دوره رشد پیاپی با حاشیهٔ بهتر.</small></span></li>
-            <li style="display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center"><span class="n" style="width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:var(--bg-2);font-weight:900">۲</span><span><b style="font-size:13px" data-i18n="rp.t2x">نقدینگی</b><br><small style="color:var(--mute);font-size:12px" data-i18n="rp.t2p">دورهٔ وصول ۶ روز کوتاه‌تر شد.</small></span></li>
-            <li style="display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center"><span class="n" style="width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:var(--bg-2);font-weight:900">۳</span><span><b style="font-size:13px" data-i18n="rp.t3x">ریسک تأمین</b><br><small style="color:var(--mute);font-size:12px" data-i18n="rp.t3p">پوشش ارزی و قرارداد بلندمدت.</small></span></li>
+            <li style="display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center"><span class="n" style="width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:var(--grad-live);color:var(--on-live);font-weight:900">۱</span><span><b style="font-size:13px" data-i18n="rp.t1x">رشد پایدار</b><br><small style="color:var(--mute);font-size:13px" data-i18n="rp.t1p">سه دوره رشد پیاپی با حاشیهٔ بهتر.</small></span></li>
+            <li style="display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center"><span class="n" style="width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:var(--bg-2);font-weight:900">۲</span><span><b style="font-size:13px" data-i18n="rp.t2x">نقدینگی</b><br><small style="color:var(--mute);font-size:13px" data-i18n="rp.t2p">دورهٔ وصول ۶ روز کوتاه‌تر شد.</small></span></li>
+            <li style="display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center"><span class="n" style="width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:var(--bg-2);font-weight:900">۳</span><span><b style="font-size:13px" data-i18n="rp.t3x">ریسک تأمین</b><br><small style="color:var(--mute);font-size:13px" data-i18n="rp.t3p">پوشش ارزی و قرارداد بلندمدت.</small></span></li>
           </ol>
         </div>
         <div class="rp-card" style="place-content:center;text-align:center;gap:8px">

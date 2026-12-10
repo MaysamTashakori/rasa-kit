@@ -8,6 +8,8 @@
 
 const o = (id, ic, fa, ar, en, x = {}) => ({ id, ic, fa, ar, en, ...x });
 const FENCE = "```";
+// the owner's signature, as a designed pill (mirrors credit() in layout.js)
+const CREDIT = '<span class="rk-credit" dir="ltr" lang="en" title="Made with ♥ by Maysam Tashakori"><span class="rk-credit-in"><span class="made">Made with</span><i class="heart" aria-hidden="true">♥</i><span class="by">by</span><b class="name">Maysam Tashakori</b></span><span class="sr">Made with love by Maysam Tashakori</span></span>';
 const FA_D = "۰۱۲۳۴۵۶۷۸۹", AR_D = "٠١٢٣٤٥٦٧٨٩";
 /** Latin digits → Persian (fa) or Arabic-Indic (ar) digits */
 export const digitsFor = (s, l) => (l === "en" ? String(s) : String(s).replace(/[0-9]/g, (d) => (l === "ar" ? AR_D : FA_D)[d]));
@@ -393,7 +395,7 @@ function sectionBrief(id, s, l) {
     testimonials: () => L2(l, "سه یا چهار نظر کوتاه در «» با نام، نقش و یک نقش کوچک. تعداد زوج یا پرکننده ردیف. اسلایدر افقی نه؛ اگر چرخش لازم است، محو و ظاهر شدن.", "Three or four short quotes with name, role and a small motif. Counts that fill rows. No sideways slider; if they rotate, cross-fade."),
     faq: () => L2(l, "پنج تا هفت پرسش با `details/summary`، هر بار یکی باز، پاسخ یک تا دو خط.", "Five to seven questions as `details/summary`, one open at a time, answers of one or two lines."),
     ai: () => L2(l, "کارت دستیار: سه پرسش پیشنهادی به شکل دکمه، پاسخ با `typeInto()` تایپ شود. فعلاً پاسخ نمایشی؛ بعداً Claude API از مسیر سرور (کلید هرگز در صفحه نباشد).", "Assistant card: three suggested questions as buttons, the answer typed with `typeInto()`. Demo answers for now; later the Claude API behind a server route (never a key in the page)."),
-    footer: () => L2(l, "نوار حاشیه فرش (`border`) در بالا، نام برند، سه ستون لینک، و خط اعتبار `<Made with={♥} by=\"Maysam Tashakori\" />` با رنگ‌های سینتکس مثل `index.html`.", "A carpet `border` band on top, the brand, three link columns, and the credit line `<Made with={♥} by=\"Maysam Tashakori\" />` in syntax colours as in `index.html`."),
+    footer: () => L2(l, "نوار حاشیه فرش (`border`) در بالا، نام برند، سه ستون لینک، و امضای «Made with ♥ by Maysam Tashakori» به شکل یک نشان گرد (`.rk-credit`)، نه کد خام.", "A carpet `border` band on top, the brand, three link columns, and the signature «Made with ♥ by Maysam Tashakori» as a small pill (`.rk-credit`), never raw JSX."),
     tabbar: () => L2(l, "نوار پایین موبایل `.rk-tabbar`: حداکثر پنج تب، گوی وسط برای جست‌وجو یا اقدام اصلی، `body.has-tabbar`.", "Phone bottom bar `.rk-tabbar`: at most five tabs, a centre orb for search or the main action, `body.has-tabbar`."),
     cmdk: () => L2(l, "پالت فرمان Ctrl/⌘+K با `commandPalette()` از `kit/palette.js`: همه بخش‌ها و اقدام‌ها، به‌علاوه تغییر تم.", "Ctrl/⌘+K command palette with `commandPalette()` from `kit/palette.js`: every section and action, plus theme switch."),
   };
@@ -716,7 +718,7 @@ ${place("hero") && s.motifs.includes("border") ? '<rasa-motif class="border" kin
   if (has("testimonials")) sec(`${head(T.reviews)}<div class="rk-grid g2">${T.q.map((q, i) => `<figure class="rk-card tick quote"><p>${q}</p><figcaption>${T.who[i]}</figcaption>${cardMotif}</figure>`).join("")}</div>`);
   if (has("faq")) sec(`${head(T.faq)}<div class="faq">${T.faqs.map((q, i) => `<details class="rk-card"${i === 0 ? " open" : ""}><summary>${q}</summary><p class="mute">${T.aia}</p></details>`).join("")}</div>`);
   if (has("ai")) sec(`${head(T.ai)}<div class="rk-grid g2"><div class="rk-card qs">${T.aiq.map((q) => `<span class="rk-btn">${q}</span>`).join("")}</div><div class="rk-card tick ans">${T.aia}</div></div>`);
-  if (has("footer")) parts.push(`<footer>${motifs && s.motifs.includes("border") ? '<rasa-motif kind="border" style="height:32px;margin-bottom:12px"></rasa-motif>' : ""}<b>${brand}</b><div class="mute">${T.foot}</div><code dir="ltr" lang="en"><span class="h">&lt;Made</span> <span class="a">with</span>=<span class="b">{♥}</span> <span class="a">by</span>=<span class="c">"Maysam Tashakori"</span> <span class="h">/&gt;</span></code></footer>`);
+  if (has("footer")) parts.push(`<footer>${motifs && s.motifs.includes("border") ? '<rasa-motif kind="border" style="height:32px;margin-bottom:12px"></rasa-motif>' : ""}<b>${brand}</b><div class="mute">${T.foot}</div>${CREDIT}</footer>`);
   if (has("tabbar")) parts.push(`<nav class="rk-tabbar"><a aria-current="true">${pvIc("home")}${T.tabs[0]}</a><a>${pvIc("chart")}${T.tabs[1]}</a><span class="orb">${pvIc("search")}</span><a>${pvIc("cal")}${T.tabs[2]}</a><a>${pvIc("users")}${T.tabs[3]}</a></nav>`);
 
   const charts = has("charts") && s.charts.length;

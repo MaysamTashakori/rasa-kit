@@ -1,0 +1,105 @@
+/* Rasa Kit · scroll.css — scroll as an interaction, not a page jump. MIT.
+   Five patterns that need no library and no video:
+   .rk-read      a reading-progress line
+   .rk-pin       a scene that stays while you scroll through it (sticky stage)
+   .rk-hrail     vertical scroll turned into a horizontal gallery
+   .rk-stack     cards that stack and take over one another
+   .rk-story     a sticky visual beside steps that light up in turn
+   .rk-par       layers that move at different speeds
+   Everything reads --p (0..1) set by scroll.js; with no JS the page is still complete. */
+
+/* ---------- reading progress ---------- */
+.rk-read{position:fixed;inset-block-start:0;inset-inline:0;height:3px;z-index:180;pointer-events:none}
+.rk-read i{display:block;height:100%;width:calc(var(--read,0) * 100%);
+  background:linear-gradient(90deg,var(--live-1),var(--live-2),var(--accent));border-end-end-radius:3px;
+  transition:width .1s linear}
+
+/* ---------- pinned scene ---------- */
+.rk-pin{position:relative}
+.rk-pin-in{position:sticky;top:0;min-height:100dvh;display:grid;place-items:center;overflow:clip;
+  padding-block:clamp(20px,4vw,40px)}
+.rk-pin-bar{position:absolute;inset-block-end:18px;inset-inline:50%;translate:-50% 0;width:min(280px,60%);
+  height:3px;border-radius:3px;background:color-mix(in oklch,var(--ink) 12%,transparent);overflow:hidden;z-index:5}
+.rk-pin-bar i{display:block;height:100%;width:calc(var(--p,0) * 100%);background:var(--grad-live)}
+.rk-pin-stage{width:min(100%,1100px);display:grid;place-items:center;will-change:transform,opacity}
+
+/* ---------- horizontal rail ---------- */
+.rk-hrail{position:relative;min-width:0}
+.rk-hrail-in{position:sticky;top:0;height:100dvh;min-width:0;display:flex;flex-direction:column;justify-content:center;
+  gap:14px;overflow:hidden;padding-block:clamp(20px,5vh,60px)}
+.rk-hrail-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-inline:clamp(16px,5vw,54px)}
+.rk-hrail-head b{font-size:clamp(20px,2.6vw,28px);font-weight:900;letter-spacing:-.01em}
+.rk-hrail-head small{font-size:13px;color:var(--mute)}
+.rk-hrail-track{display:flex;gap:16px;direction:ltr;padding-inline:clamp(16px,5vw,54px);will-change:transform;min-width:0}
+.rk-hrail-track>*{direction:rtl;flex:0 0 auto}
+.rk-hrail-bar{width:min(320px,60%);height:4px;border-radius:4px;margin-inline:auto;background:color-mix(in oklch,var(--ink) 10%,transparent);overflow:hidden}
+.rk-hrail-bar i{display:block;height:100%;width:calc(var(--p,0) * 100%);background:var(--grad-live)}
+
+/* a rail card: the shape every horizontal gallery uses */
+.rk-hcard{position:relative;width:min(78vw,340px);aspect-ratio:4/5;border-radius:var(--r-hero);overflow:clip;
+  display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:18px;color:#f6f2e9;
+  background:linear-gradient(168deg,color-mix(in oklch,var(--night-2) 80%,transparent),var(--night-0));
+  border:1px solid color-mix(in oklch,var(--motif-1) 28%,transparent);isolation:isolate}
+.rk-hcard .num{position:absolute;inset-block-start:10px;inset-inline-end:16px;font-size:clamp(40px,7vw,64px);
+  font-weight:900;line-height:1;color:color-mix(in oklch,var(--motif-1) 40%,transparent)}
+.rk-hcard b{font-size:18px;font-weight:900;line-height:1.35}
+.rk-hcard small{font-size:13px;line-height:1.8;color:#c9c1b0}
+.rk-hcard .rk-tag{position:absolute;inset-block-start:14px;inset-inline-start:14px}
+.rk-hcard::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;
+  background:radial-gradient(90% 60% at 20% 0%,color-mix(in oklch,var(--pri) 40%,transparent),transparent 70%)}
+
+/* ---------- stacked cards ---------- */
+.rk-stack{display:grid;gap:0;--stack-top:calc(var(--rk-top,64px) + 14px)}
+.rk-stack-item{position:sticky;top:calc(var(--stack-top) + var(--i,0) * 14px);padding-block:8px}
+.rk-stack-card{min-height:300px;border-radius:var(--r-hero);border:1px solid var(--line);background:var(--card);
+  padding:clamp(18px,3vw,30px);display:grid;gap:10px;align-content:start;
+  box-shadow:0 -18px 40px -32px #000;isolation:isolate}
+.rk-stack-card .tag{font-size:13px;font-weight:800;color:var(--pri)}
+.rk-stack-card h3{margin:0;font-size:clamp(20px,2.6vw,28px);font-weight:900;line-height:1.3;letter-spacing:-.01em}
+.rk-stack-card p{margin:0;font-size:15px;line-height:2;color:var(--mute);max-width:62ch}
+
+/* ---------- story: sticky visual + steps ---------- */
+.rk-story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,52px);align-items:start}
+.rk-story-vis{position:sticky;top:calc(var(--rk-top,64px) + 24px)}
+.rk-story-steps{display:grid;gap:clamp(14px,3vh,30px);padding-block:14vh}
+.rk-story-step{opacity:.32;translate:0 18px;transition:opacity .5s var(--ease),translate .5s var(--ease)}
+.rk-story-step.on{opacity:1;translate:0 0}
+.rk-story-step b{display:block;font-size:clamp(19px,2.4vw,26px);font-weight:900;line-height:1.4;margin-bottom:6px}
+.rk-story-step p{margin:0;font-size:15px;line-height:2;color:var(--mute)}
+.rk-story-step .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;margin-bottom:10px;
+  background:color-mix(in oklch,var(--pri) 12%,transparent);color:var(--pri);font-size:13px;font-weight:900}
+
+/* ---------- parallax ---------- */
+.rk-par{position:relative;overflow:clip;isolation:isolate}
+.rk-par [data-par]{will-change:transform}
+.rk-par-layer{position:absolute;inset:0;pointer-events:none}
+
+/* ---------- mask reveal (works with motion.reveal) ---------- */
+.rk-mask{display:block;overflow:clip}
+.rk-mask>span{display:block;clip-path:inset(0 0 100% 0);translate:0 24px;
+  transition:clip-path .9s var(--ease),translate .9s var(--ease)}
+.rk-mask.in>span,.in .rk-mask>span{clip-path:inset(0 0 0 0);translate:0 0}
+
+/* ---------- scene helpers used by pinned heroes ---------- */
+.rk-zoom{scale:calc(.9 + (var(--p,0) * .1))}
+.rk-fade-up{opacity:calc((var(--p,0) - .15) * 2.4);translate:0 calc((1 - var(--p,0)) * 30px)}
+
+@media (max-width:860px){
+  .rk-story{grid-template-columns:1fr}
+  .rk-story-vis{position:relative;top:0;order:-1}
+  .rk-story-steps{padding-block:10px}
+  .rk-hcard{width:min(86vw,330px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .rk-story-step{opacity:1;translate:0}
+  .rk-mask>span{clip-path:none;translate:0}
+  .rk-pin-in{min-height:auto;position:relative}
+  .rk-hrail-in{position:relative;height:auto}
+  .rk-hrail-track{overflow-x:auto;scroll-snap-type:x mandatory;transform:none!important}
+  .rk-hrail-track>*{scroll-snap-align:center}
+  .rk-stack-item{position:relative;top:auto}
+}
+html[data-motion=calm] .rk-pin-in,html[data-motion=calm] .rk-hrail-in{position:relative;height:auto;min-height:auto}
+html[data-motion=calm] .rk-hrail-track{overflow-x:auto;transform:none!important}
+html[data-motion=calm] .rk-story-step{opacity:1;translate:0}
+html[data-motion=calm] .rk-read i{transition:none}

@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark" data-palette="lapis">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مشتری ۳۶۰ · رسا کیت</title>
+<meta name="description" content="پروندهٔ کامل مشتری: هویت، امتیاز، شاخص‌ها، خط زمان، یادداشت، قیف معامله، پروفایل اجتماعی، گانت پیشرفته و ماشین‌حساب اقساط.">
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/rasa.css">
+<link rel="stylesheet" href="../kit/gantt.css">
+<style>
+  .cr{max-width:1180px;margin-inline:auto;padding:16px 16px 80px;display:grid;gap:clamp(20px,3.4vw,34px)}
+  .cr-sec{display:grid;gap:12px;scroll-margin-top:84px}
+  .cr-sec>.h{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .cr-sec>.h h2{margin:0;font-size:clamp(20px,2.8vw,28px);font-weight:900;letter-spacing:-.02em}
+  .cr-sec>.h p{margin:2px 0 0;font-size:14px;color:var(--mute);line-height:1.9;max-width:62ch}
+  .cr-grid2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px;align-items:start}
+  .cr-card{padding:14px;border-radius:var(--r-card);border:1px solid var(--line);background:var(--card);display:grid;gap:10px;min-width:0}
+  .cr-card>.h{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .cr-card>.h b{font-size:14px;font-weight:900}
+  .cr-card>.h small{font-size:12px;color:var(--mute)}
+  .cr-note{font-size:13px;line-height:2;color:var(--mute);margin:0}
+  @media (max-width:900px){.cr-grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div data-sitebar></div>
+<main class="cr">
+
+  <div class="rk-crumbbar">
+    <div class="path">
+      <span>مشتریان</span><span>/</span><span>تهران</span><span>/</span><b>الماس سالن</b>
+    </div>
+    <div class="views" aria-label="نمایش">
+      <button type="button" aria-pressed="true" aria-label="نمایش فهرست">▤</button>
+      <button type="button" aria-pressed="false" aria-label="نمایش کارت">▦</button>
+      <button type="button" aria-pressed="false" aria-label="نمایش زمان‌بندی">▥</button>
+    </div>
+  </div>
+
+  <!-- ═══ 360 ═══ -->
+  <section class="cr-sec" id="c360">
+    <div class="h">
+      <div><h2>پروندهٔ ۳۶۰</h2><p>هویت، امتیاز، چهار شاخص، خط زمان و یادداشت؛ همه در یک کارت که با هر اندازه‌ای می‌نشیند.</p></div>
+      <span class="rk-tag plain">customer360()</span>
+    </div>
+    <div id="c360Host"></div>
+  </section>
+
+  <!-- ═══ pipeline ═══ -->
+  <section class="cr-sec" id="pipe">
+    <div class="h">
+      <div><h2>قیف معامله</h2><p>کارت را بگیر و به ستون بعدی بکش؛ جمع هر ستون خودش حساب می‌شود. روی موبایل ستون‌ها زیر هم می‌آیند.</p></div>
+      <span class="rk-tag plain">dealPipeline()</span>
+    </div>
+    <div id="pipeHost"></div>
+  </section>
+
+  <!-- ═══ social ═══ -->
+  <section class="cr-sec" id="social">
+    <div class="cr-grid2">
+      <div style="display:grid;gap:12px">
+        <div class="h"><div><h2 style="margin:0;font-size:clamp(19px,2.6vw,24px);font-weight:900">پروفایل اجتماعی</h2>
+          <p style="margin:2px 0 0;font-size:14px;color:var(--mute)">کاور، آواتار، آمار، دنبال کردن و شبکهٔ نوشته‌ها.</p></div></div>
+        <div id="socialHost"></div>
+      </div>
+      <div class="cr-card">
+        <div class="h"><b>در کد</b><span class="rk-tag plain">۱ فراخوانی</span></div>
+<pre style="margin:0;padding:13px;background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r-tile);overflow:auto;font-family:var(--font-mono);font-size:13px;line-height:1.9;direction:ltr;text-align:left;color:var(--ink)"><b>import</b> { socialProfile } from "../kit/crm.js";
+
+socialProfile(el, {
+  name: "الماس سالن",
+  handle: "@almas.salon",
+  bio: "سالن تخصصی …",
+  stats: [{ value: "۲٫۴k", label: "دنبال‌کننده" }],
+  posts: [{ icon: "camera", n: "۳۲" }],
+  <b>following</b>: false,
+});</pre>
+        <p class="cr-note">رویداد <span class="latin">social:follow</span> و <span class="latin">social:post</span> برای اتصال به بک‌اند.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ gantt advanced ═══ -->
+  <section class="cr-sec" id="gantt">
+    <div class="h">
+      <div><h2>گانت پیشرفته</h2><p>وابستگی بین کارها، نقشهٔ پایه (برنامهٔ اولیه)، مسیر بحرانی با قاب قرمز و جابه‌جایی نوار با کشیدن.</p></div>
+      <span class="rk-tag plain">gantt()</span>
+    </div>
+    <div class="cr-card">
+      <div class="h"><b>پروژهٔ راه‌اندازی سالن</b><small>۱۴۰۵ · ۳ ماه</small></div>
+      <div id="ganttHost"></div>
+    </div>
+  </section>
+
+  <!-- ═══ money ═══ -->
+  <section class="cr-sec" id="money">
+    <div class="h">
+      <div><h2>پول</h2><p>ماشین‌حساب با تاریخچه، برنامهٔ اقساط با جدول، و تقسیم صورتحساب. همه با عدد صحیح تومان.</p></div>
+      <span class="rk-tag plain">calc.js</span>
+    </div>
+    <div class="cr-grid2">
+      <div style="display:grid;gap:12px">
+        <div id="loanHost"></div>
+        <div class="cr-card">
+          <div class="h"><b>تقسیم صورتحساب</b><small>با انعام</small></div>
+          <div id="splitHost"></div>
+        </div>
+      </div>
+      <div style="display:grid;gap:12px">
+        <div id="calcHost"></div>
+        <div class="cr-card">
+          <div class="h"><b>کارت‌پیکر</b><small>بکش یا ← →</small></div>
+          <div id="pickHost"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script type="module">
+import { register, num, t } from "../kit/i18n.js";
+import { hydrateIcons } from "../kit/layout.js";
+import { reveal } from "../kit/motion.js";
+import { superAdmin } from "../kit/branding.js";
+import { sitebar } from "./sitebar.js";
+import { customer360, dealPipeline, socialProfile } from "../kit/crm.js";
+import { gantt } from "../kit/gantt.js";
+import { calculator, loanPlan, billSplit } from "../kit/calc.js";
+import { picker } from "../kit/pick.js";
+import { group } from "../kit/format.js";
+import "../kit/islimi.js";
+
+register({ fa: { crT: "مشتری ۳۶۰" }, ar: { crT: "العميل ٣٦٠" }, en: { crT: "Customer 360" } });
+superAdmin({ page: "flow" });
+document.querySelector("[data-sitebar]").outerHTML = sitebar("flow");
+hydrateIcons(document);
+
+/* 360 */
+const c = customer360(document.getElementById("c360Host"), {
+  name: "الماس سالن",
+  handle: "@almas.salon",
+  phone: "۰۲۱ ۸۸۷۷ ۶۶۵۵",
+  badge: "VIP",
+  since: "۱۴۰۳",
+  score: 82,
+  tags: ["وفادار", "تهران", "رزرو آنلاین"],
+  kpis: [
+    { label: "خرید کل", value: "۴۲٬۸۰۰٬۰۰۰", delta: "+۱۲٪", icon: "wallet" },
+    { label: "نوبت‌ها", value: num(38), delta: "+۴", icon: "calendar" },
+    { label: "آخرین خرید", value: "۳ روز پیش", icon: "clock" },
+    { label: "بازگشت", value: "۹۱٪", delta: "+۳٪", icon: "trend" },
+  ],
+  tabs: [{ id: "timeline", label: "خط زمان" }, { id: "notes", label: "یادداشت" }],
+  timeline: [
+    { title: "رزرو نوبت رنگ", detail: "سارا · ۱۸:۳۰", when: "امروز", on: true },
+    { title: "پرداخت بیعانه", detail: "۲٬۴۰۰٬۰۰۰ تومان · درگاه", when: "۲ روز پیش" },
+    { title: "تماس پیگیری", detail: "پاسخ داد، راضی بود", when: "۵ روز پیش", tone: "warn" },
+    { title: "لغو نوبت", detail: "به دلیل سفر · دوباره رزرو شد", when: "۱۲ روز پیش", tone: "bad" },
+    { title: "عضویت باشگاه", detail: "پلن طلایی · ۶ ماه", when: "۲ ماه پیش" },
+  ],
+  deals: [
+    { title: "پلن طلایی ۶ ماه", amount: 8400000, progress: 0.6 },
+    { title: "پکیج عروس", amount: 24000000, progress: 0.25 },
+  ],
+});
+document.getElementById("c360Host").addEventListener("crm:note", (e) => console.info("note", e.detail));
+
+/* pipeline */
+const pipe = dealPipeline(document.getElementById("pipeHost"), {
+  stages: [
+    { id: "new", label: "تازه", deals: [{ id: "d1", title: "رزرو گروهی", amount: 12000000, owner: "سارا" }] },
+    { id: "talk", label: "گفت‌وگو", deals: [
+      { id: "d2", title: "پکیج عروس", amount: 24000000, owner: "رضا", progress: 0.4 },
+      { id: "d3", title: "رنگ و کراتین", amount: 6400000, owner: "مینا", progress: 0.2 },
+    ] },
+    { id: "won", label: "بسته شد", deals: [{ id: "d4", title: "پلن طلایی", amount: 8400000, owner: "سارا", progress: 1 }] },
+  ],
+  onMove: (d) => console.info("moved", d.deal.title, d.from, "→", d.to),
+});
+
+/* social */
+socialProfile(document.getElementById("socialHost"), {
+  name: "الماس سالن",
+  handle: "@almas.salon",
+  bio: "سالن تخصصی مو و پوست در تهران. رزرو آنلاین، مشاورهٔ رایگان و تیم هفت‌نفره.",
+  stats: [
+    { value: "۲٫۴k", label: "دنبال‌کننده" },
+    { value: "۳۸۲", label: "نوشته" },
+    { value: "۴٫۸", label: "امتیاز" },
+  ],
+  posts: [
+    { id: "p1", icon: "camera", n: "۳۲" },
+    { id: "p2", icon: "scissors", n: "۱۸" },
+    { id: "p3", icon: "star", n: "۴۱" },
+    { id: "p4", icon: "gift", n: "۱۲" },
+    { id: "p5", icon: "calendar", n: "۹" },
+    { id: "p6", icon: "heart", n: "۲۷" },
+  ],
+});
+
+/* gantt advanced */
+gantt(document.getElementById("ganttHost"), {
+  label: "کار",
+  draggable: true,
+  rows: [
+    { section: "آماده‌سازی", note: "۶ کار" },
+    { id: "a", label: "طراحی فضا", start: "2026-11-01", end: "2026-11-14", progress: 1, status: "ok", owner: "مینا",
+      baseline: { start: "2026-11-03", end: "2026-11-16" } },
+    { id: "b", label: "خرید تجهیزات", start: "2026-11-12", end: "2026-11-28", progress: 0.55, status: "live", owner: "رضا",
+      baseline: { start: "2026-11-12", end: "2026-11-26" } },
+    { id: "c", label: "نصب سیستم", start: "2026-11-26", end: "2026-12-04", progress: 0, status: "warn", owner: "سعید", critical: true },
+    { id: "m", label: "بازگشایی", start: "2026-12-06", milestone: true, status: "ok" },
+    { section: "بازاریابی" },
+    { id: "d", label: "کمپین افتتاح", start: "2026-11-20", end: "2026-12-06", progress: 0.3, owner: "سارا" },
+    { id: "e", label: "عکاسی", start: "2026-12-01", end: "2026-12-03", progress: 0, owner: "نیلوفر", critical: true },
+  ],
+  deps: [["a", "b"], ["b", "c"], ["c", "m"], ["d", "e"]],
+  onMove: (row) => console.info("rescheduled", row.label, row.start),
+});
+
+/* money */
+calculator(document.getElementById("calcHost"), { onResult: (v) => console.info("=", v) });
+loanPlan(document.getElementById("loanHost"), { amount: 120000000, rate: 0.02, months: 18 });
+billSplit(document.getElementById("splitHost"), { total: 1200000, people: 4, tip: 10 });
+
+/* picker */
+picker(document.getElementById("pickHost"), {
+  label: "انتخاب خدمت",
+  items: [
+    { id: "s1", title: "پکیج عروس", text: "شامل آرایش، مو، پوست و دو جلسه تمرین.", kicker: "پیشنهاد", tags: ["۶ ساعت", "۲ نفر"], icon: "heart" },
+    { id: "s2", title: "رنگ و مش", text: "رنگ حرفه‌ای با مشاورهٔ تخصصی و مراقبت بعد.", kicker: "محبوب", tags: ["۳ ساعت"], icon: "spark" },
+    { id: "s3", title: "کراتین", text: "صافی و درخشش تا سه ماه، بدون آسیب.", tags: ["۲ ساعت"], icon: "bolt" },
+    { id: "s4", title: "کوتاهی و اصلاح", text: "مشاورهٔ فرم صورت و اصلاح دقیق.", tags: ["۴۵ دقیقه"], icon: "scissors" },
+  ],
+  onPick: (item, dir) => console.info(dir, item.title),
+});
+
+reveal(document);
+</script>
+</body>
+</html>
