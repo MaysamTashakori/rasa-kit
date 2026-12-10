@@ -108,6 +108,8 @@
 | گره | `kit/knot.js` · `knot.html` | `<rasa-knot>` و استودیو |
 | آیکن‌های رسا | `kit/icons-rasa.js` | ۷۵ آیکن ۲۴×۲۴ در شش گروه |
 | سوپر ادمین | `kit/branding.js` · `branding.css` | `superAdmin({ page })`: هویت، رنگ، زبان، خروجی، قفل |
+| گره‌چینی | `kit/girih.js` | `fiveTilesSVG()` · `tileSVG()` · `tilePoints()` · `straps()` · `girihSVG("4.8.8")` |
+| هندسهٔ ریاضی | `kit/mathart.js` | `goldenSpiral()` · `phyllotaxis()` · `spirograph()` · `harmonograph()` · `chladni()` · `epicycles()` · `sierpinski()` · `koch()` · `ulam()` |
 | نقشه | `kit/map.js` · `map.css` | `iranMap(el, { provinces, divisions, value, onPick })` · `mapSearch()` · `districts()` · `crumbs()` |
 | سالن | `kit/venue.js` · `venue.css` | `seatMap(el, { kind, rows, cols, prices, taken, onSelect })` · `isoFloor(el, { floors })` · `takenFrom()` |
 | نمودار | `kit/diagram.js` · `diagram.css` | `flowchart()` · `fnPlot()` · `molecule()` · `lesson()` · `periodic()` |

@@ -4,6 +4,8 @@
 //   .m-line (stroke --motif-1) · .m-f1/.m-f2/.m-f3 (fills --motif-1/2/3) · .m-soft (faint fill)
 // Use <rasa-motif kind="toranj" draw spin> or call the builders and drawOn() yourself.
 
+import { girihSVG } from "./girih.js";
+
 const f = (n) => +n.toFixed(2);
 const P = (r, a) => [r * Math.sin(a), -r * Math.cos(a)]; // a=0 points up, clockwise
 const pts = (arr) => arr.map(([x, y]) => `${f(x)},${f(y)}`).join(" ");
@@ -151,13 +153,14 @@ const VIEW = {
 };
 /** full <svg> for a motif kind */
 export function motifSVG(kind = "shamseh", { label = "", tiles = 3 } = {}) {
-  if (kind === "girih" || kind === "border") {
-    const p = kind === "girih" ? girihPattern(80) : borderPattern(48);
-    const G = 80 * tiles, H = kind === "girih" ? G : 64;
-    const band = kind === "border" ? `<path class="m-line" d="M0,4 H2000 M0,${H - 4} H2000"/>` : "";
-    if (kind === "border") p.defs = p.defs.replace("<pattern ", '<pattern y="8" ');
-    const rect = kind === "border" ? `<rect x="0" y="8" width="100%" height="${H - 16}" fill="url(#${p.id})"/>` : `<rect width="100%" height="100%" fill="url(#${p.id})"/>`;
-    return `<svg class="rk-motif" viewBox="0 0 ${kind === "girih" ? G : 2000} ${H}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${label || kind}"><defs>${p.defs}</defs>${rect}${band}</svg>`;
+  if (kind === "girih") return girihSVG("4.8.8", { edge: 100 / Math.max(3, tiles * 1.6) });
+  if (kind === "border") {
+    const p = borderPattern(48);
+    const H = 64;
+    const defs = p.defs.replace("<pattern ", '<pattern y="8" ');
+    const rect = `<rect x="0" y="8" width="100%" height="${H - 16}" fill="url(#${p.id})"/>`;
+    const band = `<path class="m-line" d="M0,4 H2000 M0,${H - 4} H2000"/>`;
+    return `<svg class="rk-motif" viewBox="0 0 2000 ${H}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${label || kind}"><defs>${defs}</defs>${rect}${band}</svg>`;
   }
   const [x, y, w, h, fn] = VIEW[kind] || VIEW.shamseh;
   return `<svg class="rk-motif" viewBox="${x} ${y} ${w} ${h}" role="img" aria-label="${label || kind}">${fn()}</svg>`;

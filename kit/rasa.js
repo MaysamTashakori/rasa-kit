@@ -38,4 +38,6 @@ export * as commerce from "./commerce.js";
 export * as agents from "./agents.js";
 export * as market from "./market.js";
 export * as islimi from "./islimi.js";
+export * as girih from "./girih.js";
+export * as mathart from "./mathart.js";
 export * as palette from "./palette.js";
