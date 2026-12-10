@@ -87,6 +87,7 @@ import { register, num } from "../kit/i18n.js";
 import { site, hydrateIcons } from "../kit/layout.js";
 import { reveal, toast } from "../kit/motion.js";
 import { superAdmin } from "../kit/branding.js";
+import { mountSite } from "./sitebar.js";
 
 register({
   fa: { "gl.nav1": "گالری", "gl.nav2": "قالب‌ها", "gl.nav3": "بلوک‌ها", "gl.cta": "شروع", "gl.all": "همه", "gl.count": "{n} اثر" },
@@ -94,11 +95,7 @@ register({
   en: { "gl.nav1": "Gallery", "gl.nav2": "Templates", "gl.nav3": "Blocks", "gl.cta": "Start", "gl.all": "All", "gl.count": "{n} works" },
 });
 
-site({ home: "index.html", brand: "rk.brand", links: [
-  { key: "gl.nav1", href: "templates/gallery.html", active: true },
-  { key: "gl.nav2", href: "templates/index.html" },
-  { key: "gl.nav3", href: "templates/blocks.html" },
-], cta: { key: "gl.cta", href: "templates/site.html" } });
+mountSite("gallery");
 
 const ITEMS = [
   { t: "ترنج اصفهان", c: "نقش", m: "toranj", a: "tall", k: "هنر" },

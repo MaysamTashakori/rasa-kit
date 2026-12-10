@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="../kit/ui.css">
 <link rel="stylesheet" href="../kit/layout.css">
 <link rel="stylesheet" href="../kit/sections.css">
+<link rel="stylesheet" href="../kit/code.css">
 <link rel="stylesheet" href="../kit/branding.css">
 <style>
   .bt-wrap{max-width:1160px;margin-inline:auto;padding:16px 16px 60px;display:grid;gap:12px}
@@ -52,6 +53,9 @@
   .bt-flow::before{content:"";position:absolute;inset-block:12px;inset-inline-start:6px;width:2px;border-radius:2px;background:linear-gradient(var(--pri),color-mix(in oklch,var(--pri) 20%,transparent));background-size:100% 14px;animation:bt-run 1.6s linear infinite}
   @keyframes bt-run{to{background-position:0 -14px}}
   .bt-step{position:relative;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg-2);cursor:pointer;transition:border-color var(--t) var(--ease)}
+  .bt-step[draggable=true]{cursor:grab}
+  .bt-step.dragging{opacity:.45;border-style:dashed}
+  .bt-step.drag-over{border-color:var(--pri);box-shadow:inset 0 0 0 1px var(--pri)}
   .bt-step::before{content:"";position:absolute;inset-inline-start:-17px;inset-block-start:15px;width:8px;height:8px;border-radius:50%;background:var(--card);border:2px solid var(--pri)}
   .bt-step[aria-pressed=true]{border-color:var(--pri);box-shadow:inset 0 0 0 1px var(--pri)}
   .bt-step b{display:block;font-size:11px}
@@ -108,9 +112,11 @@
           <button type="button" class="rk-btn" id="addStep" style="height:32px;font-size:10.5px">گام تازه</button>
           <button type="button" class="rk-btn" id="editStep" style="height:32px;font-size:10.5px">ویرایش گام</button>
           <button type="button" class="rk-btn" id="delStep" style="height:32px;font-size:10.5px">حذف</button>
+          <button type="button" class="rk-btn" id="connect" style="height:32px;font-size:10.5px">اتصال</button>
           <span style="flex:1"></span>
           <button type="button" class="rk-btn primary" id="publish" style="height:32px;font-size:10.5px">انتشار</button>
         </div>
+        <p class="bt-note" id="connState" style="font-size:9.5px;color:var(--mute)">متصل نیست · تلگرام/بله/وب</p>
       </div>
 
       <div class="bt-card">
@@ -165,7 +171,7 @@ let steps = [], sel = 0, bot = "ربات پشتیبانی";
 const flowEl = document.getElementById("flow"), chatEl = document.getElementById("chat"), repliesEl = document.getElementById("replies");
 
 function paintFlow() {
-  flowEl.innerHTML = steps.map((s, i) => `<div class="bt-step" data-s="${i}" aria-pressed="${i === sel}">
+  flowEl.innerHTML = steps.map((s, i) => `<div class="bt-step" data-s="${i}" aria-pressed="${i === sel}" draggable="true">
     <b>${s.title}</b><small>${s.text}</small><button type="button" class="edit" data-edit="${i}" aria-label="ویرایش">✎</button></div>`).join("");
   document.getElementById("simMeta").textContent = `${num(steps.length)} گام · فارسی`;
 }
@@ -220,6 +226,28 @@ flowEl.addEventListener("click", (e) => {
   add(steps[sel]?.text || ""); 
 });
 
+/* drag to reorder */
+let dragI = null;
+flowEl.addEventListener("dragstart", (e) => {
+  const s = e.target.closest("[data-s]"); if (!s) return;
+  dragI = +s.dataset.s; s.classList.add("dragging");
+  e.dataTransfer.effectAllowed = "move";
+});
+flowEl.addEventListener("dragover", (e) => {
+  const s = e.target.closest("[data-s]"); if (!s || dragI == null) return;
+  e.preventDefault(); s.classList.add("drag-over");
+});
+flowEl.addEventListener("dragleave", (e) => e.target.closest("[data-s]")?.classList.remove("drag-over"));
+flowEl.addEventListener("drop", (e) => {
+  const s = e.target.closest("[data-s]"); if (!s || dragI == null) return;
+  e.preventDefault();
+  const to = +s.dataset.s;
+  const [moved] = steps.splice(dragI, 1);
+  steps.splice(to, 0, moved);
+  sel = to; dragI = null; paintFlow(); paintSim(); toast("جابه‌جا شد");
+});
+flowEl.addEventListener("dragend", () => { dragI = null; paintFlow(); });
+
 /* edit modal */
 function openEdit(i) {
   const s = steps[i];
@@ -250,7 +278,50 @@ document.getElementById("delStep").addEventListener("click", () => {
   steps.splice(sel, 1); sel = Math.max(0, sel - 1); paintFlow(); paintSim(); toast(t("btDel"));
 });
 document.getElementById("publish").addEventListener("click", () => {
-  toast(t("btPub"), { text: `${bot} · ${num(steps.length)} گام` });
+  const id = (bot || "bot").replace(/\s+/g, "-");
+  const payload = { name: bot, steps: steps.map(({ title, text, replies }) => ({ title, text, replies })) };
+  modal({
+    title: t("btPub"), icon: "send", size: "md",
+    body: `<div class="rk-code" style="font-size:10.5px"><div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><b>webhook.json</b><span class="sp"></span><button type="button" class="copy" id="cpHook">کپی</button></div><pre style="max-height:220px">${JSON.stringify({ endpoint: `https://api.rasa.studio/bots/${id}/webhook`, platform: JSON.parse(localStorage.getItem("rkBotConn") || "{}").platform || "web", flow: payload }, null, 2).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]))}</pre></div>
+      <p class="bt-note" style="font-size:9.5px;color:var(--mute);margin:8px 0 0">دمو: این آدرس نمونه است؛ برای اجرای واقعی به سرور و توکن ربات نیاز است.</p>`,
+    actions: [{ label: "بستن", primary: true }],
+  });
+  setTimeout(() => document.getElementById("cpHook")?.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(JSON.stringify(payload, null, 2)); toast("کپی شد"); } catch { toast("کپی نشد"); }
+  }), 40);
+});
+
+/* channel connector (demo config) */
+const CONN_KEY = "rkBotConn";
+function paintConn() {
+  let c = {};
+  try { c = JSON.parse(localStorage.getItem(CONN_KEY) || "{}"); } catch { c = {}; }
+  const el = document.getElementById("connState");
+  el.textContent = c.token ? `متصل · ${c.platform} · ${c.token.slice(0, 6)}…` : "متصل نیست · تلگرام/بله/وب";
+  el.style.color = c.token ? "var(--ok)" : "var(--mute)";
+}
+paintConn();
+document.getElementById("connect").addEventListener("click", () => {
+  let c = {};
+  try { c = JSON.parse(localStorage.getItem(CONN_KEY) || "{}"); } catch { c = {}; }
+  modal({
+    title: "اتصال کانال", icon: "link", size: "sm",
+    body: `<div style="display:grid;gap:7px">
+      <label class="rk-field" style="padding:6px 9px"><span class="body"><small>پلتفرم</small><select id="cnPlat" style="height:30px;border:0;background:transparent;color:var(--ink);font:inherit"><option${c.platform === "تلگرام" ? " selected" : ""}>تلگرام</option><option${c.platform === "بله" ? " selected" : ""}>بله</option><option${c.platform === "وب" ? " selected" : ""}>وب</option></select></span></label>
+      <label class="rk-field" style="padding:6px 9px"><span class="body"><small>توکن ربات</small><input id="cnToken" dir="ltr" placeholder="123456:ABC…" value="${c.token || ""}"></span></label>
+      <label class="rk-field" style="padding:6px 9px"><span class="body"><small>Webhook</small><input id="cnHook" dir="ltr" placeholder="https://…" value="${c.hook || ""}"></span></label>
+      <p style="font-size:9.5px;color:var(--mute);line-height:1.8;margin:0">توکن فقط روی همین دستگاه ذخیره می‌شود؛ در تولید سمت سرور نگه دار.</p>
+    </div>`,
+    actions: [{ label: "انصراف" }, { label: "اتصال", value: "ok", primary: true }],
+  }).then((v) => {
+    if (v !== "ok") return;
+    const token = document.getElementById("cnToken")?.value.trim();
+    const platform = document.getElementById("cnPlat")?.value;
+    const hook = document.getElementById("cnHook")?.value.trim();
+    if (!token) { toast("توکن لازم است"); return; }
+    localStorage.setItem(CONN_KEY, JSON.stringify({ platform, token, hook }));
+    paintConn(); toast("متصل شد", { text: platform });
+  });
 });
 grid.addEventListener("click", (e) => {
   const b = e.target.closest("[data-use]"); if (b) pickTemplate(b.dataset.use);

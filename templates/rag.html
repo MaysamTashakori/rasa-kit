@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light" data-palette="lapis">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>فضای RAG · رسا استودیو</title>
+<meta name="description" content="فضای دانش و پرسش رسا: منابع، قطعه‌ها، پاسخ با ارجاع، امتیاز بازیابی و تنظیمات مدل.">
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../kit/ui.css">
+<link rel="stylesheet" href="../kit/layout.css">
+<link rel="stylesheet" href="../kit/sections.css">
+<link rel="stylesheet" href="../kit/branding.css">
+<style>
+  .rg-wrap{max-width:1180px;margin-inline:auto;padding:16px 16px 56px;display:grid;gap:10px}
+  .rg-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .rg-top h1{margin:0;font-size:clamp(22px,3.4vw,32px);letter-spacing:-.02em}
+  .rg-top p{margin:3px 0 0;color:var(--mute);font-size:12px}
+  .rg-grid{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.45fr) minmax(0,.7fr);gap:10px;align-items:start;min-height:calc(100dvh - 190px)}
+  .rg-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:11px;display:grid;gap:7px;min-width:0}
+  .rg-card>.h{display:flex;align-items:center;justify-content:space-between;gap:7px}
+  .rg-card>.h b{font-size:11.5px;display:flex;align-items:center;gap:6px}
+  .rg-card>.h b::before{content:"";width:13px;height:2px;border-radius:2px;background:var(--accent)}
+  .rg-card>.h small{font-size:9px;color:var(--mute)}
+
+  .rg-src{display:grid;gap:5px}
+  .rg-file{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:7px;align-items:center;padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg-2);font-size:10px}
+  .rg-file .ic{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:color-mix(in oklch,var(--pri) 10%,transparent);color:var(--pri)}
+  .rg-file .ic svg{width:13px;height:13px}
+  .rg-file b{display:block;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rg-file small{display:block;font-size:8.5px;color:var(--mute)}
+  .rg-file i{width:5px;height:5px;border-radius:50%;background:var(--ok)}
+  .rg-add{height:30px;font-size:10px}
+
+  .rg-chat{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:calc(100dvh - 190px);gap:6px}
+  .rg-msgs{padding:6px;display:grid;gap:8px;align-content:start;overflow:auto;max-height:calc(100dvh - 300px)}
+  .rg-msg{padding:9px 11px;border-radius:11px;font-size:11.5px;line-height:1.95;border:1px solid var(--line);background:var(--bg-2);max-width:94%}
+  .rg-msg.me{justify-self:end;background:var(--grad-live);color:var(--on-live);border-color:transparent}
+  .rg-msg .cite{display:inline-flex;align-items:center;gap:3px;font-size:8.5px;font-weight:800;color:var(--pri);background:color-mix(in oklch,var(--pri) 10%,transparent);border-radius:5px;padding:1px 5px;margin-inline:2px;cursor:pointer;border:0}
+  .rg-msg .srcs{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
+  .rg-msg .srcs span{font-size:8.5px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:2px 6px}
+  .rg-typing{display:inline-flex;gap:3px;color:var(--mute);font-size:10px}
+  .rg-typing i{width:4px;height:4px;border-radius:50%;background:currentColor;animation:rg-t 1.1s infinite}
+  .rg-typing i:nth-child(2){animation-delay:.15s}.rg-typing i:nth-child(3){animation-delay:.3s}
+  @keyframes rg-t{50%{opacity:1;transform:translateY(-2px)}}
+  .rg-form{display:flex;gap:5px;border-block-start:1px solid var(--line);padding-block-start:8px}
+  .rg-form input{flex:1;min-width:0;height:38px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit;font-size:11.5px;padding:0 10px}
+  .rg-form button{height:38px;padding-inline:13px;border:0;border-radius:9px;background:var(--grad-live);color:var(--on-live);font:inherit;font-size:10.5px;font-weight:800;cursor:pointer}
+  .rg-sugs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:2px}
+  .rg-sug{border:1px solid var(--line);background:var(--card);color:var(--mute);border-radius:999px;font:inherit;font-size:9px;padding:4px 8px;cursor:pointer}
+  .rg-sug:hover{border-color:var(--pri);color:var(--pri)}
+
+  .rg-set{display:grid;gap:8px}
+  .rg-set label{display:grid;gap:3px;font-size:9.5px;color:var(--mute)}
+  .rg-set select,.rg-set input[type=range]{width:100%;min-width:0}
+  .rg-set select{height:32px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:10.5px;padding:0 7px}
+  .rg-set input[type=range]{accent-color:var(--pri)}
+  .rg-set .v{font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+  .rg-chunks{display:grid;gap:5px}
+  .rg-chunk{padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg-2);display:grid;gap:3px;cursor:pointer}
+  .rg-chunk:hover{border-color:var(--pri)}
+  .rg-chunk b{font-size:9.5px;display:flex;justify-content:space-between;gap:6px}
+  .rg-chunk b span{color:var(--pri)}
+  .rg-chunk small{font-size:8.5px;color:var(--mute);line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .rg-bar{height:4px;border-radius:99px;background:var(--bg);overflow:hidden}
+  .rg-bar i{display:block;height:100%;width:var(--v,0);border-radius:99px;background:var(--grad-live)}
+  .rg-note{font-size:9px;color:var(--mute);line-height:1.8;margin:0}
+  .rg-empty{padding:30px 10px;text-align:center;color:var(--mute);font-size:11px}
+  @media (max-width:1000px){.rg-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.rg-set{grid-column:1/-1;grid-template-columns:repeat(3,1fr);align-items:start}.rg-set .rg-sec{border-inline-start:1px solid var(--line);padding-inline-start:8px}.rg-set .rg-sec:first-child{border:0;padding:0}}
+  @media (max-width:760px){.rg-grid{grid-template-columns:1fr;min-height:0}.rg-chat{min-height:60vh}.rg-set{grid-template-columns:1fr}.rg-set .rg-sec{border:0;padding:0}}
+</style>
+</head>
+<body>
+<div data-sitebar></div>
+<main class="rg-wrap">
+  <header class="rg-top">
+    <div><h1>فضای <span class="rk-grad">دانش</span></h1><p>منابع، قطعه‌ها و پاسخ با ارجاع · دموی محلی</p></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="rk-tag"><i class="rk-dot"></i> RAG</span><button type="button" class="rk-btn" id="clearChat">گفت‌وگوی تازه</button><button type="button" class="rk-btn primary" id="addSrc"><i data-ic="plus"></i><span>منبع تازه</span></button></div>
+  </header>
+
+  <div class="rg-grid">
+    <section class="rg-card">
+      <div class="h"><b>منابع</b><small id="srcCount"></small></div>
+      <div class="rg-src" id="sources"></div>
+      <button type="button" class="rk-btn rg-add" id="addSrc2">افزودن فایل</button>
+      <p class="rg-note">در نسخهٔ واقعی: PDF، DOCX، XLSX و سایت؛ اینجا دموی محلی.</p>
+    </section>
+
+    <section class="rg-card rg-chat">
+      <div class="h"><b>پرسش از دانش</b><small id="modelLabel">GPT-4.1 · top-k ۴</small></div>
+      <div class="rg-msgs" id="msgs" aria-live="polite"></div>
+      <div>
+        <div class="rg-sugs" id="sugs"></div>
+        <form class="rg-form" id="form"><input id="q" placeholder="مثلاً: شرایط بازگشت وجه چیست؟" aria-label="پرسش"><button type="submit">بپرس</button></form>
+      </div>
+    </section>
+
+    <section class="rg-card rg-set">
+      <div class="rg-sec" style="display:grid;gap:6px">
+        <div class="h"><b>بازیابی</b><small>top-k</small></div>
+        <label>تعداد قطعه: <span class="v" id="topkVal">۴</span><input type="range" id="topk" min="1" max="8" value="4"></label>
+        <label>مدل<select id="model"><option>GPT-4.1</option><option>Claude 4</option><option>Gemini 2.5</option><option>DeepSeek V4</option></select></label>
+        <label>دقت<select id="mode"><option>دقیق</option><option>متعادل</option><option>خلاق</option></select></label>
+        <p class="rg-note">پاسخ‌ها فقط از منابع همین صفحه ساخته می‌شوند.</p>
+      </div>
+      <div class="rg-sec" style="display:grid;gap:5px">
+        <div class="h"><b>قطعه‌های بازیابی</b><small>امتیاز</small></div>
+        <div class="rg-chunks" id="chunks"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script type="module">
+import { register, num } from "../kit/i18n.js";
+import { hydrateIcons } from "../kit/layout.js";
+import { reveal, toast } from "../kit/motion.js";
+import { modal, formModal } from "../kit/modal.js";
+import { superAdmin } from "../kit/branding.js";
+import { sitebar } from "./sitebar.js";
+
+register({
+  fa: { rgThink: "در حال بازیابی از منابع…", rgNo: "منبعی برای این پرسش پیدا نشد.", rgAdd: "منبع تازه", rgCleared: "پاک شد", rgCopied: "کپی شد" },
+  ar: { rgThink: "جارٍ الاسترجاع…", rgNo: "لا مصدر لهذا السؤال.", rgAdd: "مصدر جديد", rgCleared: "تم", rgCopied: "نُسخ" },
+  en: { rgThink: "Retrieving from sources…", rgNo: "No source found for this question.", rgAdd: "New source", rgCleared: "Cleared", rgCopied: "Copied" },
+});
+superAdmin({ page: "rag" });
+document.querySelector("[data-sitebar]").outerHTML = sitebar("rag");
+
+const SRC = [
+  { n: "راهنمای محصول ۱۴۰۵.pdf", p: "PDF", pages: 42, state: "ok" },
+  { n: "شرایط بازگشت وجه.docx", p: "DOCX", pages: 6, state: "ok" },
+  { n: "پرسش‌های رایج سایت.md", p: "MD", pages: 3, state: "ok" },
+  { n: "قرارداد نمونه.pdf", p: "PDF", pages: 12, state: "ok" },
+];
+const CHUNKS = [
+  { s: 0, t: "بازگشت وجه تا ۷ روز پس از خرید، با کسر کارمزد درگاه، امکان‌پذیر است.", score: 0.94 },
+  { s: 1, t: "برای اشتراک سالانه، بازگشت وجه فقط تا ۱۴ روز و به‌صورت اعتبار کیف پول است.", score: 0.88 },
+  { s: 0, t: "پشتیبانی در روزهای کاری از ۹ تا ۱۸ پاسخ‌گو است؛ تیکت‌ها حداکثر ۲۴ ساعت.", score: 0.71 },
+  { s: 2, t: "فاکتور رسمی پس از پرداخت در پنل قابل دریافت است.", score: 0.63 },
+  { s: 3, t: "در قرارداد نمونه، طرفین می‌توانند با ۳۰ روز اطلاع، همکاری را پایان دهند.", score: 0.52 },
+];
+const FILE_IC = { PDF: "book", DOCX: "pen", MD: "code", XLSX: "table" };
+
+const srcEl = document.getElementById("sources");
+const paintSrc = () => {
+  srcEl.innerHTML = SRC.map((s) => `<div class="rg-file"><span class="ic"><i data-ic="${FILE_IC[s.p] || "book"}"></i></span><span><b>${s.n}</b><small>${s.p} · ${num(s.pages)} صفحه</small></span><i></i></div>`).join("");
+  document.getElementById("srcCount").textContent = `${num(SRC.length)} منبع`;
+  hydrateIcons(srcEl);
+};
+paintSrc();
+
+const msgs = document.getElementById("msgs");
+const add = (html, me = false) => { msgs.insertAdjacentHTML("beforeend", `<div class="rg-msg ${me ? "me" : ""}">${html}</div>`); msgs.scrollTop = msgs.scrollHeight; };
+add("سلام. از منابع بارگذاری‌شده بپرس؛ پاسخ با شمارهٔ منبع می‌آید. مثلاً «شرایط بازگشت وجه چیست؟»");
+
+const paintChunks = (list = CHUNKS) => {
+  const topk = +document.getElementById("topk").value;
+  document.getElementById("chunks").innerHTML = list.slice(0, topk).map((c) => `<div class="rg-chunk" data-s="${c.s}" title="${c.t}">
+    <b>${SRC[c.s]?.n || "منبع"} <span>${num(c.score, 2)}</span></b><small>${c.t}</small><span class="rg-bar"><i style="--v:${Math.round(c.score * 100)}%"></i></span></div>`).join("");
+};
+paintChunks();
+document.getElementById("topk").addEventListener("input", (e) => {
+  document.getElementById("topkVal").textContent = num(+e.target.value);
+  document.getElementById("modelLabel").textContent = `${document.getElementById("model").value} · top-k ${num(+e.target.value)}`;
+  paintChunks();
+});
+document.getElementById("model").addEventListener("change", (e) => {
+  document.getElementById("modelLabel").textContent = `${e.target.value} · top-k ${num(+document.getElementById("topk").value)}`;
+});
+
+const SUDS = ["شرایط بازگشت وجه؟", "ساعت پشتیبانی؟", "فاکتور رسمی؟", "مدت قرارداد؟"];
+document.getElementById("sugs").innerHTML = SUDS.map((s) => `<button type="button" class="rg-sug">${s}</button>`).join("");
+document.getElementById("sugs").addEventListener("click", (e) => { const b = e.target.closest(".rg-sug"); if (b) ask(b.textContent); });
+
+const ANSWERS = [
+  "بازگشت وجه تا ۷ روز پس از خرید ممکن است؛ کارمزد درگاه کسر می‌شود. برای اشتراک سالانه، بازگشت فقط تا ۱۴ روز و به‌صورت اعتبار کیف پول است.",
+  "پشتیبانی روزهای کاری ۹ تا ۱۸ پاسخ می‌دهد و تیکت‌ها حداکثر تا ۲۴ ساعت بررسی می‌شوند.",
+  "بله. فاکتور رسمی بعد از پرداخت در پنل و بخش سفارش‌ها قابل دریافت است.",
+  "در قرارداد نمونه، هر طرف با ۳۰ روز اطلاع قبلی می‌تواند همکاری را پایان دهد.",
+];
+function ask(text) {
+  if (!text.trim()) return;
+  add(text, true);
+  const typing = document.createElement("div");
+  typing.className = "rg-msg"; typing.innerHTML = `<span class="rg-typing"><i></i><i></i><i></i></span> ${"در حال بازیابی…"}`;
+  msgs.append(typing); msgs.scrollTop = msgs.scrollHeight;
+  const idx = /فاکتور/.test(text) ? 2 : /پشتیبان|ساعت/.test(text) ? 1 : /قرارداد|مدت/.test(text) ? 3 : 0;
+  const list = [...CHUNKS].sort((a, b) => b.score - a.score);
+  paintChunks(list);
+  setTimeout(() => {
+    typing.remove();
+    add(`${ANSWERS[idx]}<div class="srcs"><span>منبع ۱ · ${SRC[0].n}</span><span>منبع ۲ · ${SRC[1].n}</span></div>`);
+  }, 950);
+}
+document.getElementById("form").addEventListener("submit", (e) => { e.preventDefault(); const i = document.getElementById("q"); ask(i.value); i.value = ""; });
+document.getElementById("clearChat").addEventListener("click", () => { msgs.innerHTML = ""; add("گفت‌وگوی تازه. چه می‌خواهی بدانی؟"); toast("پاک شد"); });
+document.getElementById("chunks").addEventListener("click", (e) => {
+  const c = e.target.closest("[data-s]"); if (!c) return;
+  const ch = CHUNKS.find((x) => x.s === +c.dataset.s);
+  modal({ title: SRC[ch.s].n, icon: "book", size: "sm", body: `<p style="font-size:11.5px;line-height:1.95;margin:0">${ch.t}</p><p style="font-size:9.5px;color:var(--mute);margin:8px 0 0">امتیاز بازیابی: ${num(ch.score, 2)}</p>`, actions: [{ label: "بستن", primary: true }] });
+});
+const newSource = async () => {
+  const d = await formModal({ title: "منبع تازه", icon: "book", fields: [
+    { name: "name", label: "نام فایل", required: true, placeholder: "راهنمای تازه.pdf" },
+    { name: "type", label: "نوع", type: "select", options: ["PDF", "DOCX", "MD", "XLSX"] },
+  ] });
+  if (d) { SRC.push({ n: d.name, p: d.type, pages: 1, state: "ok" }); paintSrc(); toast("منبع اضافه شد", { text: d.name }); }
+};
+document.getElementById("addSrc").addEventListener("click", newSource);
+document.getElementById("addSrc2").addEventListener("click", newSource);
+
+hydrateIcons();
+reveal();
+</script>
+</body>
+</html>

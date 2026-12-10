@@ -33,6 +33,7 @@
 | ربات‌ها | `templates/bots.html` | شش قالب، سازندهٔ گام و شبیه‌ساز |
 | اسکیل و کد | `kit/code.css` · `templates/skills.html` | قطعه‌کد، کپی، آزمایشگاه QR/پول |
 | حرکت | `templates/motion.html` | خطوط، تیلت، ظهور، گذار نما و پترن |
+| فضای دانش | `templates/rag.html` | منابع، قطعه‌ها، پاسخ با ارجاع و top-k |
 | بلوک‌ها | `kit/sections.js` · `sections.css` · `templates/blocks.html` | لوگو، نوبار، هیرو، خدمات، آمار، قدم‌ها، قیمت، نظر، پرسش، CTA و فوتر |
 | قالب‌بندی | `kit/format.js` | گروه سه‌رقمی، پول هوشمند، تاریخ شمسی، تبدیل و زمان نسبی |
 | مودال | `kit/modal.js` | مودال، تأیید، فرم و کشو؛ همه با Promise و تلهٔ فوکوس |

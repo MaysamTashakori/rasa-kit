@@ -84,6 +84,7 @@ import { site, hydrateIcons } from "../kit/layout.js";
 import { reveal, toast } from "../kit/motion.js";
 import { modal } from "../kit/modal.js";
 import { superAdmin } from "../kit/branding.js";
+import { mountSite } from "./sitebar.js";
 
 register({
   fa: { "pr.n1": "پرامپت‌ها", "pr.n2": "گالری", "pr.n3": "بلوک‌ها", "pr.cta": "شروع", "pr.all": "همه", "pr.copy": "کپی", "pr.open": "باز کردن",
@@ -94,9 +95,7 @@ register({
     "pr.copied": "Copied", "pr.saved": "Saved", "pr.fav": "Save", "pr.empty": "Nothing found", "pr.full": "Full prompt" },
 });
 
-site({ home: "index.html", brand: "rk.brand", links: [
-  { key: "pr.n1", href: "templates/prompts.html", active: true }, { key: "pr.n2", href: "templates/gallery.html" }, { key: "pr.n3", href: "templates/blocks.html" },
-], cta: { key: "pr.cta", href: "templates/site.html" } });
+mountSite("prompts");
 
 const P = [
   { t: "بریف محصول در ۱۰ خط", c: "نوشتن", x: "تو یک مدیر محصول ارشد هستی. برای [محصول] یک بریف ده‌خطی بنویس: مسئله، مخاطب، ارزش، سه ویژگی، یک ریسک و معیار موفقیت. جمله‌ها کوتاه و بدون صفت اضافه." },

@@ -130,6 +130,7 @@ import { reveal, toast } from "../kit/motion.js";
 import { setTheme, resetTheme, THEME_PRESETS, ACCENT_PRESETS } from "../kit/theme.js";
 import { group, moneySmart, jalali, monthGrid } from "../kit/format.js";
 import { superAdmin } from "../kit/branding.js";
+import { mountSite } from "./sitebar.js";
 
 register({
   fa: { "co.n1": "رنگ", "co.n2": "پرامپت‌ها", "co.n3": "گالری", "co.cta": "شروع", "co.copy": "کپی", "co.copied": "کپی شد", "co.applied": "روی کیت اعمال شد" },
@@ -137,9 +138,7 @@ register({
   en: { "co.n1": "Colour", "co.n2": "Prompts", "co.n3": "Gallery", "co.cta": "Start", "co.copy": "Copy", "co.copied": "Copied", "co.applied": "Applied to the kit" },
 });
 
-site({ home: "index.html", brand: "rk.brand", links: [
-  { key: "co.n1", href: "templates/colors.html", active: true }, { key: "co.n2", href: "templates/prompts.html" }, { key: "co.n3", href: "templates/gallery.html" },
-], cta: { key: "co.cta", href: "templates/site.html" } });
+mountSite("colors");
 
 /* ---------- colour math ---------- */
 const $ = (s) => document.querySelector(s);

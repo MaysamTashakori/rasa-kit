@@ -47,6 +47,8 @@
 .rs-lead{font-size:14px;line-height:2;color:#cfc8b9;max-width:52ch;margin:12px 0 0}
 .rs-cta{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
 .rs-cta .rk-btn{height:48px;padding-inline:20px;font-size:14px}
+.rs-hero .rs-cta .rk-btn:not(.primary),.rs-cta-band .rs-cta .rk-btn:not(.primary){background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#f6f2e9}
+.rs-hero .rs-cta .rk-btn:not(.primary):hover,.rs-cta-band .rs-cta .rk-btn:not(.primary):hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.42)}
 .rs-hero-stats{display:flex;gap:clamp(14px,3vw,30px);margin-top:26px;flex-wrap:wrap}
 .rs-hero-stats b{display:block;font-size:clamp(20px,2.6vw,28px);line-height:1.1;font-weight:900}
 .rs-hero-stats small{font-size:11px;color:#bdb6a7}

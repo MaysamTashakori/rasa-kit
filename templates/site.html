@@ -373,6 +373,7 @@ import { register, t, num } from "../kit/i18n.js";
 import { site, icon, hydrateIcons } from "../kit/layout.js";
 import { reveal, toast, countUp } from "../kit/motion.js";
 import { superAdmin } from "../kit/branding.js";
+import { mountSite } from "./sitebar.js";
 
 register({
   fa: { "lz.home": "خانه", "lz.work": "نمونه‌ها", "lz.plans": "قیمت", "lz.faq": "پرسش‌ها", "lz.start": "شروع", "lz.cta": "شروع کن",
@@ -383,17 +384,7 @@ register({
     "lz.thanks": "Saved (demo)", "lz.thanksSub": "In a real build the email goes to your own service.", "lz.more": "More" },
 });
 
-site({
-  home: "site.html", brand: "rk.brand",
-  links: [
-    { key: "lz.home", href: "site.html", active: true },
-    { key: "lz.work", href: "#work" },
-    { key: "lz.plans", href: "#plans" },
-    { key: "lz.faq", href: "#faq" },
-  ],
-  cta: { key: "lz.cta", href: "#plans" },
-  footer: false,
-});
+mountSite("site");
 
 /* ---------- showcase ---------- */
 const SHOTS = [
