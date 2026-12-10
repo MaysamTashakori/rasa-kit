@@ -96,6 +96,8 @@
 | ربات‌ها | `templates/bots.html` | قالب، گام‌ها، ویرایش، شبیه‌ساز |
 | اسکیل/کد | `kit/code.css` · `templates/skills.html` | بلوک کد، ترمینال، دیف، آزمایشگاه |
 | حرکت | `templates/motion.html` | خط، تیلت، گذار، پترن، شمارش |
+| صندوق/CRM | `templates/inbox.html` | چند کانال، گفت‌وگو، قیف درگ، مخاطبین |
+| لایسنس/پرداخت | `server/license.mjs` · `gateways.mjs` · `index.mjs` | HMAC، زرین‌پال/آیدی‌پی، checkout/callback |
 | تک‌فایل رمزدار | `scripts/build-offline.mjs` | AES-256-GCM + PBKDF2 |
 
 ## برند و کنترل

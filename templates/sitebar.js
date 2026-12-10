@@ -11,6 +11,7 @@ export const LINKS = [
   { label: "شبکه‌ها", href: "social.html" },
   { label: "ربات‌ها", href: "bots.html" },
   { label: "دانش", href: "rag.html" },
+  { label: "صندوق", href: "inbox.html" },
 ];
 
 /** the canonical header; `actions` is trusted HTML (wallet, cart, license) */

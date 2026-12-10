@@ -61,7 +61,18 @@ export function license() {
 }
 /** demo validation: RASA-PRO-DEMO / RASA-STUDIO-DEMO / RASA-BUNDLE-DEMO or a 4-char suffix */
 export function validateLicense(key) {
-  const k = String(key || "").trim().toUpperCase();
+  const raw = String(key || "").trim();
+  // server-issued: RASA.<base64url payload>.<signature> — the browser only reads the tier,
+  // the server remains the only place that verifies the signature.
+  const m = /^RASA\.([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)$/.exec(raw);
+  if (m) {
+    try {
+      const b = m[1].replace(/-/g, "+").replace(/_/g, "/").padEnd(Math.ceil(m[1].length / 4) * 4, "=");
+      const p = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b), (c) => c.charCodeAt(0))));
+      if (TIERS[p.t] && (!p.exp || p.exp > Date.now())) return { key: raw, tier: p.t, at: p.iat || Date.now(), demo: false, payload: p };
+    } catch { /* fall through to demo */ }
+  }
+  const k = raw.toUpperCase();
   if (!/^RASA-(PRO|STUDIO|BUNDLE)-[A-Z0-9]{4,8}$/.test(k)) return null;
   const tier = k.split("-")[1].toLowerCase();
   return { key: k, tier, at: Date.now(), demo: true };
