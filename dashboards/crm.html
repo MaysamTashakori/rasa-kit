@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-palette="firouzeh">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مشتریان · رسا کیت</title>
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="../kit/tokens.css"><link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../kit/layout.css"><link rel="stylesheet" href="../kit/dash.css">
+<script src="../vendor/echarts.min.js" defer></script>
+</head>
+<body>
+<main class="rk-main rk-dash" data-dash>
+  <header class="rk-page-head">
+    <div class="rk-page-title"><span class="rk-title-mark"><i data-ic="users"></i></span>
+      <div><h1><span data-i18n="c.t1"></span> <span class="rk-grad" data-i18n="c.t2"></span></h1><div class="rk-dash-sub"><i class="rk-dot"></i><span data-today></span></div></div></div>
+    <div data-dash-tools></div>
+  </header>
+
+  <section class="rk-dash-kpis"><article id="kPipe"></article><article id="kOpen"></article><article id="kWin"></article><article id="kCycle"></article></section>
+
+  <section class="rk-dash-bento">
+    <article class="rk-card rk-cell s8" data-cell="stages"><header class="rk-cell-head"><div class="t"><b data-i18n="c.stages"></b><small data-i18n="c.stagesSub"></small></div></header>
+      <div class="body"><div class="rk-stages" id="stages"></div><div class="ch" id="cStage" style="--h:150px"></div></div></article>
+    <article class="rk-card rk-cell s4" data-cell="win"><header class="rk-cell-head"><div class="t"><b data-i18n="c.win"></b><small data-span></small></div></header>
+      <div class="body"><div id="ring"></div></div></article>
+
+    <article class="rk-card rk-cell s7" data-cell="forecast"><header class="rk-cell-head"><div class="t"><b data-i18n="c.fc"></b><small data-i18n="c.fcSub"></small></div></header>
+      <div class="body"><div class="ch" id="cFc" style="--h:300px"></div></div></article>
+    <article class="rk-card rk-cell s5" data-cell="reps"><header class="rk-cell-head"><div class="t"><b data-i18n="c.reps"></b><small data-span></small></div></header>
+      <div class="body" style="justify-content:flex-start"><ol id="reps"></ol></div></article>
+
+    <article class="rk-card rk-cell s5" data-cell="activity"><header class="rk-cell-head"><div class="t"><b data-i18n="c.act"></b><small><i class="rk-dot"></i> <span data-i18n="d.live"></span></small></div></header>
+      <div class="body" style="justify-content:flex-start"><div id="feed"></div></div></article>
+    <article class="rk-card rk-cell s7" data-cell="matrix"><header class="rk-cell-head"><div class="t"><b data-i18n="c.mx"></b><small data-i18n="c.mxSub"></small></div></header>
+      <div class="body"><div class="ch" id="cMx" style="--h:330px"></div></div></article>
+
+    <article class="rk-card rk-cell s12" data-cell="stalled"><header class="rk-cell-head"><div class="t"><b data-i18n="c.stall"></b><small data-i18n="c.stallSub"></small></div></header>
+      <div class="body"><div id="stall" class="cols"></div></div></article>
+  </section>
+</main>
+
+<script type="module">
+import { register, t, num, lang, dateFmt } from "../kit/i18n.js";
+import { shell } from "../kit/layout.js";
+import { dashboard, DASH_NAV, DASH_TABS, kpi, plot, heatOpt, healthRing, ranked, feed, feedPush, alarms, moneyText, moneyParts, short, pctText,
+  person, L, gen, esc, rtl } from "../kit/dash.js";
+import { alpha } from "../kit/charts.js";
+
+register({
+  fa: { "c.t1": "فروش", "c.t2": "سازمانی", "c.pipe": "ارزش فرصت‌ها", "c.open": "فرصت باز", "c.winr": "نرخ برد", "c.cycle": "چرخه فروش", "c.days": "روز",
+    "c.stages": "قیف فرصت‌ها", "c.stagesSub": "وضعیت امروز", "c.win": "برد و باخت", "c.won": "برنده", "c.lost": "بازنده", "c.wonV": "ارزش برد", "c.avg": "میانگین قرارداد",
+    "c.fc": "پیش‌بینی و هدف", "c.fcSub": "۶ ماه", "c.actual": "بسته‌شده", "c.forecast": "پیش‌بینی", "c.target": "هدف", "c.reps": "کارشناسان", "c.quota": "{p} سهمیه",
+    "c.act": "فعالیت‌ها", "c.mx": "کارشناس و مرحله", "c.mxSub": "تعداد فرصت", "c.stall": "فرصت‌های راکد", "c.stallSub": "بدون تماس", "c.idle": "{n} روز", "c.deals": "فرصت‌ها",
+    "st.0": "سرنخ", "st.1": "تماس اول", "st.2": "نیازسنجی", "st.3": "پیشنهاد", "st.4": "مذاکره", "st.5": "برنده",
+    "ev.call": "تماس با {c}", "ev.meet": "جلسه با {c}", "ev.mail": "ایمیل پیشنهاد به {c}", "ev.won": "قرارداد {c} بسته شد",
+    "col.code": "کد", "col.company": "شرکت", "col.owner": "کارشناس", "col.stage": "مرحله", "col.value": "ارزش", "col.prob": "احتمال", "col.close": "بستن" },
+  ar: { "c.t1": "مبيعات", "c.t2": "الشركات", "c.pipe": "قيمة الفرص", "c.open": "فرص مفتوحة", "c.winr": "نسبة الفوز", "c.cycle": "دورة البيع", "c.days": "يوم",
+    "c.stages": "قمع الفرص", "c.stagesSub": "وضع اليوم", "c.win": "الفوز والخسارة", "c.won": "رابحة", "c.lost": "خاسرة", "c.wonV": "قيمة الفوز", "c.avg": "متوسط العقد",
+    "c.fc": "التوقع والهدف", "c.fcSub": "٦ أشهر", "c.actual": "مغلقة", "c.forecast": "متوقعة", "c.target": "الهدف", "c.reps": "المندوبون", "c.quota": "{p} من الحصة",
+    "c.act": "الأنشطة", "c.mx": "المندوب والمرحلة", "c.mxSub": "عدد الفرص", "c.stall": "فرص راكدة", "c.stallSub": "دون تواصل", "c.idle": "{n} يوم", "c.deals": "الفرص",
+    "st.0": "عميل محتمل", "st.1": "أول اتصال", "st.2": "تحديد الحاجة", "st.3": "عرض", "st.4": "تفاوض", "st.5": "رابحة",
+    "ev.call": "اتصال مع {c}", "ev.meet": "اجتماع مع {c}", "ev.mail": "إرسال عرض إلى {c}", "ev.won": "إغلاق عقد {c}",
+    "col.code": "الرمز", "col.company": "الشركة", "col.owner": "المندوب", "col.stage": "المرحلة", "col.value": "القيمة", "col.prob": "الاحتمال", "col.close": "الإغلاق" },
+  en: { "c.t1": "B2B", "c.t2": "pipeline", "c.pipe": "Pipeline value", "c.open": "Open deals", "c.winr": "Win rate", "c.cycle": "Sales cycle", "c.days": "days",
+    "c.stages": "Deal funnel", "c.stagesSub": "As of today", "c.win": "Won and lost", "c.won": "Won", "c.lost": "Lost", "c.wonV": "Won value", "c.avg": "Average deal",
+    "c.fc": "Forecast and target", "c.fcSub": "6 months", "c.actual": "Closed", "c.forecast": "Forecast", "c.target": "Target", "c.reps": "Reps", "c.quota": "{p} of quota",
+    "c.act": "Activity", "c.mx": "Rep by stage", "c.mxSub": "Deal count", "c.stall": "Stalled deals", "c.stallSub": "No contact", "c.idle": "{n} days", "c.deals": "Deals",
+    "st.0": "Lead", "st.1": "First call", "st.2": "Discovery", "st.3": "Proposal", "st.4": "Negotiation", "st.5": "Won",
+    "ev.call": "Call with {c}", "ev.meet": "Meeting with {c}", "ev.mail": "Proposal sent to {c}", "ev.won": "{c} signed",
+    "col.code": "Code", "col.company": "Company", "col.owner": "Rep", "col.stage": "Stage", "col.value": "Value", "col.prob": "Chance", "col.close": "Close" },
+});
+shell({ active: "crm", nav: DASH_NAV, tabs: DASH_TABS, home: "index.html" });
+const d = dashboard({ seed: "b2b-crm", period: "30d", palette: "firouzeh" });
+const $ = (s) => document.querySelector(s);
+
+const COS = [["پارس‌نوین", "بارس نوين", "Pars Novin"], ["آوای البرز", "آواي البرز", "Avaye Alborz"], ["کاشی‌سازان یزد", "كاشي سازان يزد", "Yazd Tiles"], ["نگین شمال", "نكين الشمال", "Negin Shomal"],
+  ["رایان‌پردازان", "رايان برداز", "Rayan Pardaz"], ["سپیدار تجارت", "سبيدار للتجارة", "Sepidar Trade"], ["آسمان‌ساز", "آسمان ساز", "Aseman Saz"], ["دانه طلایی", "الحبة الذهبية", "Golden Seed"],
+  ["بهین‌پخش", "بهين بخش", "Behin Pakhsh"], ["ماهور صنعت", "ماهور للصناعة", "Mahour Industry"], ["نقش‌جهان", "نقش جهان", "Naqsh-e Jahan"], ["کاروان مهر", "كاروان مهر", "Karvan Mehr"]];
+const REPS = [0, 1, 2, 4, 6, 8];
+const PROB = [10, 20, 35, 55, 75, 100];
+const stageCounts = (c) => { const g = c.gen("stages"), base = c.ratio("open", 148, 9, { dec: 0 }).value; let x = base * 0.42; return PROB.map((_, i) => Math.round(i === 0 ? x : (x *= g.float(0.55, 0.78)))); };
+const COLS = () => [{ key: "code", label: t("col.code"), type: "code" }, { key: "company", label: t("col.company") }, { key: "owner", label: t("col.owner") }, { key: "stage", label: t("col.stage"), type: "status" },
+  { key: "value", label: t("col.value"), type: "money" }, { key: "prob", label: t("col.prob"), type: "pct", dec: 0 }, { key: "close", label: t("col.close"), type: "day" }];
+function deals(c, f = {}, n = 30) {
+  return c.rows("deals|" + JSON.stringify(f), n, (g) => {
+    const s = f.stage ?? g.int(0, 5), rep = f.rep ?? g.pick(REPS);
+    return { code: g.code(), company: L(g.pick(COS)), owner: person(rep), stage: { tone: s === 5 ? "ok" : s >= 3 ? "info" : "warn", label: t("st." + s) },
+      value: Math.round(g.float(40, 900)) * 1e6, prob: PROB[s], close: f.month ? new Date(f.month.getFullYear(), f.month.getMonth(), g.int(1, 28)) : new Date(Date.now() + g.int(-10, 60) * 864e5) };
+  }).sort((a, b) => b.value - a.value);
+}
+const open = (chip, f) => d.drill({ title: t("c.deals"), chip: [].concat(chip, d.ctx.span), cols: COLS(), rows: deals(d.ctx, f), name: "deals" });
+
+/* KPIs */
+d.add((c) => {
+  kpi($("#kPipe"), { label: t("c.pipe"), icon: "wallet", money: true, ...c.pair("pipe", 6.2e9), cmp: c.cmp });
+  kpi($("#kOpen"), { label: t("c.open"), icon: "layers", ...c.ratio("open", 148, 9, { dec: 0 }), dec: 0, cmp: c.cmp });
+  kpi($("#kWin"), { label: t("c.winr"), icon: "target", ...c.ratio("win", 28, 3), dec: 1, unit: lang() === "en" ? "%" : "٪", cmp: c.cmp });
+  kpi($("#kCycle"), { label: t("c.cycle"), icon: "clock", ...c.ratio("cycle", 34, 3, { dec: 0 }), dec: 0, unit: t("c.days"), invert: true, cmp: c.cmp });
+});
+
+/* stage lanes (kanban summary) + value per stage bars; every lane opens its deals */
+const stagesEl = $("#stages");
+stagesEl.addEventListener("click", (e) => { const b = e.target.closest("[data-s]"); if (b) open(t("st." + b.dataset.s), { stage: +b.dataset.s }); });
+const stageVal = (c) => stageCounts(c).map((n, i) => n * c.gen("sv" + i).float(180, 260) * 1e6);
+const stBar = plot($("#cStage"), () => ({}), (p) => open(t("st." + p.dataIndex), { stage: p.dataIndex }));
+d.add((c) => {
+  const n = stageCounts(c), v = stageVal(c);
+  stagesEl.innerHTML = n.map((x, i) => `<button type="button" class="rk-stage${i === 5 ? " won" : ""}" data-s="${i}"><small>${esc(t("st." + i))}</small><b class="num">${num(x)}</b><em class="num">${esc(moneyText(v[i]))}</em>
+    <span class="fill"><i style="inline-size:${i ? Math.round((x / n[i - 1]) * 100) : 100}%"></i></span></button>`).join("");
+  stBar.set((tk) => ({ grid: { left: 4, right: 4, top: 8, bottom: 4, containLabel: false }, tooltip: { trigger: "axis", axisPointer: { type: "shadow" }, backgroundColor: tk.card, borderColor: tk.line, textStyle: { color: tk.ink }, valueFormatter: moneyText },
+    xAxis: { type: "category", inverse: rtl(), data: n.map((_, i) => t("st." + i)), show: false }, yAxis: { show: false },
+    series: [{ type: "bar", data: v, barWidth: "56%", itemStyle: { color: (p) => alpha(tk.pri, 0.25 + p.dataIndex * 0.14), borderRadius: [4, 4, 0, 0] }, label: { show: true, position: "top", color: tk.mute, fontSize: 10, formatter: (p) => short(p.value) } }] }));
+});
+d.cell($("[data-cell=stages]"), { chart: stBar, name: "stages", csv: () => ({ cols: [{ key: "s", label: t("col.stage") }, { key: "n", label: "#" }, { key: "v", label: t("col.value") }], rows: stageCounts(d.ctx).map((n, i) => ({ s: t("st." + i), n, v: stageVal(d.ctx)[i] })) }) });
+
+/* win ring */
+d.add((c) => {
+  const w = c.ratio("win", 28, 3), g = c.gen("wl"), closed = g.int(70, 110), won = Math.round((closed * w.value) / 100), wonV = won * g.float(210, 260) * 1e6;
+  healthRing($("#ring"), { value: w.value, dec: 1, label: t("c.winr"), parts: [
+    { label: t("c.won"), value: won, pct: (won / closed) * 100 }, { label: t("c.lost"), value: closed - won, pct: ((closed - won) / closed) * 100 },
+    { label: t("c.wonV"), value: wonV, fmt: (v) => moneyText(v), pct: 70 }, { label: t("c.avg"), value: wonV / won, fmt: (v) => moneyText(v), pct: 55 }] });
+});
+
+/* forecast vs target: 3 closed months, this month (closed + forecast), 2 forecast months */
+const months = () => { const now = new Date(); return Array.from({ length: 6 }, (_, i) => new Date(now.getFullYear(), now.getMonth() - 3 + i, 15)); };
+const fcData = () => { const g = gen("crm-fc"); return months().map((m, i) => { const target = 2.6e10 * (1 + i * 0.04), base = target * g.float(0.82, 1.12);
+  return { m, target, actual: i < 3 ? base : i === 3 ? base * 0.58 : 0, forecast: i < 3 ? 0 : i === 3 ? base * 0.46 : base * g.float(0.7, 0.95) }; }); };
+const fc = plot($("#cFc"), () => ({}), (p) => open(dateFmt({ month: "long", year: "numeric" }).format(months()[p.dataIndex]), { month: months()[p.dataIndex], stage: p.seriesIndex === 0 ? 5 : 4 }));
+d.add(() => {
+  const x = fcData(), lab = x.map((r) => dateFmt({ month: "short" }).format(r.m));
+  fc.set((tk) => ({
+    grid: { left: 6, right: 6, top: 34, bottom: 4, containLabel: true },
+    legend: { top: 0, [rtl() ? "right" : "left"]: 0, align: rtl() ? "right" : "left", icon: "roundRect", itemWidth: 12, itemHeight: 4, textStyle: { color: tk.mute, fontSize: 11 } },
+    tooltip: { trigger: "axis", axisPointer: { type: "shadow" }, backgroundColor: tk.card, borderColor: tk.line, textStyle: { color: tk.ink, fontFamily: tk.font }, valueFormatter: (v) => (v ? moneyText(v) : "") },
+    xAxis: { type: "category", inverse: rtl(), data: lab, axisLine: { lineStyle: { color: tk.line } }, axisTick: { show: false }, axisLabel: { color: tk.mute, fontSize: 11 } },
+    yAxis: { type: "value", position: rtl() ? "right" : "left", splitLine: { lineStyle: { color: tk.line, type: "dashed" } }, axisLabel: { color: tk.mute, fontSize: 10, formatter: short } },
+    series: [
+      { name: t("c.actual"), type: "bar", stack: "a", data: x.map((r) => r.actual || "-"), barMaxWidth: 34, itemStyle: { color: tk.pri } },
+      { name: t("c.forecast"), type: "bar", stack: "a", data: x.map((r) => r.forecast || "-"), barMaxWidth: 34, itemStyle: { color: alpha(tk.pri, 0.32), borderColor: tk.pri, borderType: "dashed", borderWidth: 1, borderRadius: [4, 4, 0, 0] } },
+      { name: t("c.target"), type: "line", data: x.map((r) => r.target), symbol: "rect", symbolSize: [26, 2], lineStyle: { opacity: 0 }, itemStyle: { color: tk.ink }, z: 5 },
+    ] }));
+});
+d.cell($("[data-cell=forecast]"), { chart: fc, name: "forecast", csv: () => ({ cols: [{ key: "m", label: "month" }, { key: "actual", label: t("c.actual") }, { key: "forecast", label: t("c.forecast") }, { key: "target", label: t("c.target") }],
+  rows: fcData().map((r) => ({ ...r, m: dateFmt({ month: "long", year: "numeric" }).format(r.m) })) }) });
+
+/* rep leaderboard */
+const repRows = (c) => { const g = c.gen("reps"), tot = c.pair("pipe", 6.2e9).value * 0.27; return REPS.map((r, i) => { const v = (tot / 6) * g.float(0.5, 1.6); return { name: person(r), value: v, quota: (v / (tot / 6)) * 82, r }; }).sort((a, b) => b.value - a.value); };
+d.add((c) => ranked($("#reps"), repRows(c).map((x) => ({ ...x, sub: t("c.quota", { p: pctText(x.quota, 0) }) })), { fmt: moneyText, onPick: (x) => open(x.name, { rep: x.r }) }));
+d.cell($("[data-cell=reps]"), { name: "reps", csv: () => ({ cols: [{ key: "name", label: t("col.owner") }, { key: "value", label: t("c.wonV") }, { key: "quota", label: "%" }], rows: repRows(d.ctx) }) });
+
+/* activity timeline */
+const EV = [["call", "phone", 5], ["meet", "users", 2], ["mail", "mail", 3], ["won", "star", 1]];
+const evFor = (g, at) => { const e = g.weighted(EV.map((x) => ({ x, w: x[2] }))).x; return { at, icon: e[1], title: t("ev." + e[0], { c: L(g.pick(COS)) }), sub: person(g.pick(REPS)), value: e[0] === "won" ? moneyText(g.int(80, 700) * 1e6) : null }; };
+d.add(() => feed($("#feed"), Array.from({ length: 10 }, (_, i) => evFor(gen("crm-ev" + i), new Date(Date.now() - (i * i * 47 + 6) * 60e3))), { max: 7 }));
+const fg = gen("crm-live");
+d.every(9000, () => feedPush($("#feed"), evFor(fg, new Date())));
+
+/* rep × stage matrix */
+const mx = (c) => { const g = c.gen("mx"), n = stageCounts(c); return { rows: REPS.map((r) => person(r)), cols: PROB.map((_, i) => t("st." + i)), data: REPS.flatMap((_, r) => n.map((x, s) => [s, r, Math.max(0, Math.round((x / 6) * g.float(0.3, 1.8)))])) }; };
+const mxc = plot($("#cMx"), () => ({}), (p) => open([mx(d.ctx).rows[p.value[1]], t("st." + p.value[0])], { rep: REPS[p.value[1]], stage: p.value[0] }));
+d.add((c) => { const m = mx(c); mxc.set((tk) => heatOpt(tk, m.rows, m.cols, m.data, { labels: true })); });
+d.cell($("[data-cell=matrix]"), { chart: mxc, name: "rep-stage" });
+
+/* stalled deals */
+d.add(() => {
+  const g = gen("crm-stall");
+  alarms($("#stall"), Array.from({ length: 10 }, (_, i) => { const idle = [41, 33, 26, 21, 17, 15, 12, 3, 2, 1][i], s = g.int(2, 4), co = L(COS[(i * 5) % COS.length]);
+    return { sev: idle > 25 ? "bad" : idle > 10 ? "warn" : "ok", title: co, sub: `${t("st." + s)} · ${person(REPS[i % 6])}`, value: t("c.idle", { n: num(idle) }), weight: idle, s, co }; }),
+    { onPick: (x) => open(x.co, { stage: x.s }) });
+});
+</script>
+</body>
+</html>

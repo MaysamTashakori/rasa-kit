@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-palette="rasa">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فروش · رسا کیت</title>
+<link rel="icon" href="../brand/rasa-symbol-light.svg"><link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="../kit/tokens.css"><link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../kit/layout.css"><link rel="stylesheet" href="../kit/dash.css">
+<script src="../vendor/echarts.min.js" defer></script>
+</head>
+<body>
+<main class="rk-main rk-dash" data-dash>
+  <header class="rk-page-head">
+    <div class="rk-page-title"><span class="rk-title-mark"><i data-ic="tag"></i></span>
+      <div><h1><span data-i18n="s.t1"></span> <span class="rk-grad" data-i18n="s.t2"></span></h1><div class="rk-dash-sub"><i class="rk-dot"></i><span data-today></span></div></div></div>
+    <div data-dash-tools></div>
+  </header>
+
+  <section class="rk-dash-kpis"><article id="kRev"></article><article id="kOrd"></article><article id="kAov"></article><article id="kConv"></article></section>
+
+  <section class="rk-dash-bento">
+    <article class="rk-card rk-cell s8" data-cell="revenue"><header class="rk-cell-head"><div class="t"><b data-i18n="s.revenue"></b><small data-span></small></div></header>
+      <div class="body"><div class="ch" id="cRev" style="--h:300px"></div></div></article>
+    <article class="rk-card rk-cell s4" data-cell="target"><header class="rk-cell-head"><div class="t"><b data-i18n="s.target"></b><small id="monthName"></small></div></header>
+      <div class="body"><div id="goal"></div><div class="rk-pair"><div class="rk-stat"><small data-i18n="s.forecast"></small><b class="num" id="fc"></b><em id="fcU"></em></div><div class="rk-stat"><small data-i18n="s.left"></small><b class="num" id="left"></b><em id="leftU"></em></div></div></div></article>
+
+    <article class="rk-card rk-cell s4" data-cell="categories"><header class="rk-cell-head"><div class="t"><b data-i18n="s.cats"></b><small data-span></small></div></header>
+      <div class="body"><div class="ch" id="cCat" style="--h:320px"></div></div></article>
+    <article class="rk-card rk-cell s8" data-cell="products"><header class="rk-cell-head"><div class="t"><b data-i18n="s.products"></b><small data-span></small></div></header>
+      <div class="body"><ol id="products"></ol></div></article>
+
+    <article class="rk-card rk-cell s7" data-cell="status"><header class="rk-cell-head"><div class="t"><b data-i18n="s.flow"></b><small data-span></small></div></header>
+      <div class="body"><div class="ch" id="cFlow" style="--h:320px"></div></div></article>
+    <article class="rk-card rk-cell s5" data-cell="calendar"><header class="rk-cell-head"><div class="t"><b data-i18n="s.cal"></b><small data-i18n="s.calSub"></small></div></header>
+      <div class="body"><rasa-calendar id="cal"></rasa-calendar></div></article>
+
+    <article class="rk-card rk-cell s6" data-cell="orders"><header class="rk-cell-head"><div class="t"><b data-i18n="s.recent"></b><small><i class="rk-dot"></i> <span data-i18n="d.live"></span></small></div></header>
+      <div class="body" style="justify-content:flex-start"><div id="feed"></div></div></article>
+    <article class="rk-card rk-cell s6" data-cell="stock"><header class="rk-cell-head"><div class="t"><b data-i18n="s.stock"></b><small data-i18n="s.stockSub"></small></div></header>
+      <div class="body" style="justify-content:flex-start"><div id="stock"></div></div></article>
+  </section>
+</main>
+
+<script type="module">
+import { register, t, num, lang, conf, dateFmt } from "../kit/i18n.js";
+import { shell } from "../kit/layout.js";
+import { calParts, monthOf } from "../kit/calendar.js";
+import { dashboard, DASH_NAV, DASH_TABS, kpi, plot, trendOpt, roseOpt, sankeyOpt, ranked, goal, feed, feedPush, alarms,
+  moneyText, moneyParts, person, city, L, gen, PEOPLE_N, CITIES_N } from "../kit/dash.js";
+
+register({
+  fa: { "s.t1": "فروش", "s.t2": "نوا", "s.rev": "درآمد", "s.ord": "سفارش‌ها", "s.aov": "میانگین سبد", "s.conv": "نرخ تبدیل", "s.revenue": "درآمد", "s.target": "هدف ماه",
+    "s.forecast": "پیش‌بینی پایان ماه", "s.mtd": "فروش تا امروز", "s.left": "مانده تا هدف", "s.cats": "دسته‌ها", "s.products": "پرفروش‌ها", "s.flow": "مسیر سفارش", "s.cal": "تقویم فروش", "s.calSub": "روز به روز",
+    "s.recent": "سفارش‌های تازه", "s.stock": "موجودی", "s.stockSub": "رو به اتمام", "s.orders": "سفارش‌ها", "s.units": "{n} عدد", "s.left1": "{n} عدد مانده", "s.newOrder": "سفارش {c}",
+    "c.code": "کد", "c.customer": "مشتری", "c.city": "شهر", "c.product": "کالا", "c.cat": "دسته", "c.amount": "مبلغ", "c.status": "وضعیت", "c.at": "زمان",
+    "st.placed": "ثبت شد", "st.paid": "پرداخت شد", "st.unpaid": "پرداخت نشد", "st.shipped": "ارسال شد", "st.waiting": "در انتظار ارسال", "st.delivered": "تحویل شد", "st.returned": "مرجوعی" },
+  ar: { "s.t1": "مبيعات", "s.t2": "نوا", "s.rev": "الإيرادات", "s.ord": "الطلبات", "s.aov": "متوسط السلة", "s.conv": "معدل التحويل", "s.revenue": "الإيرادات", "s.target": "هدف الشهر",
+    "s.forecast": "توقع نهاية الشهر", "s.mtd": "المبيعات حتى اليوم", "s.left": "المتبقي للهدف", "s.cats": "الفئات", "s.products": "الأكثر مبيعًا", "s.flow": "مسار الطلب", "s.cal": "تقويم المبيعات", "s.calSub": "يومًا بيوم",
+    "s.recent": "طلبات جديدة", "s.stock": "المخزون", "s.stockSub": "على وشك النفاد", "s.orders": "الطلبات", "s.units": "{n} قطعة", "s.left1": "متبقٍ {n}", "s.newOrder": "طلب {c}",
+    "c.code": "الرمز", "c.customer": "العميل", "c.city": "المدينة", "c.product": "المنتج", "c.cat": "الفئة", "c.amount": "المبلغ", "c.status": "الحالة", "c.at": "الوقت",
+    "st.placed": "مسجّل", "st.paid": "مدفوع", "st.unpaid": "غير مدفوع", "st.shipped": "تم الشحن", "st.waiting": "بانتظار الشحن", "st.delivered": "تم التسليم", "st.returned": "مرتجع" },
+  en: { "s.t1": "Nava", "s.t2": "sales", "s.rev": "Revenue", "s.ord": "Orders", "s.aov": "Average basket", "s.conv": "Conversion", "s.revenue": "Revenue", "s.target": "Month target",
+    "s.forecast": "Month-end forecast", "s.mtd": "Sales to date", "s.left": "Left to target", "s.cats": "Categories", "s.products": "Best sellers", "s.flow": "Order path", "s.cal": "Sales calendar", "s.calSub": "Day by day",
+    "s.recent": "New orders", "s.stock": "Stock", "s.stockSub": "Running out", "s.orders": "Orders", "s.units": "{n} units", "s.left1": "{n} left", "s.newOrder": "Order {c}",
+    "c.code": "Code", "c.customer": "Customer", "c.city": "City", "c.product": "Product", "c.cat": "Category", "c.amount": "Amount", "c.status": "Status", "c.at": "Time",
+    "st.placed": "Placed", "st.paid": "Paid", "st.unpaid": "Unpaid", "st.shipped": "Shipped", "st.waiting": "Awaiting shipping", "st.delivered": "Delivered", "st.returned": "Returned" },
+});
+shell({ active: "sales", nav: DASH_NAV, tabs: DASH_TABS, home: "index.html" });
+const d = dashboard({ seed: "nava-sales", period: "30d", palette: "rasa" });
+const $ = (s) => document.querySelector(s);
+
+/* fictional catalogue */
+const CATS = [["پوشاک", "ملابس", "Apparel", 0.27], ["کفش", "أحذية", "Shoes", 0.16], ["آرایشی", "تجميل", "Beauty", 0.19], ["دیجیتال", "إلكترونيات", "Electronics", 0.21], ["خانه", "المنزل", "Home", 0.11], ["کتاب", "كتب", "Books", 0.06]];
+const PRODUCTS = [[["کیف چرمی دستی", "حقيبة جلدية", "Leather handbag"], 0, 2.4e6], [["هدفون بی‌سیم", "سماعات لاسلكية", "Wireless headphones"], 3, 3.1e6], [["کفش رانینگ", "حذاء جري", "Running shoes"], 1, 2.9e6],
+  [["سرم ویتامین سی", "سيروم فيتامين سي", "Vitamin C serum"], 2, 0.62e6], [["ساعت هوشمند", "ساعة ذكية", "Smart watch"], 3, 5.8e6], [["شال ابریشمی", "شال حريري", "Silk scarf"], 0, 0.95e6],
+  [["کتری برقی", "غلاية كهربائية", "Electric kettle"], 4, 1.7e6], [["دیوان حافظ نفیس", "ديوان حافظ فاخر", "Hafez deluxe edition"], 5, 0.78e6]];
+const STATUS = { placed: "info", paid: "ok", unpaid: "warn", shipped: "info", waiting: "warn", delivered: "ok", returned: "bad" };
+const COLS = () => [{ key: "code", label: t("c.code"), type: "code" }, { key: "customer", label: t("c.customer") }, { key: "city", label: t("c.city") }, { key: "product", label: t("c.product") },
+  { key: "amount", label: t("c.amount"), type: "money" }, { key: "status", label: t("c.status"), type: "status" }, { key: "at", label: t("c.at"), type: "date" }];
+
+/** orders, filtered: {bucket, cat, product, status, day} */
+function orders(c, f = {}, n = 36) {
+  return c.rows("orders|" + JSON.stringify(f), n, (g) => {
+    const p = f.product ?? (f.cat != null ? PRODUCTS.filter((x) => x[1] === f.cat).concat(PRODUCTS)[g.int(0, 1)] : g.pick(PRODUCTS));
+    const st = f.status || g.weighted([{ k: "delivered", w: 52 }, { k: "shipped", w: 18 }, { k: "waiting", w: 12 }, { k: "paid", w: 8 }, { k: "unpaid", w: 5 }, { k: "returned", w: 5 }]).k;
+    const at = f.day ? new Date(+f.day + (9 + g.float(0, 13)) * 36e5) : c.at(g, f.bucket);
+    return { code: g.code(), customer: person(g.int(0, PEOPLE_N - 1)), city: city(g.int(0, CITIES_N - 1)), product: L(p[0]), cat: L(CATS[f.cat ?? p[1]]),
+      amount: Math.round((p[2] * g.float(0.85, 1.6)) / 1000) * 1000, status: { tone: STATUS[st], label: t("st." + st) }, at };
+  }).sort((a, b) => b.at - a.at);
+}
+const open = (c, chip, f) => d.drill({ title: t("s.orders"), chip: [chip, c.span], cols: COLS(), rows: orders(c, f), name: "orders" });
+
+/* KPIs */
+d.add((c) => {
+  const o = c.pair("orders", 420), r = c.pair("rev", 420 * 1.18e6);
+  const aovSpark = r.spark.map((v, i) => v / Math.max(1, o.spark[i]));
+  kpi($("#kRev"), { label: t("s.rev"), icon: "wallet", money: true, ...r, cmp: c.cmp });
+  kpi($("#kOrd"), { label: t("s.ord"), icon: "cart", ...o, cmp: c.cmp });
+  kpi($("#kAov"), { label: t("s.aov"), icon: "tag", money: true, value: r.value / o.value, prev: r.prev / o.prev, spark: aovSpark, ends: r.ends, cmp: c.cmp });
+  kpi($("#kConv"), { label: t("s.conv"), icon: "funnel", ...c.ratio("conv", 3.4, 0.35), dec: 1, unit: lang() === "en" ? "%" : "٪", cmp: c.cmp });
+});
+
+/* revenue trend → orders of the clicked bucket */
+const rev = plot($("#cRev"), () => ({}), (p) => open(d.ctx, d.ctx.full(p.dataIndex), { bucket: p.dataIndex }));
+d.add((c) => rev.set((tk) => trendOpt(tk, c, { money: true, lines: [{ name: t("s.rev"), data: c.series("rev", 420 * 1.18e6), kind: "bar" }], prev: c.series("rev", 420 * 1.18e6, { prev: true }) })));
+d.cell($("[data-cell=revenue]"), { chart: rev, name: "revenue", csv: () => ({ cols: [{ key: "l", label: t("date") }, { key: "v", label: t("s.rev") }], rows: d.ctx.labels.map((l, i) => ({ l: d.ctx.full(i), v: d.ctx.series("rev", 420 * 1.18e6)[i] })) }) });
+
+/* month target (calendar month of the page language) */
+d.add((c) => {
+  const cal = conf().calendar, now = new Date(), { len } = monthOf(now, cal), day = calParts(now, cal).d;
+  const g = gen("nava-target|" + calParts(now, cal).m);
+  const target = 420 * 1.18e6 * len * 1.08, value = 420 * 1.18e6 * day * g.float(0.92, 1.06), pace = day / len;
+  $("#monthName").textContent = dateFmt({ month: "long", year: "numeric" }).format(now);
+  goal($("#goal"), { value, target, pace, label: t("s.mtd"), fmt: moneyText });
+  const fc = moneyParts(value / pace), left = moneyParts(Math.max(0, target - value));
+  $("#fc").textContent = num(fc.n, fc.dec); $("#fcU").textContent = fc.unit; $("#left").textContent = num(left.n, left.dec); $("#leftU").textContent = left.unit;
+});
+
+/* categories rose → orders in category */
+const catShare = (c) => { const g = c.gen("cats"), tot = c.pair("rev", 420 * 1.18e6).value; return CATS.map((x, i) => ({ name: L(x), value: Math.round(tot * x[3] * g.float(0.85, 1.15)), i })); };
+const cat = plot($("#cCat"), () => ({}), (p) => open(d.ctx, p.name, { cat: p.data.i }));
+d.add((c) => cat.set((tk) => roseOpt(tk, catShare(c), { money: true })));
+d.cell($("[data-cell=categories]"), { chart: cat, name: "categories", csv: () => ({ cols: [{ key: "name", label: t("c.cat") }, { key: "value", label: t("s.rev") }], rows: catShare(d.ctx) }) });
+
+/* best sellers */
+const prodRows = (c) => { const g = c.gen("prod"), scale = c.pair("orders", 420).value / 420; return PRODUCTS.map((p, i) => { const u = Math.round(scale * g.float(6, 26) * (8 - i * 0.6)); return { name: L(p[0]), cat: L(CATS[p[1]]), units: u, value: u * p[2], p }; }).sort((a, b) => b.value - a.value); };
+d.add((c) => ranked($("#products"), prodRows(c).map((x) => ({ ...x, sub: `${x.cat} · ${t("s.units", { n: num(x.units) })}` })), { fmt: moneyText, onPick: (x) => open(d.ctx, x.name, { product: x.p }) }));
+d.cell($("[data-cell=products]"), { name: "products", csv: () => ({ cols: [{ key: "name", label: t("c.product") }, { key: "cat", label: t("c.cat") }, { key: "units", label: "#" }, { key: "value", label: t("s.rev") }], rows: prodRows(d.ctx) }) });
+
+/* order path (sankey) → orders with that status */
+const flowData = (c) => {
+  const n = c.pair("orders", 420).value, g = c.gen("flow");
+  const paid = Math.round(n * g.float(0.9, 0.95)), unpaid = n - paid, shipped = Math.round(paid * g.float(0.84, 0.9)), waiting = paid - shipped;
+  const returned = Math.round(shipped * g.float(0.03, 0.06)), delivered = shipped - returned;
+  const N = (k) => t("st." + k);
+  return { nodes: ["placed", "paid", "unpaid", "shipped", "waiting", "delivered", "returned"].map(N),
+    links: [[N("placed"), N("paid"), paid], [N("placed"), N("unpaid"), unpaid], [N("paid"), N("shipped"), shipped], [N("paid"), N("waiting"), waiting], [N("shipped"), N("delivered"), delivered], [N("shipped"), N("returned"), returned]]
+      .map(([source, target, value]) => ({ source, target, value })) };
+};
+const KEYS = ["placed", "paid", "unpaid", "shipped", "waiting", "delivered", "returned"];
+const flow = plot($("#cFlow"), () => ({}), (p) => { const k = KEYS.find((x) => t("st." + x) === (p.data.ot || p.name)); open(d.ctx, t("st." + (k || "placed")), k && k !== "placed" ? { status: k } : {}); });
+d.add((c) => { const f = flowData(c); flow.set((tk) => sankeyOpt(tk, f.nodes, f.links)); });
+d.cell($("[data-cell=status]"), { chart: flow, name: "order-path" });
+
+/* sales calendar heat (last 120 days) → orders of the day */
+const calEl = $("#cal");
+const heat = () => { const g = gen("nava-cal"), cal = calEl.calendar, h = {}, today = new Date();
+  for (let i = 0; i < 120; i++) { const dd = new Date(today.getFullYear(), today.getMonth(), today.getDate() - i), p = calParts(dd, cal); h[`${p.y}-${p.m}-${p.d}`] = Math.round(420 * [1, 1.02, 1, 0.98, 1.08, 0.72, 1.12][dd.getDay()] * g.float(0.75, 1.25)); }
+  calEl.heat = h; calEl.render(); };
+d.add(() => heat());
+calEl.addEventListener("change", (e) => { const day = e.detail.start; if (day && day <= new Date()) open(d.ctx, dateFmt({ weekday: "long", day: "numeric", month: "long" }).format(day), { day }); });
+
+/* live order feed */
+const evFor = (g, at) => { const p = g.pick(PRODUCTS); return { at, icon: "cart", title: t("s.newOrder", { c: g.code() }), sub: `${L(p[0])} · ${city(g.int(0, CITIES_N - 1))}`, value: moneyText(Math.round(p[2] * g.float(0.9, 1.5) / 1000) * 1000) }; };
+const fg = gen("nava-feed");
+d.add(() => feed($("#feed"), Array.from({ length: 9 }, (_, i) => evFor(gen("nava-feed" + i), new Date(Date.now() - (i * i * 31 + 3) * 60e3))), { max: 7 }));
+d.every(7000, () => feedPush($("#feed"), evFor(fg, new Date())));
+
+/* stock alarms */
+d.add(() => {
+  const g = gen("nava-stock");
+  alarms($("#stock"), PRODUCTS.map((p, i) => { const left = [1, 0, 4, 9, 2, 40, 55, 31][i]; return { sev: left <= 2 ? "bad" : left <= 9 ? "warn" : "ok", title: L(p[0]), sub: L(CATS[p[1]]), value: t("s.left1", { n: num(left) }), weight: 100 - left + g.float(0, 1), p }; }),
+    { onPick: (x) => open(d.ctx, x.title, { product: x.p }) });
+});
+</script>
+</body>
+</html>

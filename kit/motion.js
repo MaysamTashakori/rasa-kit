@@ -1,6 +1,10 @@
-// Rasa Kit · motion.js — small, dependency-free motion that confirms (MIT).
-import { nf } from "./fa.js";
+// Rasa Kit · motion.js — small, dependency-free motion that confirms. MIT.
+// Every helper honours prefers-reduced-motion (the end state appears at once).
+//   countUp(el, to, {from, dec, duration}) · pop(el) · reveal(root)  ([data-reveal] children rise, [data-count] numbers count up)
+//   scrollWords(el) · themeReveal(apply, x, y) · toast(text, ms, {announce}) · typeInto(el, html, {speed}) · reduced()
+import { num as nf } from "./i18n.js";
 
+/** true when the user asked for reduced motion */
 export const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const ease = (t) => 1 - Math.pow(1 - t, 3);
 
@@ -59,10 +63,11 @@ export function themeReveal(apply, x = innerWidth / 2, y = innerHeight / 2) {
       { duration: 650, easing: "cubic-bezier(.23,1,.32,1)", pseudoElement: "::view-transition-new(root)" }));
 }
 
-/** a small toast: one breathing dot + one line */
+/** a small toast: one breathing dot + one line. Polite status; pass {announce:false} for ambient demo events */
 let toastEl;
-export function toast(text, ms = 2600) {
+export function toast(text, ms = 2600, { announce = true } = {}) {
   if (!toastEl) { toastEl = document.createElement("div"); toastEl.className = "rk-toast"; toastEl.setAttribute("role", "status"); document.body.append(toastEl); }
+  toastEl.setAttribute("aria-live", announce ? "polite" : "off");
   toastEl.innerHTML = `<i class="rk-dot"></i><span></span>`; toastEl.querySelector("span").textContent = text;
   toastEl.classList.add("on"); clearTimeout(toastEl.t); toastEl.t = setTimeout(() => toastEl.classList.remove("on"), ms);
 }
@@ -71,9 +76,10 @@ export function toast(text, ms = 2600) {
 export function typeInto(el, html, { speed = 18 } = {}) {
   clearInterval(el._typing); let i = 0;
   if (reduced()) { el.innerHTML = html; return; }
+  el.setAttribute("aria-busy", "true"); // a live region reads the whole reply once, not every letter
   el._typing = setInterval(() => {
     i = html[i] === "<" ? html.indexOf(">", i) + 1 : i + 1;
-    el.innerHTML = html.slice(0, i) + '<span class="rk-caret"></span>';
-    if (i >= html.length) { clearInterval(el._typing); el.innerHTML = html; }
+    el.innerHTML = html.slice(0, i) + '<span class="rk-caret" aria-hidden="true"></span>';
+    if (i >= html.length) { clearInterval(el._typing); el.innerHTML = html; el.removeAttribute("aria-busy"); }
   }, speed);
 }

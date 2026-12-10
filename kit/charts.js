@@ -1,12 +1,33 @@
-// Rasa Kit · charts.js — Apache ECharts with RTL, Persian digits and the kit's tokens (MIT).
-// Needs window.echarts (vendor/echarts.min.js). Every chart re-themes itself when data-theme / data-palette changes.
-import { nf } from "./fa.js";
+// Rasa Kit · charts.js — Apache ECharts with RTL, Persian digits and the kit's tokens. MIT.
+// Needs window.echarts (vendor/echarts.min.js). Every chart re-themes itself when data-theme / data-palette changes,
+// and names itself for screen readers (role="img", aria-label from the card heading and the first values).
+//   chart(el, (tokens) => option) → {chart, update, redraw}     the base every preset uses
+//   bars(el, labels, values, compare?) · area(el, labels, values) · radialBars(el, items, max) · rose(el, items)
+//   ring(el, value, label, {max, onLive}) · flow(el, nodes, links) · heatGrid(el, rows, cols, data)
+//   tokens() · seriesColors(tokens) · alpha(hex, a)
+import { num as nf, conf, lang } from "./i18n.js";
+/** labels may be arrays or functions (re-read on every redraw, e.g. after a language switch) */
+const L = (x) => (typeof x === "function" ? x() : x);
+const pc = () => (lang() === "en" ? "%" : "٪");
 
-const css = (v, el = document.documentElement) => getComputedStyle(el).getPropertyValue(v).trim();
+// resolve any token (hex, oklch, color-mix) to a plain rgb()/hex string ECharts understands
+let probe;
+const css = (v) => {
+  if (v === "--font") return getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  if (!probe) { probe = document.createElement("i"); probe.style.cssText = "position:absolute;width:0;height:0;visibility:hidden"; document.documentElement.appendChild(probe); }
+  probe.style.color = `var(${v})`;
+  const c = getComputedStyle(probe).color, m = c.match(/^rgba?\(([^)]+)\)/);
+  if (!m) { // oklch()/color() in newer engines: paint once on a canvas to get rgb
+    const g = (css.cv ||= document.createElement("canvas").getContext("2d")); g.fillStyle = "#000"; g.fillStyle = c; return g.fillStyle;
+  }
+  const [r, gg, b, a = 1] = m[1].split(/[ ,/]+/).filter(Boolean).map(Number);
+  return a < 1 ? `rgba(${r},${gg},${b},${a})` : "#" + [r, gg, b].map((x) => Math.round(x).toString(16).padStart(2, "0")).join("");
+};
 const live = new Set();
 /** hex colour with alpha (expands #abc) */
-export const alpha = (hex, a) => { let h = hex.replace("#", ""); if (h.length === 3) h = [...h].map((c) => c + c).join(""); return "#" + h.slice(0, 6) + Math.round(a * 255).toString(16).padStart(2, "0"); };
+export const alpha = (hex, a) => { if (!hex.startsWith("#")) return hex; let h = hex.replace("#", ""); if (h.length === 3) h = [...h].map((c) => c + c).join(""); return "#" + h.slice(0, 6) + Math.round(a * 255).toString(16).padStart(2, "0"); };
 
+/** the current theme tokens as plain colours ECharts understands */
 export function tokens() {
   return {
     ink: css("--ink"), mute: css("--mute"), line: css("--line"), card: css("--card"), bg: css("--bg-2"),
@@ -20,21 +41,52 @@ export const seriesColors = (t = tokens()) => [t.pri, t.m2, t.l1, t.m1, t.l3, t.
 
 const base = (t) => ({
   textStyle: { fontFamily: t.font, color: t.ink },
-  animationDuration: 900, animationEasing: "cubicOut",
-  tooltip: { backgroundColor: t.card, borderColor: t.line, textStyle: { color: t.ink, fontFamily: t.font }, valueFormatter: (v) => nf(v) },
+  animation: !matchMedia("(prefers-reduced-motion: reduce)").matches, animationDuration: 900, animationEasing: "cubicOut",
+  tooltip: { backgroundColor: t.card, borderColor: t.line, textStyle: { color: t.ink, fontFamily: t.font }, valueFormatter: (v) => nf(v), extraCssText: `direction:${conf().dir}` },
   color: seriesColors(t),
 });
-const axisCat = (t, data) => ({ type: "category", inverse: true, data, axisLine: { lineStyle: { color: t.line } }, axisTick: { show: false }, axisLabel: { color: t.mute, fontSize: 11 } });
-const axisVal = (t) => ({ type: "value", position: "right", splitLine: { lineStyle: { color: t.line, type: "dashed" } }, axisLabel: { color: t.mute, formatter: (v) => nf(v) } });
+const rtl = () => conf().dir === "rtl";
+const axisCat = (t, data) => ({ type: "category", inverse: rtl(), data, axisLine: { lineStyle: { color: t.line } }, axisTick: { show: false }, axisLabel: { color: t.mute, fontSize: 11 } });
+const axisVal = (t) => ({ type: "value", position: rtl() ? "right" : "left", splitLine: { lineStyle: { color: t.line, type: "dashed" } }, axisLabel: { color: t.mute, formatter: (v) => nf(v) } });
+
+/** a chart is a picture to assistive tech: role="img" and a name built from the card's heading and the first values.
+ *  An aria-label the author wrote wins; data-label="…" on the container replaces the heading. */
+function describe(el, opt) {
+  if (el.hasAttribute("aria-label") && !el.dataset.rkAuto) return;
+  el.dataset.rkAuto = "1";
+  const sep = lang() === "en" ? ", " : "، ", v = (x) => (typeof x === "number" ? nf(x) : x);
+  const head = el.dataset.label || opt.title?.text || el.closest(".rk-card,.rk-cell,figure,section")?.querySelector("h1,h2,h3,h4,figcaption,.rk-cell-head b,.t b")?.textContent.trim() || "";
+  const ax = (k) => [].concat(opt[k] || []).find((a) => a?.data)?.data || [];
+  const cats = [].concat(opt.xAxis || [], opt.yAxis || [], opt.angleAxis || [], opt.radiusAxis || []).find((a) => a?.data)?.data || [];
+  const series = [].concat(opt.series || []).slice(0, 3).map((s) => {
+    if (s.links?.length) return s.links.slice(0, 8).map((k) => `${k.source} → ${k.target} ${v(k.value)}`).join(sep);
+    const pts = (s.data || []).slice(0, 12).map((d, i) => {
+      if (Array.isArray(d)) return null; // [x, y, value] grids: summarised below by their peak
+      const val = d && typeof d === "object" ? d.value : d, name = d && typeof d === "object" && d.name != null ? d.name : cats[i];
+      if (val == null || typeof val === "object") return null;
+      return `${name != null ? (typeof name === "object" ? name.value : name) + " " : ""}${v(val)}`;
+    }).filter(Boolean);
+    if (!pts.length && Array.isArray(s.data?.[0]) && s.data[0].length >= 3) { // heat grid: name the peak cell
+      const top = s.data.reduce((a, b) => (+b[2] > +a[2] ? b : a)), xs = ax("xAxis"), ys = ax("yAxis");
+      const lab = (x) => (x && typeof x === "object" ? x.value : x);
+      return `▲ ${[lab(ys[top[1]]), lab(xs[top[0]])].filter((x) => x != null).join(" ")} ${v(+top[2])}`;
+    }
+    return pts.length ? `${s.name ? s.name + ": " : ""}${pts.join(sep)}` : "";
+  }).filter(Boolean);
+  el.setAttribute("role", "img");
+  el.setAttribute("aria-label", [head, ...series].filter(Boolean).join(" · ").slice(0, 700));
+}
 
 /** mount a chart; `build(tokens)` returns the ECharts option. Returns {chart, update(build)} */
 export function chart(el, build) {
   const entry = { el, build, chart: null };
   const draw = () => {
     entry.chart?.dispose();
+    el.style.direction = "ltr"; // ECharts computes anchors for LTR; Persian/Arabic text still shapes correctly
     entry.chart = echarts.init(el, null, { renderer: "svg" });
-    const t = tokens();
-    entry.chart.setOption({ ...base(t), ...entry.build(t) });
+    const t = tokens(), opt = entry.build(t);
+    entry.chart.setOption({ ...base(t), ...opt });
+    describe(el, opt);
   };
   draw(); live.add(entry);
   new ResizeObserver(() => entry.chart?.resize()).observe(el);
@@ -42,41 +94,51 @@ export function chart(el, build) {
   entry.update = (b) => { entry.build = b; draw(); };
   return entry;
 }
+document.addEventListener("rk:lang", () => requestAnimationFrame(() => live.forEach((e) => e.redraw())));
 new MutationObserver(() => requestAnimationFrame(() => live.forEach((e) => e.redraw())))
   .observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-palette"] });
 
 // ---------- presets ----------
 /** bars with a gradient + optional dashed comparison line */
 export const bars = (el, labels, values, compare) => chart(el, (t) => ({
-  grid: { left: 8, right: 44, top: 24, bottom: 28 },
+  grid: rtl() ? { left: 8, right: 44, top: 24, bottom: 28 } : { left: 44, right: 8, top: 24, bottom: 28 },
   tooltip: { trigger: "axis", ...base(t).tooltip },
-  xAxis: axisCat(t, labels), yAxis: axisVal(t),
+  xAxis: axisCat(t, L(labels)), yAxis: axisVal(t),
   series: [
-    { type: "bar", data: values, barWidth: "42%", itemStyle: { borderRadius: [6, 6, 2, 2], color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: t.l1 }, { offset: 1, color: t.l3 }]) },
+    { type: "bar", data: L(values), barWidth: "42%", itemStyle: { borderRadius: [6, 6, 2, 2], color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: t.l1 }, { offset: 1, color: t.l3 }]) },
       label: { show: true, position: "top", color: t.mute, fontSize: 10, formatter: (p) => nf(p.value) }, animationDelay: (i) => i * 60 },
-    ...(compare ? [{ type: "line", data: compare, smooth: true, symbol: "none", lineStyle: { width: 2, type: "dashed", color: t.m1 } }] : []),
+    ...(compare ? [{ type: "line", data: compare, smooth: true, symbol: "none", lineStyle: { width: 2, type: "dashed", color: t.m1 } }] : []).map((x) => ({ ...x, data: L(x.data) })),
   ],
 }));
 /** smooth area line */
 export const area = (el, labels, values) => chart(el, (t) => ({
-  grid: { left: 8, right: 44, top: 20, bottom: 28 }, tooltip: { trigger: "axis", ...base(t).tooltip },
-  xAxis: { ...axisCat(t, labels), boundaryGap: false }, yAxis: axisVal(t),
-  series: [{ type: "line", data: values, smooth: true, symbol: "circle", symbolSize: 6, lineStyle: { width: 3, color: t.pri },
+  grid: rtl() ? { left: 8, right: 44, top: 20, bottom: 28 } : { left: 44, right: 8, top: 20, bottom: 28 }, tooltip: { trigger: "axis", ...base(t).tooltip },
+  xAxis: { ...axisCat(t, L(labels)), boundaryGap: false }, yAxis: axisVal(t),
+  series: [{ type: "line", data: L(values), smooth: true, symbol: "circle", symbolSize: 6, lineStyle: { width: 3, color: t.pri },
     itemStyle: { color: t.pri }, areaStyle: { color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: alpha(t.pri, .35) }, { offset: 1, color: alpha(t.pri, 0) }]) } }],
 }));
 /** radial bars: each category is a ring (creative replacement for a bar list) */
-export const radialBars = (el, items, max) => chart(el, (t) => ({
-  angleAxis: { max: max || Math.max(...items.map((i) => i.value)) * 1.15, startAngle: 90, clockwise: false, show: false },
-  radiusAxis: { type: "category", data: items.map((i) => i.name), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: t.mute, fontSize: 11, interval: 0 }, z: 10 },
-  polar: { radius: ["18%", "88%"] },
-  tooltip: base(t).tooltip,
-  series: [{ type: "bar", coordinateSystem: "polar", roundCap: true, barWidth: 10, data: items.map((i) => i.value),
-    showBackground: true, backgroundStyle: { color: t.line },
-    itemStyle: { color: (p) => seriesColors(t)[p.dataIndex % 6] }, animationDelay: (i) => i * 90 }],
-}));
+export const radialBars = (el, items, max) => chart(el, (t) => {
+  const it = L(items), M = max || Math.max(...it.map((i) => i.value));
+  // rings span 3/4 of the circle; the last quarter stays open for the labels
+  return {
+    angleAxis: { max: M / 0.75, startAngle: 90, clockwise: !rtl(), show: false },
+    radiusAxis: { type: "category", data: it.map((i) => i.name), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { show: false } },
+    polar: { radius: ["18%", "88%"] },
+    tooltip: base(t).tooltip,
+    series: [
+      { type: "bar", coordinateSystem: "polar", roundCap: true, barWidth: 10, data: it.map(() => M), silent: true, itemStyle: { color: t.line }, tooltip: { show: false }, z: 1 },
+      { type: "bar", coordinateSystem: "polar", roundCap: true, barWidth: 10, barGap: "-100%", data: it.map((i) => i.value), z: 2,
+        label: { show: true, position: "start", distance: 10, offset: [rtl() ? 14 : -14, 0], align: rtl() ? "left" : "right", color: t.mute, fontSize: 11,
+          // SVG text runs LTR here, so in RTL the number goes first logically to land on the far side of the name
+          formatter: (p) => (rtl() ? `${nf(p.value)} ${it[p.dataIndex].name}` : `${it[p.dataIndex].name} ${nf(p.value)}`) },
+        itemStyle: { color: (p) => seriesColors(t)[p.dataIndex % 6] }, animationDelay: (i) => i * 90 },
+    ],
+  };
+});
 /** nightingale rose (گل): shares as petals, the Persian-garden chart */
 export const rose = (el, items) => chart(el, (t) => ({
-  tooltip: { trigger: "item", ...base(t).tooltip, formatter: (p) => `${p.name}: ${nf(p.value)} (${nf(p.percent, 0)}٪)` },
+  tooltip: { trigger: "item", ...base(t).tooltip, formatter: (p) => `${p.name}: ${nf(p.value)} (${nf(p.percent, 0)}${pc()})` },
   series: [{ type: "pie", roseType: "area", radius: ["14%", "86%"], center: ["50%", "52%"], padAngle: 2,
     itemStyle: { borderRadius: 6, borderColor: t.card, borderWidth: 2 },
     label: { color: t.mute, fontSize: 11, formatter: (p) => `${p.name}\n${nf(p.percent, 0)}٪` }, labelLine: { lineStyle: { color: t.line } },
@@ -89,22 +151,22 @@ export const ring = (el, value, label = "", { max = 100, onLive = false } = {}) 
     progress: { show: true, roundCap: true, width: 10, itemStyle: { color: c } }, axisLine: { lineStyle: { width: 10, color: [[1, onLive ? alpha(t.onLive, .2) : t.line]] } },
     axisTick: { show: false }, splitLine: { show: false }, axisLabel: { show: false },
     title: { show: !!label, offsetCenter: [0, "34%"], color: onLive ? t.onLive : t.mute, fontSize: 11 },
-    detail: { offsetCenter: [0, "-4%"], formatter: (v) => nf(v) + (max === 100 ? "٪" : ""), color: c, fontSize: 24, fontWeight: 900, fontFamily: t.font },
-    data: [{ value, name: label }] }] };
+    detail: { offsetCenter: [0, "-4%"], formatter: (v) => nf(v) + (max === 100 ? pc() : ""), color: c, fontSize: 24, fontWeight: 900, fontFamily: t.font },
+    data: [{ value: L(value), name: L(label) }] }] };
 });
 /** flow (sankey): where customers come from and go to */
 export const flow = (el, nodes, links) => chart(el, (t) => ({
   tooltip: { trigger: "item", ...base(t).tooltip },
-  series: [{ type: "sankey", orient: "horizontal", nodeAlign: "justify", left: 8, right: 8, top: 10, bottom: 10, nodeWidth: 12, nodeGap: 12,
-    data: nodes.map((n, i) => ({ name: n, itemStyle: { color: seriesColors(t)[i % 6], borderWidth: 0 } })), links,
-    lineStyle: { color: "gradient", opacity: 0.35, curveness: 0.5 }, label: { color: t.ink, fontSize: 11 } }],
+  series: [{ type: "sankey", orient: "horizontal", nodeAlign: "justify", left: rtl() ? 92 : 8, right: rtl() ? 8 : 92, top: 10, bottom: 10, nodeWidth: 12, nodeGap: 12,
+    data: L(nodes).map((n, i) => ({ name: n, itemStyle: { color: seriesColors(t)[i % 6], borderWidth: 0 } })), links,
+    lineStyle: { color: "gradient", opacity: 0.35, curveness: 0.5 }, label: { color: t.ink, fontSize: 11, position: rtl() ? "left" : "right" } }],
 }));
 /** hour × weekday heat (Saturday first) */
-export const heatGrid = (el, rows, cols, data) => chart(el, (t) => ({
-  grid: { left: 8, right: 48, top: 8, bottom: 24 },
+export const heatGrid = (el, rowsIn, colsIn, data) => chart(el, (t) => { const rows = L(rowsIn), cols = L(colsIn); return {
+  grid: rtl() ? { left: 8, right: 48, top: 8, bottom: 24 } : { left: 48, right: 8, top: 8, bottom: 24 },
   tooltip: { ...base(t).tooltip, formatter: (p) => `${rows[p.value[1]]} · ${cols[p.value[0]]}: ${nf(p.value[2])}` },
-  xAxis: { type: "category", inverse: true, data: cols, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: t.mute, fontSize: 10 }, splitArea: { show: false } },
-  yAxis: { type: "category", position: "right", data: rows, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: t.mute, fontSize: 11 } },
+  xAxis: { type: "category", inverse: rtl(), data: cols, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: t.mute, fontSize: 10 }, splitArea: { show: false } },
+  yAxis: { type: "category", position: rtl() ? "right" : "left", data: rows, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: t.mute, fontSize: 11 } },
   visualMap: { show: false, min: 0, max: Math.max(...data.map((d) => d[2])), inRange: { color: [t.bg, alpha(t.pri, .5), t.pri] } },
   series: [{ type: "heatmap", data, itemStyle: { borderColor: t.card, borderWidth: 3, borderRadius: 4 } }],
-}));
+}; });

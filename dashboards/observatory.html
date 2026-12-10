@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-palette="night">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رصدخانه · رسا کیت</title>
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="../kit/tokens.css"><link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../kit/layout.css"><link rel="stylesheet" href="../kit/dash.css">
+<script type="importmap">{"imports":{"three":"../vendor/three.module.min.js"}}</script>
+<script src="../vendor/echarts.min.js" defer></script>
+<style>
+  /* the hero is always a night sky, in both themes */
+  .ob-hero{--ink:#f4ecd8;--mute:#b9ad90;--line:#ffffff1a;--card:#14110b;--bg-2:#0d0b07;background:radial-gradient(120% 90% at 85% 0%,color-mix(in oklch,var(--pri) 22%,transparent),transparent 60%),linear-gradient(180deg,#0b0a07,#000);color:var(--ink);border-color:#ffffff14}
+  .ob-hero .rk-cell-head small{color:var(--mute)}
+  .ob-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,300px);gap:16px;align-items:stretch}
+  .ob-side{display:flex;flex-direction:column;gap:14px;justify-content:center}
+  .ob-count{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:18px 10px;border:1px solid var(--line);border-radius:var(--r-tile);background:#ffffff06}
+  .ob-count small{font-size:12px;color:var(--mute);display:flex;align-items:center;gap:6px}
+  .ob-count b{font-size:clamp(46px,5.4vw,72px);line-height:1;font-weight:900;background:linear-gradient(180deg,var(--live-1),var(--live-3));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .ob-count em{font-style:normal;font-size:12px;color:var(--pri-2);font-weight:800}
+  .ob-mini{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .ob-mini div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border:1px solid var(--line);border-radius:var(--r-tile)}
+  .ob-mini small{font-size:11px;color:var(--mute)}
+  .ob-mini b{font-size:20px;font-weight:900}
+  .ob-hero .rk-ticker{background:#ffffff08}
+  .ob-hero .rk-mapbox{background:radial-gradient(80% 70% at 50% 45%,#1a160d,#000)}
+  .ob-hero .rk-scrub{margin-block-start:14px}
+  .ob-hero .rk-scrub .rk-icon-btn{background:#ffffff0c;border-color:var(--line);color:var(--ink)}
+  @media (max-width:900px){.ob-grid{grid-template-columns:1fr}.ob-side{flex-direction:column}}
+</style>
+</head>
+<body>
+<main class="rk-main rk-dash" data-dash>
+  <header class="rk-page-head">
+    <div class="rk-page-title"><span class="rk-title-mark"><i data-ic="globe"></i></span>
+      <div><h1><span data-i18n="o.t1"></span> <span class="rk-grad" data-i18n="o.t2"></span></h1><div class="rk-dash-sub"><i class="rk-dot"></i><span data-today></span></div></div></div>
+    <div data-dash-tools></div>
+  </header>
+
+  <section class="rk-dash-kpis"><article id="kBook"></article><article id="kSalons"></article><article id="kGmv"></article><article id="kClients"></article></section>
+
+  <section class="rk-dash-bento">
+    <article class="rk-card rk-cell s12 ob-hero" data-cell="hero"><header class="rk-cell-head"><div class="t"><b data-i18n="o.map"></b><small id="monthTxt"></small></div></header>
+      <div class="body">
+        <div class="ob-grid">
+          <div class="rk-mapbox" id="map" style="--h:clamp(340px,46vw,520px)"><div class="rk-maptip" id="tip"></div><span class="rk-mapattr" data-i18n="d.mapAttr"></span></div>
+          <div class="ob-side">
+            <div class="ob-count"><small><i class="rk-dot"></i><span data-i18n="o.liveN"></span></small><b class="num" id="live">0</b><em id="liveSub"></em></div>
+            <div class="ob-mini"><div><small data-i18n="o.perMin"></small><b class="num" id="perMin"></b></div><div><small data-i18n="o.provs"></small><b class="num" id="provN"></b></div></div>
+            <div id="tick"></div>
+          </div>
+        </div>
+        <div class="rk-scrub"><button type="button" class="rk-icon-btn" id="play" data-i18n-title="o.play"></button><input type="range" id="scrub" min="0" max="11" step="1" value="11" data-i18n-title="o.month"><span class="m" id="scrubM"></span></div>
+        <div class="rk-scrub-ticks" id="ticks"></div>
+      </div></article>
+
+    <article class="rk-card rk-cell s5" data-cell="top"><header class="rk-cell-head"><div class="t"><b data-i18n="o.top"></b><small id="topSub"></small></div></header>
+      <div class="body" style="justify-content:flex-start"><ol id="provs"></ol></div></article>
+    <article class="rk-card rk-cell s7" data-cell="months"><header class="rk-cell-head"><div class="t"><b data-i18n="o.months"></b><small data-i18n="o.months12"></small></div></header>
+      <div class="body"><div class="ch" id="cMonths" style="--h:340px"></div></div></article>
+
+    <article class="rk-card rk-cell s7" data-cell="feed"><header class="rk-cell-head"><div class="t"><b data-i18n="o.feed"></b><small><i class="rk-dot"></i> <span data-i18n="d.live"></span></small></div></header>
+      <div class="body" style="justify-content:flex-start"><div id="feed"></div></div></article>
+    <article class="rk-card rk-cell s5" data-cell="health"><header class="rk-cell-head"><div class="t"><b data-i18n="o.health"></b><small data-i18n="o.healthSub"></small></div></header>
+      <div class="body"><div id="ring"></div></div></article>
+  </section>
+</main>
+
+<script type="module">
+import { register, t, num, lang, dateFmt } from "../kit/i18n.js";
+import { shell } from "../kit/layout.js";
+import { pop } from "../kit/motion.js";
+import { dashboard, DASH_NAV, DASH_TABS, kpi, plot, ranked, healthRing, feed, feedPush, ticker, provinceMap, provinces, provName, PROV_W,
+  moneyText, short, person, city, CITIES_N, L, gen, esc, ic, rtl } from "../kit/dash.js";
+import { alpha } from "../kit/charts.js";
+
+register({
+  fa: { "o.t1": "رصدخانه", "o.t2": "نوبت‌ها", "o.book": "نوبت‌ها", "o.salons": "سالن فعال", "o.gmv": "گردش مالی", "o.clients": "مشتری تازه",
+    "o.map": "نقشه زنده", "o.liveN": "نوبت امروز", "o.since": "از ساعت ۰۰:۰۰", "o.perMin": "در دقیقه", "o.provs": "استان فعال", "o.play": "پخش ماه‌ها", "o.month": "ماه",
+    "o.top": "استان‌های برتر", "o.months": "ماه به ماه", "o.months12": "۱۲ ماه", "o.feed": "رویدادها", "o.health": "سلامت سامانه", "o.healthSub": "۲۴ ساعت",
+    "o.score": "امتیاز", "o.up": "دسترس‌پذیری", "o.sms": "تحویل پیامک", "o.pay": "پرداخت موفق", "o.resp": "پاسخ", "o.ms": "{n} میلی‌ثانیه", "o.salonsT": "سالن‌ها",
+    "e.book": "نوبت تازه", "e.pay": "بیعانه پرداخت شد", "e.salon": "سالن تازه پیوست", "e.review": "نظر پنج‌ستاره", "e.at": "{s} · {c}",
+    "col.salon": "سالن", "col.city": "شهر", "col.owner": "مدیر", "col.book": "نوبت", "col.gmv": "گردش", "col.rate": "امتیاز", "col.state": "وضعیت", "st.on": "فعال", "st.new": "تازه", "st.slow": "کم‌کار" },
+  ar: { "o.t1": "مرصد", "o.t2": "الحجوزات", "o.book": "الحجوزات", "o.salons": "صالونات نشطة", "o.gmv": "حجم التداول", "o.clients": "عملاء جدد",
+    "o.map": "خريطة حية", "o.liveN": "حجوزات اليوم", "o.since": "منذ منتصف الليل", "o.perMin": "في الدقيقة", "o.provs": "محافظات نشطة", "o.play": "تشغيل الأشهر", "o.month": "الشهر",
+    "o.top": "أعلى المحافظات", "o.months": "شهرًا بشهر", "o.months12": "١٢ شهرًا", "o.feed": "الأحداث", "o.health": "صحة النظام", "o.healthSub": "٢٤ ساعة",
+    "o.score": "النتيجة", "o.up": "الإتاحة", "o.sms": "تسليم الرسائل", "o.pay": "دفع ناجح", "o.resp": "الاستجابة", "o.ms": "{n} ملي ثانية", "o.salonsT": "الصالونات",
+    "e.book": "حجز جديد", "e.pay": "دفع عربون", "e.salon": "انضم صالون جديد", "e.review": "تقييم خمس نجوم", "e.at": "{s} · {c}",
+    "col.salon": "الصالون", "col.city": "المدينة", "col.owner": "المدير", "col.book": "الحجوزات", "col.gmv": "التداول", "col.rate": "التقييم", "col.state": "الحالة", "st.on": "نشط", "st.new": "جديد", "st.slow": "هادئ" },
+  en: { "o.t1": "Booking", "o.t2": "observatory", "o.book": "Bookings", "o.salons": "Active salons", "o.gmv": "Gross volume", "o.clients": "New clients",
+    "o.map": "Live map", "o.liveN": "Bookings today", "o.since": "since midnight", "o.perMin": "Per minute", "o.provs": "Active provinces", "o.play": "Play months", "o.month": "Month",
+    "o.top": "Top provinces", "o.months": "Month by month", "o.months12": "12 months", "o.feed": "Events", "o.health": "System health", "o.healthSub": "24 hours",
+    "o.score": "Score", "o.up": "Uptime", "o.sms": "SMS delivery", "o.pay": "Payment success", "o.resp": "Response", "o.ms": "{n} ms", "o.salonsT": "Salons",
+    "e.book": "New booking", "e.pay": "Deposit paid", "e.salon": "New salon joined", "e.review": "Five-star review", "e.at": "{s} · {c}",
+    "col.salon": "Salon", "col.city": "City", "col.owner": "Manager", "col.book": "Bookings", "col.gmv": "Volume", "col.rate": "Rating", "col.state": "Status", "st.on": "Active", "st.new": "New", "st.slow": "Quiet" },
+});
+shell({ active: "observatory", nav: DASH_NAV, tabs: DASH_TABS, home: "index.html" });
+const d = dashboard({ seed: "observatory", period: "30d", palette: "night" });
+const $ = (s) => document.querySelector(s);
+
+const SALONS = [["رز", "روز", "Rose"], ["ماهرخ", "ماهرخ", "Mahrokh"], ["آینه", "آينه", "Ayeneh"], ["نیلوفر", "نيلوفر", "Niloufar"], ["پرنیان", "برنيان", "Parnian"], ["شیک", "شيك", "Chic"],
+  ["ستاره", "ستاره", "Setareh"], ["مرو", "مرو", "Marv"], ["ترمه", "ترمه", "Termeh"], ["ژاله", "ژاله", "Jaleh"], ["آقای مو", "سيد الشعر", "Mr Hair"], ["کلاسیک", "كلاسيك", "Classic"]];
+const salon = (i) => L(SALONS[i % SALONS.length]);
+const TOT = Object.values(PROV_W).reduce((a, b) => a + b, 0);
+const BOOK = 3200; // bookings per day across the network
+
+/* 12 months: index 11 is this month */
+const MONTHS = () => { const n = new Date(); return Array.from({ length: 12 }, (_, i) => new Date(n.getFullYear(), n.getMonth() - 11 + i, 15)); };
+const growth = (m) => 0.55 + m * 0.045 + Math.sin(m * 0.9) * 0.04;
+let M = 11;
+const provVals = (c, m = M) => { const g = gen("ob-prov" + m), base = c.pair("book", BOOK).value * (growth(m) / growth(11));
+  return Object.fromEntries(Object.entries(PROV_W).map(([k, w]) => [k, Math.round(((base * w) / TOT) * g.float(0.82, 1.18) * (m < 4 && w < 25 ? 0.6 : 1))])); };
+const monthTotals = (c) => MONTHS().map((_, m) => Object.values(provVals(c, m)).reduce((a, b) => a + b, 0));
+const monthName = (m, long = true) => dateFmt(long ? { month: "long", year: "numeric" } : { month: "short" }).format(MONTHS()[m]);
+
+/* drill: salons of a province */
+const COLS = () => [{ key: "salon", label: t("col.salon") }, { key: "city", label: t("col.city") }, { key: "owner", label: t("col.owner") }, { key: "book", label: t("col.book"), type: "num" },
+  { key: "gmv", label: t("col.gmv"), type: "money" }, { key: "rate", label: t("col.rate"), type: "num" }, { key: "state", label: t("col.state"), type: "status" }];
+const salonsOf = (k) => { const g = gen("ob-s" + k + M), n = Math.max(6, Math.round(PROV_W[k] / 2.2)), v = provVals(d.ctx)[k];
+  return Array.from({ length: n }, (_, i) => { const b = Math.round((v / n) * g.float(0.3, 1.9)), s = g.pick(["on", "on", "on", "new", "slow"]);
+    return { salon: salon(g.int(0, 99)), city: provName(k), owner: person(g.int(0, 40)), book: b, gmv: b * g.float(380, 1400) * 1e3, rate: Math.round(g.float(3.9, 5) * 10) / 10, state: { tone: s === "on" ? "ok" : s === "new" ? "info" : "warn", label: t("st." + s) } }; })
+    .sort((a, b) => b.book - a.book); };
+let map;
+const pickProv = (k) => { map?.focus?.(k); d.drill({ title: t("o.salonsT"), chip: [provName(k), monthName(M)], cols: COLS(), rows: salonsOf(k), name: "salons-" + k }); };
+
+/* KPIs: a period view of the whole network */
+d.add((c) => {
+  kpi($("#kBook"), { label: t("o.book"), icon: "calendar", ...c.pair("book", BOOK), cmp: c.cmp });
+  kpi($("#kSalons"), { label: t("o.salons"), icon: "scissors", ...c.ratio("salons", 1240, 40, { dec: 0 }), dec: 0, cmp: c.cmp });
+  kpi($("#kGmv"), { label: t("o.gmv"), icon: "wallet", money: true, ...c.pair("gmv", BOOK * 720e3), cmp: c.cmp });
+  kpi($("#kClients"), { label: t("o.clients"), icon: "users", ...c.pair("cl", 410), cmp: c.cmp });
+});
+
+/* hero: map + live counter + ticker + scrubber */
+const tip = $("#tip");
+let mapStarted = false;
+provinces().then(() => d.add((c) => {
+  if (mapStarted) return map?.setValues(provVals(c));
+  mapStarted = true;
+  provinceMap($("#map"), { values: provVals(c), top: 6, onPick: (i) => i && pickProv(i.k),
+    onHover: (i) => { if (!i) return tip.classList.remove("on"); const v = provVals(d.ctx)[i.k];
+      tip.innerHTML = `<b>${esc(provName(i.k))}</b><div><span>${esc(t("o.book"))}</span><span class="num">${num(v)}</span></div>`;
+      tip.style.insetInlineStart = "auto"; tip.style.left = Math.min(i.x + 14, $("#map").clientWidth - 170) + "px"; tip.style.top = Math.max(6, i.y - 40) + "px"; tip.classList.add("on"); } })
+    .then((m) => { map = m; });
+}));
+
+const live = $("#live"), now = new Date(), mins = now.getHours() * 60 + now.getMinutes();
+let count = Math.round(BOOK * 0.9 * (mins / 1440) ** 1.15), lastMin = [];
+const drawCount = () => { live.textContent = num(count); $("#liveSub").textContent = t("o.since"); };
+d.add(drawCount);
+const tk = ticker($("#tick"));
+const EV = [["book", "calendar", 6], ["pay", "card", 3], ["review", "star", 1.4], ["salon", "sparkle", 0.4]];
+const pickProvW = (g) => { let r = g.float(0, TOT); for (const [k, w] of Object.entries(PROV_W)) if ((r -= w) <= 0) return k; return "Tehran"; };
+const evFor = (g, at) => { const e = g.weighted(EV.map((x) => ({ x, w: x[2] }))).x, k = pickProvW(g), s = salon(g.int(0, 99));
+  return { at, k, kind: e[0], icon: e[1], title: t("e." + e[0]), sub: t("e.at", { s, c: provName(k) }), value: e[0] === "pay" ? moneyText(g.int(2, 30) * 1e5) : null }; };
+d.add(() => provinces().then(() => feed($("#feed"), Array.from({ length: 9 }, (_, i) => evFor(gen("ob-ev" + i), new Date(Date.now() - (i * i * 9 + 1) * 60e3))), { max: 7 })));
+const fg = gen("ob-live");
+const tickOnce = () => {
+  const e = evFor(fg, new Date());
+  tk.push(`<b>${esc(e.title)}</b><small>${esc(e.sub)}</small>`);
+  feedPush($("#feed"), e);
+  map?.pulse?.(e.k);
+  if (e.kind === "book") { count += 1; lastMin.push(Date.now()); drawCount(); pop(live); }
+  lastMin = lastMin.filter((x) => Date.now() - x < 60e3);
+  $("#perMin").textContent = num(Math.max(lastMin.length, Math.round(BOOK / 1440 * 1.6)));
+};
+provinces().then(() => { tickOnce(); d.every(2600, tickOnce); });
+
+/* scrubber over 12 months: moves the map, the ranking and the month mark */
+const scrub = $("#scrub"), play = $("#play");
+let timer = null;
+const setPlay = (on) => { play.innerHTML = ic(on ? "pause" : "play"); play.setAttribute("aria-pressed", String(on)); };
+const setMonth = (m) => { M = m; scrub.value = m; d.render(); };
+scrub.addEventListener("input", () => setMonth(+scrub.value));
+play.addEventListener("click", () => { if (timer) { clearInterval(timer); timer = null; return setPlay(false); }
+  if (M === 11) setMonth(0); setPlay(true);
+  timer = setInterval(() => { if (M >= 11) { clearInterval(timer); timer = null; return setPlay(false); } setMonth(M + 1); }, 1300); });
+setPlay(false);
+d.add((c) => {
+  $("#scrubM").textContent = monthName(M, false) + " " + dateFmt({ year: "numeric" }).format(MONTHS()[M]);
+  $("#monthTxt").textContent = monthName(M);
+  $("#topSub").textContent = monthName(M);
+  $("#ticks").innerHTML = MONTHS().map((_, i) => `<span>${esc(monthName(i, false))}</span>`).join("");
+  $("#provN").textContent = num(Object.values(provVals(c)).filter((v) => v > 0).length);
+});
+
+/* top provinces for the scrubbed month */
+d.add((c) => provinces().then(() => { const v = provVals(c);
+  ranked($("#provs"), Object.entries(v).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, value]) => ({ name: provName(k), value, k })), { fmt: short, onPick: (x) => pickProv(x.k) }); }));
+d.cell($("[data-cell=top]"), { name: "provinces", csv: () => ({ cols: [{ key: "k", label: t("col.city") }, { key: "v", label: t("o.book") }], rows: Object.entries(provVals(d.ctx)).map(([k, v]) => ({ k: provName(k), v })) }) });
+
+/* 12-month bars; the scrubbed month is the lit one; a click moves the scrubber */
+const mc = plot($("#cMonths"), () => ({}), (p) => setMonth(p.dataIndex));
+d.add((c) => { const tot = monthTotals(c);
+  mc.set((tk) => ({
+    grid: { left: 6, right: 6, top: 24, bottom: 4, containLabel: true },
+    tooltip: { trigger: "axis", axisPointer: { type: "shadow" }, backgroundColor: tk.card, borderColor: tk.line, textStyle: { color: tk.ink, fontFamily: tk.font }, valueFormatter: (v) => num(v) },
+    xAxis: { type: "category", inverse: rtl(), data: MONTHS().map((_, i) => monthName(i, false)), axisLine: { lineStyle: { color: tk.line } }, axisTick: { show: false }, axisLabel: { color: tk.mute, fontSize: 10, interval: 0, hideOverlap: true } },
+    yAxis: { type: "value", position: rtl() ? "right" : "left", splitLine: { lineStyle: { color: tk.line, type: "dashed" } }, axisLabel: { color: tk.mute, fontSize: 10, formatter: short } },
+    series: [{ type: "bar", data: tot.map((v, i) => ({ value: v, itemStyle: { color: i === M ? tk.pri : alpha(tk.pri, 0.28), borderRadius: [4, 4, 0, 0] } })), barMaxWidth: 30,
+      label: { show: true, position: "top", color: tk.ink, fontSize: 11, fontWeight: 800, formatter: (p) => (p.dataIndex === M ? short(p.value) : "") } }],
+  })); });
+d.cell($("[data-cell=months]"), { chart: mc, name: "months", csv: () => ({ cols: [{ key: "m", label: t("o.month") }, { key: "v", label: t("o.book") }], rows: monthTotals(d.ctx).map((v, i) => ({ m: monthName(i), v })) }) });
+
+/* system health (last 24 h) */
+d.add(() => healthRing($("#ring"), { value: 96, label: t("o.score"), parts: [
+  { label: t("o.up"), value: 99.96, fmt: (v) => num(v, 2) + (lang() === "en" ? "%" : "٪"), pct: 99.9 }, { label: t("o.sms"), value: 98.4, fmt: (v) => num(v, 1) + (lang() === "en" ? "%" : "٪"), pct: 98.4 },
+  { label: t("o.pay"), value: 97.1, fmt: (v) => num(v, 1) + (lang() === "en" ? "%" : "٪"), pct: 97.1 }, { label: t("o.resp"), value: 182, fmt: (v) => t("o.ms", { n: num(v) }), pct: 78 }] }));
+</script>
+</body>
+</html>

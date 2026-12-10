@@ -44,5 +44,8 @@ Each one exists because a design was rejected or praised. Client names are left 
 - Write the owner's words verbatim in the changelog. Add every new lesson here, with the date.
 
 ## Lessons log (newest first)
+- 2026-12-10: «تم رنگی باید ۶۰ ۳۰ ۱۰ با زیباترین ترکیب‌ها باشه» → every palette follows 60/30/10: 60% calm base (background and cards), 30% the brand colour (surfaces, buttons, charts), 10% accent gold only as light (ticks, active marks, one spark). Tokens `--c60`, `--c30`, `--c10` per palette.
+- 2026-12-10: 3D must be «ظریف، خلاقانه، ابستکت … ویوها، نوارهای نورانی» → thin outlines instead of chunky solid tiles, faint light ribbons with one soft light travelling along them, front/angle/top views, one strong object per view.
+- 2026-12-10: the hero toranj logo was replaced, on the owner's request, by an original interlaced knot (one circle, four-fold symmetry, over/under weaving) in the spirit of his brand-book work; client marks never go into the public kit.
 - 2026-12-10: KPI cards with everything on the start edge → «کارت‌های ایرانی باید متقارن باشه چرا یه طرفه و بقیه خالیه». `.rk-kpi` is centred by default.
 - 2026-12-10: «طراحی زنده ایران را بهتر کن، از اسلیمی اصفهان، گل فرش و هنر اصیل ایرانی استفاده کن» → the islimi module and the «ایران زنده» hero (toranj + mirrored vines + girih + carpet border).

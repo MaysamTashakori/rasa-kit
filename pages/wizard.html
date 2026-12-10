@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light" data-palette="rasa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رسا کیت | رزرو نوبت</title>
+<link rel="icon" href="../brand/rasa-symbol-dark.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../kit/ui.css">
+<style>
+body{--rk-sticky:62px}
+.top{position:sticky;top:0;z-index:50;background:color-mix(in oklch,var(--bg) 80%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .rk-wrap{display:flex;align-items:center;gap:10px;height:62px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:17px;white-space:nowrap}
+.logo img{width:36px;height:36px}
+.sp{flex:1}
+.pal-dots{display:flex;gap:6px}
+.pal-dots button{width:22px;height:22px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
+.pal-dots button[aria-pressed=true]{box-shadow:0 0 0 2px var(--pri)}
+@media (max-width:760px){.pal-dots{display:none}}
+@media (max-width:400px){.logo>span{display:none}}
+main{padding-block:18px 40px;display:grid;gap:14px}
+.phead{display:flex;align-items:center;justify-content:center;gap:12px;text-align:center}
+.phead .brandtile{display:grid;place-items:center;width:56px;height:56px;border-radius:var(--r-card);background:var(--grad-live);color:var(--on-live)}
+.phead h1{font-size:clamp(24px,3.4vw,34px);font-weight:900;line-height:1.2}
+.lbl{display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;font-weight:800;color:var(--mute);margin-top:6px}
+.lbl::before,.lbl::after{content:"";flex:1;height:1px;background:var(--line)}
+.svc .price{font-size:11px;font-weight:700;opacity:.75}
+.svc{grid-template-columns:repeat(4,minmax(0,1fr))}
+.times{grid-template-columns:repeat(5,minmax(0,1fr))}
+.times .rk-tile{min-height:60px;font-size:16px;padding-inline:2px}
+@media (max-width:560px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.times{gap:5px}.times .rk-tile{font-size:13.5px;min-height:52px}}
+.otp-hint{text-align:center;font-size:13px;color:var(--mute)}
+.otp-hint b{color:var(--ink);direction:ltr;unicode-bidi:isolate}
+.sum{display:grid;gap:10px}
+.sum .rows{display:grid;gap:6px;padding:12px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--card)}
+.sum .rows div{display:flex;justify-content:space-between;gap:10px;font-size:13px}
+.sum .rows span{color:var(--mute)}
+.sum .rows b{font-weight:800;text-align:end;overflow-wrap:anywhere;min-width:0}
+.ok-box{display:grid;gap:12px;text-align:center}
+.ok-box h3{font-size:20px;font-weight:900}
+</style>
+</head>
+<body>
+<header class="top"><div class="rk-wrap">
+  <a class="logo" href="../components.html"><img src="../brand/rasa-symbol-dark.svg" alt=""><span data-i18n="kit">رسا کیت</span></a>
+  <div class="sp"></div>
+  <div class="pal-dots" id="palDots"></div>
+  <div id="langBox"></div>
+  <button class="rk-icon-btn" id="themeBtn" type="button"></button>
+</div></header>
+
+<main class="rk-wrap">
+  <div class="phead"><span class="brandtile"><i data-icon="ticket" data-size="26"></i></span><h1><span data-i18n="book">رزرو</span> <span class="rk-grad" data-i18n="salon">سالن آذین</span></h1></div>
+
+  <form id="bookForm" data-rk-validate>
+    <rasa-wizard id="wz" submit-label="pay">
+      <!-- 1: service, day, time -->
+      <section data-step="s1">
+        <div class="rk-tiles svc" role="radiogroup" data-i18n-title="service">
+          <label class="rk-tile"><input type="radio" name="svc" value="svCut" data-price="380000" required><i data-icon="scissors" data-size="26"></i><span data-i18n="svCut">کوتاهی</span><span class="price num" data-num="380000"></span></label>
+          <label class="rk-tile"><input type="radio" name="svc" value="svColor" data-price="2650000"><i data-icon="drop" data-size="26"></i><span data-i18n="svColor">رنگ</span><span class="price num" data-num="2650000"></span></label>
+          <label class="rk-tile"><input type="radio" name="svc" value="svNail" data-price="950000"><i data-icon="nail" data-size="26"></i><span data-i18n="svNail">ناخن</span><span class="price num" data-num="950000"></span></label>
+          <label class="rk-tile"><input type="radio" name="svc" value="svSkin" data-price="720000"><i data-icon="sparkle" data-size="26"></i><span data-i18n="svSkin">پوست</span><span class="price num" data-num="720000"></span></label>
+        </div>
+        <rasa-datefield name="day" label-key="day" required min="today"></rasa-datefield>
+        <div class="lbl" data-i18n="time">ساعت</div>
+        <div class="rk-tiles times" role="radiogroup" data-i18n-title="time" id="times"></div>
+      </section>
+      <!-- 2: who -->
+      <section data-step="s2">
+        <label class="rk-field"><span class="ic"><i data-icon="user" data-size="20"></i></span><span class="body"><small data-i18n="fullName">نام و نام خانوادگی</small><input name="fullname" required minlength="3" autocomplete="name"></span></label>
+        <div class="rk-row2">
+          <label class="rk-field"><span class="ic"><i data-icon="phone" data-size="20"></i></span><span class="body"><small data-i18n="mobile">همراه</small><input name="mobile" data-rule="mobile" required inputmode="tel" autocomplete="tel" data-i18n-ph="phMobile"></span></label>
+          <label class="rk-field"><span class="ic"><i data-icon="id" data-size="20"></i></span><span class="body"><small data-i18n="ncode">کد ملی</small><input name="ncode" data-rule="ncode" required inputmode="numeric"></span></label>
+        </div>
+        <label class="rk-field"><span class="ic"><i data-icon="mail" data-size="20"></i></span><span class="body"><small data-i18n="emailOpt">ایمیل، اختیاری</small><input name="email" data-rule="email" type="email" class="latin" dir="ltr" autocomplete="email" placeholder="name@mail.ir"></span></label>
+      </section>
+      <!-- 3: payment -->
+      <section data-step="s3">
+        <div class="rk-seg" role="radiogroup" data-i18n-title="payWay">
+          <label><input type="radio" name="way" value="online" checked><span><i data-icon="globe" data-size="16"></i><span data-i18n="online">درگاه</span></span></label>
+          <label><input type="radio" name="way" value="card"><span><i data-icon="wallet" data-size="16"></i><span data-i18n="cardToCard">کارت به کارت</span></span></label>
+        </div>
+        <label class="rk-field"><span class="ic"><i data-icon="money" data-size="20"></i></span><span class="body"><small data-i18n="deposit">پیش‌پرداخت</small><input name="deposit" data-rk-money required min="50000" inputmode="numeric"></span><span class="unit" data-i18n="toman">تومان</span></label>
+        <div class="rk-words"></div>
+        <label class="rk-field"><span class="ic"><i data-icon="bank" data-size="20"></i></span><span class="body"><small data-i18n="refundSheba">شبا برای بازگشت وجه</small><input name="sheba" data-rule="sheba" class="latin" dir="ltr" placeholder="IR…"></span></label>
+        <div class="lbl" data-i18n="receipt">رسید واریز</div>
+        <rasa-upload name="receipt" accept="image/*,.pdf" max-mb="5" id="receipt"></rasa-upload>
+      </section>
+      <!-- 4: verify -->
+      <section data-step="s4">
+        <p class="otp-hint"><span data-i18n="codeSent">کد به این شماره پیامک شد</span> <b id="sentTo">·</b></p>
+        <rasa-otp length="6" name="otp" required></rasa-otp>
+        <label class="rk-switch rk-field"><span style="font-weight:800" data-i18n="rules">قوانین لغو را می‌پذیرم</span><input type="checkbox" name="rules" required><i></i></label>
+      </section>
+
+      <aside slot="summary" class="sum">
+        <article class="rk-ticket">
+          <div class="rk-ticket-top">
+            <rasa-motif kind="shamseh"></rasa-motif>
+            <span class="k" data-i18n="yourTurn">نوبت شما</span>
+            <span class="big" id="tSvc">·</span>
+            <div class="rk-ticket-facts">
+              <div><small data-i18n="day">روز</small><b id="tDay">·</b></div>
+              <div><small data-i18n="time">ساعت</small><b id="tTime" class="num">·</b></div>
+              <div class="wide"><small data-i18n="customer">مشتری</small><b id="tName">·</b></div>
+            </div>
+          </div>
+          <div class="rk-ticket-bot">
+            <rasa-qr id="tQr" size="84"></rasa-qr>
+            <div class="rk-ticket-code"><small data-i18n="trackCode">کد پیگیری</small><b id="tCode"></b><span class="rk-ticket-sum"><span class="mute" data-i18n="deposit">پیش‌پرداخت</span><b class="num" id="tDep">·</b></span></div>
+          </div>
+        </article>
+        <div class="rows">
+          <div><span data-i18n="price">بها</span><b class="num" id="tPrice">·</b></div>
+          <div><span data-i18n="rest">مانده در سالن</span><b class="num" id="tRest">·</b></div>
+        </div>
+      </aside>
+    </rasa-wizard>
+  </form>
+</main>
+
+<dialog class="rk-dialog" id="okDlg" aria-labelledby="okT">
+  <div class="rk-dlg-box ok-box">
+    <span class="rk-dlg-ic"><i data-icon="check" data-size="26"></i></span>
+    <h3 id="okT" data-i18n="okTitle">نوبت ثبت شد</h3>
+    <rasa-copy id="okCode" label-key="trackCode" icon="ticket"></rasa-copy>
+    <button type="button" class="rk-btn primary block" data-rk-close><i data-icon="check"></i><span data-i18n="close">بستن</span></button>
+  </div>
+</dialog>
+
+<script type="module">
+import { t, register, num, dateFmt, digits } from "../kit/i18n.js";
+import { initChrome, openDialog } from "../kit/ui.js";
+import { moneyValue, mobile } from "../kit/form.js";
+import { pop } from "../kit/motion.js";
+
+const S = {
+  kit: ["رسا کیت", "رسا كيت", "Rasa Kit"], book: ["رزرو", "حجز", "Book"], salon: ["سالن آذین", "صالون آذين", "Azin Salon"],
+  s1: ["نوبت", "الموعد", "Slot"], s2: ["مشخصات", "البيانات", "Details"], s3: ["پرداخت", "الدفع", "Payment"], s4: ["تأیید", "التحقق", "Verify"],
+  service: ["خدمت", "الخدمة", "Service"], svCut: ["کوتاهی", "قص", "Haircut"], svColor: ["رنگ", "صبغة", "Colour"], svNail: ["ناخن", "أظافر", "Nails"], svSkin: ["پوست", "البشرة", "Facial"],
+  day: ["روز", "اليوم", "Day"], time: ["ساعت", "الساعة", "Time"], fullName: ["نام و نام خانوادگی", "الاسم الكامل", "Full name"], mobile: ["همراه", "الجوال", "Mobile"],
+  ncode: ["کد ملی", "الرقم الوطني", "National code"], emailOpt: ["ایمیل، اختیاری", "البريد، اختياري", "Email, optional"], phMobile: ["۰۹۱۲۳۴۵۶۷۸۹", "٠٩١٢٣٤٥٦٧٨٩", "09123456789"],
+  payWay: ["روش پرداخت", "طريقة الدفع", "Payment method"], online: ["درگاه", "بوابة الدفع", "Online"], cardToCard: ["کارت به کارت", "تحويل بطاقة", "Card transfer"],
+  deposit: ["پیش‌پرداخت", "العربون", "Deposit"], refundSheba: ["شبا برای بازگشت وجه", "آيبان للاسترداد", "IBAN for refunds"], receipt: ["رسید واریز", "إيصال التحويل", "Transfer receipt"],
+  codeSent: ["کد به این شماره پیامک شد", "أُرسل الرمز إلى", "Code sent to"], rules: ["قوانین لغو را می‌پذیرم", "أوافق على شروط الإلغاء", "I accept the cancellation rules"],
+  yourTurn: ["نوبت شما", "موعدك", "Your booking"], customer: ["مشتری", "العميل", "Customer"], trackCode: ["کد پیگیری", "رمز التتبع", "Tracking code"],
+  price: ["بها", "السعر", "Price"], rest: ["مانده در سالن", "المتبقي في الصالون", "Due at the salon"], pay: ["پرداخت و ثبت", "ادفع واحجز", "Pay and book"],
+  okTitle: ["نوبت ثبت شد", "تم تسجيل الموعد", "Booking confirmed"],
+};
+const dict = { fa: {}, ar: {}, en: {} };
+for (const [k, [fa, ar, en]] of Object.entries(S)) { dict.fa[k] = fa; dict.ar[k] = ar; dict.en[k] = en; }
+register(dict);
+
+const $ = (s) => document.querySelector(s), form = $("#bookForm");
+const CODE = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", code = Array.from({ length: 6 }, () => CODE[Math.floor(Math.random() * CODE.length)]).join("");
+const pretty = `${code.slice(0, 3)}-${code.slice(3)}`;
+$("#tCode").textContent = pretty; $("#tQr").setAttribute("text", pretty);
+
+/* time tiles (5 choices → tiles, never a dropdown) */
+const TIMES = [[10, 0], [12, 30], [15, 0], [17, 30], [19, 0]];
+const drawTimes = () => {
+  const sel = form.time?.value, f = dateFmt({ hour: "2-digit", minute: "2-digit" });
+  $("#times").innerHTML = TIMES.map(([h, m], i) => { const d = new Date(); d.setHours(h, m);
+    return `<label class="rk-tile"><input type="radio" name="time" value="${h}:${m}" ${i ? "" : "required"} ${sel === `${h}:${m}` ? "checked" : ""}><span class="num">${f.format(d)}</span></label>`; }).join("");
+};
+
+/* live ticket */
+let last = {};
+function sync() {
+  const svc = form.querySelector("[name=svc]:checked"), day = form.querySelector("rasa-datefield"), time = form.querySelector("[name=time]:checked");
+  const price = svc ? +svc.dataset.price : 0, dep = moneyValue(form.deposit);
+  const tm = time ? (() => { const [h, m] = time.value.split(":"); const d = new Date(); d.setHours(+h, +m); return dateFmt({ hour: "2-digit", minute: "2-digit" }).format(d); })() : "·";
+  const vals = { tSvc: svc ? t(svc.value) : "·", tDay: day.date ? dateFmt({ weekday: "short", day: "numeric", month: "short" }).format(day.date) : "·", tTime: tm,
+    tName: form.fullname.value.trim() || "·", tDep: dep ? `${num(dep)} ${t("toman")}` : "·", tPrice: price ? `${num(price)} ${t("toman")}` : "·",
+    tRest: price ? `${num(Math.max(0, price - dep))} ${t("toman")}` : "·" };
+  for (const [id, v] of Object.entries(vals)) { const el = $("#" + id); if (el.textContent !== v) { el.textContent = v; if (last[id] !== undefined) pop(el); } last[id] = v; }
+  const m = mobile(form.mobile.value); $("#sentTo").textContent = m ? digits(m) : "·";
+}
+form.addEventListener("input", sync);
+form.addEventListener("change", (e) => {
+  // a new service proposes a 20% deposit (still editable)
+  if (e.target.name === "svc" && !form.deposit.dataset.edited) { form.deposit.value = String(Math.round(+e.target.dataset.price * 0.2 / 1000) * 1000); form.deposit.dispatchEvent(new Event("input", { bubbles: true })); }
+  sync();
+});
+form.deposit.addEventListener("keydown", () => (form.deposit.dataset.edited = "1"));
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  $("#okCode").setAttribute("value", pretty);
+  openDialog("okDlg");
+});
+document.addEventListener("rk:lang", () => { drawTimes(); last = {}; sync(); });
+drawTimes();
+initChrome({ lang: "#langBox", theme: "#themeBtn", palettes: "#palDots" });
+sync();
+</script>
+</body>
+</html>

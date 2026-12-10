@@ -1,4 +1,5 @@
-// Rasa Kit · fa.js — Persian numbers, money, words and spacing (MIT).
+// Rasa Kit · fa.js — Persian numbers, money, words and spacing. MIT.
+//   faDigits(s) · enDigits(s) · nf(n, dec) · pct(n, dec) · delta(n, dec) · money(toman, dec) · words(n) · ordinal(n) · zwnj(s) · faTree(root)
 
 const FA = "۰۱۲۳۴۵۶۷۸۹", AR = "٠١٢٣٤٥٦٧٨٩";
 /** any digits → Persian digits */

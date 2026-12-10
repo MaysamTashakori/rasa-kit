@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-palette="women">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سالن · رسا کیت</title>
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="../kit/tokens.css"><link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../kit/layout.css"><link rel="stylesheet" href="../kit/dash.css">
+<script src="../vendor/echarts.min.js" defer></script>
+<style>
+  .sl-kind{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:var(--r-tile);background:var(--card)}
+  .sl-kind button{display:inline-flex;align-items:center;gap:6px;height:34px;padding-inline:12px;border:0;border-radius:calc(var(--r-tile) - 4px);background:none;color:var(--mute);font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+  .sl-kind button[aria-pressed=true]{background:var(--grad-live);color:var(--on-live)}
+  .sl-kind .rk-ic{width:16px;height:16px}
+  .sl-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;font-size:11.5px;color:var(--mute)}
+  .sl-legend i{display:inline-block;width:12px;height:8px;border-radius:3px;margin-inline-end:6px;vertical-align:middle;background:var(--grad-live)}
+  .sl-legend i.done{background:color-mix(in oklch,var(--pri) 30%,var(--bg-2))}
+  .sl-legend i.ns{background:var(--bg-2);box-shadow:inset 0 0 0 1px var(--line)}
+  .rk-page-head .sl-right{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:10px}
+</style>
+</head>
+<body>
+<main class="rk-main rk-dash" data-dash>
+  <header class="rk-page-head">
+    <div class="rk-page-title"><span class="rk-title-mark"><i data-ic="scissors"></i></span>
+      <div><h1><span data-i18n="sl.t1"></span> <span class="rk-grad" data-i18n="sl.t2"></span></h1><div class="rk-dash-sub"><i class="rk-dot"></i><span data-today></span></div></div></div>
+    <div class="sl-right">
+      <div class="sl-kind" role="group" id="kind">
+        <button type="button" data-k="women" aria-pressed="true"><i data-ic="flower"></i><span data-i18n="sl.women"></span></button>
+        <button type="button" data-k="men" aria-pressed="false"><i data-ic="scissors"></i><span data-i18n="sl.men"></span></button>
+      </div>
+      <div data-dash-tools></div>
+    </div>
+  </header>
+
+  <section class="rk-dash-kpis"><article id="kBook"></article><article id="kRev"></article><article id="kOcc"></article><article id="kDep"></article></section>
+
+  <section class="rk-dash-bento">
+    <article class="rk-card rk-cell s8" data-cell="chairs"><header class="rk-cell-head"><div class="t"><b data-i18n="sl.today"></b><small><i class="rk-dot"></i> <span id="nowTxt"></span></small></div></header>
+      <div class="body"><div class="rk-chairs" id="chairs"></div>
+        <div class="sl-legend"><span><i></i><span data-i18n="sl.lgNext"></span></span><span><i class="done"></i><span data-i18n="sl.lgDone"></span></span><span><i class="ns"></i><span data-i18n="sl.lgNs"></span></span></div></div></article>
+    <article class="rk-card rk-cell s4" data-cell="occ"><header class="rk-cell-head"><div class="t"><b data-i18n="sl.occ"></b><small data-i18n="sl.todayS"></small></div></header>
+      <div class="body"><div id="ring"></div></div></article>
+
+    <article class="rk-card rk-cell s7" data-cell="heat"><header class="rk-cell-head"><div class="t"><b data-i18n="sl.heat"></b><small data-span></small></div></header>
+      <div class="body"><div class="ch" id="cHeat" style="--h:300px"></div></div></article>
+    <article class="rk-card rk-cell s5" data-cell="services"><header class="rk-cell-head"><div class="t"><b data-i18n="sl.mix"></b><small data-span></small></div></header>
+      <div class="body"><div class="ch" id="cMix" style="--h:300px"></div></div></article>
+
+    <article class="rk-card rk-cell s6" data-cell="noshow"><header class="rk-cell-head"><div class="t"><b data-i18n="sl.ns"></b><small data-span></small></div></header>
+      <div class="body" style="justify-content:flex-start"><div id="ns"></div></div></article>
+    <article class="rk-card rk-cell s6" data-cell="deposits"><header class="rk-cell-head"><div class="t"><b data-i18n="sl.dep"></b><small><i class="rk-dot"></i> <span data-i18n="d.live"></span></small></div></header>
+      <div class="body" style="justify-content:flex-start"><div id="depGoal"></div><div id="feed"></div></div></article>
+
+    <article class="rk-card rk-cell s12" data-cell="trend"><header class="rk-cell-head"><div class="t"><b data-i18n="sl.trend"></b><small data-span></small></div></header>
+      <div class="body"><div class="ch" id="cTrend" style="--h:260px"></div></div></article>
+  </section>
+</main>
+
+<script type="module">
+import { register, t, num, lang, dateFmt } from "../kit/i18n.js";
+import { shell, icon } from "../kit/layout.js";
+import { dashboard, DASH_NAV, DASH_TABS, kpi, plot, trendOpt, heatOpt, roseOpt, healthRing, alarms, feed, feedPush, goal,
+  moneyText, pctText, person, L, gen, esc, ic } from "../kit/dash.js";
+
+register({
+  fa: { "sl.t1": "سالن", "sl.t2": "ماهرخ", "sl.women": "بانوان", "sl.men": "آقایان", "sl.book": "نوبت‌ها", "sl.rev": "درآمد", "sl.occ": "اشغال صندلی", "sl.depK": "بیعانه",
+    "sl.today": "صندلی‌های امروز", "sl.todayS": "امروز", "sl.now": "ساعت {t}", "sl.lgNext": "پیش رو", "sl.lgDone": "انجام شد", "sl.lgNs": "نیامد",
+    "sl.busy": "پر", "sl.free": "خالی", "sl.left": "باقی‌مانده", "sl.walk": "حضوری", "sl.heat": "ساعت‌های شلوغ", "sl.mix": "خدمات", "sl.ns": "غیبت‌ها", "sl.dep": "بیعانه‌ها",
+    "sl.depGoal": "بیعانه این ماه", "sl.trend": "روند نوبت‌ها", "sl.booked": "نوبت", "sl.done": "انجام‌شده", "sl.times": "{n} غیبت", "sl.never": "بدون غیبت",
+    "sl.paid": "بیعانه {c}", "sl.refund": "برگشت بیعانه {c}", "sl.nsTitle": "نوبت‌ها", "w.0": "شنبه", "w.1": "یکشنبه", "w.2": "دوشنبه", "w.3": "سه‌شنبه", "w.4": "چهارشنبه", "w.5": "پنجشنبه", "w.6": "جمعه",
+    "col.code": "کد", "col.client": "مشتری", "col.svc": "خدمت", "col.staff": "آرایشگر", "col.at": "زمان", "col.price": "مبلغ", "col.state": "وضعیت",
+    "s.ok": "انجام شد", "s.next": "پیش رو", "s.ns": "نیامد" },
+  ar: { "sl.t1": "صالون", "sl.t2": "ماهرخ", "sl.women": "سيدات", "sl.men": "رجال", "sl.book": "الحجوزات", "sl.rev": "الإيراد", "sl.occ": "إشغال الكراسي", "sl.depK": "العربون",
+    "sl.today": "كراسي اليوم", "sl.todayS": "اليوم", "sl.now": "الساعة {t}", "sl.lgNext": "قادم", "sl.lgDone": "تم", "sl.lgNs": "لم يحضر",
+    "sl.busy": "مشغول", "sl.free": "فارغ", "sl.left": "المتبقي", "sl.walk": "حضوري", "sl.heat": "ساعات الذروة", "sl.mix": "الخدمات", "sl.ns": "الغياب", "sl.dep": "العربون",
+    "sl.depGoal": "عربون هذا الشهر", "sl.trend": "اتجاه الحجوزات", "sl.booked": "حجز", "sl.done": "منجز", "sl.times": "{n} غياب", "sl.never": "دون غياب",
+    "sl.paid": "عربون {c}", "sl.refund": "استرداد عربون {c}", "sl.nsTitle": "الحجوزات", "w.0": "السبت", "w.1": "الأحد", "w.2": "الاثنين", "w.3": "الثلاثاء", "w.4": "الأربعاء", "w.5": "الخميس", "w.6": "الجمعة",
+    "col.code": "الرمز", "col.client": "العميل", "col.svc": "الخدمة", "col.staff": "المصفف", "col.at": "الوقت", "col.price": "المبلغ", "col.state": "الحالة",
+    "s.ok": "تم", "s.next": "قادم", "s.ns": "لم يحضر" },
+  en: { "sl.t1": "Mahrokh", "sl.t2": "salon", "sl.women": "Women", "sl.men": "Men", "sl.book": "Bookings", "sl.rev": "Revenue", "sl.occ": "Chair occupancy", "sl.depK": "Deposits",
+    "sl.today": "Chairs today", "sl.todayS": "Today", "sl.now": "{t}", "sl.lgNext": "Upcoming", "sl.lgDone": "Done", "sl.lgNs": "No-show",
+    "sl.busy": "Booked", "sl.free": "Free", "sl.left": "Left today", "sl.walk": "Walk-ins", "sl.heat": "Busy hours", "sl.mix": "Services", "sl.ns": "No-shows", "sl.dep": "Deposits",
+    "sl.depGoal": "Deposits this month", "sl.trend": "Booking trend", "sl.booked": "Booked", "sl.done": "Done", "sl.times": "{n} no-shows", "sl.never": "No no-shows",
+    "sl.paid": "Deposit from {c}", "sl.refund": "Deposit refund {c}", "sl.nsTitle": "Bookings", "w.0": "Sat", "w.1": "Sun", "w.2": "Mon", "w.3": "Tue", "w.4": "Wed", "w.5": "Thu", "w.6": "Fri",
+    "col.code": "Code", "col.client": "Client", "col.svc": "Service", "col.staff": "Stylist", "col.at": "Time", "col.price": "Price", "col.state": "Status",
+    "s.ok": "Done", "s.next": "Upcoming", "s.ns": "No-show" },
+});
+shell({ active: "salon", nav: DASH_NAV, tabs: DASH_TABS, home: "index.html" });
+const $ = (s) => document.querySelector(s);
+let KIND = localStorage.getItem("rkSalonKind") === "men" ? "men" : "women";
+const d = dashboard({ seed: "salon-" + KIND, period: "30d", palette: KIND });
+
+/* each kind has its own team and menu (price in toman, minutes) */
+const MENU = {
+  women: [[["کوتاهی", "قص الشعر", "Haircut"], 450e3, 45], [["رنگ مو", "صبغة", "Colour"], 2.4e6, 120], [["براشینگ", "تجفيف", "Blow-dry"], 380e3, 40], [["کراتین", "كيراتين", "Keratin"], 3.8e6, 150],
+    [["ناخن", "أظافر", "Nails"], 650e3, 60], [["میکاپ", "مكياج", "Make-up"], 1.6e6, 90], [["اصلاح ابرو", "حواجب", "Brows"], 220e3, 20]],
+  men: [[["کوتاهی", "قص الشعر", "Haircut"], 320e3, 30], [["اصلاح ریش", "تهذيب اللحية", "Beard"], 180e3, 20], [["فید", "تدرج", "Fade"], 380e3, 40], [["رنگ مو", "صبغة", "Colour"], 900e3, 60],
+    [["فیشیال", "عناية بالوجه", "Facial"], 650e3, 45], [["شست‌وشو", "غسيل", "Wash"], 120e3, 15], [["داماد", "عريس", "Groom"], 2.8e6, 150]],
+};
+const TEAM = { women: [0, 3, 5, 7, 9], men: [1, 4, 8, 12, 14] };
+const CLIENTS = { women: [2, 6, 10, 11, 13, 15, 17, 19], men: [16, 18, 12, 14, 8, 4, 1] };
+const client = (g) => person(g.pick(CLIENTS[KIND]));
+const H0 = 9, H1 = 21;
+const svc = (i) => L(MENU[KIND][i][0]);
+const STATE = { ok: () => ({ tone: "ok", label: t("s.ok") }), next: () => ({ tone: "info", label: t("s.next") }), ns: () => ({ tone: "bad", label: t("s.ns") }) };
+const COLS = () => [{ key: "code", label: t("col.code"), type: "code" }, { key: "client", label: t("col.client") }, { key: "svc", label: t("col.svc") }, { key: "staff", label: t("col.staff") },
+  { key: "at", label: t("col.at"), type: "date" }, { key: "price", label: t("col.price"), type: "money" }, { key: "state", label: t("col.state"), type: "status" }];
+function bookings(c, f = {}, n = 30) {
+  return c.rows(`bk|${KIND}|` + JSON.stringify(f), n, (g) => {
+    const s = f.svc ?? g.int(0, 6), at = f.bucket != null ? c.at(g, f.bucket) : f.day != null ? (() => { const x = new Date(); x.setDate(x.getDate() - ((x.getDay() + 1) % 7) + f.day - (g.int(0, 4) * 7)); x.setHours(f.hour ?? g.int(H0, H1 - 1), g.pick([0, 15, 30, 45]), 0, 0); return x; })() : c.at(g, g.int(0, c.n - 1));
+    const st = f.ns ? "ns" : at > Date.now() ? "next" : g.chance(0.06) ? "ns" : "ok";
+    return { code: g.code(), client: client(g), svc: svc(s), staff: person(f.staff ?? g.pick(TEAM[KIND])), at, price: MENU[KIND][s][1], state: STATE[st]() };
+  }).sort((a, b) => b.at - a.at);
+}
+const open = (chip, f) => d.drill({ title: t("sl.nsTitle"), chip: [].concat(chip, f.today ? t("sl.todayS") : d.ctx.span), cols: COLS(), rows: bookings(d.ctx, f), name: "bookings" });
+
+/* women / men: palette, team and menu switch together */
+const kindEl = $("#kind");
+kindEl.querySelectorAll("[data-ic]").forEach((e) => (e.outerHTML = ic(e.dataset.ic)));
+const syncKind = () => kindEl.querySelectorAll("[data-k]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === KIND)));
+kindEl.addEventListener("click", (e) => { const b = e.target.closest("[data-k]"); if (!b || b.dataset.k === KIND) return;
+  KIND = b.dataset.k; localStorage.setItem("rkSalonKind", KIND); d.seed = "salon-" + KIND; d.palette(KIND); syncKind(); d.render(); });
+syncKind();
+
+/* KPIs */
+d.add((c) => {
+  const b = c.pair("bk", 46), avg = KIND === "women" ? 1.05e6 : 0.42e6, rv = c.pair("rev", 46 * avg);
+  kpi($("#kBook"), { label: t("sl.book"), icon: "calendar", ...b, cmp: c.cmp });
+  kpi($("#kRev"), { label: t("sl.rev"), icon: "wallet", money: true, ...rv, cmp: c.cmp });
+  kpi($("#kOcc"), { label: t("sl.occ"), icon: "chair", ...c.ratio("occ", 74, 4), dec: 0, unit: lang() === "en" ? "%" : "٪", cmp: c.cmp });
+  kpi($("#kDep"), { label: t("sl.depK"), icon: "card", money: true, value: rv.value * 0.22, prev: rv.prev * 0.2, spark: rv.spark.map((v) => v * 0.22), ends: rv.ends, cmp: c.cmp });
+});
+
+/* today's chairs timeline: one row per stylist, hours 9 → 21, a now line */
+const today = () => {
+  const g = gen("chairs-" + KIND + new Date().toDateString());
+  return TEAM[KIND].map((p) => { const bks = []; let m = g.int(0, 2) * 30;
+    while (m < (H1 - H0) * 60 - 30) { const s = g.int(0, 6), len = Math.max(30, Math.round(MENU[KIND][s][2] / 15) * 15); if (m + len > (H1 - H0) * 60) break;
+      if (g.chance(0.8)) bks.push({ s, start: m, len, ns: g.chance(0.07) }); m += len + g.pick([0, 0, 15, 30, 45, 60]); }
+    return { p, bks }; });
+};
+const chairsEl = $("#chairs");
+chairsEl.addEventListener("click", (e) => { const b = e.target.closest("[data-p]"); if (b) open([person(+b.dataset.p), svc(+b.dataset.s)], { staff: +b.dataset.p, svc: +b.dataset.s, today: true }); });
+function drawChairs() {
+  const rows = today(), span = (H1 - H0) * 60, now = new Date(), nm = (now.getHours() - H0) * 60 + now.getMinutes(), pos = (m) => ((m / span) * 100).toFixed(2) + "%";
+  const hm = (m) => dateFmt({ hour: "2-digit", minute: "2-digit" }).format(new Date(2026, 0, 1, H0 + Math.floor(m / 60), m % 60));
+  $("#nowTxt").textContent = t("sl.now", { t: dateFmt({ hour: "2-digit", minute: "2-digit" }).format(now) });
+  chairsEl.style.setProperty("--cols", H1 - H0);
+  chairsEl.innerHTML = `<div class="hrs"><span></span><div class="tk">${Array.from({ length: (H1 - H0) / 2 + 1 }, (_, i) => `<span style="inset-inline-start:${pos(i * 120)}">${num(H0 + i * 2)}</span>`).join("")}</div></div>` +
+    rows.map((r) => `<div class="row"><div class="who"><i>${esc(person(r.p).slice(0, 1))}</i><span>${esc(person(r.p))}</span></div><div class="track">
+      ${r.bks.map((b) => `<button type="button" class="bk${b.start + b.len < nm ? (b.ns ? " ns" : " done") : ""}" data-p="${r.p}" data-s="${b.s}" style="inset-inline-start:${pos(b.start)};inline-size:calc(${pos(b.len)} - 2px)" title="${esc(svc(b.s))} · ${hm(b.start)}">${b.len * 0.78 > svc(b.s).length * 4.8 + 4 ? esc(svc(b.s)) : ""}</button>`).join("")}
+      ${nm > 0 && nm < span ? `<i class="now" style="inset-inline-start:${pos(nm)}"></i>` : ""}</div></div>`).join("");
+  return rows;
+}
+
+/* occupancy ring for today */
+const occRing = (rows) => {
+  const span = (H1 - H0) * 60, busy = rows.reduce((a, r) => a + r.bks.reduce((x, b) => x + b.len, 0), 0), all = rows.length * span;
+  const nm = Math.max(0, Math.min(span, (new Date().getHours() - H0) * 60 + new Date().getMinutes()));
+  const left = rows.reduce((a, r) => a + r.bks.filter((b) => b.start >= nm).length, 0), cnt = rows.reduce((a, r) => a + r.bks.length, 0), ns = rows.reduce((a, r) => a + r.bks.filter((b) => b.ns && b.start + b.len < nm).length, 0);
+  healthRing($("#ring"), { value: (busy / all) * 100, label: t("sl.occ"), parts: [
+    { label: t("sl.booked"), value: cnt, pct: 100 }, { label: t("sl.left"), value: left, pct: (left / cnt) * 100 },
+    { label: t("sl.free"), value: (all - busy) / 60, fmt: (v) => num(v, 1) + (lang() === "en" ? " h" : " ساعت"), pct: ((all - busy) / all) * 100 }, { label: t("sl.lgNs"), value: ns, pct: (ns / cnt) * 100 }] });
+};
+d.add(() => occRing(drawChairs()));
+d.every(60e3, () => occRing(drawChairs()));
+d.cell($("[data-cell=chairs]"), { name: "chairs-today", csv: () => ({ cols: [{ key: "p", label: t("col.staff") }, { key: "s", label: t("col.svc") }, { key: "start", label: "min" }, { key: "len", label: "len" }],
+  rows: today().flatMap((r) => r.bks.map((b) => ({ p: person(r.p), s: svc(b.s), start: b.start, len: b.len }))) }) });
+
+/* busy hours heat: hour × weekday (Saturday first) */
+const HRS = Array.from({ length: H1 - H0 }, (_, i) => H0 + i);
+const heat = (c) => { const g = c.gen("heat" + KIND); return HRS.flatMap((h, x) => [0, 1, 2, 3, 4, 5, 6].map((w) => {
+  const peak = Math.exp(-((h - 17.5) ** 2) / 10) * 0.75 + Math.exp(-((h - 11.5) ** 2) / 6) * 0.35, day = [1.05, 0.9, 0.85, 0.9, 1.1, 1.25, 0.35][w];
+  return [x, w, Math.round(Math.min(100, (peak * day * 100 + g.float(-6, 6)) * (KIND === "men" && w === 6 ? 1.6 : 1)))]; })); };
+const hc = plot($("#cHeat"), () => ({}), (p) => open([t("w." + p.value[1]), num(HRS[p.value[0]]) + ":۰۰".replace(/۰۰/, lang() === "en" ? "00" : lang() === "ar" ? "٠٠" : "۰۰")], { day: p.value[1], hour: HRS[p.value[0]] }));
+d.add((c) => hc.set((tk) => heatOpt(tk, [0, 1, 2, 3, 4, 5, 6].map((w) => t("w." + w)), HRS.map((h) => num(h)), heat(c), { fmt: (v) => pctText(v, 0), max: 100 })));
+d.cell($("[data-cell=heat]"), { chart: hc, name: "busy-hours", csv: () => ({ cols: [{ key: "w", label: "day" }, { key: "h", label: "hour" }, { key: "v", label: "%" }], rows: heat(d.ctx).map(([x, w, v]) => ({ w: t("w." + w), h: HRS[x], v })) }) });
+
+/* services rose (revenue) */
+const mix = (c) => { const g = c.gen("mix" + KIND), b = c.pair("bk", 46).value; return MENU[KIND].map((m, i) => ({ name: L(m[0]), value: Math.round(b * g.float(0.05, 0.3)) * m[1], i })).sort((a, b) => b.value - a.value); };
+const mx = plot($("#cMix"), () => ({}), (p) => open(p.name, { svc: p.data.i }));
+d.add((c) => mx.set((tk) => roseOpt(tk, mix(c), { money: true })));
+d.cell($("[data-cell=services]"), { chart: mx, name: "services", csv: () => ({ cols: [{ key: "name", label: t("col.svc") }, { key: "value", label: t("col.price") }], rows: mix(d.ctx) }) });
+
+/* no-show alarms: clients with repeated no-shows (dots only) */
+d.add((c) => {
+  const g = c.gen("ns" + KIND), who = g.shuffle([...CLIENTS[KIND]]), items = Array.from({ length: 6 }, (_, i) => { const n = [4, 3, 2, 2, 1, 1][i], cl = person(who[i % who.length]);
+    return { sev: n >= 3 ? "bad" : n === 2 ? "warn" : "info", title: cl, sub: svc(g.int(0, 6)), value: t("sl.times", { n: num(n) }), weight: n, cl }; });
+  items.push({ sev: "ok", title: t("sl.never") }, { sev: "ok", title: t("sl.walk") });
+  alarms($("#ns"), items, { onPick: (x) => open(x.title, { ns: true }) });
+});
+
+/* deposits: month goal + live feed */
+const evFor = (g, at) => { const r = g.chance(0.12), s = g.int(0, 6); return { at, icon: r ? "refresh" : "card", title: t(r ? "sl.refund" : "sl.paid", { c: client(g) }), sub: svc(s), value: (r ? "− " : "+ ") + moneyText(MENU[KIND][s][1] * 0.3) }; };
+d.add((c) => {
+  const now = new Date(), dim = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate(), target = (KIND === "women" ? 46 * 1.05e6 : 46 * 0.42e6) * 0.22 * dim;
+  goal($("#depGoal"), { value: target * (now.getDate() / dim) * gen("dg" + KIND).float(0.86, 1.1), target, label: t("sl.depGoal"), fmt: moneyText, pace: now.getDate() / dim });
+  feed($("#feed"), Array.from({ length: 6 }, (_, i) => evFor(gen("sl-ev" + KIND + i), new Date(Date.now() - (i * i * 41 + 5) * 60e3))), { max: 4 });
+});
+const fg = gen("sl-live");
+d.every(11000, () => feedPush($("#feed"), evFor(fg, new Date())));
+
+/* booking trend: booked vs done */
+const tr = plot($("#cTrend"), () => ({}), (p) => open(d.ctx.full(p.dataIndex), { bucket: p.dataIndex }));
+d.add((c) => tr.set((tk) => trendOpt(tk, c, { lines: [{ name: t("sl.booked"), data: c.series("bk", 46), kind: "bar" }, { name: t("sl.done"), data: c.series("bk", 46).map((v) => Math.round(v * 0.93)), kind: "line" }], prev: c.series("bk", 46, { prev: true }) })));
+d.cell($("[data-cell=trend]"), { chart: tr, name: "bookings-trend", csv: () => ({ cols: [{ key: "l", label: t("col.at") }, { key: "v", label: t("sl.booked") }], rows: d.ctx.labels.map((_, i) => ({ l: d.ctx.full(i), v: d.ctx.series("bk", 46)[i] })) }) });
+</script>
+</body>
+</html>

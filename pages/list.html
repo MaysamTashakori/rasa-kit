@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light" data-palette="rasa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رسا کیت | رزروها</title>
+<link rel="icon" href="../brand/rasa-symbol-dark.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../kit/ui.css">
+<style>
+body{--rk-sticky:62px}
+.top{position:sticky;top:0;z-index:50;background:color-mix(in oklch,var(--bg) 80%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .rk-wrap{display:flex;align-items:center;gap:10px;height:62px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:17px;white-space:nowrap}
+.logo img{width:36px;height:36px}
+.sp{flex:1}
+.pal-dots{display:flex;gap:6px}
+.pal-dots button{width:22px;height:22px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
+.pal-dots button[aria-pressed=true]{box-shadow:0 0 0 2px var(--pri)}
+@media (max-width:760px){.pal-dots{display:none}}
+@media (max-width:400px){.logo>span{display:none}}
+
+main{padding-block:18px 40px;display:grid;gap:14px}
+.phead{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.phead .brandtile{display:grid;place-items:center;width:56px;height:56px;border-radius:var(--r-card);background:var(--grad-live);color:var(--on-live)}
+.phead h1{font-size:clamp(24px,3.4vw,34px);font-weight:900;line-height:1.2}
+.phead .rk-seg{margin-inline-start:auto;min-width:min(100%,330px)}
+@media (max-width:640px){.phead .rk-seg{margin-inline-start:0;flex-basis:100%}}
+.kpis .rk-kpi .value .unit{display:block;font-size:12px;margin:0;line-height:1.4}
+.kpis .split .ring{display:grid;place-items:center}
+.filters{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;padding:12px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--card)}
+.filters .lbl{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--mute);margin-inline-end:4px}
+.filters .rk-chip{cursor:pointer}
+.filters .rk-chip:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.frame{padding:14px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--bg-2)}
+@media (max-width:640px){.frame{padding:0;border:0;background:none}}
+/* detail sheet */
+.det{display:grid;gap:12px}
+.det .who{display:grid;justify-items:center;gap:6px;text-align:center}
+.det .who b{font-size:20px;font-weight:900}
+.det .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.det .facts>div{display:grid;justify-items:center;padding:10px 6px;border-radius:var(--r-in);background:var(--bg-2);text-align:center}
+.det .facts small{font-size:11px;color:var(--mute)}
+.det .facts b{font-size:16px;font-weight:900}
+.det .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+</style>
+</head>
+<body>
+<header class="top"><div class="rk-wrap">
+  <a class="logo" href="../components.html"><img src="../brand/rasa-symbol-dark.svg" alt=""><span data-i18n="kit">رسا کیت</span></a>
+  <div class="sp"></div>
+  <div class="pal-dots" id="palDots"></div>
+  <div id="langBox"></div>
+  <button class="rk-icon-btn" id="themeBtn" type="button"></button>
+</div></header>
+
+<main class="rk-wrap">
+  <nav class="rk-crumbs" data-i18n-title="uiCrumbs"><ol>
+    <li><a href="../components.html"><i data-icon="home" data-size="16"></i><span data-i18n="home">خانه</span></a></li>
+    <li><span aria-current="page" data-i18n="bookings">رزروها</span></li></ol></nav>
+
+  <div class="phead">
+    <span class="brandtile"><i data-icon="calendar" data-size="26"></i></span>
+    <h1><span data-i18n="bookings">رزروها</span> <span class="rk-grad" data-i18n="salon">سالن آذین</span></h1>
+    <div class="rk-seg" role="radiogroup" data-i18n-title="period" id="period">
+      <label><input type="radio" name="period" value="7"><span data-i18n="p7">۷ روز</span></label>
+      <label><input type="radio" name="period" value="30" checked><span data-i18n="p30">۳۰ روز</span></label>
+      <label><input type="radio" name="period" value="0"><span data-i18n="all">همه</span></label>
+    </div>
+  </div>
+
+  <div class="rk-grid g4 kpis" data-reveal>
+    <div class="rk-card rk-kpi rk-live"><span class="ic"><i data-icon="calendar" data-size="20"></i></span><span class="label" data-i18n="kCount">رزرو</span><span class="value num" id="kCount">۰</span><span class="cmp" id="kCountCmp"></span></div>
+    <div class="rk-card tick rk-kpi"><span class="ic"><i data-icon="wallet" data-size="20"></i></span><span class="label" data-i18n="kRevenue">درآمد</span><span class="value"><span class="num" id="kRev">۰</span><span class="unit" data-i18n="mil">میلیون تومان</span></span><span class="cmp" id="kRevCmp"></span></div>
+    <div class="rk-card tick rk-kpi split"><div><span class="label" data-i18n="kPaid">پرداخت‌شده</span><span class="value num" id="kPaid">۰</span><span class="cmp"><small data-i18n="ofAll">از همه</small></span></div><div class="ring"><rasa-ring id="kRing" size="92" value="0"></rasa-ring></div></div>
+    <div class="rk-card tick rk-kpi"><span class="ic"><i data-icon="x" data-size="20"></i></span><span class="label" data-i18n="kCancel">لغو</span><span class="value num" id="kCancel">۰</span><span class="cmp" id="kCancelCmp"></span></div>
+  </div>
+
+  <div class="filters" role="group" data-i18n-title="city" id="cities"><span class="lbl"><i data-icon="map" data-size="16"></i><span data-i18n="city">شهر</span></span></div>
+
+  <div class="frame"><rasa-table id="tbl" page-size="10" label="Bookings" export-name="bookings"></rasa-table></div>
+</main>
+
+<dialog class="rk-sheet" id="detail" aria-labelledby="detName"><div class="rk-dlg-box det" id="detBox"></div></dialog>
+
+<script type="module">
+import { t, register, num, dateFmt, lang } from "../kit/i18n.js";
+import { initChrome, confirmDialog, openDialog, closeDialog, avatarHTML, icon, esc } from "../kit/ui.js";
+import "../kit/table.js";
+import { reveal, toast, countUp } from "../kit/motion.js";
+
+const S = {
+  kit: ["رسا کیت", "رسا كيت", "Rasa Kit"], bookings: ["رزروها", "الحجوزات", "Bookings"], salon: ["سالن آذین", "صالون آذين", "Azin Salon"],
+  period: ["بازه", "الفترة", "Period"], p7: ["۷ روز", "٧ أيام", "7 days"], p30: ["۳۰ روز", "٣٠ يومًا", "30 days"],
+  kCount: ["رزرو", "حجوزات", "Bookings"], kRevenue: ["درآمد", "الإيراد", "Revenue"], mil: ["میلیون تومان", "مليون تومان", "M Toman"], kPaid: ["پرداخت‌شده", "مدفوعة", "Paid"],
+  ofAll: ["از همه", "من الكل", "of all"], kCancel: ["لغو", "إلغاء", "Canceled"], vsPrev: ["در برابر بازه‌ی قبل", "مقابل الفترة السابقة", "vs previous period"],
+  city: ["شهر", "المدينة", "City"], service: ["خدمت", "الخدمة", "Service"], time: ["ساعت", "الساعة", "Time"], customer: ["مشتری", "العميل", "Customer"],
+  paid: ["پرداخت‌شده", "مدفوع", "Paid"], pending: ["در انتظار", "قيد الانتظار", "Pending"], canceled: ["لغوشده", "ملغى", "Canceled"], done: ["انجام‌شده", "منجز", "Done"],
+  remind: ["یادآوری", "تذكير", "Remind"], confirm: ["تأیید", "تأكيد", "Confirm"], cancelB: ["لغو", "إلغاء", "Cancel"],
+  reminded: ["یادآوری برای {n} نفر رفت", "أُرسل التذكير إلى {n}", "Reminder sent to {n}"], confirmed: ["{n} رزرو تأیید شد", "تم تأكيد {n} حجز", "{n} bookings confirmed"],
+  cancelQ: ["{n} رزرو لغو شود؟", "إلغاء {n} حجز؟", "Cancel {n} bookings?"], canceledN: ["{n} رزرو لغو شد", "أُلغي {n} حجز", "{n} bookings canceled"],
+  trackCode: ["کد پیگیری", "رمز التتبع", "Tracking code"], tlBooked: ["رزرو ثبت شد", "تم الحجز", "Booked"], tlPaid: ["پیش‌پرداخت", "دُفع العربون", "Deposit paid"],
+  tlRemind: ["یادآوری پیامکی", "أُرسل التذكير", "Reminder sent"], tlCancel: ["لغو شد", "أُلغي", "Canceled"], tlDone: ["خدمت انجام شد", "اكتملت الخدمة", "Service done"],
+};
+const SV = [["svCut", "کوتاهی مو", "قص الشعر", "Haircut", 380000], ["svColor", "رنگ و لایت", "صبغة وإضاءة", "Colour & highlights", 2650000], ["svNail", "کاشت ناخن", "تركيب أظافر", "Nail extension", 950000],
+  ["svSkin", "پاکسازی پوست", "تنظيف البشرة", "Facial", 720000], ["svMakeup", "میکاپ", "مكياج", "Make-up", 1800000], ["svBrow", "اصلاح ابرو", "تهذيب الحواجب", "Brows", 250000]];
+const CT = [["ctTehran", "تهران", "طهران", "Tehran"], ["ctShiraz", "شیراز", "شيراز", "Shiraz"], ["ctIsfahan", "اصفهان", "أصفهان", "Isfahan"], ["ctMashhad", "مشهد", "مشهد", "Mashhad"],
+  ["ctTabriz", "تبریز", "تبريز", "Tabriz"], ["ctYazd", "یزد", "يزد", "Yazd"]];
+const dict = { fa: {}, ar: {}, en: {} };
+for (const [k, [fa, ar, en]] of Object.entries(S)) Object.assign(dict.fa, { [k]: fa }), Object.assign(dict.ar, { [k]: ar }), Object.assign(dict.en, { [k]: en });
+for (const [k, fa, ar, en] of [...SV, ...CT]) { dict.fa[k] = fa; dict.ar[k] = ar; dict.en[k] = en; }
+register(dict);
+
+/* ---------- 40 fictional bookings (seeded, so every reload looks the same) ---------- */
+const FN = [["نگار", "Negar"], ["آرش", "Arash"], ["مریم", "Maryam"], ["حامد", "Hamed"], ["الهام", "Elham"], ["رضا", "Reza"], ["سارا", "Sara"], ["کیان", "Kian"], ["پریسا", "Parisa"], ["امید", "Omid"],
+  ["شیما", "Shima"], ["بهراد", "Behrad"], ["یاسمن", "Yasaman"], ["مهدی", "Mahdi"], ["نازنین", "Nazanin"], ["فرهاد", "Farhad"], ["ترانه", "Taraneh"], ["سینا", "Sina"], ["ریحانه", "Reyhaneh"], ["پویا", "Pouya"]];
+const LN = [["رضایی", "Rezaei"], ["کریمی", "Karimi"], ["نوری", "Nouri"], ["صالحی", "Salehi"], ["شریفی", "Sharifi"], ["محمدی", "Mohammadi"], ["احمدی", "Ahmadi"], ["یزدانی", "Yazdani"],
+  ["مرادی", "Moradi"], ["حسینی", "Hosseini"], ["کاظمی", "Kazemi"], ["جعفری", "Jafari"], ["رحیمی", "Rahimi"], ["اکبری", "Akbari"]];
+let seed = 1405;
+const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const pick = (a) => a[Math.floor(rnd() * a.length)];
+const CODE = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+const today = new Date(); today.setHours(0, 0, 0, 0);
+const DATA = Array.from({ length: 40 }, (_, i) => {
+  const f = FN[i % FN.length], l = pick(LN), sv = pick(SV), d = new Date(today);
+  d.setDate(d.getDate() - Math.floor(rnd() * 40) + 6); d.setHours(9 + Math.floor(rnd() * 11), rnd() > 0.5 ? 30 : 0);
+  const past = d < Date.now();
+  const status = past ? (rnd() < 0.12 ? "canceled" : rnd() < 0.75 ? "done" : "paid") : rnd() < 0.55 ? "paid" : rnd() < 0.85 ? "pending" : "canceled";
+  return { id: i + 1, fa: `${f[0]} ${l[0]}`, en: `${f[1]} ${l[1]}`, phone: `09${pick(["12", "35", "19", "21", "36", "01"])}${String(Math.floor(rnd() * 1e7)).padStart(7, "0")}`,
+    sv: sv[0], price: sv[4], city: pick(CT)[0], date: d, status, code: Array.from({ length: 6 }, () => pick([...CODE])).join("") };
+});
+
+/* ---------- table ---------- */
+const tbl = document.getElementById("tbl");
+tbl.columns = [
+  { key: "name", t: "customer", type: "avatar", sub: "phone" },
+  { key: "service", t: "service" },
+  { key: "city", t: "city", hideOn: "md" },
+  { key: "date", t: "date", type: "date", fmt: { weekday: "short", day: "numeric", month: "short" } },
+  { key: "time", t: "time", hideOn: "sm", card: true },
+  { key: "amount", t: "amount", type: "money" },
+  { key: "status", t: "status", type: "status" },
+];
+tbl.sort = { key: "date", dir: -1 };
+tbl.statuses = { paid: { t: "paid", tone: "ok" }, pending: { t: "pending", tone: "wait" }, done: { t: "done", tone: "info" }, canceled: { t: "canceled", tone: "bad" } };
+tbl.bulk = [{ key: "remind", t: "remind", icon: "send" }, { key: "confirm", t: "confirm", icon: "check" }, { key: "cancel", t: "cancelB", icon: "trash" }];
+
+let period = 30; const cityOn = new Set();
+const inPeriod = (r, p, shift = 0) => { if (!p) return true; const a = new Date(today); a.setDate(a.getDate() - p * (shift + 1) + 7); const b = new Date(a); b.setDate(b.getDate() + p); return r.date >= a && r.date < b; };
+const rowsNow = (shift = 0) => DATA.filter((r) => inPeriod(r, period, shift) && (!cityOn.size || cityOn.has(r.city)));
+const tf = () => dateFmt({ hour: "2-digit", minute: "2-digit" });
+function fill() {
+  const en = lang() === "en", f = tf();
+  tbl.rows = rowsNow().map((r) => ({ id: r.id, name: en ? r.en : r.fa, phone: r.phone, service: t(r.sv), city: t(r.city), date: r.date, time: f.format(r.date), amount: r.price, status: r.status }));
+  kpis();
+}
+function kpis() {
+  const now = rowsNow(), prev = period ? rowsNow(1) : [];
+  const rev = (a) => a.filter((r) => r.status === "paid" || r.status === "done").reduce((s, r) => s + r.price, 0);
+  const cmp = (el, a, b) => { if (!period || !b) { el.innerHTML = ""; return; } const d = Math.round(((a - b) / b) * 100);
+    el.className = "cmp" + (d < 0 ? " down" : ""); el.innerHTML = `${d >= 0 ? "▲" : "▼"} ${num(Math.abs(d))}${lang() === "en" ? "%" : "٪"} <small>${t("vsPrev")}</small>`; };
+  const paid = now.filter((r) => r.status === "paid" || r.status === "done").length, canc = now.filter((r) => r.status === "canceled").length;
+  countUp(document.getElementById("kCount"), now.length, { duration: 700 });
+  countUp(document.getElementById("kRev"), rev(now) / 1e6, { dec: 1, duration: 700 });
+  countUp(document.getElementById("kPaid"), paid, { duration: 700 });
+  countUp(document.getElementById("kCancel"), canc, { duration: 700 });
+  document.getElementById("kRing").setAttribute("value", now.length ? Math.round((paid / now.length) * 100) : 0);
+  cmp(document.getElementById("kCountCmp"), now.length, prev.length);
+  cmp(document.getElementById("kRevCmp"), rev(now), rev(prev));
+  cmp(document.getElementById("kCancelCmp"), canc, prev.filter((r) => r.status === "canceled").length);
+}
+
+/* ---------- filters ---------- */
+const cities = document.getElementById("cities");
+const drawCities = () => {
+  cities.querySelectorAll(".rk-chip").forEach((c) => c.remove());
+  cities.insertAdjacentHTML("beforeend", CT.map(([k]) => `<button type="button" class="rk-chip${cityOn.has(k) ? " on" : ""}" data-city="${k}" aria-pressed="${cityOn.has(k)}">${esc(t(k))} <span class="num" style="opacity:.6">${num(DATA.filter((r) => r.city === k && inPeriod(r, period)).length)}</span></button>`).join(""));
+};
+cities.addEventListener("click", (e) => { const b = e.target.closest("[data-city]"); if (!b) return; cityOn.has(b.dataset.city) ? cityOn.delete(b.dataset.city) : cityOn.add(b.dataset.city); drawCities(); fill(); cities.querySelector(`[data-city="${b.dataset.city}"]`).focus(); });
+document.getElementById("period").addEventListener("change", (e) => { period = +e.target.value; drawCities(); fill(); });
+
+/* ---------- bulk actions ---------- */
+tbl.addEventListener("bulk", async (e) => {
+  const ids = new Set(e.detail.rows.map((r) => r.id)), n = num(ids.size);
+  if (e.detail.action === "remind") toast(t("reminded", { n }));
+  if (e.detail.action === "confirm") { DATA.forEach((r) => ids.has(r.id) && r.status === "pending" && (r.status = "paid")); toast(t("confirmed", { n })); fill(); }
+  if (e.detail.action === "cancel") {
+    if (!(await confirmDialog({ title: t("cancelQ", { n }), icon: "trash", ok: t("cancelB") }))) return;
+    DATA.forEach((r) => ids.has(r.id) && (r.status = "canceled")); toast(t("canceledN", { n })); fill();
+  }
+});
+
+/* ---------- row detail (bottom sheet on phones, drawer on desktop) ---------- */
+tbl.addEventListener("rowclick", (e) => {
+  const r = DATA.find((x) => x.id === e.detail.row.id); if (!r) return;
+  const name = lang() === "en" ? r.en : r.fa, booked = new Date(r.date); booked.setDate(booked.getDate() - 3); booked.setHours(10, 12);
+  const paidAt = new Date(booked); paidAt.setMinutes(paidAt.getMinutes() + 47);
+  const items = [{ at: booked, title: t("tlBooked"), icon: "calendar" }];
+  if (r.status !== "pending") items.push({ at: paidAt, title: t("tlPaid"), icon: "wallet", note: `${num(Math.round(r.price * 0.2))} ${t("toman")}` });
+  const rem = new Date(r.date); rem.setDate(rem.getDate() - 1); if (rem < Date.now()) items.push({ at: rem, title: t("tlRemind"), icon: "send" });
+  if (r.status === "canceled") items.push({ at: new Date(rem.getTime() + 36e5 * 3), title: t("tlCancel"), icon: "x" });
+  if (r.status === "done") items.push({ at: new Date(r.date.getTime() + 54e5), title: t("tlDone"), icon: "check" });
+  const box = document.getElementById("detBox");
+  box.innerHTML = `<div class="rk-dlg-head"><span class="rk-status" data-tone="${tbl.statuses[r.status].tone}">${t(r.status)}</span><span class="sp" style="flex:1"></span>
+      <button type="button" class="rk-icon-btn" data-rk-close aria-label="${t("close")}">${icon("x")}</button></div>
+    <div class="who">${avatarHTML(name, 64)}<b id="detName">${esc(name)}</b><span class="mute num" dir="ltr">${r.phone.replace(/\d/g, (d) => num(+d))}</span></div>
+    <div class="facts"><div><small>${t("service")}</small><b>${esc(t(r.sv))}</b></div><div><small>${t("amount")}</small><b class="num">${num(r.price)} <small>${t("toman")}</small></b></div>
+      <div><small>${t("date")}</small><b>${dateFmt({ weekday: "long", day: "numeric", month: "long" }).format(r.date)}</b></div><div><small>${t("time")}</small><b class="num">${tf().format(r.date)}</b></div></div>
+    <rasa-copy value="${r.code.slice(0, 3)}-${r.code.slice(3)}" label-key="trackCode" icon="ticket"></rasa-copy>
+    <rasa-timeline></rasa-timeline>
+    <div class="acts"><button type="button" class="rk-btn" data-act="remind">${icon("send")}${t("remind")}</button><button type="button" class="rk-btn primary" data-rk-close>${icon("check")}${t("close")}</button></div>`;
+  box.querySelector("rasa-timeline").items = items;
+  box.querySelector("[data-act=remind]").onclick = () => { toast(t("reminded", { n: num(1) })); closeDialog("detail"); };
+  openDialog("detail");
+});
+
+document.addEventListener("rk:lang", () => { drawCities(); fill(); });
+initChrome({ lang: "#langBox", theme: "#themeBtn", palettes: "#palDots" });
+reveal();
+</script>
+</body>
+</html>

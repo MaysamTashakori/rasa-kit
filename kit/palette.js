@@ -1,6 +1,8 @@
-// Rasa Kit · palette.js — Ctrl/⌘+K command palette (MIT).
+// Rasa Kit · palette.js — Ctrl/⌘+K command palette. MIT.
 // commandPalette([{label:"داشبورد", hint:"G D", run(){…}}, …]) → {open, close}
-export function commandPalette(items, { placeholder = "برو به…" } = {}) {
+import { t } from "./i18n.js";
+/** Ctrl/⌘+K command palette over a list of {label, hint, run}; returns {open, close} */
+export function commandPalette(items, { placeholder = t("go") } = {}) {
   const dlg = document.createElement("dialog");
   dlg.className = "rk-palette";
   dlg.innerHTML = `<div class="rk-palette-box"><input type="search" placeholder="${placeholder}" autocomplete="off" aria-label="${placeholder}"><ul role="listbox"></ul></div>`;
@@ -13,7 +15,7 @@ export function commandPalette(items, { placeholder = "برو به…" } = {}) {
     shown = items.filter((x) => norm(x.label + (x.keywords || "")).includes(q));
     sel = Math.max(0, Math.min(sel, shown.length - 1));
     ul.innerHTML = shown.map((x, i) => `<li role="option" aria-selected="${i === sel}" data-i="${i}">${x.icon || ""}<span>${x.label}</span><kbd>${x.hint || ""}</kbd></li>`).join("") ||
-      `<li class="empty">چیزی پیدا نشد</li>`;
+      `<li class="empty">${t("empty")}</li>`;
   };
   const run = (x) => { if (!x) return; dlg.close(); x.run?.(); };
   const open = () => { inp.value = ""; sel = 0; render(); dlg.showModal(); inp.focus(); };

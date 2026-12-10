@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light" data-palette="isfahan">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ارائه · رسا کیت</title>
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../kit/deck.css">
+<script src="../vendor/echarts.min.js" defer></script>
+<style>
+body{margin:0;min-height:0}
+.dt{display:flex;align-items:center;gap:6px}
+.dt .seg{display:flex;gap:2px;padding:3px;border-radius:var(--r-in);border:1px solid var(--line);background:var(--card)}
+.dt .seg button{min-inline-size:34px;block-size:34px;padding-inline:6px;border:0;border-radius:calc(var(--r-in) - 3px);background:none;color:var(--mute);font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.dt .seg button[aria-pressed=true]{background:var(--pri);color:var(--pri-ink)}
+.dt .pal{display:flex;gap:5px;padding-inline:4px}
+.dt .pal button{inline-size:20px;block-size:20px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
+.dt .pal button[aria-pressed=true]{box-shadow:0 0 0 2px var(--pri)}
+rasa-deck[feed] .dt .pal{display:none}
+@media (max-width:380px){.dt .seg button{min-inline-size:30px;padding-inline:4px}}
+</style>
+</head>
+<body>
+<rasa-deck>
+  <!-- tools that sit in the deck bar -->
+  <div class="dt" data-deck-tools>
+    <div class="seg" role="group" aria-label="زبان">
+      <button type="button" data-lang="fa" lang="fa" aria-label="فارسی">فا</button><button type="button" data-lang="ar" lang="ar" aria-label="العربية">ع</button><button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+    </div>
+    <button type="button" class="rk-deck-btn" id="themeBtn" data-i18n-title="theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+    <div class="pal" role="group" aria-label="پالت" data-deck-wide>
+      <button type="button" data-pal="isfahan" aria-label="اصفهان" style="background:#1f4fbf"></button>
+      <button type="button" data-pal="rasa" aria-label="رسا" style="background:#11644C"></button>
+      <button type="button" data-pal="kerman" aria-label="کرمان" style="background:#9c2238"></button>
+      <button type="button" data-pal="night" aria-label="شب" style="background:#b8913a"></button>
+    </div>
+  </div>
+
+  <!-- 1 · cover -->
+  <section class="rk-slide" data-layout="cover" id="cover">
+    <rasa-motif kind="girih" tiles="9" class="rk-bg"></rasa-motif>
+    <div class="rk-dcopy">
+      <span class="rk-pill" data-i18n="d.kick"></span>
+      <h1 data-words><span data-i18n="d.t1"></span> <em data-i18n="d.t2"></em></h1>
+      <p class="rk-sub" data-i18n="d.sub"></p>
+      <div class="rk-dfoot">
+        <div class="rk-by"><i class="rk-fl-slot"></i><span><small data-i18n="d.byL"></small><b data-i18n="d.byN"></b></span></div>
+        <a class="rk-gold" href="https://rasa-studio.ir" target="_blank" rel="noopener"><img src="../brand/symbol-gold.svg" alt=""><span data-i18n="d.cA"></span><i class="rk-heart" aria-hidden="true">♥</i><span data-i18n="d.cB"></span><b data-i18n="d.cBrand"></b></a>
+      </div>
+    </div>
+    <div class="rk-dmedal"><rasa-motif kind="toranj" draw spin label="toranj"></rasa-motif></div>
+    <rasa-motif kind="border" class="rk-band"></rasa-motif>
+    <aside class="notes" data-i18n="d.n1"></aside>
+  </section>
+
+  <!-- 2 · chapter -->
+  <section class="rk-slide" data-layout="chapter" id="motifs">
+    <rasa-motif kind="vine" class="rk-vine s"></rasa-motif><rasa-motif kind="vine" class="rk-vine e"></rasa-motif>
+    <div class="rk-dring"><i class="rk-fl-slot rk-turn" data-petals="8"></i></div>
+    <span class="rk-kick" data-i18n="d.part"></span>
+    <b class="rk-cnum" data-chapter="1"></b>
+    <h2 data-words data-i18n="d.c1t"></h2>
+    <p class="rk-sub" data-i18n="d.c1s"></p>
+  </section>
+
+  <!-- 3 · grid -->
+  <section class="rk-slide" data-layout="grid">
+    <header class="rk-sh"><div><h2 data-i18n="d.gT"></h2><span class="rk-kick" data-i18n="d.gK"></span></div></header>
+    <div class="rk-dtiles">
+      <div data-step><rasa-motif kind="toranj"></rasa-motif><b data-i18n="d.m1"></b><small data-i18n="d.m1s"></small></div>
+      <div data-step><rasa-motif kind="shamseh"></rasa-motif><b data-i18n="d.m2"></b><small data-i18n="d.m2s"></small></div>
+      <div data-step><rasa-motif kind="shah-abbasi"></rasa-motif><b data-i18n="d.m3"></b><small data-i18n="d.m3s"></small></div>
+      <div data-step><rasa-motif kind="boteh"></rasa-motif><b data-i18n="d.m4"></b><small data-i18n="d.m4s"></small></div>
+      <div data-step><rasa-motif kind="leaf"></rasa-motif><b data-i18n="d.m5"></b><small data-i18n="d.m5s"></small></div>
+      <div data-step><rasa-motif kind="khataei"></rasa-motif><b data-i18n="d.m6"></b><small data-i18n="d.m6s"></small></div>
+    </div>
+    <aside class="notes" data-i18n="d.n3"></aside>
+  </section>
+
+  <!-- 4 · statement -->
+  <section class="rk-slide" data-layout="statement">
+    <div class="rk-divider"><rasa-motif kind="shamseh"></rasa-motif></div>
+    <h2 data-words><span data-i18n="d.st1"></span> <em data-i18n="d.st2"></em><span data-i18n="d.st3"></span></h2>
+    <p class="rk-sub" data-step data-i18n="d.stS"></p>
+    <div class="rk-divider"><rasa-motif kind="shamseh"></rasa-motif></div>
+  </section>
+
+  <!-- 5 · formula -->
+  <section class="rk-slide" data-layout="formula">
+    <header class="rk-sh"><div><h2 data-i18n="d.fT"></h2><span class="rk-kick" data-i18n="d.fK"></span></div></header>
+    <div class="rk-body">
+      <div class="rk-formula">
+        <div class="eq"><span data-num="360"></span>°<span class="op">÷</span><span data-num="8"></span><span class="op">=</span><mark><span data-num="45"></span>°</mark></div>
+        <span class="cap" data-i18n="d.fC"></span>
+      </div>
+      <p class="rk-def" data-step><mark data-i18n="d.d1"></mark> <span data-i18n="d.d2"></span></p>
+    </div>
+  </section>
+
+  <!-- 6 · chapter -->
+  <section class="rk-slide" data-layout="chapter" id="carpet">
+    <rasa-motif kind="vine" class="rk-vine s"></rasa-motif><rasa-motif kind="vine" class="rk-vine e"></rasa-motif>
+    <div class="rk-dring"><rasa-motif kind="shamseh" draw class="rk-turn"></rasa-motif></div>
+    <span class="rk-kick" data-i18n="d.part"></span>
+    <b class="rk-cnum" data-chapter="2"></b>
+    <h2 data-words data-i18n="d.c2t"></h2>
+    <p class="rk-sub" data-i18n="d.c2s"></p>
+  </section>
+
+  <!-- 7 · bignum -->
+  <section class="rk-slide" data-layout="bignum">
+    <rasa-motif kind="shamseh" class="rk-ghost"></rasa-motif>
+    <div class="rk-big"><span class="v" data-count="640000"></span><span class="u" data-i18n="d.bU"></span></div>
+    <h2 data-words data-i18n="d.bL"></h2>
+    <p class="rk-sub" data-i18n="d.bC"></p>
+  </section>
+
+  <!-- 8 · kpis -->
+  <section class="rk-slide" data-layout="kpis">
+    <header class="rk-sh"><div><h2 data-i18n="d.kT"></h2><span class="rk-kick" data-i18n="d.kK"></span></div></header>
+    <div class="rk-kcards">
+      <div class="rk-k" data-step><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></span><span><span class="v" data-count="12"></span><span class="u" data-i18n="d.k1u"></span></span><span class="l" data-i18n="d.k1"></span></div>
+      <div class="rk-k" data-step><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span><span class="v" data-count="18"></span><span class="u" data-i18n="d.k2u"></span></span><span class="l" data-i18n="d.k2"></span></div>
+      <div class="rk-k" data-step><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 9h16M9 4v16"/></svg></span><span><span class="v" data-count="6"></span><span class="u" data-i18n="d.k3u"></span></span><span class="l" data-i18n="d.k3"></span></div>
+      <div class="rk-k" data-step><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 5.5a3 3 0 0 1 0 5.6M18 19a5 5 0 0 0-2.6-4.4"/></svg></span><span><span class="v" data-count="3"></span><span class="u" data-i18n="d.k4u"></span></span><span class="l" data-i18n="d.k4"></span></div>
+    </div>
+  </section>
+
+  <!-- 9 · steps -->
+  <section class="rk-slide" data-layout="steps">
+    <header class="rk-sh"><div><h2 data-i18n="d.sT"></h2><span class="rk-kick" data-i18n="d.sK"></span></div></header>
+    <ol class="rk-steps">
+      <li data-step><h3 data-i18n="d.s1"></h3><p data-i18n="d.s1p"></p></li>
+      <li data-step><h3 data-i18n="d.s2"></h3><p data-i18n="d.s2p"></p></li>
+      <li data-step><h3 data-i18n="d.s3"></h3><p data-i18n="d.s3p"></p></li>
+      <li data-step><h3 data-i18n="d.s4"></h3><p data-i18n="d.s4p"></p></li>
+      <li data-step><h3 data-i18n="d.s5"></h3><p data-i18n="d.s5p"></p></li>
+    </ol>
+    <aside class="notes" data-i18n="d.n9"></aside>
+  </section>
+
+  <!-- 10 · compare -->
+  <section class="rk-slide" data-layout="compare">
+    <header class="rk-sh"><div><h2 data-i18n="d.cT"></h2><span class="rk-kick" data-i18n="d.cK"></span></div></header>
+    <div class="rk-cols">
+      <div class="rk-col" data-step>
+        <h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 20V9l5-3v14M9 20V4l7 3v13M16 20v-9l4 2v7M2 20h20"/></svg></span><span data-i18n="d.ca"></span></h3>
+        <ul><li data-i18n="d.ca1"></li><li data-i18n="d.ca2"></li><li data-i18n="d.ca3"></li></ul>
+      </div>
+      <div class="rk-col" data-step>
+        <h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 20L12 4l10 16zM12 4v16M8.5 20l3.5-6 3.5 6"/></svg></span><span data-i18n="d.cb"></span></h3>
+        <ul><li data-i18n="d.cb1"></li><li data-i18n="d.cb2"></li><li data-i18n="d.cb3"></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 · split -->
+  <section class="rk-slide" data-layout="split">
+    <header class="rk-sh"><div><h2 data-i18n="d.spT"></h2><span class="rk-kick" data-i18n="d.spK"></span></div></header>
+    <div class="rk-body">
+      <div class="rk-text">
+        <p class="rk-lead" data-i18n="d.spL"></p>
+        <ul class="rk-list">
+          <li data-step><b data-i18n="d.sp1"></b> <span data-i18n="d.sp1p"></span></li>
+          <li data-step><b data-i18n="d.sp2"></b> <span data-i18n="d.sp2p"></span></li>
+          <li data-step><b data-i18n="d.sp3"></b> <span data-i18n="d.sp3p"></span></li>
+        </ul>
+      </div>
+      <figure class="rk-visual"><rasa-motif kind="toranj" draw></rasa-motif></figure>
+    </div>
+  </section>
+
+  <!-- 12 · chapter -->
+  <section class="rk-slide" data-layout="chapter" id="tiles">
+    <rasa-motif kind="vine" class="rk-vine s"></rasa-motif><rasa-motif kind="vine" class="rk-vine e"></rasa-motif>
+    <div class="rk-dring"><rasa-motif kind="khataei" draw class="rk-turn"></rasa-motif></div>
+    <span class="rk-kick" data-i18n="d.part"></span>
+    <b class="rk-cnum" data-chapter="3"></b>
+    <h2 data-words data-i18n="d.c3t"></h2>
+    <p class="rk-sub" data-i18n="d.c3s"></p>
+  </section>
+
+  <!-- 13 · timeline -->
+  <section class="rk-slide" data-layout="timeline">
+    <header class="rk-sh"><div><h2 data-i18n="d.tT"></h2><span class="rk-kick" data-i18n="d.tK"></span></div></header>
+    <ol class="rk-line">
+      <li data-step><b data-i18n="d.t1e"></b><h3 data-i18n="d.t1h"></h3><p data-i18n="d.t1p"></p></li>
+      <li data-step><b data-i18n="d.t2e"></b><h3 data-i18n="d.t2h"></h3><p data-i18n="d.t2p"></p></li>
+      <li data-step><b data-i18n="d.t3e"></b><h3 data-i18n="d.t3h"></h3><p data-i18n="d.t3p"></p></li>
+      <li data-step><b data-i18n="d.t4e"></b><h3 data-i18n="d.t4h"></h3><p data-i18n="d.t4p"></p></li>
+    </ol>
+  </section>
+
+  <!-- 14 · table -->
+  <section class="rk-slide" data-layout="table">
+    <header class="rk-sh"><div><h2 data-i18n="d.tbT"></h2><span class="rk-kick" data-i18n="d.tbK"></span></div></header>
+    <div class="rk-tablebox">
+      <table class="rk-dtable">
+        <thead><tr><th data-i18n="d.h1"></th><th data-i18n="d.h2"></th><th class="n" data-i18n="d.h3"></th><th class="n" data-i18n="d.h4"></th></tr></thead>
+        <tbody>
+          <tr data-step><td data-i18n="d.r1"></td><td data-i18n="d.r1m"></td><td class="n" data-num="6"></td><td class="n"><span data-num="40"></span><span class="bar" style="--w:100%"><i></i></span></td></tr>
+          <tr data-step><td data-i18n="d.r2"></td><td data-i18n="d.r2m"></td><td class="n" data-num="7"></td><td class="n"><span data-num="12"></span><span class="bar" style="--w:30%"><i></i></span></td></tr>
+          <tr data-step><td data-i18n="d.r3"></td><td data-i18n="d.r3m"></td><td class="n" data-num="2"></td><td class="n"><span data-num="20"></span><span class="bar" style="--w:50%"><i></i></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 15 · chart -->
+  <section class="rk-slide" data-layout="chart">
+    <header class="rk-sh"><div><h2 data-i18n="d.chT"></h2><span class="rk-kick" data-i18n="d.chK"></span></div></header>
+    <div class="rk-body">
+      <div class="rk-chart" id="domeChart"></div>
+      <div class="rk-dside">
+        <div class="rk-k"><span><span class="v" data-count="65"></span><span class="u" data-i18n="d.pct"></span></span><span class="l" data-i18n="d.ch1"></span></div>
+        <div class="rk-k"><span><span class="v" data-count="5"></span><span class="u" data-i18n="d.ch2u"></span></span><span class="l" data-i18n="d.ch2"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 16 · quote -->
+  <section class="rk-slide" data-layout="quote">
+    <rasa-motif kind="shah-abbasi" class="rk-orn"></rasa-motif>
+    <blockquote data-words data-i18n="d.q"></blockquote>
+    <cite data-i18n="d.qBy"></cite>
+  </section>
+
+  <!-- 17 · quiz -->
+  <section class="rk-slide" data-layout="quiz">
+    <header class="rk-sh"><div><h2 data-i18n="d.qzT"></h2><span class="rk-kick" data-i18n="d.qzK"></span></div></header>
+    <div class="rk-quiz">
+      <p class="rk-q" data-words data-i18n="d.qz"></p>
+      <div class="rk-opts">
+        <button type="button" class="rk-opt"><span><span data-num="30"></span>°</span></button>
+        <button type="button" class="rk-opt" data-ok><span><span data-num="45"></span>°</span></button>
+        <button type="button" class="rk-opt"><span><span data-num="60"></span>°</span></button>
+        <button type="button" class="rk-opt"><span><span data-num="90"></span>°</span></button>
+      </div>
+      <div class="rk-qfoot">
+        <button type="button" class="rk-reveal" data-i18n="deckAnswer"></button>
+        <p class="rk-why"><span data-i18n="d.w1"></span> <span data-num="360"></span> <span data-i18n="d.w2"></span></p>
+      </div>
+    </div>
+    <aside class="notes" data-i18n="d.n17"></aside>
+  </section>
+
+  <!-- 18 · summary -->
+  <section class="rk-slide" data-layout="summary">
+    <header class="rk-sh"><div><h2 data-i18n="d.suT"></h2><span class="rk-kick" data-i18n="d.suK"></span></div></header>
+    <ol class="rk-sum">
+      <li data-step><span data-i18n="d.su1"></span></li>
+      <li data-step><span data-i18n="d.su2"></span></li>
+      <li data-step><span data-i18n="d.su3"></span></li>
+      <li data-step><span data-i18n="d.su4"></span></li>
+    </ol>
+  </section>
+
+  <!-- 19 · end -->
+  <section class="rk-slide" data-layout="end" id="end">
+    <rasa-motif kind="girih" tiles="9" class="rk-bg"></rasa-motif>
+    <i class="rk-fl-slot rk-turn"></i>
+    <h2 data-words><em data-i18n="d.eT"></em></h2>
+    <p class="rk-sub" data-i18n="d.eS"></p>
+    <div class="rk-dfoot">
+      <div class="rk-by"><i class="rk-fl-slot" data-petals="5"></i><span><small data-i18n="d.byL"></small><b data-i18n="d.byN"></b></span></div>
+      <a class="rk-gold" href="https://rasa-studio.ir" target="_blank" rel="noopener"><img src="../brand/symbol-gold.svg" alt=""><span data-i18n="d.cA"></span><i class="rk-heart" aria-hidden="true">♥</i><span data-i18n="d.cB"></span><b data-i18n="d.cBrand"></b></a>
+    </div>
+    <rasa-motif kind="border" class="rk-band"></rasa-motif>
+  </section>
+</rasa-deck>
+
+<script type="module">
+import "../kit/islimi.js";
+import { bigChart } from "../kit/deck.js";
+import { register, t, initLang, setLang, lang } from "../kit/i18n.js";
+import { bars } from "../kit/charts.js";
+
+register({
+  fa: {
+    "d.kick": "درس نمونه", "d.t1": "هنر ایرانی", "d.t2": "نقش، فرش، کاشی", "d.sub": "سفری کوتاه در زبان نقش‌های ایرانی",
+    "d.byL": "ارائه", "d.byN": "آرمان نیک‌نام", "d.cA": "تهیه‌شده با", "d.cB": "در", "d.cBrand": "رسا استودیو",
+    "d.n1": "خوش‌آمد بگویید و بپرسید چه کسی فرش دست‌باف در خانه دارد.",
+    "d.part": "بخش", "d.c1t": "نقش‌ها", "d.c1s": "از ترنج تا ختایی",
+    "d.gT": "شش نقش", "d.gK": "زبان تصویری",
+    "d.m1": "ترنج", "d.m1s": "قلب فرش", "d.m2": "شمسه", "d.m2s": "خورشید گنبد", "d.m3": "شاه‌عباسی", "d.m3s": "گل اصلی",
+    "d.m4": "بته‌جقه", "d.m4s": "سرو خمیده", "d.m5": "اسلیمی", "d.m5s": "پیچک بی‌پایان", "d.m6": "ختایی", "d.m6s": "گل ریز",
+    "d.n3": "هر نقش را با کلیک نشان دهید و از کلاس بخواهید نمونه‌ای در شهر خودشان پیدا کنند.",
+    "d.st1": "در نقش ایرانی، هیچ خطی", "d.st2": "تنها", "d.st3": " نیست.", "d.stS": "هر نقش با نقش کناری‌اش کامل می‌شود.",
+    "d.fT": "ستاره هشت‌پر", "d.fK": "گره‌چینی", "d.fC": "هر پر، سهمی برابر از دایره", "d.d1": "گره", "d.d2": "نقشی است که از تکرار یک ستاره ساخته می‌شود.",
+    "d.c2t": "فرش", "d.c2s": "هنری که گره‌به‌گره ساخته می‌شود",
+    "d.bU": "گره", "d.bL": "در هر متر مربع", "d.bC": "یک فرش ریزبافت نمونه",
+    "d.kT": "پرونده یک فرش", "d.kK": "نمونه",
+    "d.k1": "رنگرزی گیاهی", "d.k1u": "رنگ", "d.k2": "زمان بافت", "d.k2u": "ماه", "d.k3": "اندازه", "d.k3u": "متر مربع", "d.k4": "بافنده", "d.k4u": "نفر",
+    "d.sT": "پنج گام بافت", "d.sK": "از طرح تا آفتاب",
+    "d.s1": "طرح", "d.s1p": "نقشه روی کاغذ شطرنجی", "d.s2": "رنگرزی", "d.s2p": "پشم با گیاه رنگ می‌گیرد", "d.s3": "چله‌کشی", "d.s3p": "تارها روی دار",
+    "d.s4": "بافت", "d.s4p": "گره‌به‌گره، ردیف‌به‌ردیف", "d.s5": "پرداخت", "d.s5p": "قیچی، شست‌وشو، آفتاب",
+    "d.n9": "روی گام بافت بمانید؛ این طولانی‌ترین گام است.",
+    "d.cT": "شهری یا عشایری", "d.cK": "دو راه بافتن",
+    "d.ca": "فرش شهری", "d.ca1": "نقشه از پیش کشیده", "d.ca2": "گره ریز و یکنواخت", "d.ca3": "ترنج و لچک",
+    "d.cb": "فرش عشایری", "d.cb1": "نقش از حافظه", "d.cb2": "هندسی و آزاد", "d.cb3": "رنگ‌های تند",
+    "d.spT": "لچک و ترنج", "d.spK": "ساختار فرش", "d.spL": "یک چهارم نقش، چهار بار تکرار.",
+    "d.sp1": "ترنج", "d.sp1p": "قلب فرش، در مرکز", "d.sp2": "لچک", "d.sp2p": "یک چهارم ترنج در هر گوشه", "d.sp3": "حاشیه", "d.sp3p": "قابی دور تا دور",
+    "d.c3t": "کاشی", "d.c3s": "رنگ بر دیوار و گنبد",
+    "d.tT": "چهار دوره", "d.tK": "کاشی ایرانی",
+    "d.t1e": "سلجوقی", "d.t1h": "آجر و فیروزه", "d.t1p": "نقش با آجر، اندکی فیروزه",
+    "d.t2e": "ایلخانی", "d.t2h": "زرین‌فام", "d.t2p": "لعابی که مثل فلز می‌درخشد",
+    "d.t3e": "تیموری", "d.t3h": "معرق", "d.t3p": "تکه‌های بریده، کنار هم",
+    "d.t4e": "صفوی", "d.t4h": "هفت‌رنگ", "d.t4p": "نقش کامل روی یک کاشی",
+    "d.tbT": "سه شیوه کاشی", "d.tbK": "داده‌ها برای یک پنل نمونه",
+    "d.h1": "شیوه", "d.h2": "ساخت", "d.h3": "رنگ", "d.h4": "روز کار",
+    "d.r1": "معرق", "d.r1m": "برش و چیدن", "d.r2": "هفت‌رنگ", "d.r2m": "نقاشی روی کاشی", "d.r3": "زرین‌فام", "d.r3m": "لعاب فلزی",
+    "d.chT": "رنگ‌های یک گنبد", "d.chK": "سهم هر رنگ، درصد", "d.pct": "٪", "d.ch1": "سهم آبی‌ها", "d.ch2": "در کل گنبد", "d.ch2u": "رنگ",
+    "d.c.1": "لاجوردی", "d.c.2": "فیروزه‌ای", "d.c.3": "سفید", "d.c.4": "زرد", "d.c.5": "سبز",
+    "d.q": "«فرش را باید از پشت خواند؛ گره‌ها راست می‌گویند.»", "d.qBy": "یک استادکار فرش",
+    "d.qzT": "یک پرسش", "d.qzK": "پرسش", "d.qz": "در ستاره هشت‌پر، هر پر چند درجه است؟",
+    "d.w1": "چون دایره", "d.w2": "درجه است و هشت پر دارد.", "d.n17": "اول بگذارید کلاس حدس بزند، بعد «پاسخ» را بزنید.",
+    "d.suT": "چهار نکته", "d.suK": "جمع‌بندی",
+    "d.su1": "نقش ایرانی متقارن است و تکرار می‌شود.", "d.su2": "ترنج قلب فرش است و لچک‌ها گوشه‌هایش.",
+    "d.su3": "فرش در پنج گام ساخته می‌شود.", "d.su4": "کاشی ایرانی در چهار دوره شکل گرفت.",
+    "d.eT": "سپاس", "d.eS": "پرسش‌هایتان را بپرسید",
+    title: "ارائه · رسا کیت",
+  },
+  ar: {
+    "d.kick": "درس نموذجي", "d.t1": "الفن الإيراني", "d.t2": "النقش، السجاد، البلاط", "d.sub": "رحلة قصيرة في لغة النقوش الإيرانية",
+    "d.byL": "تقديم", "d.byN": "آرمان نيكنام", "d.cA": "صنع بـ", "d.cB": "في", "d.cBrand": "رسا ستوديو",
+    "d.n1": "رحّب بالحضور واسأل من يملك سجادة يدوية في بيته.",
+    "d.part": "الفصل", "d.c1t": "النقوش", "d.c1s": "من الترنج إلى الختائي",
+    "d.gT": "ستة نقوش", "d.gK": "لغة بصرية",
+    "d.m1": "الترنج", "d.m1s": "قلب السجادة", "d.m2": "الشمسة", "d.m2s": "شمس القبة", "d.m3": "شاه عباسي", "d.m3s": "الزهرة الكبرى",
+    "d.m4": "بته جقه", "d.m4s": "سروة منحنية", "d.m5": "الإسليمي", "d.m5s": "غصن بلا نهاية", "d.m6": "الختائي", "d.m6s": "زهرة صغيرة",
+    "d.n3": "اعرض كل نقش بنقرة واطلب من الصف مثالا في مدينتهم.",
+    "d.st1": "في النقش الإيراني، لا يوجد خط", "d.st2": "وحيد", "d.st3": ".", "d.stS": "كل نقش يكتمل بالنقش المجاور له.",
+    "d.fT": "النجمة الثمانية", "d.fK": "الأطباق النجمية", "d.fC": "لكل رأس حصة متساوية من الدائرة", "d.d1": "الطبق النجمي", "d.d2": "نقش يُبنى من تكرار نجمة واحدة.",
+    "d.c2t": "السجاد", "d.c2s": "فن يُصنع عقدة بعد عقدة",
+    "d.bU": "عقدة", "d.bL": "في كل متر مربع", "d.bC": "سجادة نموذجية دقيقة النسج",
+    "d.kT": "ملف سجادة", "d.kK": "نموذج",
+    "d.k1": "صباغة نباتية", "d.k1u": "لونا", "d.k2": "مدة النسج", "d.k2u": "شهرا", "d.k3": "المساحة", "d.k3u": "م²", "d.k4": "النساجون", "d.k4u": "أشخاص",
+    "d.sT": "خمس مراحل للنسج", "d.sK": "من التصميم إلى الشمس",
+    "d.s1": "التصميم", "d.s1p": "رسم على ورق مربعات", "d.s2": "الصباغة", "d.s2p": "الصوف يتلون بالنبات", "d.s3": "السداء", "d.s3p": "الخيوط على النول",
+    "d.s4": "النسج", "d.s4p": "عقدة تلو عقدة، صفا بعد صف", "d.s5": "التشطيب", "d.s5p": "قص وغسل وشمس",
+    "d.n9": "توقف عند مرحلة النسج؛ فهي الأطول.",
+    "d.cT": "حضري أم عشائري", "d.cK": "طريقتان للنسج",
+    "d.ca": "سجاد المدن", "d.ca1": "تصميم مرسوم مسبقا", "d.ca2": "عقد دقيقة ومتساوية", "d.ca3": "ترنج وزوايا",
+    "d.cb": "سجاد العشائر", "d.cb1": "نقش من الذاكرة", "d.cb2": "هندسي وحر", "d.cb3": "ألوان جريئة",
+    "d.spT": "الزوايا والترنج", "d.spK": "بنية السجادة", "d.spL": "ربع النقش، يتكرر أربع مرات.",
+    "d.sp1": "الترنج", "d.sp1p": "قلب السجادة في الوسط", "d.sp2": "الزاوية", "d.sp2p": "ربع الترنج في كل ركن", "d.sp3": "الإطار", "d.sp3p": "يحيط بالسجادة",
+    "d.c3t": "البلاط", "d.c3s": "اللون على الجدار والقبة",
+    "d.tT": "أربع حقب", "d.tK": "البلاط الإيراني",
+    "d.t1e": "السلاجقة", "d.t1h": "الآجر والفيروزي", "d.t1p": "نقش بالآجر ولمسات فيروزية",
+    "d.t2e": "الإيلخانيون", "d.t2h": "البريق المعدني", "d.t2p": "طلاء يلمع كالمعدن",
+    "d.t3e": "التيموريون", "d.t3h": "الفسيفساء", "d.t3p": "قطع مقصوصة متجاورة",
+    "d.t4e": "الصفويون", "d.t4h": "الألوان السبعة", "d.t4p": "نقش كامل على بلاطة واحدة",
+    "d.tbT": "ثلاث طرق للبلاط", "d.tbK": "البيانات للوحة نموذجية",
+    "d.h1": "الطريقة", "d.h2": "الصنع", "d.h3": "الألوان", "d.h4": "أيام العمل",
+    "d.r1": "الفسيفساء", "d.r1m": "قص وترصيف", "d.r2": "الألوان السبعة", "d.r2m": "رسم على البلاط", "d.r3": "البريق المعدني", "d.r3m": "طلاء معدني",
+    "d.chT": "ألوان قبة", "d.chK": "حصة كل لون، بالمئة", "d.pct": "٪", "d.ch1": "حصة الأزرق", "d.ch2": "في القبة كلها", "d.ch2u": "ألوان",
+    "d.c.1": "لازوردي", "d.c.2": "فيروزي", "d.c.3": "أبيض", "d.c.4": "أصفر", "d.c.5": "أخضر",
+    "d.q": "«اقرأ السجادة من ظهرها؛ فالعقد لا تكذب.»", "d.qBy": "معلّم نسّاج",
+    "d.qzT": "سؤال واحد", "d.qzK": "سؤال", "d.qz": "في النجمة الثمانية، كم درجة لكل رأس؟",
+    "d.w1": "لأن الدائرة", "d.w2": "درجة ولها ثمانية رؤوس.", "d.n17": "دع الصف يخمّن أولا، ثم اضغط «الإجابة».",
+    "d.suT": "أربع نقاط", "d.suK": "الخلاصة",
+    "d.su1": "النقش الإيراني متناظر ويتكرر.", "d.su2": "الترنج قلب السجادة والزوايا أرباعه.",
+    "d.su3": "تُصنع السجادة في خمس مراحل.", "d.su4": "تشكّل البلاط الإيراني عبر أربع حقب.",
+    "d.eT": "شكرا", "d.eS": "أسئلتكم مرحب بها",
+    title: "عرض · رسا كيت",
+  },
+  en: {
+    "d.kick": "Sample lesson", "d.t1": "Iranian art", "d.t2": "Motif, carpet, tile", "d.sub": "A short journey through the language of Iranian patterns",
+    "d.byL": "Presented by", "d.byN": "Arman Niknam", "d.cA": "Made with", "d.cB": "at", "d.cBrand": "Rasa Studio",
+    "d.n1": "Welcome everyone and ask who has a hand-woven carpet at home.",
+    "d.part": "Part", "d.c1t": "Motifs", "d.c1s": "From toranj to khatai",
+    "d.gT": "Six motifs", "d.gK": "A visual language",
+    "d.m1": "Toranj", "d.m1s": "Carpet heart", "d.m2": "Shamseh", "d.m2s": "Dome sun", "d.m3": "Shah Abbasi", "d.m3s": "The great flower",
+    "d.m4": "Boteh", "d.m4s": "Bent cypress", "d.m5": "Islimi", "d.m5s": "Endless scroll", "d.m6": "Khatai", "d.m6s": "Small blossom",
+    "d.n3": "Reveal one motif per click and ask the class to find one in their own city.",
+    "d.st1": "In Iranian ornament, no line is", "d.st2": "alone", "d.st3": ".", "d.stS": "Every motif is completed by its neighbour.",
+    "d.fT": "The eight-point star", "d.fK": "Girih geometry", "d.fC": "each point takes an equal share of the circle", "d.d1": "Girih", "d.d2": "is a pattern built by repeating one star.",
+    "d.c2t": "The carpet", "d.c2s": "Art made knot by knot",
+    "d.bU": "knots", "d.bL": "in every square metre", "d.bC": "a sample fine-weave carpet",
+    "d.kT": "One carpet, in numbers", "d.kK": "Sample",
+    "d.k1": "Plant dyes", "d.k1u": "colours", "d.k2": "Weaving time", "d.k2u": "months", "d.k3": "Size", "d.k3u": "m²", "d.k4": "Team", "d.k4u": "weavers",
+    "d.sT": "Five steps of weaving", "d.sK": "From design to sunlight",
+    "d.s1": "Design", "d.s1p": "Drawn on squared paper", "d.s2": "Dyeing", "d.s2p": "Wool coloured with plants", "d.s3": "Warping", "d.s3p": "Threads set on the loom",
+    "d.s4": "Weaving", "d.s4p": "Knot by knot, row by row", "d.s5": "Finishing", "d.s5p": "Trim, wash, sun",
+    "d.n9": "Stay on weaving: it is the longest step.",
+    "d.cT": "City or tribal", "d.cK": "Two ways to weave",
+    "d.ca": "City carpet", "d.ca1": "Cartoon drawn first", "d.ca2": "Fine, even knots", "d.ca3": "Medallion and corners",
+    "d.cb": "Tribal rug", "d.cb1": "Woven from memory", "d.cb2": "Geometric and free", "d.cb3": "Bold colours",
+    "d.spT": "Corners and medallion", "d.spK": "How a carpet is built", "d.spL": "A quarter of the design, repeated four times.",
+    "d.sp1": "Toranj", "d.sp1p": "the heart, in the centre", "d.sp2": "Lachak", "d.sp2p": "a quarter of it in each corner", "d.sp3": "Border", "d.sp3p": "a frame all around",
+    "d.c3t": "Tilework", "d.c3s": "Colour on walls and domes",
+    "d.tT": "Four eras", "d.tK": "Iranian tiles",
+    "d.t1e": "Seljuk", "d.t1h": "Brick and turquoise", "d.t1p": "Patterns in brick, a touch of turquoise",
+    "d.t2e": "Ilkhanid", "d.t2h": "Lustreware", "d.t2p": "A glaze that shines like metal",
+    "d.t3e": "Timurid", "d.t3h": "Mosaic", "d.t3p": "Cut pieces set side by side",
+    "d.t4e": "Safavid", "d.t4h": "Haft-rang", "d.t4p": "A full design on one tile",
+    "d.tbT": "Three tile methods", "d.tbK": "Figures for one sample panel",
+    "d.h1": "Method", "d.h2": "Made by", "d.h3": "Colours", "d.h4": "Work days",
+    "d.r1": "Mosaic", "d.r1m": "Cut and set", "d.r2": "Haft-rang", "d.r2m": "Painted on tile", "d.r3": "Lustre", "d.r3m": "Metallic glaze",
+    "d.chT": "Colours of one dome", "d.chK": "Share of each colour, %", "d.pct": "%", "d.ch1": "Blues share", "d.ch2": "In the whole dome", "d.ch2u": "colours",
+    "d.c.1": "Lapis", "d.c.2": "Turquoise", "d.c.3": "White", "d.c.4": "Yellow", "d.c.5": "Green",
+    "d.q": "“Read a carpet from the back; the knots never lie.”", "d.qBy": "A master weaver",
+    "d.qzT": "One question", "d.qzK": "Question", "d.qz": "In an eight-point star, how many degrees per point?",
+    "d.w1": "Because a circle has", "d.w2": "degrees and the star has eight points.", "d.n17": "Let the class guess first, then press «Answer».",
+    "d.suT": "Four takeaways", "d.suK": "Summary",
+    "d.su1": "Iranian motifs are symmetric and they repeat.", "d.su2": "The toranj is the heart; the corners repeat it.",
+    "d.su3": "A carpet is made in five steps.", "d.su4": "Iranian tilework grew over four eras.",
+    "d.eT": "Thank you", "d.eS": "Questions welcome",
+    title: "Deck · Rasa Kit",
+  },
+});
+
+// chart: labels follow the language (the array is shared with the preset, so update it in place)
+const labels = [1, 2, 3, 4, 5].map((i) => t("d.c." + i));
+document.addEventListener("rk:lang", () => {
+  [1, 2, 3, 4, 5].forEach((i, k) => (labels[k] = t("d.c." + i)));
+  document.title = t("title");
+  document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang()));
+});
+initLang("fa");
+bigChart(bars(document.getElementById("domeChart"), labels, [38, 27, 17, 11, 7]));
+
+// tools: language, theme, palette (saved)
+const root = document.documentElement;
+document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
+try { if (localStorage.rkTheme) root.dataset.theme = localStorage.rkTheme; if (localStorage.rkDeckPal) root.dataset.palette = localStorage.rkDeckPal; } catch { /* */ }
+const paintPal = () => document.querySelectorAll("[data-pal]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.pal === root.dataset.palette));
+document.getElementById("themeBtn").addEventListener("click", () => {
+  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  try { localStorage.rkTheme = root.dataset.theme; } catch { /* */ }
+});
+document.querySelectorAll("[data-pal]").forEach((b) => b.addEventListener("click", () => {
+  root.dataset.palette = b.dataset.pal; paintPal();
+  try { localStorage.rkDeckPal = b.dataset.pal; } catch { /* */ }
+}));
+paintPal();
+</script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light" data-palette="rasa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>پروفایل · رسا کیت</title>
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../kit/layout.css">
+<style>
+/* cover: night surface, faint girih, a toranj, the person centred on one axis */
+.cover{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-hero);background:var(--grad-night);color:#fff;padding:clamp(26px,4vw,40px) 18px 22px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.cover .bg{position:absolute;inset:0;z-index:-1;opacity:.12;--motif-1:var(--motif-2);-webkit-mask:radial-gradient(closest-side,#000 30%,transparent);mask:radial-gradient(closest-side,#000 30%,transparent)}
+.cover .med{position:absolute;z-index:-1;width:180px;aspect-ratio:520/660;opacity:.5;top:50%;translate:0 -50%}
+.cover .med.s{inset-inline-start:4%}.cover .med.e{inset-inline-end:4%}
+.cover .ava{position:relative;display:grid;place-items:center;width:104px;height:104px;border-radius:var(--r-hero);background:var(--grad-live);color:var(--on-live);font-size:44px;font-weight:900;box-shadow:0 0 0 4px color-mix(in oklch,#fff 14%,transparent)}
+.cover .ava .cam{position:absolute;bottom:-6px;inset-inline-end:-6px;display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--card);color:var(--pri);border:0;cursor:pointer}
+.cover .ava .cam .rk-ic{width:16px;height:16px}
+.cover h1{font-size:clamp(24px,3vw,32px);font-weight:900;margin-top:8px}
+.cover .role{display:flex;align-items:center;gap:8px;font-size:13px;opacity:.85}
+.cover .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(640px,100%);margin-top:16px}
+.cover .stats div{display:flex;flex-direction:column;align-items:center;padding:10px 4px;border-radius:var(--r-tile);background:color-mix(in oklch,#fff 7%,transparent);border:1px solid color-mix(in oklch,#fff 12%,transparent)}
+.cover .stats b{font-size:clamp(20px,2.6vw,28px);line-height:1.15}.cover .stats small{font-size:11px;opacity:.9}
+.cover .acts{display:flex;gap:8px;margin-top:14px}
+.cover .acts .rk-btn:not(.primary){background:color-mix(in oklch,#fff 8%,transparent);border-color:color-mix(in oklch,#fff 18%,transparent);color:#fff}
+@media (max-width:760px){.cover .med{display:none}.cover .stats{grid-template-columns:repeat(2,1fr)}}
+/* skills: chips that fill the row */
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:12px 16px 18px}
+.chips span{display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:var(--r-chip);background:var(--bg-2);font-size:13px;font-weight:700}
+.chips span .rk-ic{width:15px;height:15px;color:var(--pri)}
+/* contact tiles */
+.contact{display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:1fr;flex:1;gap:8px;padding:12px 16px 16px}
+.contact a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px 8px;border:1px solid var(--line);border-radius:var(--r-tile);text-align:center;font-weight:800;font-size:13px;transition:border-color var(--t) var(--ease)}
+@media (max-width:900px) and (min-width:561px){.contact{grid-template-columns:repeat(4,1fr)}}
+.contact a:hover{border-color:var(--pri)}
+.contact .rk-ic{width:22px;height:22px;color:var(--pri)}
+.contact small{font-weight:500;color:var(--mute);font-size:11.5px}
+/* week hours: seven bars, today glows */
+.rk-bento>.rk-card{display:flex;flex-direction:column}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;flex:1 0 170px;padding:12px 16px 16px}
+.week div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%}
+.week i{width:100%;max-width:34px;border-radius:8px 8px 4px 4px;background:color-mix(in oklch,var(--pri) 22%,var(--bg-2));animation:up .8s var(--ease) both}
+.week .today i{background:var(--grad-live)}
+.week .off i{background:var(--bg-2);height:6px!important}
+.week small{font-size:11px;color:var(--mute);font-weight:700}
+.week b{font-size:12px}
+@keyframes up{from{transform:scaleY(0);transform-origin:bottom}}
+/* portfolio: motif tiles stand in for photos */
+.works{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px 16px 16px}
+.works button{position:relative;aspect-ratio:1;border:0;border-radius:var(--r-tile);overflow:hidden;cursor:pointer;background:var(--grad-night);padding:14%;color:#fff}
+.works button:nth-child(2n){background:var(--grad-live);color:var(--on-live)}
+.works button rasa-motif{width:100%;height:100%;transition:transform .5s var(--ease)}
+.works button:hover rasa-motif{transform:scale(1.08) rotate(-4deg)}
+.works button>span{position:absolute;inset-inline:8px;bottom:8px;display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:800}
+.works button>span .rk-ic{width:14px;height:14px}
+@media (max-width:560px){.works{grid-template-columns:repeat(2,1fr)}}
+/* activity */
+.feed{list-style:none;margin:0;padding:10px 16px 16px;display:grid;gap:4px}
+.feed li{display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:10px;padding:8px;border-radius:var(--r-in)}
+.feed li:hover{background:var(--bg-2)}
+.feed .ic{display:grid;place-items:center;width:36px;height:36px;border-radius:var(--r-in);background:color-mix(in oklch,var(--pri) 12%,transparent);color:var(--pri)}
+.feed .ic .rk-ic{width:17px;height:17px}
+.feed b{font-size:13px}.feed small{font-size:11px;color:var(--mute)}
+.feed .v{font-weight:900;font-size:14px}
+</style>
+</head>
+<body data-page="profile">
+<main>
+  <div class="rk-page-head">
+    <div class="rk-page-title"><span class="rk-title-mark"><span data-rk-mark></span></span>
+      <div><ol class="rk-crumbs"><li><a href="dashboard.html" data-i18n="home">خانه</a></li><li data-i18n="rk.nav.profile">پروفایل</li></ol><h1 data-i18n="rk.nav.profile">پروفایل</h1></div></div>
+    <div class="rk-actions"><a class="rk-btn" href="settings.html"><i data-ic="sliders"></i><span data-i18n="rk.nav.settings">تنظیمات</span></a></div>
+  </div>
+
+  <section class="cover">
+    <rasa-motif class="bg" kind="girih" tiles="10"></rasa-motif>
+    <rasa-motif class="med s" kind="toranj"></rasa-motif><rasa-motif class="med e" kind="toranj"></rasa-motif>
+    <span class="ava">ن<button type="button" class="cam" data-i18n-title="pr.photo"><i data-ic="camera"></i></button></span>
+    <h1 data-i18n="rk.user">نگار احمدی</h1>
+    <span class="role"><i class="rk-dot"></i><span data-i18n="pr.role">مدیر سالن آینه</span></span>
+    <div class="stats">
+      <div><b class="num" data-num="4.9" data-dec="1" data-count="4.9"></b><small data-i18n="pr.s1">امتیاز</small></div>
+      <div><b class="num" data-num="1840" data-count="1840"></b><small data-i18n="pr.s2">مشتری</small></div>
+      <div><b class="num" data-num="12" data-count="12"></b><small data-i18n="pr.s3">سال سابقه</small></div>
+      <div><b class="num" data-num="96" data-count="96"></b><small data-i18n="pr.s4">درصد بازگشت</small></div>
+    </div>
+    <div class="acts"><button type="button" class="rk-btn primary" id="follow"><i data-ic="heart"></i><span data-i18n="pr.follow">دنبال کردن</span></button><button type="button" class="rk-btn"><i data-ic="message"></i><span data-i18n="pr.msg">پیام</span></button></div>
+  </section>
+
+  <div class="rk-bento" data-reveal>
+    <div class="rk-card w8 wide"><div class="rk-cell-head"><span class="t"><b data-i18n="pr.works">نمونه‌کار</b><small data-i18n="pr.worksS">آخرین کارها</small></span></div><div class="works" id="works"></div></div>
+    <div class="rk-card w4 wide"><div class="rk-cell-head"><span class="t"><b data-i18n="pr.contact">تماس</b></span></div>
+      <div class="contact">
+        <a href="#"><i data-ic="phone"></i><span data-i18n="pr.call">تماس</span><small class="latin" dir="ltr">0912 000 0000</small></a>
+        <a href="#"><i data-ic="insta"></i><span data-i18n="pr.insta">اینستاگرام</span><small class="latin" dir="ltr">@ayeneh.salon</small></a>
+        <a href="#"><i data-ic="pin"></i><span data-i18n="pr.addr">نشانی</span><small data-i18n="pr.city">شیراز، چمران</small></a>
+        <a href="#"><i data-ic="send"></i><span data-i18n="pr.bale">بله</span><small class="latin" dir="ltr">ble.ir/ayeneh</small></a>
+      </div></div>
+    <div class="rk-card w6"><div class="rk-cell-head"><span class="t"><b data-i18n="pr.hours">ساعت کاری</b><small data-i18n="pr.hoursS">ساعت در روز · این هفته</small></span></div><div class="week" id="week"></div></div>
+    <div class="rk-card w6"><div class="rk-cell-head"><span class="t"><b data-i18n="pr.skills">تخصص‌ها</b></span></div>
+      <div class="chips" id="chips"></div>
+      <div class="rk-cell-head" style="padding-top:0"><span class="t"><b data-i18n="pr.feed">فعالیت</b></span></div><ul class="feed" id="feed"></ul></div>
+  </div>
+</main>
+
+<script type="module">
+import { register, t, num, dateFmt, conf } from "../kit/i18n.js";
+import { shell, icon } from "../kit/layout.js";
+import { reveal, toast } from "../kit/motion.js";
+
+register({
+  fa: { "pr.photo": "تغییر عکس", "pr.role": "مدیر سالن آینه", "pr.s1": "امتیاز", "pr.s2": "مشتری", "pr.s3": "سال سابقه", "pr.s4": "درصد بازگشت", "pr.follow": "دنبال کردن", "pr.following": "دنبال می‌کنی", "pr.msg": "پیام",
+    "pr.works": "نمونه‌کار", "pr.worksS": "آخرین کارها", "pr.contact": "تماس", "pr.call": "تماس", "pr.insta": "اینستاگرام", "pr.addr": "نشانی", "pr.city": "شیراز، چمران", "pr.bale": "بله",
+    "pr.hours": "ساعت کاری", "pr.hoursS": "ساعت در روز · این هفته", "pr.skills": "تخصص‌ها", "pr.feed": "فعالیت",
+    "sk.1": "بالیاژ", "sk.2": "رنگ فانتزی", "sk.3": "کراتین", "sk.4": "شینیون", "sk.5": "میکاپ عروس", "sk.6": "آموزش",
+    "fd.1": "۸ نوبت امروز", "fd.2": "نظر پنج‌ستاره از مریم", "fd.3": "نمونه‌کار تازه", "fd.4": "دوره بالیاژ تمام شد", "fd.t1": "امروز", "fd.t2": "دیروز", "fd.t3": "۳ روز پیش", "fd.t4": "هفته پیش" },
+  ar: { "pr.photo": "تغيير الصورة", "pr.role": "مديرة صالون آينه", "pr.s1": "التقييم", "pr.s2": "عميل", "pr.s3": "سنة خبرة", "pr.s4": "نسبة العودة", "pr.follow": "متابعة", "pr.following": "تتابعها", "pr.msg": "رسالة",
+    "pr.works": "الأعمال", "pr.worksS": "أحدث الأعمال", "pr.contact": "تواصل", "pr.call": "اتصال", "pr.insta": "إنستغرام", "pr.addr": "العنوان", "pr.city": "شیراز، چمران", "pr.bale": "بله",
+    "pr.hours": "ساعات العمل", "pr.hoursS": "ساعة يوميًا · هذا الأسبوع", "pr.skills": "التخصصات", "pr.feed": "النشاط",
+    "sk.1": "باليياج", "sk.2": "ألوان فانتازيا", "sk.3": "كيراتين", "sk.4": "تسريحات", "sk.5": "مكياج عروس", "sk.6": "تدريب",
+    "fd.1": "٨ مواعيد اليوم", "fd.2": "تقييم خمس نجوم من مريم", "fd.3": "عمل جديد", "fd.4": "انتهت دورة الباليياج", "fd.t1": "اليوم", "fd.t2": "أمس", "fd.t3": "قبل ٣ أيام", "fd.t4": "الأسبوع الماضي" },
+  en: { "pr.photo": "Change photo", "pr.role": "Manager, Ayeneh Salon", "pr.s1": "rating", "pr.s2": "clients", "pr.s3": "years", "pr.s4": "% return", "pr.follow": "Follow", "pr.following": "Following", "pr.msg": "Message",
+    "pr.works": "Portfolio", "pr.worksS": "Latest work", "pr.contact": "Contact", "pr.call": "Call", "pr.insta": "Instagram", "pr.addr": "Address", "pr.city": "Shiraz, Chamran", "pr.bale": "Bale",
+    "pr.hours": "Working hours", "pr.hoursS": "hours a day · this week", "pr.skills": "Skills", "pr.feed": "Activity",
+    "sk.1": "Balayage", "sk.2": "Fashion colour", "sk.3": "Keratin", "sk.4": "Updos", "sk.5": "Bridal make-up", "sk.6": "Teaching",
+    "fd.1": "8 bookings today", "fd.2": "Five stars from Maryam", "fd.3": "New portfolio piece", "fd.4": "Balayage course done", "fd.t1": "Today", "fd.t2": "Yesterday", "fd.t3": "3 days ago", "fd.t4": "Last week" },
+});
+
+const $ = (s) => document.querySelector(s);
+const KINDS = ["shamseh", "khataei", "shah-abbasi", "boteh", "leaf", "toranj", "girih", "shamseh"];
+const LIKES = [128, 96, 210, 74, 152, 88, 133, 61];
+const HOURS = [9, 8, 10, 8, 11, 7, 0];
+
+function render() {
+  $("#works").innerHTML = KINDS.map((k, i) => `<button type="button" aria-label="${t("pr.works")} ${num(i + 1)}"><rasa-motif kind="${k}" tiles="2"></rasa-motif><span><span>${icon("heart")}</span><b class="num">${num(LIKES[i])}</b></span></button>`).join("");
+  const ws = conf().weekStart, base = new Date(); base.setDate(base.getDate() - ((base.getDay() - ws + 7) % 7));
+  const max = Math.max(...HOURS);
+  $("#week").innerHTML = HOURS.map((h, i) => { const d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i);
+    return `<div class="${h ? "" : "off"} ${d.toDateString() === new Date().toDateString() ? "today" : ""}"><b class="num">${h ? num(h) : ""}</b><i style="height:${(h / max) * 100}%;animation-delay:${i * 60}ms"></i><small>${dateFmt({ weekday: "short" }).format(d)}</small></div>`; }).join("");
+  $("#chips").innerHTML = ["scissors", "palette", "sparkle", "flower", "star", "book"].map((ic, i) => `<span>${icon(ic)}${t("sk." + (i + 1))}</span>`).join("");
+  $("#feed").innerHTML = [["calendar", 1, 8], ["star", 2, 5], ["camera", 3, 0], ["book", 4, 0]].map(([ic, i, v]) => `<li><span class="ic">${icon(ic)}</span><span><b>${t("fd." + i)}</b><br><small>${t("fd.t" + i)}</small></span>${v ? `<span class="v num">${num(v)}</span>` : "<span></span>"}</li>`).join("");
+}
+shell({ active: "profile" });
+render(); document.addEventListener("rk:lang", render);
+reveal();
+let on = false;
+$("#follow").addEventListener("click", (e) => { on = !on; e.currentTarget.querySelector("span").dataset.i18n = on ? "pr.following" : "pr.follow"; e.currentTarget.querySelector("span").textContent = t(on ? "pr.following" : "pr.follow"); toast(t(on ? "pr.following" : "pr.follow")); });
+</script>
+</body>
+</html>

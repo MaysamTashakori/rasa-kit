@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light" data-palette="rasa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سایت · رسا کیت</title>
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../kit/layout.css">
+<style>
+/* hero «ایران زنده», landing variant: copy beside the medallion + live chips */
+.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--grad-night);color:#fff;padding:clamp(40px,7vw,90px) 0 110px}
+.hero .bg{position:absolute;inset:0;z-index:-2;opacity:.12;--motif-1:var(--motif-2);-webkit-mask:radial-gradient(70% 80% at 30% 50%,#000 25%,transparent);mask:radial-gradient(70% 80% at 30% 50%,#000 25%,transparent);animation:drift 90s linear infinite}
+@keyframes drift{to{transform:translateY(-80px)}}
+.hero .rk-wrap{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:clamp(20px,4vw,60px)}
+.hero h1{font-size:clamp(40px,6.6vw,84px);font-weight:900;line-height:1.08;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--motif-1),var(--motif-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.hero .cta .rk-btn{height:52px;padding-inline:22px;font-size:15px}
+.hero .cta .ghost{background:color-mix(in oklch,#fff 8%,transparent);border-color:color-mix(in oklch,#fff 18%,transparent);color:#fff}
+.hero .stats{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:clamp(14px,3vw,34px);margin-top:34px}
+.hero .stats b{display:block;font-size:clamp(24px,3vw,34px);line-height:1.1}
+.hero .stats small{font-size:12px;opacity:.9}
+.stage{position:relative;display:grid;place-items:center}
+.stage .med{width:min(100%,380px);aspect-ratio:520/660;--m-sw:1.3;position:relative}
+.stage .med::before{content:"";position:absolute;inset:18%;border-radius:50%;z-index:-1;background:radial-gradient(closest-side,color-mix(in oklch,var(--motif-1) 32%,transparent),transparent);animation:glow 5s ease-in-out infinite}
+@keyframes glow{50%{transform:scale(1.12);opacity:.6}}
+.chip{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:var(--r-tile);background:color-mix(in oklch,#000 35%,transparent);border:1px solid color-mix(in oklch,#fff 14%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:12px;white-space:nowrap}
+.chip b{font-size:18px;display:block;line-height:1.1}
+.chip .ic{display:grid;place-items:center;width:34px;height:34px;border-radius:var(--r-in);background:color-mix(in oklch,var(--motif-1) 22%,transparent);color:var(--motif-1)}
+.chip .ic .rk-ic{width:18px;height:18px}
+.chip.a{top:12%;inset-inline-start:-4%}.chip.b{bottom:16%;inset-inline-end:-4%}
+.hero .band{position:absolute;inset-inline:0;bottom:0;height:56px;--motif-2:var(--motif-1)}
+@media (max-width:860px){.hero .rk-wrap{grid-template-columns:1fr;text-align:center}.hero .cta,.hero .stats{justify-content:center}.stage{order:-1}.stage .med{width:min(56vw,230px)}.chip{display:none}}
+
+/* sections */
+.sec{padding-block:clamp(52px,8vw,96px)}
+.features .rk-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:26px 16px 22px}
+.features .ic{display:grid;place-items:center;width:56px;height:56px;border-radius:var(--r-tile);background:color-mix(in oklch,var(--pri) 12%,transparent);color:var(--pri);margin-bottom:6px;transition:transform var(--t) var(--ease)}
+.features .rk-card:hover .ic{transform:rotate(-6deg)}
+.features .ic .rk-ic{width:26px;height:26px}
+.features b{font-size:17px}
+.features .fact{font-size:30px;line-height:1.1}
+.features small{color:var(--mute);font-size:12px}
+.steps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--rk-gap)}
+.steps::before{content:"";position:absolute;top:34px;inset-inline:12%;border-top:2px dashed color-mix(in oklch,var(--pri) 35%,var(--line))}
+.step{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.step .n{position:relative;display:grid;place-items:center;width:68px;height:68px;border-radius:var(--r-card);background:var(--card);border:1px solid var(--line);color:var(--pri);font-size:24px}
+.step:first-child .n{background:var(--grad-live);color:var(--on-live);border:0}
+.step .n .rk-ic{position:absolute;bottom:-8px;inset-inline-end:-8px;width:28px;height:28px;padding:5px;border-radius:9px;background:var(--card);border:1px solid var(--line);color:var(--pri)}
+.step b{font-size:16px}
+@media (max-width:760px){.steps{grid-template-columns:1fr 1fr;row-gap:26px}.steps::before{display:none}}
+/* testimonial: one centred quote, avatars switch it */
+.quote{max-width:760px;margin-inline:auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px}
+.quote .q{font-size:clamp(20px,2.8vw,28px);font-weight:800;line-height:1.7;min-height:3.4em}
+.quote .q .rk-ic{width:34px;height:34px;color:var(--motif-1);display:block;margin:0 auto 8px}
+.quote .stars{display:flex;gap:3px;color:var(--gold)}.quote .stars .rk-ic{width:16px;height:16px;fill:currentColor}
+.who{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.who button{display:flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;padding-inline:6px 14px;border-radius:var(--r-tile);border:1px solid var(--line);background:var(--card);cursor:pointer;text-align:start;transition:border-color var(--t) var(--ease)}
+.who button[aria-pressed=true]{border-color:var(--pri);box-shadow:0 0 0 3px color-mix(in oklch,var(--pri) 15%,transparent)}
+.who b{display:block;font-size:13px}.who small{font-size:11px;color:var(--mute)}
+/* pricing teaser */
+.plans .rk-card{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:26px 18px 20px}
+.plans .price{font-size:40px;line-height:1.1}
+.plans small{color:var(--mute);font-size:12px}
+.plans .rk-live small{color:inherit}
+.plans .spark{position:absolute;top:12px;inset-inline-end:12px;padding:3px 10px;border-radius:var(--r-chip);background:var(--brand-yellow);color:var(--brand-yellow-fg);font-size:11px;font-weight:900}
+.plans .rk-btn{margin-top:10px;width:100%}
+.plans .rk-live .rk-btn{background:var(--on-live);color:var(--pri);border:0}
+/* faq */
+.faq{max-width:820px;margin-inline:auto;display:grid;gap:8px}
+.faq details{border:1px solid var(--line);border-radius:var(--r-tile);background:var(--card);transition:border-color var(--t) var(--ease)}
+.faq details[open]{border-color:color-mix(in oklch,var(--pri) 45%,var(--line))}
+.faq summary{display:flex;align-items:center;gap:12px;padding:16px 18px;font-weight:800;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .rk-ic{margin-inline-start:auto;width:18px;height:18px;color:var(--mute);transition:transform var(--t) var(--ease)}
+.faq details[open] summary .rk-ic{transform:rotate(45deg);color:var(--pri)}
+.faq p{padding:0 18px 16px;color:var(--mute)}
+/* cta band */
+.band-cta{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;padding:clamp(34px,6vw,64px) 20px;border-radius:var(--r-hero)}
+.band-cta h2{font-size:clamp(28px,4.6vw,48px);font-weight:900;line-height:1.15}
+.band-cta .rk-btn{height:54px;padding-inline:28px;background:var(--on-live);color:var(--pri);border:0;font-size:15px}
+.band-cta .rk-watermark{width:300px;height:340px;top:-60px;inset-inline-end:-50px}
+.band-cta .rk-watermark+.rk-watermark{inset-inline:-50px auto;transform:rotate(-12deg) scaleX(-1);top:auto;bottom:-90px}
+</style>
+</head>
+<body>
+<section class="hero" id="top">
+  <rasa-motif class="bg" kind="girih" tiles="14"></rasa-motif>
+  <div class="rk-wrap">
+    <div>
+      <h1><span data-i18n="l.h1">نوبت‌دهی،</span><br><em data-i18n="l.h2">زنده</em></h1>
+      <div class="cta"><a class="rk-btn primary" href="auth.html"><i data-ic="sparkle"></i><span data-i18n="l.start">شروع رایگان</span></a><a class="rk-btn ghost" href="#how"><i data-ic="eye"></i><span data-i18n="l.how">روش کار</span></a></div>
+      <div class="stats">
+        <div><b class="num" data-num="1200" data-count="1200"></b><small data-i18n="l.s1">کسب‌وکار</small></div>
+        <div><b class="num" data-num="38" data-count="38"></b><small data-i18n="l.s2">شهر</small></div>
+        <div><b class="num" data-num="4.9" data-dec="1" data-count="4.9"></b><small data-i18n="l.s3">امتیاز</small></div>
+      </div>
+    </div>
+    <div class="stage">
+      <rasa-motif class="med" kind="toranj" draw spin></rasa-motif>
+      <div class="chip a"><span class="ic"><i data-ic="calendar"></i></span><span><b class="num" id="liveBook" data-num="342"></b><span data-i18n="l.c1">رزرو امروز</span></span><i class="rk-dot"></i></div>
+      <div class="chip b"><span class="ic"><i data-ic="wallet"></i></span><span><b class="num" data-num="18" data-dec="0"></b><span data-i18n="l.c2">میلیون تومان پیش‌پرداخت</span></span></div>
+    </div>
+  </div>
+  <rasa-motif class="band" kind="border"></rasa-motif>
+</section>
+
+<main>
+  <section class="sec rk-wrap features" id="features">
+    <div class="rk-head"><rasa-motif class="rk-medal" kind="shamseh" spin></rasa-motif><h2><span data-i18n="l.f">همه‌چیز</span> <span class="rk-grad" data-i18n="l.f2">یک‌جا</span></h2></div>
+    <div class="rk-grid g4" data-reveal>
+      <div class="rk-card hover tick"><span class="ic"><i data-ic="calendar"></i></span><b data-i18n="l.f1t">نوبت آنلاین</b><span class="fact num" data-num="24"></span><small data-i18n="l.f1u">ساعت در روز</small></div>
+      <div class="rk-card hover tick"><span class="ic"><i data-ic="message"></i></span><b data-i18n="l.f2t">یادآوری</b><span class="fact num" data-num="92" data-dec="0"></span><small data-i18n="l.f2u">درصد حضور</small></div>
+      <div class="rk-card hover tick"><span class="ic"><i data-ic="wallet"></i></span><b data-i18n="l.f3t">پیش‌پرداخت</b><span class="fact num" data-num="3"></span><small data-i18n="l.f3u">ثانیه تا پرداخت</small></div>
+      <div class="rk-card hover tick"><span class="ic"><i data-ic="chart"></i></span><b data-i18n="l.f4t">گزارش زنده</b><span class="fact num" data-num="12"></span><small data-i18n="l.f4u">نمودار آماده</small></div>
+    </div>
+  </section>
+
+  <section class="sec rk-wrap" id="how" style="padding-top:0">
+    <div class="rk-head"><rasa-motif class="rk-medal" kind="khataei"></rasa-motif><h2><span data-i18n="l.hw">چهار</span> <span class="rk-grad" data-i18n="l.hw2">گام</span></h2></div>
+    <div class="steps" data-reveal>
+      <div class="step"><span class="n num" data-num="1"></span><b data-i18n="l.st1">ثبت‌نام</b></div>
+      <div class="step"><span class="n num" data-num="2"><i data-ic="scissors"></i></span><b data-i18n="l.st2">تعریف خدمات</b></div>
+      <div class="step"><span class="n num" data-num="3"><i data-ic="send"></i></span><b data-i18n="l.st3">اتصال کانال</b></div>
+      <div class="step"><span class="n num" data-num="4"><i data-ic="trend"></i></span><b data-i18n="l.st4">رشد</b></div>
+    </div>
+  </section>
+
+  <div class="rk-wrap"><div class="rk-divider"><rasa-motif kind="shamseh"></rasa-motif></div></div>
+
+  <section class="sec rk-wrap" id="voices">
+    <div class="quote">
+      <p class="q" id="q" aria-live="polite"></p>
+      <span class="stars"><i data-ic="star"></i><i data-ic="star"></i><i data-ic="star"></i><i data-ic="star"></i><i data-ic="star"></i></span>
+      <div class="who" id="who"></div>
+    </div>
+  </section>
+
+  <section class="sec rk-wrap" id="plans" style="padding-top:0">
+    <div class="rk-head"><rasa-motif class="rk-medal" kind="shah-abbasi"></rasa-motif><h2><span data-i18n="l.p">پلن</span> <span class="rk-grad" data-i18n="l.p2">مناسب</span></h2></div>
+    <div class="rk-grid g3 plans" data-reveal>
+      <div class="rk-card tick"><b data-i18n="l.p1">پایه</b><span class="price num" data-num="290"></span><small data-i18n="l.pu">هزار تومان در ماه</small><a class="rk-btn" href="pricing.html" data-i18n="l.pick">انتخاب</a></div>
+      <div class="rk-card rk-live"><span class="rk-watermark" data-rk-mark></span><span class="spark" data-i18n="l.best">پیشنهاد ما</span><b data-i18n="l.p2n">رشد</b><span class="price num" data-num="590"></span><small data-i18n="l.pu">هزار تومان در ماه</small><a class="rk-btn" href="pricing.html" data-i18n="l.pick">انتخاب</a></div>
+      <div class="rk-card tick"><b data-i18n="l.p3">حرفه‌ای</b><span class="price num" data-num="990"></span><small data-i18n="l.pu">هزار تومان در ماه</small><a class="rk-btn" href="pricing.html" data-i18n="l.pick">انتخاب</a></div>
+    </div>
+  </section>
+
+  <section class="sec rk-wrap" id="faq" style="padding-top:0">
+    <div class="rk-head"><rasa-motif class="rk-medal" kind="leaf"></rasa-motif><h2><span data-i18n="l.q">پرسش‌های</span> <span class="rk-grad" data-i18n="l.q2">رایج</span></h2></div>
+    <div class="faq" id="faqList"></div>
+  </section>
+
+  <section class="rk-wrap" style="padding-bottom:20px">
+    <div class="band-cta rk-live"><span class="rk-watermark" data-rk-mark></span><span class="rk-watermark" data-rk-mark></span>
+      <h2 data-i18n="l.go">امروز شروع کن</h2>
+      <a class="rk-btn" href="auth.html"><span data-i18n="l.start">شروع رایگان</span><i data-ic="arrow"></i></a></div>
+  </section>
+</main>
+
+<script type="module">
+import { register, t, num, lang } from "../kit/i18n.js";
+import { site, icon } from "../kit/layout.js";
+import { reveal, pop, reduced } from "../kit/motion.js";
+
+register({
+  fa: { "l.features": "ویژگی‌ها", "l.howNav": "روش کار", "l.voices": "نظرها", "l.plansNav": "پلن‌ها", "l.faqNav": "پرسش‌ها",
+    "l.h1": "نوبت‌دهی،", "l.h2": "زنده", "l.start": "شروع رایگان", "l.how": "روش کار", "l.s1": "کسب‌وکار", "l.s2": "شهر", "l.s3": "امتیاز", "l.c1": "رزرو امروز", "l.c2": "میلیون تومان پیش‌پرداخت",
+    "l.f": "همه‌چیز", "l.f2": "یک‌جا", "l.f1t": "نوبت آنلاین", "l.f1u": "ساعت در روز", "l.f2t": "یادآوری", "l.f2u": "درصد حضور", "l.f3t": "پیش‌پرداخت", "l.f3u": "ثانیه تا پرداخت", "l.f4t": "گزارش زنده", "l.f4u": "نمودار آماده",
+    "l.hw": "چهار", "l.hw2": "گام", "l.st1": "ثبت‌نام", "l.st2": "تعریف خدمات", "l.st3": "اتصال کانال", "l.st4": "رشد",
+    "l.p": "پلن", "l.p2": "مناسب", "l.p1": "پایه", "l.p2n": "رشد", "l.p3": "حرفه‌ای", "l.pu": "هزار تومان در ماه", "l.pick": "انتخاب", "l.best": "پیشنهاد ما",
+    "l.q": "پرسش‌های", "l.q2": "رایج", "l.go": "امروز شروع کن",
+    "l.t1": "مشتری‌ها ساعت دو شب هم نوبت می‌گیرند و صبح فقط برنامه را می‌بینم.", "l.t2": "از وقتی پیش‌پرداخت فعال شد، نوبت خالی تقریبا نداریم.", "l.t3": "گزارش ماهانه را در یک نگاه می‌فهمم؛ بدون اکسل.", "l.t4": "پیامک یادآوری، غیبت مشتری‌ها را نصف کرد.",
+    "l.w1": "سالن آینه، شیراز", "l.w2": "کلینیک پوست مهر، مشهد", "l.w3": "باشگاه نوا، اصفهان", "l.w4": "استودیو ناخن رز، تهران",
+    "l.qa1": "نصب لازم دارد؟", "l.qa1a": "نه؛ در مرورگر و گوشی کار می‌کند.", "l.qa2": "پرداخت چطور است؟", "l.qa2a": "درگاه بانکی ایرانی، مستقیم به حساب خودت.", "l.qa3": "چند همکار؟", "l.qa3a": "بسته به پلن، از ۳ تا بی‌نهایت.",
+    "l.qa4": "پیامک جداست؟", "l.qa4a": "هر پلن سهم پیامک دارد؛ بیشترش را جدا می‌خری.", "l.qa5": "داده‌ها کجاست؟", "l.qa5a": "روی سرور داخل ایران، با پشتیبان روزانه.", "l.qa6": "لغو قرارداد؟", "l.qa6a": "هر ماه، بدون جریمه." },
+  ar: { "l.features": "المزايا", "l.howNav": "طريقة العمل", "l.voices": "الآراء", "l.plansNav": "الباقات", "l.faqNav": "الأسئلة",
+    "l.h1": "حجز المواعيد،", "l.h2": "حيّ", "l.start": "ابدأ مجانًا", "l.how": "طريقة العمل", "l.s1": "نشاط تجاري", "l.s2": "مدينة", "l.s3": "التقييم", "l.c1": "حجز اليوم", "l.c2": "مليون تومان عربون",
+    "l.f": "كل شيء", "l.f2": "في مكان واحد", "l.f1t": "حجز أونلاين", "l.f1u": "ساعة يوميًا", "l.f2t": "تذكير", "l.f2u": "نسبة الحضور", "l.f3t": "عربون", "l.f3u": "ثوانٍ للدفع", "l.f4t": "تقارير حية", "l.f4u": "مخطط جاهز",
+    "l.hw": "أربع", "l.hw2": "خطوات", "l.st1": "التسجيل", "l.st2": "تحديد الخدمات", "l.st3": "ربط القنوات", "l.st4": "النمو",
+    "l.p": "الباقة", "l.p2": "المناسبة", "l.p1": "أساسية", "l.p2n": "نمو", "l.p3": "احترافية", "l.pu": "ألف تومان شهريًا", "l.pick": "اختيار", "l.best": "نوصي بها",
+    "l.q": "الأسئلة", "l.q2": "الشائعة", "l.go": "ابدأ اليوم",
+    "l.t1": "العملاء يحجزون حتى في الثانية فجرًا، وأنا أرى البرنامج صباحًا فقط.", "l.t2": "منذ تفعيل العربون لم تعد لدينا مواعيد فارغة تقريبًا.", "l.t3": "أفهم تقرير الشهر بنظرة واحدة، بلا جداول.", "l.t4": "رسائل التذكير خفّضت الغياب إلى النصف.",
+    "l.w1": "صالون آينه، شيراز", "l.w2": "عيادة مهر، مشهد", "l.w3": "نادي نوا، أصفهان", "l.w4": "استوديو رز، طهران",
+    "l.qa1": "هل يحتاج إلى تثبيت؟", "l.qa1a": "لا، يعمل في المتصفح والجوال.", "l.qa2": "كيف يتم الدفع؟", "l.qa2a": "بوابة مصرفية مباشرة إلى حسابك.", "l.qa3": "كم عدد الزملاء؟", "l.qa3a": "حسب الباقة، من ٣ إلى غير محدود.",
+    "l.qa4": "هل الرسائل منفصلة؟", "l.qa4a": "لكل باقة حصة رسائل، والإضافي يُشترى منفصلًا.", "l.qa5": "أين البيانات؟", "l.qa5a": "على خوادم محلية مع نسخ احتياطي يومي.", "l.qa6": "إلغاء الاشتراك؟", "l.qa6a": "في أي شهر، بلا غرامة." },
+  en: { "l.features": "Features", "l.howNav": "How it works", "l.voices": "Voices", "l.plansNav": "Plans", "l.faqNav": "FAQ",
+    "l.h1": "Bookings,", "l.h2": "alive", "l.start": "Start free", "l.how": "How it works", "l.s1": "businesses", "l.s2": "cities", "l.s3": "rating", "l.c1": "bookings today", "l.c2": "M toman deposits",
+    "l.f": "Everything,", "l.f2": "one place", "l.f1t": "Online booking", "l.f1u": "hours a day", "l.f2t": "Reminders", "l.f2u": "% show-up", "l.f3t": "Deposits", "l.f3u": "seconds to pay", "l.f4t": "Live reports", "l.f4u": "ready charts",
+    "l.hw": "Four", "l.hw2": "steps", "l.st1": "Sign up", "l.st2": "Add services", "l.st3": "Connect channels", "l.st4": "Grow",
+    "l.p": "The right", "l.p2": "plan", "l.p1": "Basic", "l.p2n": "Growth", "l.p3": "Pro", "l.pu": "thousand toman / month", "l.pick": "Choose", "l.best": "Our pick",
+    "l.q": "Common", "l.q2": "questions", "l.go": "Start today",
+    "l.t1": "Clients book at 2 a.m. and I just read the schedule in the morning.", "l.t2": "Since deposits went live we have almost no empty slots.", "l.t3": "I get the monthly report at a glance, no spreadsheets.", "l.t4": "Reminder texts cut no-shows in half.",
+    "l.w1": "Ayeneh Salon, Shiraz", "l.w2": "Mehr Skin Clinic, Mashhad", "l.w3": "Nava Gym, Isfahan", "l.w4": "Rose Nail Studio, Tehran",
+    "l.qa1": "Anything to install?", "l.qa1a": "No. It runs in the browser and on phones.", "l.qa2": "How do payments work?", "l.qa2a": "A local bank gateway, straight to your account.", "l.qa3": "How many staff?", "l.qa3a": "From 3 to unlimited, by plan.",
+    "l.qa4": "Are texts extra?", "l.qa4a": "Each plan includes texts; buy more any time.", "l.qa5": "Where is the data?", "l.qa5a": "On local servers with daily backups.", "l.qa6": "Cancel any time?", "l.qa6a": "Yes, monthly, no penalty." },
+});
+
+const $ = (s) => document.querySelector(s);
+site({
+  links: [{ href: "#features", key: "l.features" }, { href: "#how", key: "l.howNav" }, { href: "#voices", key: "l.voices" }, { href: "#plans", key: "l.plansNav" }, { href: "#faq", key: "l.faqNav" }],
+  cta: { href: "pages/auth.html", key: "l.start" },
+});
+
+const PEOPLE = [["م", ["مهسا", "Mahsa"]], ["ف", ["فرزانه", "Farzaneh"]], ["ک", ["کیان", "Kian"]], ["ر", ["رویا", "Roya"]]];
+let qi = 0, timer;
+const nm = ([fa, en]) => (lang() === "en" ? en : fa);
+function drawQuote() {
+  $("#q").innerHTML = icon("quote") + `<span>«${t("l.t" + (qi + 1))}»</span>`;
+  $("#q").querySelector("span").animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: reduced() ? 0 : 420, easing: "cubic-bezier(.23,1,.32,1)" });
+  $("#who").innerHTML = PEOPLE.map(([a, n], i) => `<button type="button" aria-pressed="${i === qi}" data-i="${i}"><span class="rk-ava">${lang() === "en" ? n[1][0] : a}</span><span><b>${nm(n)}</b><small>${t("l.w" + (i + 1))}</small></span></button>`).join("");
+}
+$("#who").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; qi = +b.dataset.i; drawQuote(); clearInterval(timer); timer = setInterval(next, 7000); });
+const next = () => { qi = (qi + 1) % 4; drawQuote(); };
+timer = setInterval(next, 7000);
+
+const drawFaq = () => { $("#faqList").innerHTML = [1, 2, 3, 4, 5, 6].map((i) => `<details${i === 1 ? " open" : ""}><summary>${t("l.qa" + i)}${icon("plus")}</summary><p>${t("l.qa" + i + "a")}</p></details>`).join(""); };
+const render = () => { drawQuote(); drawFaq(); };
+render(); document.addEventListener("rk:lang", render);
+reveal();
+
+/* alive: the hero chip counts real-looking bookings */
+let n = 342; const lb = $("#liveBook");
+setInterval(() => { if (document.visibilityState !== "visible") return; n++; lb.dataset.num = n; lb.textContent = num(n); pop(lb); }, 6000);
+</script>
+</body>
+</html>

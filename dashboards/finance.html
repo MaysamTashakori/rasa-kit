@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-palette="nil">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مالی · رسا کیت</title>
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="../kit/tokens.css"><link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../kit/layout.css"><link rel="stylesheet" href="../kit/dash.css">
+<script src="../vendor/echarts.min.js" defer></script>
+</head>
+<body>
+<main class="rk-main rk-dash" data-dash>
+  <header class="rk-page-head">
+    <div class="rk-page-title"><span class="rk-title-mark"><i data-ic="wallet"></i></span>
+      <div><h1><span data-i18n="f.t1"></span> <span class="rk-grad" data-i18n="f.t2"></span></h1><div class="rk-dash-sub"><i class="rk-dot"></i><span data-today></span></div></div></div>
+    <div data-dash-tools></div>
+  </header>
+
+  <section class="rk-dash-kpis"><article id="kCash"></article><article id="kNet"></article><article id="kMargin"></article><article id="kAR"></article></section>
+
+  <section class="rk-dash-bento">
+    <article class="rk-card rk-cell s8" data-cell="cashflow"><header class="rk-cell-head"><div class="t"><b data-i18n="f.flow"></b><small data-span></small></div></header>
+      <div class="body"><div class="ch" id="cFlow" style="--h:300px"></div></div></article>
+    <article class="rk-card rk-cell s4" data-cell="liquidity"><header class="rk-cell-head"><div class="t"><b data-i18n="f.liq"></b><small data-i18n="f.liqSub"></small></div></header>
+      <div class="body"><div id="ring"></div></div></article>
+
+    <article class="rk-card rk-cell s7" data-cell="pnl"><header class="rk-cell-head"><div class="t"><b data-i18n="f.pnl"></b><small data-span></small></div></header>
+      <div class="body"><div class="ch" id="cPnl" style="--h:320px"></div></div></article>
+    <article class="rk-card rk-cell s5" data-cell="expenses"><header class="rk-cell-head"><div class="t"><b data-i18n="f.exp"></b><small data-span></small></div></header>
+      <div class="body"><div class="ch" id="cExp" style="--h:230px"></div><div class="rk-pair" id="expPair"></div></div></article>
+
+    <article class="rk-card rk-cell s7" data-cell="ageing"><header class="rk-cell-head"><div class="t"><b data-i18n="f.age"></b><small data-i18n="f.ageSub"></small></div></header>
+      <div class="body"><div class="ch" id="cAge" style="--h:330px"></div></div></article>
+    <article class="rk-card rk-cell s5" data-cell="budget"><header class="rk-cell-head"><div class="t"><b data-i18n="f.bud"></b><small data-span></small></div></header>
+      <div class="body"><ul class="rk-bullets" id="bud"></ul></div></article>
+
+    <article class="rk-card rk-cell s6" data-cell="alerts"><header class="rk-cell-head"><div class="t"><b data-i18n="f.alerts"></b><small data-i18n="f.alertsSub"></small></div></header>
+      <div class="body" style="justify-content:flex-start"><div id="alerts"></div></div></article>
+    <article class="rk-card rk-cell s6" data-cell="ledger"><header class="rk-cell-head"><div class="t"><b data-i18n="f.ledger"></b><small><i class="rk-dot"></i> <span data-i18n="d.live"></span></small></div></header>
+      <div class="body" style="justify-content:flex-start"><div id="feed"></div></div></article>
+  </section>
+</main>
+
+<script type="module">
+import { register, t, num, lang } from "../kit/i18n.js";
+import { shell } from "../kit/layout.js";
+import { dashboard, DASH_NAV, DASH_TABS, kpi, plot, trendOpt, waterfallOpt, donutOpt, heatOpt, healthRing, alarms, feed, feedPush,
+  moneyText, moneyParts, short, pctText, L, gen, esc } from "../kit/dash.js";
+
+register({
+  fa: { "f.t1": "مالی", "f.t2": "هلدینگ", "f.cash": "موجودی نقد", "f.net": "سود خالص", "f.margin": "حاشیه سود", "f.ar": "مطالبات",
+    "f.flow": "جریان نقد", "f.in": "ورودی", "f.out": "خروجی", "f.liq": "سلامت نقدینگی", "f.liqSub": "امروز", "f.score": "امتیاز",
+    "f.cr": "نسبت جاری", "f.qr": "نسبت آنی", "f.runway": "پوشش نقد", "f.dso": "دوره وصول", "f.mo": "{n} ماه", "f.day": "{n} روز",
+    "f.pnl": "سود و زیان", "f.exp": "هزینه‌ها", "f.age": "سنی مطالبات", "f.ageSub": "ارقام به میلیون تومان", "f.bud": "بودجه و عملکرد",
+    "f.alerts": "هشدارها", "f.alertsSub": "به ترتیب اهمیت", "f.ledger": "تراکنش‌ها", "f.lines": "اسناد", "f.total": "جمع", "f.top": "بزرگ‌ترین",
+    "a.rev": "فروش", "a.cogs": "بهای تمام‌شده", "a.gross": "سود ناخالص", "a.sal": "حقوق", "a.rent": "اجاره", "a.mkt": "بازاریابی", "a.oth": "سایر", "a.tax": "مالیات", "a.net": "سود خالص",
+    "b.0": "جاری", "b.1": "۱ تا ۳۰ روز", "b.2": "۳۱ تا ۶۰", "b.3": "۶۱ تا ۹۰", "b.4": "بیش از ۹۰",
+    "dep.0": "فروش", "dep.1": "بازاریابی", "dep.2": "فنی", "dep.3": "پشتیبانی", "dep.4": "اداری", "dep.5": "منابع انسانی",
+    "al.over": "فاکتور معوق {c}", "al.bud": "{d} بالاتر از بودجه", "al.tax": "سررسید مالیات", "al.cheque": "چک برگشتی", "al.fx": "تسویه حساب ارزی",
+    "tx.in": "واریز", "tx.out": "برداشت", "tx.pay": "دریافت از {c}", "tx.bill": "پرداخت به {c}",
+    "col.doc": "سند", "col.at": "تاریخ", "col.acc": "حساب", "col.party": "طرف حساب", "col.amount": "مبلغ", "col.type": "نوع" },
+  ar: { "f.t1": "مالية", "f.t2": "المجموعة", "f.cash": "النقد المتاح", "f.net": "صافي الربح", "f.margin": "هامش الربح", "f.ar": "الذمم المدينة",
+    "f.flow": "التدفق النقدي", "f.in": "الوارد", "f.out": "الصادر", "f.liq": "صحة السيولة", "f.liqSub": "اليوم", "f.score": "النتيجة",
+    "f.cr": "النسبة الجارية", "f.qr": "النسبة السريعة", "f.runway": "تغطية النقد", "f.dso": "فترة التحصيل", "f.mo": "{n} أشهر", "f.day": "{n} يوم",
+    "f.pnl": "الأرباح والخسائر", "f.exp": "المصروفات", "f.age": "أعمار الذمم", "f.ageSub": "الأرقام بملايين التومان", "f.bud": "الميزانية والأداء",
+    "f.alerts": "التنبيهات", "f.alertsSub": "حسب الأهمية", "f.ledger": "المعاملات", "f.lines": "القيود", "f.total": "المجموع", "f.top": "الأكبر",
+    "a.rev": "المبيعات", "a.cogs": "تكلفة المبيعات", "a.gross": "الربح الإجمالي", "a.sal": "الرواتب", "a.rent": "الإيجار", "a.mkt": "التسويق", "a.oth": "أخرى", "a.tax": "الضريبة", "a.net": "صافي الربح",
+    "b.0": "جارية", "b.1": "١ إلى ٣٠ يومًا", "b.2": "٣١ إلى ٦٠", "b.3": "٦١ إلى ٩٠", "b.4": "أكثر من ٩٠",
+    "dep.0": "المبيعات", "dep.1": "التسويق", "dep.2": "التقنية", "dep.3": "الدعم", "dep.4": "الإدارة", "dep.5": "الموارد البشرية",
+    "al.over": "فاتورة متأخرة {c}", "al.bud": "{d} فوق الميزانية", "al.tax": "استحقاق الضريبة", "al.cheque": "شيك مرتجع", "al.fx": "تسوية حساب العملة",
+    "tx.in": "إيداع", "tx.out": "سحب", "tx.pay": "تحصيل من {c}", "tx.bill": "دفع إلى {c}",
+    "col.doc": "القيد", "col.at": "التاريخ", "col.acc": "الحساب", "col.party": "الطرف", "col.amount": "المبلغ", "col.type": "النوع" },
+  en: { "f.t1": "Group", "f.t2": "finance", "f.cash": "Cash on hand", "f.net": "Net profit", "f.margin": "Profit margin", "f.ar": "Receivables",
+    "f.flow": "Cash flow", "f.in": "Inflow", "f.out": "Outflow", "f.liq": "Liquidity health", "f.liqSub": "Today", "f.score": "Score",
+    "f.cr": "Current ratio", "f.qr": "Quick ratio", "f.runway": "Cash cover", "f.dso": "Days to collect", "f.mo": "{n} months", "f.day": "{n} days",
+    "f.pnl": "Profit and loss", "f.exp": "Expenses", "f.age": "Receivables ageing", "f.ageSub": "Million toman", "f.bud": "Budget vs actual",
+    "f.alerts": "Alerts", "f.alertsSub": "By weight", "f.ledger": "Transactions", "f.lines": "Entries", "f.total": "Total", "f.top": "Largest",
+    "a.rev": "Revenue", "a.cogs": "Cost of sales", "a.gross": "Gross profit", "a.sal": "Salaries", "a.rent": "Rent", "a.mkt": "Marketing", "a.oth": "Other", "a.tax": "Tax", "a.net": "Net profit",
+    "b.0": "Current", "b.1": "1 to 30 days", "b.2": "31 to 60", "b.3": "61 to 90", "b.4": "Over 90",
+    "dep.0": "Sales", "dep.1": "Marketing", "dep.2": "Engineering", "dep.3": "Support", "dep.4": "Admin", "dep.5": "People",
+    "al.over": "Overdue invoice {c}", "al.bud": "{d} over budget", "al.tax": "Tax due", "al.cheque": "Bounced cheque", "al.fx": "FX account settlement",
+    "tx.in": "Deposit", "tx.out": "Payment", "tx.pay": "Received from {c}", "tx.bill": "Paid to {c}",
+    "col.doc": "Entry", "col.at": "Date", "col.acc": "Account", "col.party": "Party", "col.amount": "Amount", "col.type": "Type" },
+});
+shell({ active: "finance", nav: DASH_NAV, tabs: DASH_TABS, home: "index.html" });
+const d = dashboard({ seed: "holding-fin", period: "year", palette: "nil" });
+const $ = (s) => document.querySelector(s);
+const REV = 1.9e9; // revenue per day
+
+const COS = [["پارس‌نوین", "بارس نوين", "Pars Novin"], ["آوای البرز", "آواي البرز", "Avaye Alborz"], ["کاشی‌سازان یزد", "كاشي سازان يزد", "Yazd Tiles"], ["نگین شمال", "نكين الشمال", "Negin Shomal"],
+  ["رایان‌پردازان", "رايان برداز", "Rayan Pardaz"], ["سپیدار تجارت", "سبيدار للتجارة", "Sepidar Trade"], ["بهین‌پخش", "بهين بخش", "Behin Pakhsh"], ["ماهور صنعت", "ماهور للصناعة", "Mahour Industry"]];
+const PL = [["rev", 1, true], ["cogs", -0.58], ["gross", 0, true], ["sal", -0.14], ["rent", -0.035], ["mkt", -0.045], ["oth", -0.02], ["tax", -0.03], ["net", 0, true]];
+const EXP = ["cogs", "sal", "rent", "mkt", "oth", "tax"];
+const COLS = () => [{ key: "doc", label: t("col.doc"), type: "code" }, { key: "at", label: t("col.at"), type: "day" }, { key: "acc", label: t("col.acc") }, { key: "party", label: t("col.party") },
+  { key: "type", label: t("col.type"), type: "status" }, { key: "amount", label: t("col.amount"), type: "money" }];
+function ledger(c, f = {}, n = 32) {
+  return c.rows("led|" + JSON.stringify(f), n, (g) => {
+    const out = f.out ?? g.chance(0.45), acc = f.acc || (out ? g.pick(EXP) : "rev");
+    return { doc: g.code(), at: c.at(g, f.bucket), acc: t("a." + acc) + (f.dep != null ? " · " + t("dep." + f.dep) : ""), party: L(f.co != null ? COS[f.co] : g.pick(COS)),
+      type: { tone: out ? "info" : "ok", label: t(out ? "tx.out" : "tx.in") }, amount: Math.round(g.float(20, 1400)) * 1e6 };
+  }).sort((a, b) => b.at - a.at);
+}
+const open = (chip, f) => d.drill({ title: t("f.lines"), chip: [].concat(chip, d.ctx.span), cols: COLS(), rows: ledger(d.ctx, f), name: "ledger" });
+
+/* P&L lines for the period */
+const pnl = (c) => {
+  const rev = c.pair("rev", REV).value, g = c.gen("pl"); let run = 0;
+  return PL.map(([k, r, tot]) => { let v;
+    if (k === "rev") v = rev; else if (tot) v = run; else v = rev * r * g.float(0.9, 1.1);
+    if (!tot || k === "rev") run = k === "rev" ? rev : run + v;
+    return { k, name: t("a." + k), value: Math.round(v), total: !!tot }; });
+};
+
+/* KPIs */
+d.add((c) => {
+  const net = pnl(c).at(-1).value, rev = c.pair("rev", REV), g = c.gen("netp");
+  kpi($("#kCash"), { label: t("f.cash"), icon: "cash", money: true, ...c.ratio("cash", 4.8e10, 2.2e9, { dec: 0 }), cmp: c.cmp });
+  kpi($("#kNet"), { label: t("f.net"), icon: "trend", money: true, value: net, prev: net / g.float(0.95, 1.22), spark: rev.spark.map((v) => v * 0.12 * g.float(0.8, 1.2)), ends: rev.ends, cmp: c.cmp });
+  kpi($("#kMargin"), { label: t("f.margin"), icon: "target", value: (net / rev.value) * 100, prev: (net / rev.value) * 100 - g.float(-1, 2.2), dec: 1, unit: lang() === "en" ? "%" : "٪", spark: c.ratio("mg", 13, 1.2).spark, ends: rev.ends, cmp: c.cmp });
+  kpi($("#kAR"), { label: t("f.ar"), icon: "clock", money: true, ...c.ratio("ar", 2.1e10, 1.4e9, { dec: 0 }), invert: true, cmp: c.cmp });
+});
+
+/* cash flow: inflow area, outflow line; click → that bucket's entries */
+const flow = plot($("#cFlow"), () => ({}), (p) => open(d.ctx.full(p.dataIndex), { bucket: p.dataIndex, out: p.seriesIndex === 1 }));
+d.add((c) => flow.set((tk) => trendOpt(tk, c, { money: true, lines: [{ name: t("f.in"), data: c.series("in", REV * 1.02) }, { name: t("f.out"), data: c.series("out", REV * 0.9, { noise: 0.2 }), kind: "line" }], prev: c.series("in", REV * 1.02, { prev: true }) })));
+d.cell($("[data-cell=cashflow]"), { chart: flow, name: "cash-flow", csv: () => ({ cols: [{ key: "l", label: t("col.at") }, { key: "i", label: t("f.in") }, { key: "o", label: t("f.out") }],
+  rows: d.ctx.labels.map((_, i) => ({ l: d.ctx.full(i), i: d.ctx.series("in", REV * 1.02)[i], o: d.ctx.series("out", REV * 0.9, { noise: 0.2 })[i] })) }) });
+
+/* liquidity health */
+d.add(() => healthRing($("#ring"), { value: 78, label: t("f.score"), parts: [
+  { label: t("f.cr"), value: 1.84, fmt: (v) => num(v, 2), pct: 74 }, { label: t("f.qr"), value: 1.21, fmt: (v) => num(v, 2), pct: 60 },
+  { label: t("f.runway"), value: 7.5, fmt: (v) => t("f.mo", { n: num(v, 1) }), pct: 62 }, { label: t("f.dso"), value: 46, fmt: (v) => t("f.day", { n: num(v) }), pct: 48 }] }));
+
+/* P&L waterfall → entries of the account */
+const wf = plot($("#cPnl"), () => ({}), (p) => { const x = pnl(d.ctx)[p.dataIndex]; open(x.name, x.total ? {} : { acc: x.k, out: x.k !== "rev" }); });
+d.add((c) => wf.set((tk) => waterfallOpt(tk, pnl(c))));
+d.cell($("[data-cell=pnl]"), { chart: wf, name: "profit-and-loss", csv: () => ({ cols: [{ key: "name", label: t("col.acc") }, { key: "value", label: t("col.amount") }], rows: pnl(d.ctx) }) });
+
+/* expenses donut */
+const exps = (c) => pnl(c).filter((x) => EXP.includes(x.k)).map((x) => ({ name: x.name, value: -x.value, k: x.k })).sort((a, b) => b.value - a.value);
+const ex = plot($("#cExp"), () => ({}), (p) => open(p.name, { acc: p.data.k, out: true }));
+d.add((c) => { const x = exps(c), tot = x.reduce((a, b) => a + b.value, 0), m = moneyParts(tot);
+  ex.set((tk) => donutOpt(tk, x, { center: num(m.n, m.dec), sub: m.unit }));
+  $("#expPair").innerHTML = `<div class="rk-stat"><small>${esc(t("f.top"))}</small><b>${esc(x[0].name)}</b><em class="num">${pctText((x[0].value / tot) * 100, 0)}</em></div>
+    <div class="rk-stat"><small>${esc(t("f.total"))}</small><b class="num">${num(m.n, m.dec)}</b><em>${esc(m.unit)}</em></div>`; });
+d.cell($("[data-cell=expenses]"), { chart: ex, name: "expenses", csv: () => ({ cols: [{ key: "name", label: t("col.acc") }, { key: "value", label: t("col.amount") }], rows: exps(d.ctx) }) });
+
+/* receivables ageing heat (million toman) → invoices of customer × bucket */
+const ageing = () => { const g = gen("fin-age"); return { rows: COS.map(L), cols: [0, 1, 2, 3, 4].map((b) => t("b." + b)),
+  data: COS.flatMap((_, r) => [0, 1, 2, 3, 4].map((b) => [b, r, Math.round(g.float(0, 1) ** (1 + b * 0.6) * [3200, 1900, 1100, 700, 520][b])])) }; };
+const age = plot($("#cAge"), () => ({}), (p) => open([L(COS[p.value[1]]), t("b." + p.value[0])], { co: p.value[1], acc: "rev", out: false }));
+d.add(() => { const a = ageing(); age.set((tk) => heatOpt(tk, a.rows, a.cols, a.data, { labels: true, fmt: (v) => num(v) })); });
+d.cell($("[data-cell=ageing]"), { chart: age, name: "receivables-ageing", csv: () => { const a = ageing(); return { cols: [{ key: "c", label: t("col.party") }, { key: "b", label: "bucket" }, { key: "v", label: "M" }], rows: a.data.map(([b, r, v]) => ({ c: a.rows[r], b: a.cols[b], v })) }; } });
+
+/* budget vs actual bullets */
+const budEl = $("#bud");
+budEl.addEventListener("click", (e) => { const li = e.target.closest("[data-dep]"); if (li) open(t("dep." + li.dataset.dep), { dep: +li.dataset.dep, out: true, acc: "sal" }); });
+const budRows = (c) => { const g = c.gen("bud"), base = c.pair("rev", REV).value * 0.05; return [0, 1, 2, 3, 4, 5].map((i) => { const budget = base * [1.4, 1.1, 1.8, 0.7, 0.6, 0.5][i], actual = budget * g.float(0.72, 1.16); return { i, budget, actual }; }); };
+d.add((c) => {
+  const rows = budRows(c), max = Math.max(...rows.map((r) => Math.max(r.actual, r.budget))) * 1.05;
+  budEl.innerHTML = rows.map((r) => `<li data-dep="${r.i}" class="${r.actual > r.budget ? "over" : ""}"><span>${r.actual > r.budget ? '<i class="rk-sdot warn"></i>' : ""}${esc(t("dep." + r.i))}</span>
+    <b class="num">${pctText((r.actual / r.budget) * 100, 0)} <small>${esc(moneyText(r.actual))}</small></b>
+    <span class="bar"><i style="inline-size:${((r.actual / max) * 100).toFixed(1)}%"></i><em style="inset-inline-start:${((r.budget / max) * 100).toFixed(1)}%" title="${esc(t("c.target") || "")}"></em></span></li>`).join("");
+});
+d.cell($("[data-cell=budget]"), { name: "budget", csv: () => ({ cols: [{ key: "d", label: "dept" }, { key: "budget", label: "budget" }, { key: "actual", label: "actual" }], rows: budRows(d.ctx).map((r) => ({ ...r, d: t("dep." + r.i) })) }) });
+
+/* alerts */
+d.add(() => {
+  const items = [{ sev: "bad", title: t("al.over", { c: L(COS[2]) }), sub: t("b.4"), value: moneyText(1.38e9), weight: 95, f: { co: 2, acc: "rev", out: false } },
+    { sev: "bad", title: t("al.cheque"), sub: L(COS[5]), value: moneyText(4.2e8), weight: 80, f: { co: 5 } },
+    { sev: "warn", title: t("al.bud", { d: t("dep.2") }), sub: pctText(116, 0), value: moneyText(3.1e8), weight: 60, f: { dep: 2, out: true, acc: "sal" } },
+    { sev: "warn", title: t("al.tax"), sub: t("f.day", { n: num(9) }), value: moneyText(2.4e9), weight: 55, f: { acc: "tax", out: true } },
+    { sev: "warn", title: t("al.over", { c: L(COS[6]) }), sub: t("b.3"), value: moneyText(6.4e8), weight: 40, f: { co: 6, acc: "rev", out: false } },
+    { sev: "ok", title: t("al.fx") }, { sev: "ok", title: t("f.cr") }];
+  alarms($("#alerts"), items, { onPick: (x) => open(x.title, x.f) });
+});
+
+/* live ledger */
+const evFor = (g, at) => { const out = g.chance(0.45), co = L(g.pick(COS)); return { at, icon: out ? "send" : "download", title: t(out ? "tx.bill" : "tx.pay", { c: co }), sub: t(out ? "a." + g.pick(EXP.slice(1)) : "a.rev"), value: (out ? "− " : "+ ") + moneyText(Math.round(g.float(30, 900)) * 1e6) }; };
+d.add(() => feed($("#feed"), Array.from({ length: 9 }, (_, i) => evFor(gen("fin-ev" + i), new Date(Date.now() - (i * i * 53 + 4) * 60e3))), { max: 7 }));
+const fg = gen("fin-live");
+d.every(8000, () => feedPush($("#feed"), evFor(fg, new Date())));
+</script>
+</body>
+</html>

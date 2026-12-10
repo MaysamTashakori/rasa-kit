@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark" data-palette="rasa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>استودیو سه‌بعدی | رسا کیت</title>
+<meta name="description" content="استودیو سه‌بعدی رسا کیت: نقشه سه‌بعدی ایران، شمسه، گره‌چینی، فرش پرنده و برج داده، با رنگ‌های پالت">
+<meta name="theme-color" content="#04130d">
+<link rel="icon" href="brand/rasa-symbol-dark.svg">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="kit/tokens.css">
+<link rel="stylesheet" href="kit/kit.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+<style>
+/* page-only layout (the kit lives in kit/) */
+.top{position:sticky;top:0;z-index:50;background:color-mix(in oklch,var(--bg) 78%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .rk-wrap{display:flex;align-items:center;gap:10px;height:62px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:16px;white-space:nowrap}
+.logo img{width:34px;height:34px}
+.logo .back{display:grid;place-items:center;width:30px;height:30px;border-radius:var(--r-in);border:1px solid var(--line);color:var(--mute)}
+.logo .back svg{width:16px;height:16px}
+[dir=rtl] .logo .back svg{transform:scaleX(-1)}
+.sp{flex:1}
+.pal-dots{display:flex;gap:6px}
+.pal-dots button{width:22px;height:22px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
+.pal-dots button[aria-pressed=true]{box-shadow:0 0 0 2px var(--pri)}
+.langs{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:var(--r-in);background:var(--card)}
+.langs button{height:32px;min-width:34px;padding-inline:7px;border:0;border-radius:8px;background:transparent;color:var(--mute);font-weight:800;font-size:12px;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--grad-live);color:var(--on-live)}
+@media (max-width:760px){.pal-dots{display:none}.logo span{display:none}}
+
+/* studio */
+.studio-h{display:flex;flex-direction:column;align-items:center;gap:6px;padding-block:22px 16px;text-align:center}
+.studio-h h1{font-size:clamp(28px,4.6vw,46px);font-weight:900;line-height:1.15;letter-spacing:-.01em}
+.studio-h rasa-motif{width:40px;height:40px}
+.scenes{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:12px}
+.scenes .rk-tile{min-height:76px;gap:6px;padding:10px 6px}
+.scenes .rk-tile svg{width:24px;height:24px}
+@media (max-width:760px){.scenes{display:flex;flex-wrap:wrap;justify-content:center}.scenes .rk-tile{flex:0 0 calc(25% - 6px);min-height:66px;font-size:11.5px}}
+
+.studio{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"stage panel" "kpis panel";gap:12px;align-items:start}
+.studio>.stage{grid-area:stage}.studio>.panel{grid-area:panel}.studio>.kpis{grid-area:kpis}
+@media (max-width:900px){.studio{grid-template-columns:minmax(0,1fr);grid-template-areas:"stage" "panel" "kpis"}}
+.stage{position:relative;isolation:isolate;height:clamp(360px,66vh,640px);border-radius:var(--r-hero);overflow:clip;background:var(--grad-night);color:#fff}
+@media (max-width:640px){.stage{height:min(112vw,470px)}}
+.stage .mount{position:absolute;inset:0}
+.stage .mount canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage .chip{position:absolute;inset-block-start:12px;inset-inline-start:12px;display:flex;align-items:center;gap:8px;height:30px;padding-inline:10px;border-radius:var(--r-chip);background:color-mix(in oklch,#000 35%,transparent);font-size:12px;font-weight:800;pointer-events:none}
+.stage .chip .rk-dot{background:var(--motif-1)}
+.stage .attr{position:absolute;inset-block-end:8px;inset-inline-end:12px;font-size:10.5px;opacity:.85;direction:ltr;unicode-bidi:isolate;pointer-events:none}
+.stage .tip{position:absolute;top:0;inset-inline-start:0;display:flex;flex-direction:column;align-items:center;min-width:110px;padding:8px 12px;border-radius:var(--r-tile);background:color-mix(in oklch,var(--night-0) 82%,transparent);border:1px solid color-mix(in oklch,var(--motif-1) 40%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);pointer-events:none;opacity:0;transition:opacity var(--t-fast) var(--ease);z-index:2}
+.stage .tip.on{opacity:1}
+.stage .tip small{font-size:11px;opacity:.75}
+.stage .tip b{font-size:22px;line-height:1.2}
+.stage .tip em{font-style:normal;font-size:11px;opacity:.7;margin-inline-start:4px}
+.stage .hint{position:absolute;inset-inline:0;inset-block-end:12px;display:flex;justify-content:center;gap:6px;pointer-events:none;opacity:.55}
+.stage .hint svg{width:18px;height:18px}
+@media (max-width:640px){.stage .hint{display:none}.code pre{font-size:12px}}
+
+.panel{display:grid;gap:10px}
+.panel>.rk-card{padding:14px}
+.sel{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:18px 14px!important}
+.sel .label{font-size:12px;color:var(--mute)}
+.sel .value{font-size:clamp(30px,3.4vw,40px);line-height:1.15}
+.sel .unit{font-size:12px;color:var(--mute);font-weight:500;margin-inline-start:4px}
+.sel .name{font-weight:900;font-size:17px;color:var(--pri)}
+.ctl{display:grid;gap:8px}
+.ctl>small{display:block;text-align:center;font-size:11px;color:var(--mute);font-weight:700}
+.ctl .row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ctl .rk-tile{min-height:46px;font-size:13px;padding:6px}
+.ctl #views .rk-tile{min-height:58px;gap:4px;font-size:12px}.ctl #views svg{width:18px;height:18px}
+.ctl .pal .rk-tile{min-height:58px;gap:5px;font-size:11px}
+.ctl .pal .rk-swatch{width:36px;height:14px}
+.ctl [aria-disabled=true]{opacity:.4;pointer-events:none}
+.rk-switch.rk-field{min-height:54px;font-weight:800}
+.rk-switch .lab{display:flex;align-items:center;gap:10px}
+.rk-switch .lab svg{width:20px;height:20px;color:var(--pri)}
+#liveBtn .rk-dot{background:currentColor}
+
+.kpis{margin:0}
+.kpis .rk-kpi .cmp{font-weight:700}
+.code{margin-top:12px;padding:0}
+.code-h{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);font-weight:900;font-size:13px}
+.code-h .rk-btn{height:32px;padding-inline:12px;font-size:12px}
+.code pre{margin:0;padding:14px 16px;direction:ltr;text-align:left;font-family:var(--font-mono);font-size:13px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+.code pre .k{color:var(--pri)}.code pre .s{color:color-mix(in oklch,var(--motif-1) 45%,var(--ink))}
+footer{margin-top:28px;border-top:1px solid var(--line);padding-block:22px 30px;color:var(--mute);font-size:12px;text-align:center}
+footer .latin{display:inline-block;margin-top:6px;font-size:11px}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="rk-wrap">
+  <a class="logo" href="index.html"><i class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg></i><img src="brand/rasa-symbol-dark.svg" alt=""><span data-i18n="s3_kit">رسا کیت</span></a>
+  <div class="sp"></div>
+  <div class="pal-dots" id="palDots"></div>
+  <div class="langs" id="langs"><button type="button" data-lang="fa">فا</button><button type="button" data-lang="ar">ع</button><button type="button" data-lang="en">EN</button></div>
+  <button class="rk-icon-btn" id="themeBtn" type="button" data-i18n-title="s3_theme" aria-label="تم"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg></button>
+</div></header>
+
+<main class="rk-wrap">
+  <div class="studio-h"><rasa-motif kind="shamseh" spin></rasa-motif><h1><span data-i18n="s3_t1">استودیو</span> <span class="rk-grad" data-i18n="s3_t2">سه‌بعدی</span></h1></div>
+
+  <div class="scenes" id="scenes" role="radiogroup"></div>
+
+  <div class="studio">
+      <div class="stage" id="stage">
+        <div class="mount" id="mount"></div>
+        <div class="chip"><i class="rk-dot"></i><span id="chip"></span></div>
+        <div class="tip" id="tip"><small id="tipK"></small><b class="num"><span id="tipV"></span><em id="tipU"></em></b></div>
+        <div class="hint" id="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 12h8M5 9l-3 3 3 3M19 9l3 3-3 3"/></svg></div>
+        <div class="attr" id="attr" hidden>© OpenStreetMap contributors · ODbL · geoBoundaries</div>
+      </div>
+
+    <aside class="panel">
+      <div class="rk-card tick sel" id="sel"></div>
+      <div class="rk-card ctl">
+        <label class="rk-switch rk-field" id="spinRow"><span class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 11-3-6.7M21 3v6h-6"/></svg><span data-i18n="s3_spin">چرخش</span></span><input type="checkbox" id="spin" checked><i></i></label>
+        <small data-i18n="s3_view">نما</small>
+        <div class="row" id="views" role="radiogroup"></div>
+        <small data-i18n="s3_speed">سرعت</small>
+        <div class="row" id="speed" role="radiogroup"></div>
+        <small data-i18n="s3_palette">پالت</small>
+        <div class="row pal" id="palTiles"></div>
+      </div>
+      <button class="rk-btn primary block" type="button" id="liveBtn"><i class="rk-dot"></i><span data-i18n="s3_live">رویداد زنده</span></button>
+    </aside>
+
+    <div class="rk-grid g4 kpis" id="kpis"></div>
+  </div>
+
+  <div class="rk-card code">
+    <div class="code-h"><span data-i18n="s3_code">کد</span><button class="rk-btn" type="button" id="copyBtn" data-i18n="copy">کپی</button></div>
+    <pre id="code"></pre>
+  </div>
+</main>
+
+<footer><div class="rk-wrap">
+  <div data-i18n="s3_foot">رسا کیت · کد با مجوز MIT · داده استان‌ها با مجوز ODbL</div>
+  <span class="latin">kit/three/iran-map.js · kit/three/scenes.js · Three.js r182</span>
+</div></footer>
+
+<script type="module">
+import { register, setLang, initLang, lang, num, digits, t } from "./kit/i18n.js";
+import { pop, themeReveal } from "./kit/motion.js";
+import "./kit/islimi.js";
+
+const $ = (s) => document.querySelector(s), html = document.documentElement;
+
+/* ---------- strings (fa / ar / en) ---------- */
+register({
+  fa: { s3_kit: "رسا کیت", s3_t1: "استودیو", s3_t2: "سه‌بعدی", s3_theme: "تم", s3_spin: "چرخش", s3_speed: "سرعت", s3_palette: "پالت",
+    s3_live: "رویداد زنده", s3_view: "نما", v_front: "روبه‌رو", v_angle: "زاویه", v_top: "بالا", sc_ribbons: "نوار نور", k_ribbons: "نوار", k_flow: "نور روان", s3_code: "کد", s3_foot: "رسا کیت · کد با مجوز MIT · داده استان‌ها با مجوز ODbL",
+    sc_map: "ایران", sc_court: "کاشی", sc_dome: "شمسه", sc_wall: "گره‌چینی", sc_carpet: "فرش", sc_towers: "برج‌ها",
+    k_pop: "جمعیت کل", k_mil: "میلیون", k_census: "سرشماری {y}", k_topPop: "پرجمعیت‌ترین", k_prov: "استان", k_height: "ارتفاع = جمعیت",
+    k_events: "رویداد زنده", k_wait: "در انتظار", k_total: "جمع", k_months: "{n} ماه", k_max: "بیشترین", k_avg: "میانگین", k_perMonth: "در ماه",
+    k_tiles: "کاشی", k_inRings: "در {n} حلقه", k_starCross: "ستاره و چلیپا", k_shamseh16: "شمسه {n} پر", k_verts: "رأس", k_wave: "موج در هر فریم",
+    k_tris: "مثلث", k_thousand: "هزار", k_perFrame: "در هر فریم", k_fps: "فریم", k_perSec: "بر ثانیه", k_live: "زنده",
+    k_scene: "صحنه", k_sales: "فروش", k_pick: "انتخاب" },
+  ar: { s3_kit: "رسا كيت", s3_t1: "استوديو", s3_t2: "ثلاثي الأبعاد", s3_theme: "السمة", s3_spin: "الدوران", s3_speed: "السرعة", s3_palette: "الألوان",
+    s3_live: "حدث مباشر", s3_view: "المنظر", v_front: "أمامي", v_angle: "مائل", v_top: "علوي", sc_ribbons: "أشرطة", k_ribbons: "شريط", k_flow: "ضوء متدفق", s3_code: "الكود", s3_foot: "رسا كيت · الكود بترخيص MIT · بيانات المحافظات بترخيص ODbL",
+    sc_map: "إيران", sc_court: "بلاط", sc_dome: "شمسة", sc_wall: "زخرفة", sc_carpet: "سجادة", sc_towers: "أبراج",
+    k_pop: "إجمالي السكان", k_mil: "مليون", k_census: "تعداد {y}", k_topPop: "الأكثر سكانًا", k_prov: "محافظة", k_height: "الارتفاع = السكان",
+    k_events: "أحداث مباشرة", k_wait: "بانتظار", k_total: "المجموع", k_months: "{n} أشهر", k_max: "الأعلى", k_avg: "المتوسط", k_perMonth: "شهريًا",
+    k_tiles: "بلاطة", k_inRings: "في {n} حلقات", k_starCross: "نجوم وصلبان", k_shamseh16: "شمسة {n} رأسًا", k_verts: "رأس", k_wave: "موجة في كل إطار",
+    k_tris: "مثلث", k_thousand: "ألف", k_perFrame: "في كل إطار", k_fps: "إطار", k_perSec: "في الثانية", k_live: "مباشر",
+    k_scene: "المشهد", k_sales: "المبيعات", k_pick: "الاختيار" },
+  en: { s3_kit: "Rasa Kit", s3_t1: "3D", s3_t2: "Studio", s3_theme: "Theme", s3_spin: "Spin", s3_speed: "Speed", s3_palette: "Palette",
+    s3_live: "Live event", s3_view: "View", v_front: "Front", v_angle: "Angle", v_top: "Top", sc_ribbons: "Ribbons", k_ribbons: "Ribbons", k_flow: "flowing light", s3_code: "Code", s3_foot: "Rasa Kit · code MIT · province data ODbL",
+    sc_map: "Iran", sc_court: "Tiles", sc_dome: "Shamseh", sc_wall: "Girih", sc_carpet: "Carpet", sc_towers: "Towers",
+    k_pop: "Population", k_mil: "million", k_census: "{y} census", k_topPop: "Most populous", k_prov: "Provinces", k_height: "height = population",
+    k_events: "Live events", k_wait: "waiting", k_total: "Total", k_months: "{n} months", k_max: "Highest", k_avg: "Average", k_perMonth: "per month",
+    k_tiles: "Tiles", k_inRings: "in {n} rings", k_starCross: "stars and crosses", k_shamseh16: "{n}-point shamseh", k_verts: "Vertices", k_wave: "wave per frame",
+    k_tris: "Triangles", k_thousand: "k", k_perFrame: "per frame", k_fps: "Frames", k_perSec: "per second", k_live: "live",
+    k_scene: "Scene", k_sales: "Sales", k_pick: "Pick" },
+});
+
+/* ---------- data: population, 2016 (1395) census, million ---------- */
+const POP = { "Tehran": 13.27, "Razavi Khorasan": 6.43, "Isfahan": 5.12, "Fars": 4.85, "Khuzestan": 4.71, "East Azerbaijan": 3.91,
+  "Mazandaran": 3.28, "West Azerbaijan": 3.27, "Kerman": 3.16, "Sistan and Baluchestan": 2.78, "Alborz": 2.71, "Gilan": 2.53,
+  "Kermanshah": 1.95, "Golestan": 1.87, "Hormozgan": 1.78, "Lorestan": 1.76, "Hamadan": 1.74, "Kurdistan": 1.6, "Markazi": 1.43,
+  "Qom": 1.29, "Ardabil": 1.27, "Qazvin": 1.27, "Bushehr": 1.16, "Yazd": 1.14, "Zanjan": 1.06, "Chaharmahal and Bakhtiari": 0.95,
+  "North Khorasan": 0.86, "South Khorasan": 0.77, "Kohgiluyeh and Boyer-Ahmad": 0.71, "Semnan": 0.7, "Ilam": 0.58 };
+const SALES = [64, 48, 92, 37, 71, 55, 83, 42];
+const MONTHS = { fa: ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان"],
+  ar: ["فروردین", "أرديبهشت", "خرداد", "تير", "مرداد", "شهريور", "مهر", "آبان"],
+  en: ["Farvardin", "Ordibehesht", "Khordad", "Tir", "Mordad", "Shahrivar", "Mehr", "Aban"] };
+const courtTiles = (() => { let n = 0; const s = 30, R = s * 0.44; for (let i = 0; i < s; i++) for (let j = 0; j < s; j++) if (Math.hypot((i - s / 2) * 0.91, (j - s / 2) * 1.05 + (i % 2) * 0.52) < R) n++; return n; })();
+
+/* ---------- scenes ---------- */
+const I = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round">${d}</svg>`;
+const SCENES = [
+  { id: "map", icon: I('<path d="M4 7l5-3 6 3 5-3v13l-5 3-6-3-5 3z"/><path d="M9 4v13M15 7v13"/>'),
+    code: ['<span class="k">import</span> { iranMap } <span class="k">from</span> <span class="s">"./kit/three/iran-map.js"</span>;', '<span class="k">const</span> map = iranMap(el, { values, onPick });', 'map.pulse(<span class="s">"Fars"</span>);'] },
+  { id: "ribbons", fn: "lightRibbons", icon: I('<path d="M4 18c4 0 4-12 8-12s4 12 8 12"/><path d="M4 6c4 0 4 12 8 12s4-12 8-12"/>') },
+  { id: "court", icon: I('<path d="M12 3l7 4v10l-7 4-7-4V7z"/><path d="M12 3v18M5 7l14 10M19 7L5 17"/>'), noCtl: true,
+    code: ['<span class="k">import</span> { tileCourt } <span class="k">from</span> <span class="s">"./kit/scene3d.js"</span>;', '<span class="k">const</span> s = <span class="k">await</span> tileCourt(canvas);', 's.pulse();'] },
+  { id: "dome", fn: "shamsehDome", icon: I('<path d="M12 2l2.2 4.8L19 4.5l-1.6 5L22 12l-4.6 2.5L19 19.5l-4.8-2.3L12 22l-2.2-4.8L5 19.5l1.6-5L2 12l4.6-2.5L5 4.5l4.8 2.3z"/><circle cx="12" cy="12" r="3"/>') },
+  { id: "wall", fn: "girihWall", icon: I('<path d="M12 2l3 3h4v4l3 3-3 3v4h-4l-3 3-3-3H5v-4l-3-3 3-3V5h4z"/>') },
+  { id: "carpet", fn: "carpetWave", icon: I('<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M12 7l3 5-3 5-3-5z"/><path d="M5 1v2M9 1v2M15 1v2M19 1v2M5 21v2M9 21v2M15 21v2M19 21v2"/>') },
+  { id: "towers", fn: "dataTowers", icon: I('<path d="M4 21h16"/><rect x="5" y="11" width="3" height="10"/><rect x="10.5" y="5" width="3" height="16"/><rect x="16" y="9" width="3" height="12"/>') },
+];
+for (const s of SCENES) if (s.fn && !s.code) s.code = [`<span class="k">import</span> { ${s.fn} } <span class="k">from</span> <span class="s">"./kit/three/scenes.js"</span>;`,
+  `<span class="k">const</span> s = ${s.fn}(canvas${s.id === "towers" ? ", { values, labels }" : ""});`, s.id === "towers" ? "s.setValues([72, 51, 96]);" : "s.pulse();"];
+
+$("#scenes").innerHTML = SCENES.map((s) => `<button type="button" class="rk-tile" role="radio" data-scene="${s.id}">${s.icon}<span data-i18n="sc_${s.id}"></span></button>`).join("");
+const VIEWS = [["front", '<path d="M3 12h18M12 3v18"/><rect x="6" y="6" width="12" height="12" rx="1"/>'], ["angle", '<path d="M4 16l8 4 8-4M4 12l8 4 8-4M12 4l8 4-8 4-8-4z"/>'], ["top", '<rect x="5" y="5" width="14" height="14" rx="1"/><circle cx="12" cy="12" r="3"/>']];
+$("#views").innerHTML = VIEWS.map(([v, d]) => `<button type="button" class="rk-tile" role="radio" data-view="${v}" aria-pressed="${v === "angle"}">${I(d)}<span data-i18n="v_${v}"></span></button>`).join("");
+$("#speed").innerHTML = [0.5, 1, 2].map((v) => `<button type="button" class="rk-tile" role="radio" data-speed="${v}"></button>`).join("");
+
+/* ---------- state ---------- */
+let view = "angle", cur = null, curId = "", events = 0, lastEvent = "", picked = null, token = 0, spin = true, speed = 1, stageSeen = true;
+const pending = new Set();
+
+/* ---------- KPI cards (symmetric, numbers first) ---------- */
+const kpi = (label, value, unit, cmp, id = "") =>
+  `<div class="rk-card tick rk-kpi"><span class="label">${label}</span><span class="value"><span class="num"${id ? ` id="${id}"` : ""}>${value}</span>${unit ? `<span class="unit">${unit}</span>` : ""}</span><span class="cmp"><small>${cmp}</small></span></div>`;
+const yr = () => digits(lang() === "fa" ? "1395" : "2016");
+const month = (i) => (MONTHS[lang()] || MONTHS.fa)[i];
+let pageFps = 60, lastF = 0;
+const meter = (now) => { if (lastF) pageFps += (1000 / Math.max(1, now - lastF) - pageFps) * 0.05; lastF = now; requestAnimationFrame(meter); };
+requestAnimationFrame(meter);
+function stats() { return cur?.stats?.() || { fps: Math.round(pageFps) }; }
+function renderKpis() {
+  const ev = kpi(t("k_events"), num(events), "", lastEvent || t("k_wait"), "kEv");
+  const fps = kpi(t("k_fps"), num(Math.min(60, stats().fps || 60)), t("k_perSec"), t("k_live"), "kFps");
+  let html4 = "";
+  if (curId === "map") {
+    const tot = Object.values(POP).reduce((a, b) => a + b, 0), topK = Object.keys(POP).sort((a, b) => POP[b] - POP[a])[0];
+    html4 = kpi(t("k_pop"), num(tot, 1), t("k_mil"), t("k_census", { y: yr() })) +
+      kpi(t("k_topPop"), num(POP[topK], 1), t("k_mil"), cur?.name ? cur.name(topK) : topK) +
+      kpi(t("k_prov"), num(Object.keys(POP).length), "", t("k_height")) + ev;
+  } else if (curId === "towers") {
+    const v = cur?.values || SALES, tot = v.reduce((a, b) => a + b, 0), mi = v.indexOf(Math.max(...v));
+    html4 = kpi(t("k_total"), num(tot), "", t("k_months", { n: num(v.length) })) + kpi(t("k_max"), num(v[mi]), "", month(mi)) +
+      kpi(t("k_avg"), num(tot / v.length, 1), "", t("k_perMonth")) + ev;
+  } else {
+    const c = cur?.count || 0;
+    const first = curId === "dome" ? kpi(t("k_tiles"), num(c), "", t("k_inRings", { n: num(cur?.rings || 0) }))
+      : curId === "wall" ? kpi(t("k_tiles"), num(c), "", t("k_starCross"))
+      : curId === "carpet" ? kpi(t("k_verts"), num(cur?.verts || 0), "", t("k_wave"))
+      : curId === "ribbons" ? kpi(t("k_ribbons"), num(c), "", t("k_flow"))
+      : kpi(t("k_tiles"), num(courtTiles), "", t("k_shamseh16", { n: num(16) }));
+    const tris = cur?.stats ? kpi(t("k_tris"), num((cur.stats().tris || 0) / 1000, 1), t("k_thousand"), t("k_perFrame"), "kTri")
+      : kpi(t("k_scene"), t("sc_" + curId), "", "Three.js");
+    html4 = first + tris + fps + ev;
+  }
+  $("#kpis").innerHTML = html4;
+}
+function renderSel() {
+  const el = $("#sel");
+  if (curId === "map" && picked) el.innerHTML = `<span class="label">${t("k_pick")}</span><span class="name">${cur.name(picked)}</span><span class="value num">${num(POP[picked], 2)}<span class="unit">${t("k_mil")}</span></span>`;
+  else if (curId === "towers" && picked != null) el.innerHTML = `<span class="label">${t("k_sales")}</span><span class="name">${month(picked)}</span><span class="value num">${num(cur.values[picked])}</span>`;
+  else el.innerHTML = `<span class="label">${t("k_scene")}</span><span class="name">${t("sc_" + curId)}</span><span class="value num">${num(SCENES.findIndex((s) => s.id === curId) + 1)}<span class="unit">/ ${num(SCENES.length)}</span></span>`;
+}
+function renderSpeed() { document.querySelectorAll("[data-speed]").forEach((b) => { b.textContent = num(+b.dataset.speed, +b.dataset.speed % 1 ? 1 : 0) + "×"; b.setAttribute("aria-pressed", +b.dataset.speed === speed); b.setAttribute("aria-checked", +b.dataset.speed === speed); }); }
+
+/* ---------- tooltip (logical: anchored at inline-start, moved with transform) ---------- */
+const tip = $("#tip");
+function showTip(info, name, value, unit) {
+  if (!info) { tip.classList.remove("on"); return; }
+  $("#tipK").textContent = name; $("#tipV").textContent = value; $("#tipU").textContent = unit;
+  const W = $("#stage").clientWidth, rtl = html.dir === "rtl";
+  const x = rtl ? info.x - W : info.x, y = Math.max(8, info.y - 74);
+  tip.style.transform = `translate(calc(${x}px ${rtl ? "+" : "-"} 50%), ${y}px)`; tip.classList.add("on");
+}
+
+/* ---------- scene loading ---------- */
+async function load(id) {
+  if (id === curId) return;
+  const my = ++token; curId = id; picked = null;
+  document.querySelectorAll("[data-scene]").forEach((b) => { b.setAttribute("aria-pressed", b.dataset.scene === id); b.setAttribute("aria-checked", b.dataset.scene === id); });
+  const def = SCENES.find((s) => s.id === id);
+  try { cur?.dispose?.(); } catch { /* already gone */ }
+  if (cur?._canvas) { cur._canvas.getContext("webgl2")?.getExtension("WEBGL_lose_context")?.loseContext(); }
+  cur = null; $("#mount").innerHTML = ""; showTip(null);
+  $("#attr").hidden = id !== "map"; $("#chip").textContent = t("sc_" + id);
+  $("#code").innerHTML = def.code.join("\n");
+  $("#spinRow").setAttribute("aria-disabled", !!def.noCtl); $("#speed").setAttribute("aria-disabled", !!def.noCtl); $("#views").setAttribute("aria-disabled", !!def.noCtl);
+  renderKpis(); renderSel();
+  let s;
+  if (id === "map") {
+    const { iranMap } = await import("./kit/three/iran-map.js");
+    if (my !== token) return;
+    s = iranMap($("#mount"), { values: POP,
+      onHover: (i) => showTip(i, i?.name, i ? num(i.value, 2) : "", t("k_mil")),
+      onPick: (i) => { picked = i.k; renderSel(); } });
+    await s.ready; picked = "Tehran";
+  } else {
+    const canvas = document.createElement("canvas"); $("#mount").append(canvas);
+    if (id === "court") { const { tileCourt } = await import("./kit/scene3d.js"); if (my !== token) return; s = await tileCourt(canvas); s._canvas = canvas; }
+    else {
+      const mod = await import("./kit/three/scenes.js"); if (my !== token) return;
+      s = id === "towers"
+        ? mod.dataTowers(canvas, { values: SALES, labels: (i) => month(i),
+            onHover: (i) => showTip(i, i ? month(i.index) : "", i ? num(i.value) : "", ""),
+            onPick: (i) => { picked = i.index; renderSel(); } })
+        : mod[def.fn](canvas);
+      if (id === "towers") picked = SALES.indexOf(Math.max(...SALES));
+    }
+  }
+  if (my !== token) { s?.dispose?.(); return; }
+  cur = s; cur.setSpin?.(spin); cur.setSpeed?.(speed); if (view !== "angle") cur.setView?.(view);
+  renderKpis(); renderSel();
+}
+
+/* ---------- live events ---------- */
+function liveEvent() {
+  if (!cur?.pulse) return;
+  const r = cur.pulse();
+  events++;
+  lastEvent = curId === "map" ? cur.name(r) : curId === "towers" ? month(r) : t("sc_" + curId);
+  const el = $("#kEv"); if (el) { el.textContent = num(events); pop(el); el.closest(".rk-kpi").querySelector(".cmp small").textContent = lastEvent; }
+}
+$("#liveBtn").addEventListener("click", liveEvent);
+new IntersectionObserver(([e]) => { stageSeen = e.isIntersecting; }).observe($("#stage"));
+setInterval(() => { if (document.visibilityState === "visible" && stageSeen && !matchMedia("(prefers-reduced-motion: reduce)").matches) liveEvent(); }, 9000);
+setInterval(() => {
+  const st = stats();
+  const f = $("#kFps"); if (f) f.textContent = num(Math.min(60, Math.round(st.fps)));
+  const tr = $("#kTri"); if (tr) tr.textContent = num((st.tris || 0) / 1000, 1);
+}, 1500);
+
+/* ---------- controls ---------- */
+$("#scenes").addEventListener("click", (e) => { const b = e.target.closest("[data-scene]"); if (b) load(b.dataset.scene); });
+$("#speed").addEventListener("click", (e) => { const b = e.target.closest("[data-speed]"); if (!b) return; speed = +b.dataset.speed; cur?.setSpeed?.(speed); renderSpeed(); });
+$("#views").addEventListener("click", (e) => { const b = e.target.closest("[data-view]"); if (!b) return; view = b.dataset.view; cur?.setView?.(view); markView(); });
+const markView = () => document.querySelectorAll("[data-view]").forEach((b) => { b.setAttribute("aria-pressed", b.dataset.view === view); b.setAttribute("aria-checked", b.dataset.view === view); });
+$("#spin").addEventListener("change", (e) => { spin = e.target.checked; cur?.setSpin?.(spin); });
+$("#copyBtn").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText($("#code").textContent); $("#copyBtn").textContent = t("copied"); setTimeout(() => ($("#copyBtn").textContent = t("copy")), 1600); } catch { /* no clipboard */ }
+});
+
+/* ---------- palette + theme (same pattern as index.html) ---------- */
+const PALS = [["rasa", { fa: "رسا", ar: "رسا", en: "Rasa" }, ["#11644C", "#37EE94", "#FBCB2F"]], ["isfahan", { fa: "اصفهان", ar: "أصفهان", en: "Isfahan" }, ["#1f4fbf", "#1fb5b0", "#e7c66a"]],
+  ["kerman", { fa: "کرمان", ar: "كرمان", en: "Kerman" }, ["#9c2238", "#f4ead5", "#2b3f8f"]], ["night", { fa: "شب و زر", ar: "ليل وذهب", en: "Night" }, ["#000", "#d8b25a", "#f6e2a2"]],
+  ["men", { fa: "آقایان", ar: "رجال", en: "Men" }, ["#1c2f5e", "#d8b25a", "#8aa4e0"]], ["women", { fa: "بانوان", ar: "نساء", en: "Women" }, ["#5a2550", "#e3c37a", "#e8a7c8"]]];
+const palName = (n) => n[lang()] || n.fa;
+const drawPals = () => {
+  $("#palTiles").innerHTML = PALS.map(([k, n, c]) => `<button type="button" class="rk-tile" data-pal="${k}"><span class="rk-swatch">${c.map((x) => `<i style="background:${x}"></i>`).join("")}</span>${palName(n)}</button>`).join("");
+  $("#palDots").innerHTML = PALS.map(([k, n, c]) => `<button type="button" data-pal="${k}" title="${palName(n)}" aria-label="${palName(n)}" style="background:linear-gradient(135deg,${c[0]} 50%,${c[1]} 50%)"></button>`).join("");
+  markPal();
+};
+const markPal = () => document.querySelectorAll("[data-pal]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.pal === html.dataset.palette));
+const setPal = (p) => { html.dataset.palette = p; try { localStorage.rkPal = p; } catch { /* */ } markPal(); };
+document.addEventListener("click", (e) => { const b = e.target.closest("[data-pal]"); if (b) themeReveal(() => setPal(b.dataset.pal), e.clientX, e.clientY); });
+try { if (localStorage.rkPal) html.dataset.palette = localStorage.rkPal; if (localStorage.rkTheme) html.dataset.theme = localStorage.rkTheme; } catch { /* */ }
+$("#themeBtn").addEventListener("click", (e) => themeReveal(() => { html.dataset.theme = html.dataset.theme === "dark" ? "light" : "dark"; try { localStorage.rkTheme = html.dataset.theme; } catch { /* */ } }, e.clientX, e.clientY));
+
+/* ---------- language ---------- */
+$("#langs").addEventListener("click", (e) => { const b = e.target.closest("[data-lang]"); if (b) setLang(b.dataset.lang); });
+document.addEventListener("rk:lang", () => {
+  document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang()));
+  document.title = `${t("s3_t1")} ${t("s3_t2")} | ${t("s3_kit")}`;
+  drawPals(); renderSpeed(); if (curId) { $("#chip").textContent = t("sc_" + curId); renderKpis(); renderSel(); }
+});
+drawPals(); renderSpeed();
+initLang();
+load(new URLSearchParams(location.search).get("scene") || "map");
+</script>
+</body>
+</html>

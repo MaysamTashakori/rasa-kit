@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light" data-palette="rasa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>همه صفحه‌ها · رسا کیت</title>
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../kit/layout.css">
+<style>
+.top{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding-block:clamp(30px,5vw,56px) 8px}
+.top h1{font-size:clamp(34px,5vw,56px);font-weight:900;line-height:1.1}
+.top .facts{display:flex;gap:clamp(16px,4vw,40px);margin-top:6px}
+.top .facts div{display:flex;flex-direction:column;align-items:center}
+.top .facts b{font-size:clamp(26px,3vw,36px);line-height:1.1}.top .facts small{font-size:12px;color:var(--mute)}
+.views{display:flex;gap:6px;padding:4px;border-radius:var(--r-tile);background:var(--bg-2);border:1px solid var(--line);margin-top:8px}
+.views button{display:flex;align-items:center;gap:6px;height:38px;padding-inline:14px;border:0;border-radius:var(--r-in);background:none;font-weight:800;color:var(--mute);cursor:pointer}
+.views button[aria-pressed=true]{background:var(--grad-live);color:var(--on-live)}
+.views .rk-ic{width:17px;height:17px}
+.grp{padding-top:clamp(36px,5vw,60px)}
+.grp>header{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:16px}
+.grp>header rasa-motif{width:36px;height:36px}
+.grp>header h2{font-size:clamp(22px,3vw,30px);font-weight:900}
+.grp>header .rk-tag{font-size:12px}
+.grp>header .all{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:var(--pri)}
+.grp>header .all .rk-ic{width:16px;height:16px}
+/* live thumbnail: a scaled iframe of the real page */
+.page{display:flex;flex-direction:column}
+.thumb{position:relative;aspect-ratio:1366/860;overflow:hidden;background:var(--bg-2);border-bottom:1px solid var(--line)}
+.thumb iframe{position:absolute;top:0;inset-inline-start:0;width:1366px;height:860px;border:0;transform:scale(var(--k,.25));transform-origin:top right;pointer-events:none;background:var(--bg)}
+html[dir=ltr] .thumb iframe{transform-origin:top left}
+.thumb.phone iframe{width:390px;height:844px}
+.thumb.phone{background:var(--grad-night)}
+.thumb .ph{position:absolute;inset:0;display:grid;place-items:center;background:var(--grad-night)}
+.thumb .ph rasa-motif{width:40%;height:70%}
+.thumb .ph .rk-tag{position:absolute;bottom:10px}
+.page .cap{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.page .cap .ic{display:grid;place-items:center;width:36px;height:36px;border-radius:var(--r-in);background:color-mix(in oklch,var(--pri) 12%,transparent);color:var(--pri)}
+.page .cap .ic .rk-ic{width:18px;height:18px}
+.page .cap b{flex:1;font-size:15px}
+.page .cap .go{color:var(--mute)}
+.page:hover .cap .go{color:var(--pri)}
+.page .cap .go .rk-ic{width:18px;height:18px}
+</style>
+</head>
+<body>
+<main class="rk-wrap" id="main">
+  <section class="top">
+    <rasa-motif kind="shamseh" draw spin style="width:64px;height:64px"></rasa-motif>
+    <h1><span data-i18n="g.t1">همه</span> <span class="rk-grad" data-i18n="g.t2">صفحه‌ها</span></h1>
+    <div class="facts"><div><b class="num" id="nPages"></b><small data-i18n="g.pages">صفحه</small></div><div><b class="num" data-num="3"></b><small data-i18n="g.langs">زبان</small></div><div><b class="num" data-num="6"></b><small data-i18n="g.pals">پالت</small></div></div>
+    <div class="views" id="views"><button type="button" data-v="desk" aria-pressed="true"><i data-ic="monitor"></i><span data-i18n="g.desk">دسکتاپ</span></button><button type="button" data-v="phone" aria-pressed="false"><i data-ic="phone"></i><span data-i18n="g.phone">موبایل</span></button></div>
+  </section>
+  <div id="groups"></div>
+</main>
+
+<script type="module">
+import { register, t, num } from "../kit/i18n.js";
+import { site, icon, href } from "../kit/layout.js";
+
+register({
+  fa: { "g.t1": "همه", "g.t2": "صفحه‌ها", "g.pages": "صفحه", "g.langs": "زبان", "g.pals": "پالت", "g.desk": "دسکتاپ", "g.phone": "موبایل", "g.app": "اپ", "g.dash": "داشبوردها", "g.site": "سایت", "g.kit": "کیت",
+    "g.catalog": "کاتالوگ زنده", "g.components": "کامپوننت‌ها", "g.register": "ثبت‌نام", "g.soon": "در راه", "g.all": "همه داشبوردها" },
+  ar: { "g.t1": "كل", "g.t2": "الصفحات", "g.pages": "صفحة", "g.langs": "لغات", "g.pals": "ألوان", "g.desk": "سطح المكتب", "g.phone": "الجوال", "g.app": "التطبيق", "g.dash": "لوحات القيادة", "g.site": "الموقع", "g.kit": "الكيت",
+    "g.catalog": "الكتالوج الحي", "g.components": "المكوّنات", "g.register": "التسجيل", "g.soon": "قريبًا", "g.all": "كل اللوحات" },
+  en: { "g.t1": "All", "g.t2": "pages", "g.pages": "pages", "g.langs": "languages", "g.pals": "palettes", "g.desk": "Desktop", "g.phone": "Phone", "g.app": "App", "g.dash": "Dashboards", "g.site": "Site", "g.kit": "Kit",
+    "g.catalog": "Live catalogue", "g.components": "Components", "g.register": "Sign up", "g.soon": "Coming", "g.all": "All dashboards" },
+});
+
+// [path from kit root, label key, icon] — grids stay symmetric: 8 (4×2), 6 (3×2), 6 (3×2), 2 (2×1)
+const GROUPS = [
+  ["g.app", "shamseh", "g4", [["pages/dashboard.html", "rk.nav.dashboard", "grid"], ["pages/report.html", "rk.nav.report", "chart"], ["pages/calendar.html", "rk.nav.calendar", "calendar"], ["pages/kanban.html", "rk.nav.kanban", "kanban"],
+    ["pages/list.html", "rk.nav.list", "list"], ["pages/wizard.html", "rk.nav.wizard", "wand"], ["pages/profile.html", "rk.nav.profile", "user"], ["pages/settings.html", "rk.nav.settings", "sliders"]]],
+  ["g.dash", "shah-abbasi", "g3", [["dashboards/analytics.html", "rk.nav.d-analytics", "trend"], ["dashboards/sales.html", "rk.nav.d-sales", "wallet"], ["dashboards/crm.html", "rk.nav.d-crm", "users"],
+    ["dashboards/finance.html", "rk.nav.d-finance", "card"], ["dashboards/salon.html", "rk.nav.d-salon", "scissors"], ["dashboards/observatory.html", "rk.nav.d-observatory", "target"]], "dashboards/index.html"],
+  ["g.site", "khataei", "g3", [["pages/landing.html", "rk.nav.landing", "globe"], ["pages/pricing.html", "rk.nav.pricing", "tag"], ["pages/auth.html", "rk.nav.auth", "key"],
+    ["pages/auth.html#register", "g.register", "user"], ["pages/404.html", "rk.nav.e404", "compass"], ["pages/coming-soon.html", "rk.nav.soon", "clock"]]],
+  ["g.kit", "leaf", "g2", [["index.html", "g.catalog", "layers"], ["components.html", "g.components", "sparkle"]]],
+];
+const exists = new Map();
+// only a real 404 marks a page as «coming»; a busy server or file:// keeps the live thumbnail
+const check = (u) => { u = u.split("#")[0]; if (!exists.has(u)) exists.set(u, fetch(u, { method: "HEAD" }).then((r) => r.status !== 404).catch(() => true)); return exists.get(u); };
+let view = "desk";
+
+function render() {
+  document.getElementById("nPages").textContent = num(GROUPS.reduce((a, g) => a + g[3].length, 0));
+  document.getElementById("groups").innerHTML = GROUPS.map(([k, motif, grid, items, all]) => `<section class="grp" id="${k.slice(2)}">
+    <header><rasa-motif kind="${motif}"></rasa-motif><h2>${t(k)}</h2><span class="rk-tag num">${num(items.length)}</span>${all ? `<a class="all" href="${href(all)}">${t("g.all")}${icon("arrow")}</a>` : ""}</header>
+    <div class="rk-grid ${grid}">${items.map(([p, l, ic]) => `<a class="rk-card hover page" href="${href(p)}"><div class="thumb ${view === "phone" ? "phone" : ""}" data-src="${href(p)}"></div>
+      <div class="cap"><span class="ic">${icon(ic)}</span><b>${t(l)}</b><span class="go">${icon("arrow")}</span></div></a>`).join("")}</div></section>`).join("");
+  lazy();
+}
+/* iframes load only when their card comes into view; missing pages show a motif card */
+function lazy() {
+  const io = new IntersectionObserver((es) => es.forEach(async (e) => {
+    if (!e.isIntersecting) return; io.unobserve(e.target);
+    const box = e.target, src = box.dataset.src;
+    if (!(await check(src))) { box.innerHTML = `<div class="ph"><rasa-motif kind="shamseh" spin></rasa-motif><span class="rk-tag accent">${t("g.soon")}</span></div>`; return; }
+    const f = document.createElement("iframe"); f.src = src; f.tabIndex = -1; f.setAttribute("aria-hidden", "true"); f.title = "";
+    box.append(f); fit(box);
+  }), { rootMargin: "200px" });
+  document.querySelectorAll(".thumb").forEach((b) => io.observe(b));
+}
+const ro = new ResizeObserver((es) => es.forEach((e) => fit(e.target)));
+function fit(box) {
+  const f = box.querySelector("iframe"); if (!f) return;
+  const w = box.clientWidth, h = (w * 860) / 1366;
+  if (view === "phone") { const k = h / 844; f.style.setProperty("--k", k); f.style.insetInlineStart = (w - 390 * k) / 2 + "px"; }
+  else { f.style.setProperty("--k", w / 1366); f.style.insetInlineStart = "0px"; }
+  ro.observe(box);
+}
+site({ links: [{ href: "#app", key: "g.app" }, { href: "#dash", key: "g.dash" }, { href: "#site", key: "g.site" }, { href: "#kit", key: "g.kit" }], cta: { href: "pages/dashboard.html", key: "rk.nav.dashboard" } });
+render();
+document.addEventListener("rk:lang", render);
+document.getElementById("views").addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (!b) return; view = b.dataset.v;
+  document.querySelectorAll("#views button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); render(); });
+</script>
+</body>
+</html>

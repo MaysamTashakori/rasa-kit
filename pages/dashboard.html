@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light" data-palette="rasa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>داشبورد · رسا کیت</title>
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../kit/layout.css">
+<script src="../vendor/echarts.min.js" defer></script>
+<style>
+.d-chart{height:270px}
+.d-bento>.rk-card{display:flex;flex-direction:column}
+.d-bento>.rk-card>.d-chart,.d-bento>.rk-card>.grow{flex:1 0 auto}
+.d-tl{grid-row:span 2}
+/* «میز امروز»: a vertical day line with a breathing «now» */
+.tl{list-style:none;margin:0;padding:10px 16px 14px;display:flex;flex-direction:column;flex:1}
+.tl li{position:relative;display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:12px;padding-block:9px;padding-inline-start:18px}
+.tl li::before{content:"";position:absolute;inset-inline-start:4px;top:0;bottom:0;width:2px;background:var(--line)}
+.tl li:first-child::before{top:50%}.tl li:last-child::before{bottom:50%}
+.tl li::after{content:"";position:absolute;inset-inline-start:0;top:calc(50% - 5px);width:10px;height:10px;border-radius:50%;background:var(--card);box-shadow:inset 0 0 0 2px var(--line)}
+.tl li.done::after{background:var(--pri);box-shadow:none}
+.tl li.done::before{background:var(--pri)}
+.tl li.now::after{background:var(--pri);box-shadow:0 0 0 0 var(--glow);animation:rk-breathe 2.4s infinite}
+.tl li.now{background:color-mix(in oklch,var(--pri) 8%,transparent);border-radius:var(--r-in)}
+.tl time{font-weight:900;font-size:14px;font-variant-numeric:tabular-nums}
+.tl .who b{display:block;font-size:13.5px;line-height:1.35}.tl .who small{font-size:11.5px;color:var(--mute)}
+.tl .st{display:grid;place-items:center;width:30px;height:30px;border-radius:var(--r-in);background:var(--bg-2);color:var(--mute)}
+.tl .done .st{color:var(--pri)}
+.tl .now .st{background:var(--grad-live);color:var(--on-live)}
+.tl .st .rk-ic{width:16px;height:16px}
+/* occupancy: ring | two numbers (both halves carry content) */
+.occ{display:grid;grid-template-columns:1fr 1fr;align-items:center;flex:1;padding:6px 14px 16px}
+.occ .ring{height:180px}
+.occ .side{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.occ .side b{display:block;font-size:28px;line-height:1.1}.occ .side small{font-size:11.5px;color:var(--mute)}
+/* heat calendar */
+.heat{padding:2px 4px 8px}
+.heat .rk-cal{padding:8px 10px 0}
+.legend{display:flex;align-items:center;justify-content:center;gap:6px;padding:0 16px 14px;font-size:11px;color:var(--mute)}
+.legend i{width:16px;height:10px;border-radius:3px;background:color-mix(in oklch,var(--pri) var(--h),var(--bg-2))}
+/* top lists: two equal halves */
+.tops{display:grid;grid-template-columns:1fr 1fr;gap:0;flex:1}
+.tops section{padding:12px 16px 16px}
+.tops section+section{border-inline-start:1px solid var(--line)}
+.tops h3{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:800;margin-bottom:8px;color:var(--mute)}
+.tops h3 .rk-ic{width:16px;height:16px;color:var(--pri)}
+.tops ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.tops li{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:10px;padding:6px 4px}
+.tops .rank{display:grid;place-items:center;width:30px;height:30px;border-radius:var(--r-in);background:var(--bg-2);font-size:12px;font-weight:900}
+.tops li:first-child .rank{background:var(--grad-live);color:var(--on-live)}
+.tops .bar{height:5px;border-radius:5px;background:var(--bg-2);margin-top:5px;overflow:hidden}
+.tops .bar i{display:block;height:100%;border-radius:5px;background:var(--grad-live);transform-origin:inline-start;animation:grow .9s var(--ease) both}
+html[dir=rtl] .tops .bar i{transform-origin:right}
+@keyframes grow{from{transform:scaleX(0)}}
+.tops li b{font-size:13px}.tops li .v{font-weight:900;font-size:15px}
+.tops small{color:var(--mute);font-size:11px}
+.period{display:inline-flex;align-items:center;gap:8px;height:40px;padding-inline:12px;border-radius:var(--r-in);border:1px solid var(--line);background:var(--card);font-weight:800;font-size:13px}
+.period .rk-ic{width:16px;height:16px;color:var(--pri)}
+.rk-kpi .value .num{font-size:inherit}
+@media (max-width:900px){.d-bento>.d-tl{grid-column:span 12!important;grid-row:auto}}
+@media (max-width:560px){.tops{grid-template-columns:1fr}.tops section+section{border-inline-start:0;border-top:1px solid var(--line)}.d-chart{height:240px}.occ .ring{height:150px}}
+</style>
+</head>
+<body data-page="dashboard">
+<main>
+  <div class="rk-page-head">
+    <div class="rk-page-title">
+      <span class="rk-title-mark"><span data-rk-mark></span></span>
+      <div><ol class="rk-crumbs"><li><a href="index.html" data-i18n="home">خانه</a></li><li data-i18n="rk.nav.dashboard">داشبورد</li></ol>
+        <h1><span data-i18n="d.t1">داشبورد</span> <span class="rk-grad" data-i18n="d.t2">زنده</span></h1></div>
+    </div>
+    <div class="rk-actions">
+      <span class="period"><i data-ic="calendar"></i><span id="periodNow"></span></span>
+      <button type="button" class="rk-icon-btn" data-i18n-title="export"><i data-ic="download"></i></button>
+      <button type="button" class="rk-btn primary" id="newBook"><i data-ic="plus"></i><span data-i18n="d.new">نوبت تازه</span></button>
+    </div>
+  </div>
+
+  <div class="rk-grid g4" data-reveal>
+    <div class="rk-card rk-kpi rk-live"><span class="rk-watermark" data-rk-mark></span><span class="ic"><i data-ic="wallet"></i></span><span class="label" data-i18n="d.k1">درآمد ماه</span>
+      <span class="value"><span class="num" data-num="482" data-count="482"></span><span class="unit" data-i18n="d.mt">میلیون تومان</span></span><span class="cmp"><span data-delta="18"></span> <small class="vsPrev"></small></span></div>
+    <div class="rk-card tick rk-kpi"><span class="ic"><i data-ic="calendar"></i></span><span class="label" data-i18n="d.k2">رزرو ماه</span>
+      <span class="value num" id="kBook" data-num="1284" data-count="1284"></span><span class="cmp"><span data-delta="12"></span> <small class="vsPrev"></small></span></div>
+    <div class="rk-card tick rk-kpi"><span class="ic"><i data-ic="users"></i></span><span class="label" data-i18n="d.k3">مشتری تازه</span>
+      <span class="value num" data-num="342" data-count="342"></span><span class="cmp"><span data-delta="9"></span> <small class="vsPrev"></small></span></div>
+    <div class="rk-card tick rk-kpi"><span class="ic"><i data-ic="star"></i></span><span class="label" data-i18n="d.k4">رضایت</span>
+      <span class="value"><span class="num" data-num="4.8" data-dec="1" data-count="4.8"></span><span class="unit" data-i18n="d.of5">از ۵</span></span><span class="cmp">▲ <span data-num="0.2" data-dec="1"></span> <small class="vsPrev"></small></span></div>
+  </div>
+
+  <div class="rk-bento d-bento" data-reveal>
+    <div class="rk-card w8 wide"><div class="rk-cell-head"><span class="t"><b data-i18n="d.c1">درآمد هفته</b><small data-i18n="d.c1s">میلیون تومان · این هفته در برابر هفته قبل</small></span><span class="rk-tag"><i class="rk-dot"></i><span data-i18n="d.live">زنده</span></span></div><div class="d-chart" id="chBars"></div></div>
+    <div class="rk-card w4 d-tl"><div class="rk-cell-head"><span class="t"><b data-i18n="d.c2">میز امروز</b><small id="todayLbl"></small></span><span class="rk-tag plain"><span class="num" data-num="8"></span>&nbsp;<span data-i18n="d.appts">نوبت</span></span></div><ol class="tl" id="tl"></ol></div>
+    <div class="rk-card w4"><div class="rk-cell-head"><span class="t"><b data-i18n="d.c3">سهم خدمات</b><small class="monthNow"></small></span></div><div class="d-chart" id="chRose"></div></div>
+    <div class="rk-card w4"><div class="rk-cell-head"><span class="t"><b data-i18n="d.c4">ظرفیت پر</b><small class="monthNow"></small></span></div>
+      <div class="occ"><div class="ring" id="chRing"></div><div class="side"><div><b class="num" data-num="312"></b><small data-i18n="d.hoursBooked">ساعت رزرو</small></div><div><b class="num" data-num="96"></b><small data-i18n="d.hoursFree">ساعت خالی</small></div></div></div></div>
+    <div class="rk-card w5 wide"><div class="rk-cell-head"><span class="t"><b data-i18n="d.c5">رزرو روزانه</b><small class="monthNow"></small></span></div>
+      <div class="heat grow"><rasa-calendar id="heat"></rasa-calendar></div>
+      <div class="legend"><span data-i18n="d.less">کم</span><i style="--h:15%"></i><i style="--h:40%"></i><i style="--h:70%"></i><i style="--h:100%"></i><span data-i18n="d.more">زیاد</span></div></div>
+    <div class="rk-card w7 wide"><div class="rk-cell-head"><span class="t"><b data-i18n="d.c6">برترین‌ها</b><small class="monthNow"></small></span></div>
+      <div class="tops"><section><h3><i data-ic="users"></i><span data-i18n="d.staff">همکاران</span></h3><ol id="topStaff"></ol></section>
+        <section><h3><i data-ic="sparkle"></i><span data-i18n="d.services">خدمات</span></h3><ol id="topSvc"></ol></section></div></div>
+    <div class="rk-card w4"><div class="rk-cell-head"><span class="t"><b data-i18n="d.c7">شهرهای برتر</b><small class="monthNow"></small></span></div><div class="d-chart" id="chRadial"></div></div>
+    <div class="rk-card w8"><div class="rk-cell-head"><span class="t"><b data-i18n="d.c8">مسیر مشتری</b><small data-i18n="d.c8s">از کانال تا پرداخت · نفر</small></span></div><div class="d-chart" id="chFlow"></div></div>
+  </div>
+</main>
+
+<script type="module">
+import { register, t, num, lang, dateFmt, conf, delta, digits } from "../kit/i18n.js";
+import { shell, icon, notify } from "../kit/layout.js";
+import { reveal, pop, toast } from "../kit/motion.js";
+import "../kit/calendar.js";
+import { calParts, monthOf } from "../kit/calendar.js";
+
+register({
+  fa: { "d.t1": "داشبورد", "d.t2": "زنده", "d.new": "نوبت تازه", "d.k1": "درآمد ماه", "d.k2": "رزرو ماه", "d.k3": "مشتری تازه", "d.k4": "رضایت", "d.mt": "میلیون تومان", "d.of5": "از ۵",
+    "d.vs": "در برابر {m}", "d.c1": "درآمد هفته", "d.c1s": "میلیون تومان · این هفته در برابر هفته قبل", "d.live": "زنده", "d.c2": "میز امروز", "d.appts": "نوبت", "d.c3": "سهم خدمات",
+    "d.c4": "ظرفیت پر", "d.hoursBooked": "ساعت رزرو", "d.hoursFree": "ساعت خالی", "d.c5": "رزرو روزانه", "d.less": "کم", "d.more": "زیاد", "d.c6": "برترین‌ها", "d.staff": "همکاران", "d.services": "خدمات",
+    "d.c7": "شهرهای برتر", "d.c8": "مسیر مشتری", "d.c8s": "از کانال تا پرداخت · نفر", "d.booked": "نوبت ثبت شد", "d.newFrom": "رزرو تازه · {c}", "d.mil": "میلیون",
+    "s.color": "رنگ و لایت", "s.cut": "کوتاهی", "s.nails": "ناخن", "s.skin": "پوست", "s.makeup": "میکاپ", "s.brow": "ابرو",
+    "c.thr": "تهران", "c.msh": "مشهد", "c.isf": "اصفهان", "c.shz": "شیراز", "c.tbz": "تبریز",
+    "f.insta": "اینستاگرام", "f.bale": "بله", "f.tg": "تلگرام", "f.site": "سایت", "f.consult": "مشاوره", "f.book": "رزرو", "f.pay": "پرداخت", "f.drop": "انصراف" },
+  ar: { "d.t1": "لوحة", "d.t2": "حية", "d.new": "موعد جديد", "d.k1": "دخل الشهر", "d.k2": "حجوزات الشهر", "d.k3": "عملاء جدد", "d.k4": "الرضا", "d.mt": "مليون تومان", "d.of5": "من ٥",
+    "d.vs": "مقابل {m}", "d.c1": "دخل الأسبوع", "d.c1s": "مليون تومان · هذا الأسبوع مقابل السابق", "d.live": "مباشر", "d.c2": "مكتب اليوم", "d.appts": "موعد", "d.c3": "حصة الخدمات",
+    "d.c4": "الإشغال", "d.hoursBooked": "ساعة محجوزة", "d.hoursFree": "ساعة متاحة", "d.c5": "الحجز اليومي", "d.less": "أقل", "d.more": "أكثر", "d.c6": "الأفضل", "d.staff": "الفريق", "d.services": "الخدمات",
+    "d.c7": "أعلى المدن", "d.c8": "رحلة العميل", "d.c8s": "من القناة إلى الدفع · شخص", "d.booked": "تم تسجيل الموعد", "d.newFrom": "حجز جديد · {c}", "d.mil": "مليون",
+    "s.color": "صبغة وهايلايت", "s.cut": "قص", "s.nails": "أظافر", "s.skin": "بشرة", "s.makeup": "مكياج", "s.brow": "حواجب",
+    "c.thr": "طهران", "c.msh": "مشهد", "c.isf": "أصفهان", "c.shz": "شيراز", "c.tbz": "تبريز",
+    "f.insta": "إنستغرام", "f.bale": "بله", "f.tg": "تلغرام", "f.site": "الموقع", "f.consult": "استشارة", "f.book": "حجز", "f.pay": "دفع", "f.drop": "انسحاب" },
+  en: { "d.t1": "Live", "d.t2": "dashboard", "d.new": "New booking", "d.k1": "Monthly revenue", "d.k2": "Monthly bookings", "d.k3": "New clients", "d.k4": "Rating", "d.mt": "M toman", "d.of5": "of 5",
+    "d.vs": "vs {m}", "d.c1": "Weekly revenue", "d.c1s": "M toman · this week vs last week", "d.live": "Live", "d.c2": "Today's desk", "d.appts": "bookings", "d.c3": "Service share",
+    "d.c4": "Occupancy", "d.hoursBooked": "hours booked", "d.hoursFree": "hours free", "d.c5": "Daily bookings", "d.less": "Less", "d.more": "More", "d.c6": "Top", "d.staff": "Team", "d.services": "Services",
+    "d.c7": "Top cities", "d.c8": "Client journey", "d.c8s": "Channel to payment · people", "d.booked": "Booking saved", "d.newFrom": "New booking · {c}", "d.mil": "M",
+    "s.color": "Colour", "s.cut": "Haircut", "s.nails": "Nails", "s.skin": "Skin", "s.makeup": "Make-up", "s.brow": "Brows",
+    "c.thr": "Tehran", "c.msh": "Mashhad", "c.isf": "Isfahan", "c.shz": "Shiraz", "c.tbz": "Tabriz",
+    "f.insta": "Instagram", "f.bale": "Bale", "f.tg": "Telegram", "f.site": "Website", "f.consult": "Consult", "f.book": "Booking", "f.pay": "Payment", "f.drop": "Dropped" },
+});
+
+const $ = (s) => document.querySelector(s);
+const ar = (s) => s.replace(/ی/g, "ي").replace(/ک/g, "ك");
+const nm = ([fa, en]) => (lang() === "en" ? en : lang() === "ar" ? ar(fa) : fa);
+const monthName = (off = 0) => { const d = new Date(); d.setDate(15); d.setMonth(d.getMonth() + off); return dateFmt({ month: "long" }).format(d); };
+
+/* fixed fictional data */
+const TODAY = [["09:00", ["مریم کاظمی", "Maryam Kazemi"], "s.color", ["سارا", "Sara"]], ["10:15", ["الهه رضایی", "Elaheh Rezaei"], "s.cut", ["نیلوفر", "Niloofar"]],
+  ["11:30", ["شیوا مرادی", "Shiva Moradi"], "s.nails", ["هانیه", "Hanieh"]], ["13:00", ["پریا صادقی", "Paria Sadeghi"], "s.skin", ["سارا", "Sara"]],
+  ["14:30", ["ترانه نوری", "Taraneh Noori"], "s.makeup", ["رها", "Raha"]], ["16:00", ["آیدا کریمی", "Aida Karimi"], "s.color", ["نیلوفر", "Niloofar"]],
+  ["17:30", ["نازنین فرهادی", "Nazanin Farhadi"], "s.brow", ["هانیه", "Hanieh"]], ["19:00", ["سپیده امینی", "Sepideh Amini"], "s.cut", ["رها", "Raha"]]];
+const STAFF = [[["سارا محبی", "Sara Mohebbi"], 186], [["نیلوفر پاکزاد", "Niloofar Pakzad"], 164], [["هانیه رستمی", "Hanieh Rostami"], 139], [["رها جلالی", "Raha Jalali"], 121], [["مهسا یزدانی", "Mahsa Yazdani"], 98]];
+const SVC = [["s.color", 168], ["s.cut", 112], ["s.nails", 84], ["s.skin", 63], ["s.makeup", 55]];
+
+function render() {
+  const now = new Date();
+  $("#periodNow").textContent = dateFmt({ month: "long", year: "numeric" }).format(now);
+  $("#todayLbl").textContent = dateFmt({ weekday: "long", day: "numeric", month: "long" }).format(now);
+  document.querySelectorAll(".monthNow").forEach((e) => (e.textContent = monthName(0)));
+  document.querySelectorAll(".vsPrev").forEach((e) => (e.textContent = t("d.vs", { m: monthName(-1) })));
+  document.querySelectorAll("[data-delta]").forEach((e) => (e.textContent = delta(+e.dataset.delta)));
+  $("#tl").innerHTML = TODAY.map(([tm, who, svc, st], i) => {
+    const cls = i < 3 ? "done" : i === 3 ? "now" : "";
+    return `<li class="${cls}"><time>${digits(tm)}</time><span class="who"><b>${nm(who)}</b><small>${t(svc)} · ${nm(st)}</small></span><span class="st">${icon(i < 3 ? "check" : i === 3 ? "scissors" : "clock")}</span></li>`;
+  }).join("");
+  const top = STAFF[0][1];
+  $("#topStaff").innerHTML = STAFF.map(([n, v], i) => `<li><span class="rank num">${num(i + 1)}</span><span><b>${nm(n)}</b><div class="bar"><i style="width:${(v / top) * 100}%"></i></div></span><span class="v num">${num(v)}</span></li>`).join("");
+  const topS = SVC[0][1];
+  $("#topSvc").innerHTML = SVC.map(([k, v], i) => `<li><span class="rank num">${num(i + 1)}</span><span><b>${t(k)}</b><div class="bar"><i style="width:${(v / topS) * 100}%"></i></div></span><span class="v num">${num(v)}<small> ${t("d.mil")}</small></span></li>`).join("");
+  // heat calendar keyed in the shown calendar
+  const cal = $("#heat"), { first, len } = monthOf(now, conf().calendar), heat = {};
+  for (let i = 0; i < len; i++) { const d = new Date(first.getFullYear(), first.getMonth(), first.getDate() + i), p = calParts(d, conf().calendar);
+    heat[`${p.y}-${p.m}-${p.d}`] = Math.round(18 + 26 * Math.sin(i / 3.2) ** 2 + (d.getDay() === 4 ? 22 : 0) + (i * 7) % 9); }
+  cal.heat = heat; cal.cursor = now; cal.render?.();
+  fillChartLabels();
+}
+
+/* charts: label arrays are mutated in place on language change (charts.js redraws on rk:lang) */
+const WEEK = [], ROSE = [], CITY = [], NODES = [], LINKS = [];
+const KEYS = { rose: [["s.color", 34], ["s.cut", 22], ["s.nails", 18], ["s.skin", 12], ["s.makeup", 9], ["s.brow", 5]],
+  city: [["c.tbz", 350], ["c.shz", 480], ["c.isf", 540], ["c.msh", 610], ["c.thr", 920]],
+  nodes: ["f.insta", "f.bale", "f.tg", "f.site", "f.consult", "f.book", "f.pay", "f.drop"],
+  links: [["f.insta", "f.consult", 420], ["f.bale", "f.book", 260], ["f.tg", "f.book", 180], ["f.site", "f.consult", 150], ["f.consult", "f.book", 430], ["f.consult", "f.drop", 140], ["f.book", "f.pay", 790], ["f.book", "f.drop", 80]] };
+function fillChartLabels() {
+  const ws = conf().weekStart, base = new Date(); base.setDate(base.getDate() - ((base.getDay() - ws + 7) % 7));
+  WEEK.splice(0, 7, ...Array.from({ length: 7 }, (_, i) => dateFmt({ weekday: "short" }).format(new Date(base.getFullYear(), base.getMonth(), base.getDate() + i))));
+  ROSE.splice(0, ROSE.length, ...KEYS.rose.map(([k, v]) => ({ name: t(k), value: v })));
+  CITY.splice(0, CITY.length, ...KEYS.city.map(([k, v]) => ({ name: t(k), value: v })));
+  NODES.splice(0, NODES.length, ...KEYS.nodes.map((k) => t(k)));
+  LINKS.splice(0, LINKS.length, ...KEYS.links.map(([s, d, v]) => ({ source: t(s), target: t(d), value: v })));
+}
+
+shell({ active: "dashboard" });
+render();
+document.addEventListener("rk:lang", render);
+reveal();
+
+addEventListener("load", async () => {
+  const C = await import("../kit/charts.js");
+  C.bars($("#chBars"), WEEK, [42, 58, 51, 66, 73, 89, 61], [38, 45, 49, 55, 60, 70, 64]);
+  C.rose($("#chRose"), ROSE);
+  C.ring($("#chRing"), 76, "");
+  C.radialBars($("#chRadial"), CITY);
+  C.flow($("#chFlow"), NODES, LINKS);
+});
+
+/* alive: a booking arrives now and then; the KPI pops and the bell counts */
+let booked = 1284; const kb = $("#kBook");
+const CITIES = ["c.shz", "c.isf", "c.tbz", "c.msh", "c.thr"];
+function bump() { booked++; kb.dataset.num = booked; kb.textContent = num(booked); pop(kb); }
+setInterval(() => { if (document.visibilityState !== "visible") return; bump(); const c = t(CITIES[Math.floor(Math.random() * CITIES.length)]); toast(t("d.newFrom", { c })); notify({ ic: "calendar", key: "rk.n1" }); }, 12000);
+$("#newBook").addEventListener("click", () => { bump(); toast(t("d.booked")); });
+</script>
+</body>
+</html>

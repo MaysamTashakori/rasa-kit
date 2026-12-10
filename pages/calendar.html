@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light" data-palette="rasa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تقویم · رسا کیت</title>
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../kit/layout.css">
+<style>
+:root{--c1:var(--pri);--c2:var(--motif-2);--c3:var(--motif-1);--c4:var(--live-3)}
+.cal{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:var(--rk-gap);align-items:start}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--line)}
+.bar .nav{display:flex;align-items:center;gap:6px}
+.bar h2{font-size:20px;font-weight:900;min-width:150px;text-align:center}
+.bar h2 span{color:var(--mute);font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:6px}
+.legend span{display:flex;align-items:center;gap:6px;padding:4px 10px;border-radius:var(--r-chip);background:var(--bg-2);font-size:12px;font-weight:700}
+.legend i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);border-bottom:1px solid var(--line)}
+.week span{padding:8px 4px;text-align:center;font-size:12px;font-weight:800;color:var(--mute)}
+.week span.off{color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(7,1fr)}
+.cell{position:relative;display:flex;flex-direction:column;gap:3px;min-height:112px;padding:6px;border:0;border-inline-end:1px solid var(--line);border-bottom:1px solid var(--line);background:none;text-align:start;cursor:pointer;min-width:0;transition:background var(--t-fast) var(--ease)}
+.cell:nth-child(7n){border-inline-end:0}
+.cell:hover{background:var(--bg-2)}
+.cell.pad{background:color-mix(in oklch,var(--bg-2) 50%,transparent);cursor:default}
+.cell .d{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;font-weight:900;font-size:13px}
+.cell.off .d{color:var(--mute)}
+.cell.today .d{background:var(--grad-live);color:var(--on-live)}
+.cell.sel{box-shadow:inset 0 0 0 2px var(--pri)}
+.ev{display:flex;align-items:center;gap:5px;min-width:0;padding:3px 6px;border-radius:6px;background:color-mix(in oklch,var(--c) 14%,transparent);font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden}
+.ev i{flex:none;width:6px;height:6px;border-radius:50%;background:var(--c)}
+.ev span{overflow:hidden;text-overflow:clip}
+.more{font-size:10.5px;font-weight:800;color:var(--mute);padding-inline:6px}
+/* side: the chosen day */
+.side{position:sticky;top:calc(var(--rk-top) + 14px);display:flex;flex-direction:column}
+.dayhead{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:2px;padding:20px 14px;text-align:center}
+.dayhead b{font-size:56px;line-height:1}
+.dayhead span{font-size:14px;font-weight:800}
+.dayhead small{font-size:12px}
+.agenda{list-style:none;margin:0;padding:12px;display:flex;flex-direction:column;gap:6px}
+.agenda li{display:grid;grid-template-columns:52px 4px 1fr;align-items:center;gap:10px;padding:10px;border-radius:var(--r-in);background:var(--bg-2)}
+.agenda time{font-weight:900;font-size:14px;text-align:center}
+.agenda .line{width:4px;height:100%;min-height:34px;border-radius:4px;background:var(--c)}
+.agenda b{display:block;font-size:13.5px;line-height:1.4}.agenda small{font-size:11.5px;color:var(--mute)}
+.empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:26px 10px;color:var(--mute);font-size:13px}
+.empty rasa-motif{width:70px;height:70px;opacity:.6}
+.side .rk-btn{margin:0 12px 12px}
+/* phones: week strip + agenda instead of the month grid */
+.strip{display:none}
+@media (max-width:1100px){.cal{grid-template-columns:1fr}.side{position:static}}
+@media (max-width:760px){
+  .month{display:none}
+  .strip{display:block}
+  .strip .row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px;padding:10px}
+  .strip h2{text-align:center;font-size:16px;font-weight:900}
+  .days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:0 10px 12px}
+  .days button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;border:1px solid var(--line);border-radius:var(--r-tile);background:var(--card);cursor:pointer;min-width:0}
+  .days button small{font-size:10px;color:var(--mute);font-weight:700}
+  .days button b{font-size:16px}
+  .days button .dots{display:flex;gap:2px;height:5px}
+  .days button .dots i{width:5px;height:5px;border-radius:50%;background:var(--c)}
+  .days button.today{border-color:var(--pri)}
+  .days button[aria-pressed=true]{background:var(--grad-live);color:var(--on-live);border-color:transparent}
+  .days button[aria-pressed=true] small{color:inherit}
+  .days button[aria-pressed=true] .dots i{background:var(--on-live)}
+}
+/* add dialog */
+dialog.add{border:0;padding:0;background:transparent;width:min(440px,94vw);margin:auto}
+dialog.add::backdrop{background:color-mix(in oklch,#000 50%,transparent);backdrop-filter:blur(3px)}
+dialog.add form{display:flex;flex-direction:column;gap:12px;padding:18px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-card)}
+dialog.add h3{text-align:center;font-size:18px;font-weight:900}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.slots .rk-tile,.cats .rk-tile{min-height:60px;font-size:13px}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.cats .rk-tile i.c{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.acts{display:grid;grid-template-columns:1fr 2fr;gap:8px}
+</style>
+</head>
+<body data-page="calendar">
+<main>
+  <div class="rk-page-head">
+    <div class="rk-page-title"><span class="rk-title-mark"><span data-rk-mark></span></span>
+      <div><ol class="rk-crumbs"><li><a href="dashboard.html" data-i18n="home">خانه</a></li><li data-i18n="rk.nav.calendar">تقویم</li></ol><h1 data-i18n="rk.nav.calendar">تقویم</h1></div></div>
+    <div class="rk-actions"><button type="button" class="rk-btn" id="today"><i data-ic="target"></i><span data-i18n="today">امروز</span></button><button type="button" class="rk-btn primary" id="addBtn"><i data-ic="plus"></i><span data-i18n="cl.add">رویداد</span></button></div>
+  </div>
+
+  <div class="cal">
+    <section class="rk-card month">
+      <div class="bar">
+        <div class="nav"><button type="button" class="rk-icon-btn" data-go="-1" data-i18n-title="prev"><i data-ic="chev" class="back"></i></button><h2 id="title"></h2><button type="button" class="rk-icon-btn" data-go="1" data-i18n-title="next"><i data-ic="chev"></i></button></div>
+        <div class="legend" id="legend"></div>
+      </div>
+      <div class="week" id="week"></div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section class="rk-card strip">
+      <div class="row"><button type="button" class="rk-icon-btn" data-wk="-1" data-i18n-title="prev"><i data-ic="chev" class="back"></i></button><h2 id="stripTitle"></h2><button type="button" class="rk-icon-btn" data-wk="1" data-i18n-title="next"><i data-ic="chev"></i></button></div>
+      <div class="days" id="days"></div>
+    </section>
+
+    <aside class="rk-card side">
+      <div class="dayhead rk-live"><span class="rk-watermark" data-rk-mark></span><b class="num" id="dNum"></b><span id="dName"></span><small id="dCount"></small></div>
+      <ol class="agenda" id="agenda"></ol>
+      <button type="button" class="rk-btn" id="addBtn2"><i data-ic="plus"></i><span data-i18n="cl.add">رویداد</span></button>
+    </aside>
+  </div>
+</main>
+
+<dialog class="add" id="dlg">
+  <form method="dialog" id="form">
+    <h3 data-i18n="cl.new">رویداد تازه</h3>
+    <label class="rk-field"><span class="ic"><i data-ic="edit"></i></span><span class="body"><small data-i18n="cl.title">عنوان</small><input id="evTitle" required></span></label>
+    <div class="slots" id="slots"></div>
+    <div class="cats" id="cats"></div>
+    <div class="acts"><button type="button" class="rk-btn" id="cancel" data-i18n="cancel">انصراف</button><button type="submit" class="rk-btn primary"><i data-ic="check"></i><span data-i18n="save">ذخیره</span></button></div>
+  </form>
+</dialog>
+
+<script type="module">
+import { register, t, num, dateFmt, conf, digits, lang } from "../kit/i18n.js";
+import { shell, icon, hydrateIcons } from "../kit/layout.js";
+import { calParts, monthOf } from "../kit/calendar.js";
+import { toast, reduced } from "../kit/motion.js";
+
+register({
+  fa: { "cl.add": "رویداد", "cl.new": "رویداد تازه", "cl.title": "عنوان", "cl.events": "{n} رویداد", "cl.none": "روز آزاد", "cl.added": "رویداد ثبت شد",
+    "k.1": "نوبت", "k.2": "تیم", "k.3": "آموزش", "k.4": "شخصی",
+    "e.1": "رنگ مو · مریم", "e.2": "جلسه تیم", "e.3": "کلاس بالیاژ", "e.4": "کوتاهی · الهه", "e.5": "تحویل سفارش رنگ", "e.6": "ناخن · شیوا", "e.7": "تمدید اشتراک", "e.8": "عروس · ترانه", "e.9": "پادکست کسب‌وکار", "e.10": "مشاوره · آیدا" },
+  ar: { "cl.add": "حدث", "cl.new": "حدث جديد", "cl.title": "العنوان", "cl.events": "{n} أحداث", "cl.none": "يوم حر", "cl.added": "تم تسجيل الحدث",
+    "k.1": "موعد", "k.2": "الفريق", "k.3": "تدريب", "k.4": "شخصي",
+    "e.1": "صبغة · مريم", "e.2": "اجتماع الفريق", "e.3": "دورة باليياج", "e.4": "قص · إلهة", "e.5": "استلام طلبية الصبغة", "e.6": "أظافر · شيوا", "e.7": "تجديد الاشتراك", "e.8": "عروس · ترانه", "e.9": "بودكاست الأعمال", "e.10": "استشارة · آيدا" },
+  en: { "cl.add": "Event", "cl.new": "New event", "cl.title": "Title", "cl.events": "{n} events", "cl.none": "Free day", "cl.added": "Event saved",
+    "k.1": "Booking", "k.2": "Team", "k.3": "Course", "k.4": "Personal",
+    "e.1": "Colour · Maryam", "e.2": "Team meeting", "e.3": "Balayage class", "e.4": "Haircut · Elaheh", "e.5": "Colour delivery", "e.6": "Nails · Shiva", "e.7": "Plan renewal", "e.8": "Bride · Taraneh", "e.9": "Business podcast", "e.10": "Consult · Aida" },
+});
+
+const $ = (s) => document.querySelector(s);
+const DAY = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const key = (d) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+const same = (a, b) => a.toDateString() === b.toDateString();
+
+/* fictional events spread around today; user events persist */
+const today = new Date(); today.setHours(0, 0, 0, 0);
+const SEED = [[0, "09:30", 1, 1], [0, "12:00", 2, 2], [0, "16:00", 8, 1], [1, "10:00", 4, 1], [1, "18:00", 9, 4], [2, "11:00", 3, 3], [3, "09:00", 6, 1], [3, "14:30", 10, 1], [5, "13:00", 5, 2],
+  [-1, "15:00", 7, 4], [-2, "10:30", 1, 1], [-3, "17:00", 2, 2], [6, "09:30", 4, 1], [7, "11:00", 3, 3], [8, "16:30", 8, 1], [9, "10:00", 6, 1], [10, "12:00", 2, 2], [12, "18:00", 9, 4], [14, "11:00", 10, 1],
+  [-5, "09:00", 6, 1], [-6, "13:00", 5, 2], [-8, "10:00", 3, 3], [-9, "16:00", 1, 1], [-11, "12:30", 2, 2], [-12, "17:30", 7, 4], [15, "10:00", 1, 1], [17, "14:00", 4, 1], [19, "11:00", 2, 2], [-14, "09:30", 8, 1], [21, "15:00", 3, 3]];
+let USER = []; try { USER = JSON.parse(localStorage.rkCalEvents || "[]"); } catch { /* */ }
+const events = () => [...SEED.map(([o, tm, e, c]) => ({ d: key(DAY(today, o)), tm, k: "e." + e, c })), ...USER].sort((a, b) => a.tm.localeCompare(b.tm));
+const on = (d) => events().filter((e) => e.d === key(d));
+const label = (e) => (e.k ? t(e.k) : e.title);
+
+let cursor = new Date(today), sel = new Date(today);
+const cal = () => conf().calendar;
+const WEEKEND = () => (lang() === "en" ? [0, 6] : [5]);
+
+function renderMonth() {
+  const { first, len } = monthOf(cursor, cal()), ws = conf().weekStart;
+  const head = dateFmt({ month: "long", year: "numeric" }).formatToParts(first);
+  $("#title").innerHTML = `${head.filter((p) => p.type === "month").map((p) => p.value).join("")} <span>${head.filter((p) => p.type === "year").map((p) => p.value).join("")}</span>`;
+  $("#week").innerHTML = Array.from({ length: 7 }, (_, i) => { const d = DAY(first, ((ws - first.getDay() + 7) % 7) + i - 7); return `<span class="${WEEKEND().includes(d.getDay()) ? "off" : ""}">${dateFmt({ weekday: "short" }).format(d)}</span>`; }).join("");
+  const lead = (first.getDay() - ws + 7) % 7, total = Math.ceil((lead + len) / 7) * 7;
+  let html = "";
+  for (let i = 0; i < total; i++) {
+    const d = DAY(first, i - lead), inMonth = i >= lead && i < lead + len;
+    if (!inMonth) { html += '<div class="cell pad" aria-hidden="true"></div>'; continue; }
+    const ev = on(d), cls = ["cell", WEEKEND().includes(d.getDay()) ? "off" : "", same(d, today) ? "today" : "", same(d, sel) ? "sel" : ""].join(" ");
+    html += `<button type="button" class="${cls}" data-t="${d.getTime()}" title="${dateFmt({ weekday: "long", day: "numeric", month: "long" }).format(d)}"><span class="d">${num(calParts(d, cal()).d)}</span>
+      ${ev.slice(0, 2).map((e) => `<span class="ev" style="--c:var(--c${e.c})"><i></i><span>${label(e)}</span></span>`).join("")}${ev.length > 2 ? `<span class="more">+${num(ev.length - 2)}</span>` : ""}</button>`;
+  }
+  $("#grid").innerHTML = html;
+  $("#legend").innerHTML = [1, 2, 3, 4].map((c) => `<span style="--c:var(--c${c})"><i></i>${t("k." + c)}</span>`).join("");
+}
+function renderStrip() {
+  const ws = conf().weekStart, start = DAY(sel, -((sel.getDay() - ws + 7) % 7));
+  $("#stripTitle").textContent = dateFmt({ month: "long", year: "numeric" }).format(sel);
+  $("#days").innerHTML = Array.from({ length: 7 }, (_, i) => { const d = DAY(start, i), ev = on(d);
+    return `<button type="button" data-t="${d.getTime()}" aria-pressed="${same(d, sel)}" class="${same(d, today) ? "today" : ""}"><small>${dateFmt({ weekday: "narrow" }).format(d)}</small><b class="num">${num(calParts(d, cal()).d)}</b><span class="dots">${ev.slice(0, 3).map((e) => `<i style="--c:var(--c${e.c})"></i>`).join("")}</span></button>`; }).join("");
+}
+function renderSide() {
+  const ev = on(sel);
+  $("#dNum").textContent = num(calParts(sel, cal()).d);
+  $("#dName").textContent = dateFmt({ weekday: "long", month: "long" }).format(sel);
+  $("#dCount").textContent = ev.length ? t("cl.events", { n: num(ev.length) }) : t("cl.none");
+  $("#agenda").innerHTML = ev.length ? ev.map((e) => `<li style="--c:var(--c${e.c})"><time>${digits(e.tm)}</time><span class="line"></span><span><b>${label(e)}</b><small>${t("k." + e.c)}</small></span></li>`).join("")
+    : `<li class="empty" style="background:none"><rasa-motif kind="khataei"></rasa-motif></li>`;
+}
+const render = () => { renderMonth(); renderStrip(); renderSide(); hydrateIcons(); };
+
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.go) { const { first, len } = monthOf(cursor, cal()); cursor = +b.dataset.go > 0 ? DAY(first, len + 1) : DAY(first, -2); renderMonth(); $("#grid").animate([{ opacity: 0, transform: `translateX(${(+b.dataset.go > 0) === (conf().dir === "rtl") ? -14 : 14}px)` }, { opacity: 1, transform: "none" }], { duration: reduced() ? 0 : 300, easing: "cubic-bezier(.23,1,.32,1)" }); }
+  else if (b.dataset.wk) { sel = DAY(sel, 7 * +b.dataset.wk); cursor = new Date(sel); render(); }
+  else if (b.dataset.t && b.closest("#grid,#days")) { sel = new Date(+b.dataset.t); render(); $("#agenda").animate([{ opacity: 0 }, { opacity: 1 }], { duration: reduced() ? 0 : 260 }); }
+});
+$("#today").addEventListener("click", () => { sel = new Date(today); cursor = new Date(today); render(); });
+
+/* add event */
+const dlg = $("#dlg");
+const openAdd = () => {
+  $("#slots").innerHTML = ["09:00", "12:00", "15:00", "18:00"].map((s, i) => `<label class="rk-tile"><input type="radio" name="slot" value="${s}" ${i ? "" : "checked"}><span class="num">${digits(s)}</span></label>`).join("");
+  $("#cats").innerHTML = [1, 2, 3, 4].map((c, i) => `<label class="rk-tile" style="--c:var(--c${c})"><input type="radio" name="cat" value="${c}" ${i ? "" : "checked"}><i class="c"></i>${t("k." + c)}</label>`).join("");
+  $("#evTitle").value = ""; dlg.showModal(); $("#evTitle").focus();
+};
+$("#addBtn").addEventListener("click", openAdd); $("#addBtn2").addEventListener("click", openAdd);
+$("#cancel").addEventListener("click", () => dlg.close());
+$("#form").addEventListener("submit", (e) => {
+  const title = $("#evTitle").value.trim(); if (!title) { e.preventDefault(); $("#evTitle").focus(); return; }
+  USER.push({ d: key(sel), tm: $("#form").slot.value, title, c: +$("#form").cat.value });
+  try { localStorage.rkCalEvents = JSON.stringify(USER); } catch { /* */ }
+  render(); toast(t("cl.added"));
+});
+
+shell({ active: "calendar" });
+render(); document.addEventListener("rk:lang", render);
+</script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-palette="isfahan">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تحلیل وب · رسا کیت</title>
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="../kit/tokens.css"><link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../kit/layout.css"><link rel="stylesheet" href="../kit/dash.css">
+<script src="../vendor/echarts.min.js" defer></script>
+<script type="importmap">{"imports":{"three":"../vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<main class="rk-main rk-dash" data-dash>
+  <header class="rk-page-head">
+    <div class="rk-page-title"><span class="rk-title-mark"><i data-ic="chart"></i></span>
+      <div><h1><span data-i18n="a.t1"></span> <span class="rk-grad" data-i18n="a.t2"></span></h1><div class="rk-dash-sub"><i class="rk-dot"></i><span data-today></span></div></div></div>
+    <div data-dash-tools></div>
+  </header>
+
+  <section class="rk-dash-kpis"><article id="kVis"></article><article id="kSes"></article><article id="kBounce"></article><article id="kDur"></article></section>
+
+  <section class="rk-dash-bento">
+    <article class="rk-card rk-cell s8" data-cell="traffic"><header class="rk-cell-head"><div class="t"><b data-i18n="a.traffic"></b><small data-span></small></div></header>
+      <div class="body"><div class="ch" id="cTraffic" style="--h:300px"></div></div></article>
+    <article class="rk-card rk-cell s4" data-cell="live"><header class="rk-cell-head"><div class="t"><b data-i18n="a.live"></b><small data-i18n="a.liveSub"></small></div></header>
+      <div class="body"><div class="rk-bignum"><b class="num" id="liveN">۰</b><small><i class="rk-dot"></i><span data-i18n="a.onSite"></span></small></div>
+        <div class="ch" id="cLive" style="--h:90px"></div><div id="tick"></div></div></article>
+
+    <article class="rk-card rk-cell s5" data-cell="funnel"><header class="rk-cell-head"><div class="t"><b data-i18n="a.funnel"></b><small data-span></small></div></header>
+      <div class="body"><div class="ch" id="cFunnel" style="--h:300px"></div></div></article>
+    <article class="rk-card rk-cell s7" data-cell="sources"><header class="rk-cell-head"><div class="t"><b data-i18n="a.sources"></b><small data-span></small></div></header>
+      <div class="body"><div class="ch" id="cSrc" style="--h:300px"></div></div></article>
+
+    <article class="rk-card rk-cell s7" data-cell="retention"><header class="rk-cell-head"><div class="t"><b data-i18n="a.ret"></b><small data-i18n="a.retSub"></small></div></header>
+      <div class="body"><div class="ch" id="cRet" style="--h:310px"></div></div></article>
+    <article class="rk-card rk-cell s5" data-cell="devices"><header class="rk-cell-head"><div class="t"><b data-i18n="a.dev"></b><small data-span></small></div></header>
+      <div class="body"><div class="ch" id="cDev" style="--h:210px"></div><div class="rk-trio" id="devStats"></div></div></article>
+
+    <article class="rk-card rk-cell s8" data-cell="map"><header class="rk-cell-head"><div class="t"><b data-i18n="a.map"></b><small data-i18n="a.mapSub"></small></div></header>
+      <div class="body"><div class="rk-mapbox" id="map" style="--h:420px"><div class="rk-maptip" id="tip"></div><span class="rk-mapattr" data-i18n="d.mapAttr"></span></div></div></article>
+    <article class="rk-card rk-cell s4" data-cell="provinces"><header class="rk-cell-head"><div class="t"><b data-i18n="a.prov"></b><small data-span></small></div></header>
+      <div class="body" style="justify-content:flex-start"><ol id="provs"></ol></div></article>
+
+    <article class="rk-card rk-cell s6" data-cell="pages"><header class="rk-cell-head"><div class="t"><b data-i18n="a.pages"></b><small data-span></small></div></header>
+      <div class="body" style="justify-content:flex-start"><ol id="pages"></ol></div></article>
+    <article class="rk-card rk-cell s6" data-cell="goals"><header class="rk-cell-head"><div class="t"><b data-i18n="a.goals"></b><small data-span></small></div></header>
+      <div class="body"><div class="rk-goals"><div id="g1"></div><div id="g2"></div><div id="g3"></div><div id="g4"></div></div></div></article>
+  </section>
+</main>
+
+<script type="module">
+import { register, t, num, lang, dateFmt } from "../kit/i18n.js";
+import { shell } from "../kit/layout.js";
+import { pop } from "../kit/motion.js";
+import { dashboard, DASH_NAV, DASH_TABS, kpi, plot, trendOpt, funnelOpt, sankeyOpt, heatOpt, donutOpt, ranked, goal, ticker,
+  provinceMap, provinces, provName, PROV_W, city, L, gen, short, pctText, CITIES_N, esc } from "../kit/dash.js";
+
+register({
+  fa: { "a.t1": "تحلیل", "a.t2": "وب", "a.vis": "بازدیدکننده", "a.ses": "نشست", "a.bounce": "نرخ پرش", "a.dur": "زمان نشست", "a.min": "دقیقه",
+    "a.traffic": "ترافیک", "a.live": "همین حالا", "a.liveSub": "۳۰ دقیقه اخیر", "a.onSite": "نفر روی سایت", "a.funnel": "قیف خرید", "a.sources": "مسیر ورود",
+    "a.ret": "ماندگاری", "a.retSub": "هفته به هفته", "a.dev": "دستگاه‌ها", "a.map": "استان‌ها", "a.mapSub": "زنده، بازدید هر استان", "a.prov": "استان‌های برتر",
+    "a.pages": "صفحه‌های برتر", "a.goals": "هدف‌ها", "a.view": "{n} بازدید", "a.sessions": "نشست‌ها", "a.cohort": "هفته {n}", "a.wk": "هفته {n}",
+    "a.g1": "ثبت‌نام", "a.g2": "خرید", "a.g3": "خبرنامه", "a.g4": "درخواست دمو", "a.dev.m": "موبایل", "a.dev.d": "دسکتاپ", "a.dev.t": "تبلت",
+    "a.f1": "بازدید", "a.f2": "دیدن کالا", "a.f3": "سبد", "a.f4": "پرداخت", "a.f5": "خرید",
+    "c.session": "نشست", "c.source": "منبع", "c.device": "دستگاه", "c.city": "شهر", "c.pages": "صفحه", "c.dur": "دقیقه", "c.page": "صفحه", "c.at": "زمان", "c.prov": "استان", "c.views": "بازدید" },
+  ar: { "a.t1": "تحليلات", "a.t2": "الويب", "a.vis": "الزوار", "a.ses": "الجلسات", "a.bounce": "معدل الارتداد", "a.dur": "مدة الجلسة", "a.min": "دقيقة",
+    "a.traffic": "الزيارات", "a.live": "الآن", "a.liveSub": "آخر ٣٠ دقيقة", "a.onSite": "على الموقع", "a.funnel": "قمع الشراء", "a.sources": "مسار الدخول",
+    "a.ret": "الاحتفاظ", "a.retSub": "أسبوعًا بأسبوع", "a.dev": "الأجهزة", "a.map": "المحافظات", "a.mapSub": "مباشر، زيارات كل محافظة", "a.prov": "أعلى المحافظات",
+    "a.pages": "أعلى الصفحات", "a.goals": "الأهداف", "a.view": "{n} زيارة", "a.sessions": "الجلسات", "a.cohort": "الأسبوع {n}", "a.wk": "أسبوع {n}",
+    "a.g1": "التسجيل", "a.g2": "الشراء", "a.g3": "النشرة", "a.g4": "طلب عرض", "a.dev.m": "الجوال", "a.dev.d": "الحاسوب", "a.dev.t": "اللوحي",
+    "a.f1": "زيارة", "a.f2": "عرض المنتج", "a.f3": "السلة", "a.f4": "الدفع", "a.f5": "شراء",
+    "c.session": "الجلسة", "c.source": "المصدر", "c.device": "الجهاز", "c.city": "المدينة", "c.pages": "صفحات", "c.dur": "دقائق", "c.page": "الصفحة", "c.at": "الوقت", "c.prov": "المحافظة", "c.views": "الزيارات" },
+  en: { "a.t1": "Web", "a.t2": "analytics", "a.vis": "Visitors", "a.ses": "Sessions", "a.bounce": "Bounce rate", "a.dur": "Session time", "a.min": "min",
+    "a.traffic": "Traffic", "a.live": "Right now", "a.liveSub": "Last 30 minutes", "a.onSite": "on the site", "a.funnel": "Purchase funnel", "a.sources": "Entry path",
+    "a.ret": "Retention", "a.retSub": "Week by week", "a.dev": "Devices", "a.map": "Provinces", "a.mapSub": "Live visits per province", "a.prov": "Top provinces",
+    "a.pages": "Top pages", "a.goals": "Goals", "a.view": "{n} views", "a.sessions": "Sessions", "a.cohort": "Week {n}", "a.wk": "Wk {n}",
+    "a.g1": "Sign-ups", "a.g2": "Purchases", "a.g3": "Newsletter", "a.g4": "Demo requests", "a.dev.m": "Mobile", "a.dev.d": "Desktop", "a.dev.t": "Tablet",
+    "a.f1": "Visit", "a.f2": "Product view", "a.f3": "Cart", "a.f4": "Checkout", "a.f5": "Purchase",
+    "c.session": "Session", "c.source": "Source", "c.device": "Device", "c.city": "City", "c.pages": "Pages", "c.dur": "Minutes", "c.page": "Page", "c.at": "Time", "c.prov": "Province", "c.views": "Views" },
+});
+shell({ active: "analytics", nav: DASH_NAV, tabs: DASH_TABS, home: "index.html" });
+const d = dashboard({ seed: "web-analytics", period: "30d", palette: "isfahan" });
+const $ = (s) => document.querySelector(s);
+const VIS = 18400;
+
+const SOURCES = [["گوگل", "جوجل", "Google", 38], ["اینستاگرام", "إنستغرام", "Instagram", 24], ["مستقیم", "مباشر", "Direct", 18], ["بله", "بله", "Bale", 11], ["معرفی", "إحالة", "Referral", 9]];
+const LANDS = [["خانه", "الرئيسية", "Home"], ["کالا", "منتج", "Product"], ["وبلاگ", "المدونة", "Blog"]];
+const OUTS = [["خرید", "شراء", "Purchase"], ["ثبت‌نام", "تسجيل", "Sign-up"], ["خروج", "مغادرة", "Left"]];
+const PAGES = ["/", "/products/leather-bag", "/blog/yalda-gifts", "/products/smart-watch", "/cart", "/checkout", "/blog/skin-care", "/about"];
+const DEVS = ["m", "d", "t"], DEVW = [68, 27, 5];
+
+/** generated sessions, filtered */
+function sessions(c, f = {}, n = 40) {
+  return c.rows("ses|" + JSON.stringify(f), n, (g) => ({
+    session: g.code(), source: L(f.source != null ? SOURCES[f.source] : g.weighted(SOURCES.map((s) => ({ s, w: s[3] }))).s), device: t("a.dev." + (f.dev || g.weighted(DEVS.map((k, i) => ({ k, w: DEVW[i] }))).k)),
+    city: f.prov ? provName(f.prov) : city(g.int(0, CITIES_N - 1)), page: f.page || g.pick(PAGES), pages: g.int(1, 14), dur: Math.round(g.float(0.3, 9) * 10) / 10, at: c.at(g, f.bucket),
+  })).sort((a, b) => b.at - a.at);
+}
+const COLS = () => [{ key: "session", label: t("c.session"), type: "code" }, { key: "source", label: t("c.source") }, { key: "device", label: t("c.device") }, { key: "city", label: t("c.city") },
+  { key: "page", label: t("c.page"), type: "code" }, { key: "pages", label: t("c.pages"), type: "num" }, { key: "dur", label: t("c.dur"), type: "num", dec: 1 }, { key: "at", label: t("c.at"), type: "date" }];
+const open = (chip, f) => d.drill({ title: t("a.sessions"), chip: [chip, d.ctx.span], cols: COLS(), rows: sessions(d.ctx, f), name: "sessions" });
+
+/* KPIs */
+d.add((c) => {
+  kpi($("#kVis"), { label: t("a.vis"), icon: "users", ...c.pair("vis", VIS), cmp: c.cmp });
+  kpi($("#kSes"), { label: t("a.ses"), icon: "activity", ...c.pair("ses", VIS * 1.45), cmp: c.cmp });
+  kpi($("#kBounce"), { label: t("a.bounce"), icon: "logout", ...c.ratio("bounce", 41.2, 3.2), dec: 1, unit: lang() === "en" ? "%" : "٪", invert: true, cmp: c.cmp });
+  kpi($("#kDur"), { label: t("a.dur"), icon: "clock", ...c.ratio("dur", 3.6, 0.35), dec: 1, unit: t("a.min"), cmp: c.cmp });
+});
+
+/* traffic trend → sessions of the bucket */
+const traffic = plot($("#cTraffic"), () => ({}), (p) => open(d.ctx.full(p.dataIndex), { bucket: p.dataIndex }));
+d.add((c) => traffic.set((tk) => trendOpt(tk, c, { lines: [{ name: t("a.vis"), data: c.series("vis", VIS) }, { name: t("a.ses"), data: c.series("ses", VIS * 1.45), kind: "line" }], prev: c.series("vis", VIS, { prev: true }) })));
+d.cell($("[data-cell=traffic]"), { chart: traffic, name: "traffic", csv: () => ({ cols: [{ key: "l", label: t("c.at") }, { key: "v", label: t("a.vis") }, { key: "s", label: t("a.ses") }],
+  rows: d.ctx.labels.map((_, i) => ({ l: d.ctx.full(i), v: d.ctx.series("vis", VIS)[i], s: d.ctx.series("ses", VIS * 1.45)[i] })) }) });
+
+/* live: visitors on site now, last 30 minutes, ticker of page views */
+const lg = gen("web-live");
+let liveN = 236;
+const mins = Array.from({ length: 30 }, (_, i) => Math.round(150 + 60 * Math.sin(i / 5) + lg.float(0, 40)));
+const live = plot($("#cLive"), (tk) => ({ grid: { left: 0, right: 0, top: 4, bottom: 0 }, xAxis: { type: "category", inverse: document.documentElement.dir === "rtl", show: false, data: mins.map((_, i) => i) }, yAxis: { show: false },
+  tooltip: { show: false }, series: [{ type: "bar", data: mins, barWidth: "62%", itemStyle: { color: (p) => (p.dataIndex === mins.length - 1 ? tk.pri : tk.l1 + "66"), borderRadius: [2, 2, 0, 0] }, animation: false }] }));
+const tk = ticker($("#tick"));
+const liveN$ = $("#liveN");
+liveN$.textContent = num(liveN);
+let map = null;
+const pushLive = () => {
+  liveN = Math.max(120, liveN + lg.int(-9, 11)); liveN$.textContent = num(liveN); pop(liveN$);
+  mins.push(Math.round(liveN * lg.float(0.6, 0.8))); mins.shift(); live.redraw();
+  const k = lg.weighted(Object.entries(PROV_W).map(([k, w]) => ({ k, w }))).k;
+  tk.push(`<b class="latin">${esc(lg.pick(PAGES))}</b><small>${esc(provName(k))} · ${esc(t("a.dev." + lg.weighted(DEVS.map((x, i) => ({ k: x, w: DEVW[i] }))).k))}</small>`);
+  map?.pulse(k);
+};
+d.add(() => { live.redraw(); }); pushLive(); d.every(3200, pushLive);
+
+/* funnel → sessions that stopped at the step */
+const steps = (c) => { const v = c.pair("vis", VIS).value, g = c.gen("funnel"); let x = v; return [1, g.float(0.42, 0.5), g.float(0.24, 0.3), g.float(0.42, 0.52), g.float(0.55, 0.68)].map((r, i) => ({ name: t("a.f" + (i + 1)), value: Math.round((x *= r)) })); };
+const fun = plot($("#cFunnel"), () => ({}), (p) => open(p.name, { page: ["/", "/products/leather-bag", "/cart", "/checkout", "/checkout"][p.dataIndex] }));
+d.add((c) => fun.set((tk) => funnelOpt(tk, steps(c))));
+d.cell($("[data-cell=funnel]"), { chart: fun, name: "funnel", csv: () => ({ cols: [{ key: "name", label: t("a.funnel") }, { key: "value", label: t("a.ses") }], rows: steps(d.ctx) }) });
+
+/* entry path sankey: source → landing → outcome */
+const srcData = (c) => {
+  const v = c.pair("ses", VIS * 1.45).value, g = c.gen("src"), links = [];
+  const land = [0, 0, 0];
+  SOURCES.forEach((s) => { const tot = (v * s[3]) / 100, split = s[2] === "Instagram" ? [0.25, 0.6, 0.15] : s[2] === "Google" ? [0.3, 0.35, 0.35] : [0.6, 0.3, 0.1];
+    split.forEach((r, j) => { const x = Math.round(tot * r * g.float(0.85, 1.15)); land[j] += x; links.push({ source: L(s), target: L(LANDS[j]), value: x }); }); });
+  LANDS.forEach((l, j) => [0.05, 0.09, 0.86].forEach((r, k) => links.push({ source: L(l), target: L(OUTS[k]), value: Math.round(land[j] * r * g.float(0.8, 1.2)) })));
+  return { nodes: [...SOURCES, ...LANDS, ...OUTS].map(L), links };
+};
+const src = plot($("#cSrc"), () => ({}), (p) => { const name = p.dataType === "edge" ? p.data.os : p.name, i = SOURCES.findIndex((s) => L(s) === name); open(name, i >= 0 ? { source: i } : {}); });
+d.add((c) => { const s = srcData(c); src.set((tk) => sankeyOpt(tk, s.nodes, s.links)); });
+d.cell($("[data-cell=sources]"), { chart: src, name: "entry-path" });
+
+/* retention cohorts: 8 weekly cohorts × weeks since first visit */
+const cohorts = () => { const g = gen("web-ret"), rows = [], data = []; for (let r = 0; r < 8; r++) { rows.push(dateFmt({ day: "numeric", month: "short" }).format(new Date(Date.now() - (8 - r) * 7 * 864e5))); for (let w = 0; w < 8 - r; w++) data.push([w, r, w === 0 ? 100 : Math.round(100 * Math.pow(0.62 + g.float(0, 0.08), Math.sqrt(w) * 1.15))]); } return { rows, cols: Array.from({ length: 8 }, (_, i) => t("a.wk", { n: num(i) })), data }; };
+const ret = plot($("#cRet"), () => ({}), (p) => open(cohorts().rows[p.value[1]], {}));
+d.add(() => { const h = cohorts(); ret.set((tk) => heatOpt(tk, h.rows, h.cols, h.data, { labels: true, fmt: (v) => pctText(v, 0), max: 100 })); });
+d.cell($("[data-cell=retention]"), { chart: ret, name: "retention", csv: () => { const h = cohorts(); return { cols: [{ key: "c", label: "cohort" }, { key: "w", label: "week" }, { key: "v", label: "%" }], rows: h.data.map(([w, r, v]) => ({ c: h.rows[r], w, v })) }; } });
+
+/* devices donut + three stats */
+const devs = (c) => { const v = c.pair("vis", VIS).value, g = c.gen("dev"); return DEVS.map((k, i) => ({ name: t("a.dev." + k), value: Math.round((v * DEVW[i] * g.float(0.92, 1.08)) / 100), k })); };
+const dev = plot($("#cDev"), () => ({}), (p) => open(p.name, { dev: p.data.k }));
+d.add((c) => { const x = devs(c), tot = x.reduce((a, b) => a + b.value, 0);
+  dev.set((tk) => donutOpt(tk, x, { center: short(tot), sub: t("a.vis") }));
+  $("#devStats").innerHTML = x.map((s) => `<div class="rk-stat"><small>${esc(s.name)}</small><b class="num">${pctText((s.value / tot) * 100, 0)}</b><em class="num">${short(s.value)}</em></div>`).join(""); });
+d.cell($("[data-cell=devices]"), { chart: dev, name: "devices", csv: () => ({ cols: [{ key: "name", label: t("c.device") }, { key: "value", label: t("a.vis") }], rows: devs(d.ctx) }) });
+
+/* provinces: live 3D map + ranking */
+const provVals = (c) => { const g = c.gen("prov"), v = c.pair("vis", VIS).value, tot = Object.values(PROV_W).reduce((a, b) => a + b, 0); return Object.fromEntries(Object.entries(PROV_W).map(([k, w]) => [k, Math.round((v * w) / tot * g.float(0.8, 1.2))])); };
+const pickProv = (k) => { map?.focus?.(k); map?.pulse(k); open(provName(k), { prov: k }); };
+const tip = $("#tip");
+let mapStarted = false;
+provinces().then(() => d.add((c) => {
+  if (mapStarted) return map?.setValues(provVals(c));
+  mapStarted = true;
+  provinceMap($("#map"), { values: provVals(c), onPick: (i) => i && pickProv(i.k),
+    onHover: (i) => { if (!i) return tip.classList.remove("on"); const v = provVals(d.ctx)[i.k];
+      tip.innerHTML = `<b>${esc(provName(i.k))}</b><div><span>${esc(t("a.vis"))}</span><span class="num">${num(v)}</span></div>`;
+      tip.style.left = Math.min(i.x + 14, $("#map").clientWidth - 170) + "px"; tip.style.top = Math.max(6, i.y - 40) + "px"; tip.classList.add("on"); } })
+    .then((m) => { map = m; });
+}));
+d.add((c) => provinces().then(() => { const v = provVals(c); ranked($("#provs"), Object.entries(v).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, value]) => ({ name: provName(k), value, k })), { fmt: short, onPick: (x) => pickProv(x.k) }); }));
+d.cell($("[data-cell=provinces]"), { name: "provinces", csv: () => ({ cols: [{ key: "k", label: t("c.prov") }, { key: "v", label: t("a.vis") }], rows: Object.entries(provVals(d.ctx)).map(([k, v]) => ({ k: provName(k), v })) }) });
+d.cell($("[data-cell=map]"), {});
+
+/* top pages */
+const pageRows = (c) => { const g = c.gen("pages"), v = c.pair("vis", VIS).value * 2.6; return PAGES.map((p, i) => ({ name: p, value: Math.round((v / (i + 1.6)) * g.float(0.7, 1.0)) })).sort((a, b) => b.value - a.value); };
+d.add((c) => { ranked($("#pages"), pageRows(c).map((x) => ({ ...x, sub: "" })), { fmt: (v) => t("a.view", { n: short(v) }), onPick: (x) => open(x.name, { page: x.name }) }); $("#pages").classList.add("latin-names"); });
+d.cell($("[data-cell=pages]"), { name: "pages", csv: () => ({ cols: [{ key: "name", label: t("c.page") }, { key: "value", label: t("c.views") }], rows: pageRows(d.ctx) }) });
+
+/* goals (2 × 2) */
+d.add((c) => {
+  const v = c.pair("vis", VIS).value, g = c.gen("goals");
+  [[0.031, 0.028], [0.014, 0.016], [0.022, 0.018], [0.0031, 0.004]].forEach(([r, tr], i) => {
+    const value = Math.round(v * r * g.float(0.9, 1.1)), target = Math.round(v * tr);
+    goal($("#g" + (i + 1)), { value, target, label: t("a.g" + (i + 1)), fmt: (x) => num(x) });
+  });
+});
+</script>
+</body>
+</html>

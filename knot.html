@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light" data-palette="lapis">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>استودیو گره · رسا کیت</title>
+<meta name="theme-color" content="#091a4d">
+<link rel="icon" href="brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="kit/tokens.css">
+<link rel="stylesheet" href="kit/palettes-extra.css">
+<link rel="stylesheet" href="kit/kit.css">
+<link rel="stylesheet" href="kit/brand.css">
+<style>
+.top{position:sticky;top:0;z-index:50;background:color-mix(in oklch,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .rk-wrap{display:flex;align-items:center;gap:10px;height:60px}
+.top .home{display:flex;align-items:center;gap:10px;font-weight:900}
+.top .home rasa-knot{width:34px}
+.sp{flex:1}
+.studio{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:14px;padding-block:18px 40px;align-items:start}
+@media (max-width:960px){.studio{grid-template-columns:1fr}}
+.stage{position:sticky;top:76px;display:flex;flex-direction:column;gap:12px}
+@media (max-width:960px){.stage{position:static}}
+.canvas{display:grid;place-items:center;aspect-ratio:1;max-height:min(72vh,680px);border-radius:var(--r-card);border:1px solid var(--line);background:var(--bg);transition:background var(--t) var(--ease)}
+.canvas[data-bg=lapis]{background:var(--c30);border-color:transparent;--k-ink:#fff;--k-core:var(--c10)}
+.canvas[data-bg=night]{background:var(--grad-night);border-color:transparent;--k-ink:var(--c10);--k-core:var(--c10)}
+.canvas rasa-knot{width:min(76%,520px)}
+.sizes{display:flex;align-items:flex-end;justify-content:center;gap:clamp(14px,4vw,36px);padding:14px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--card)}
+.sizes figure{display:flex;flex-direction:column;align-items:center;gap:6px;margin:0}
+.sizes figcaption{font-size:11px;color:var(--mute);font-weight:700}
+.panel{display:flex;flex-direction:column;gap:10px}
+.group{padding:14px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--card)}
+.group>h3{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px;font-size:12px;font-weight:800;color:var(--mute)}
+.group>h3::before,.group>h3::after{content:"";flex:1;height:1px;background:var(--line)}
+.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.presets .rk-tile{min-height:96px;gap:6px;font-size:12px}
+.presets .rk-tile rasa-knot{width:46px}
+.presets .rk-tile[aria-pressed=true]{--k-ink:#fff;--k-core:var(--c10)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.seg .rk-tile{min-height:52px;font-size:12px;padding:6px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lbl{display:block;text-align:center;font-size:11px;color:var(--mute);margin-bottom:6px;font-weight:700}
+.step{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:52px;border:1px solid var(--line);border-radius:var(--r-tile);overflow:clip}
+.step button{height:100%;border:0;background:var(--bg-2);font-size:20px;font-weight:900;cursor:pointer}
+.step output{text-align:center;font-size:22px}
+input[type=range]{width:100%;accent-color:var(--c30)}
+.range{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;height:52px;padding-inline:12px;border:1px solid var(--line);border-radius:var(--r-tile)}
+.range output{font-size:18px;min-width:2ch;text-align:center}
+.sw{display:flex;align-items:center;justify-content:space-between;height:52px;padding-inline:14px;border:1px solid var(--line);border-radius:var(--r-tile);font-size:13px;font-weight:800}
+.out{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.code{display:block;margin-top:10px;padding:10px 12px;border-radius:var(--r-in);background:var(--bg-2);font:12px/1.6 var(--font-mono);direction:ltr;text-align:left;word-break:break-all;cursor:pointer}
+</style>
+</head>
+<body>
+<header class="top"><div class="rk-wrap">
+  <a class="home" href="index.html"><rasa-knot preset="rasa"></rasa-knot><span>استودیو گره</span></a>
+  <div class="sp"></div>
+  <a class="rk-btn" href="pages/brand.html">کتاب نشان</a>
+  <button class="rk-icon-btn" id="themeBtn" type="button" aria-label="تم"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg></button>
+</div></header>
+
+<main class="rk-wrap studio">
+  <section class="stage">
+    <div class="canvas" id="canvas" data-bg="ivory"><rasa-knot id="live" preset="rasa" draw spin></rasa-knot></div>
+    <div class="sizes" id="sizes"></div>
+  </section>
+
+  <aside class="panel">
+    <div class="group"><h3>نقش‌ها</h3><div class="presets" id="presets"></div></div>
+    <div class="group"><h3>ساخت</h3>
+      <span class="lbl">قرینه</span><div class="seg" id="n"></div>
+      <div class="row2" style="margin-top:10px">
+        <div><span class="lbl">دور</span><div class="step"><button type="button" data-d="-1" aria-label="کمتر">−</button><output class="num" id="loops">۳</output><button type="button" data-d="1" aria-label="بیشتر">+</button></div></div>
+        <div><span class="lbl">پهنا</span><label class="range"><input type="range" id="width" min="4" max="16" step=".5" value="10"><output class="num" id="widthV">۱۰</output></label></div>
+      </div>
+      <div class="row2" style="margin-top:10px">
+        <div><span class="lbl">فرم</span><div class="seg" id="form"></div></div>
+        <div><span class="lbl">نوک</span><div class="seg" id="tips"></div></div>
+      </div>
+      <div class="row2" style="margin-top:10px">
+        <label class="rk-switch sw">حلقه<input type="checkbox" id="ring"><i></i></label>
+        <label class="rk-switch sw">جفت<input type="checkbox" id="twin"><i></i></label>
+      </div>
+      <span class="lbl" style="margin-top:10px">قلب</span><div class="seg" id="centre"></div>
+    </div>
+    <div class="group"><h3>نمایش</h3>
+      <div class="row2"><div><span class="lbl">خط</span><div class="seg" id="style"></div></div><div><span class="lbl">زمینه</span><div class="seg" id="bg"></div></div></div>
+    </div>
+    <div class="group"><h3>خروجی</h3>
+      <div class="out"><button type="button" class="rk-btn primary" id="svgBtn">SVG</button><button type="button" class="rk-btn" id="pngBtn">PNG</button></div>
+      <code class="code" id="code" title="کپی"></code>
+    </div>
+  </aside>
+</main>
+
+<script type="module">
+import { PRESETS, knotOptions } from "./kit/knot.js";
+import { downloadSVG, downloadPNG, wire } from "./kit/brand.js";
+import { num } from "./kit/i18n.js";
+import { toast } from "./kit/motion.js";
+
+const $ = (s) => document.querySelector(s), html = document.documentElement, live = $("#live");
+const NAMES = { rasa: "رسا", lattice: "خاتم", bloom: "گل", seal: "مهر", sun: "خورشید", compass: "قطب‌نما" };
+let st = {};
+const tiles = (el, list, key) => { el.innerHTML = list.map(([v, l]) => `<button type="button" class="rk-tile" data-k="${key}" data-v="${v}">${l}</button>`).join(""); };
+tiles($("#n"), [["4", num(4)], ["6", num(6)], ["8", num(8)]], "n");
+tiles($("#form"), [["petal", "گلبرگ"], ["star", "ستاره"]], "form");
+tiles($("#tips"), [["pointed", "تیز"], ["round", "گرد"]], "tips");
+tiles($("#centre"), [["none", "هیچ"], ["dot", "خال"], ["star", "خاتم"], ["shamseh", "شمسه"]], "centre");
+tiles($("#style"), [["solid", "پر"], ["line", "خطی"]], "style");
+tiles($("#bg"), [["ivory", "عاجی"], ["lapis", "لاجورد"], ["night", "شب"]], "bg");
+$("#presets").innerHTML = Object.keys(PRESETS).map((p) => `<button type="button" class="rk-tile" data-preset="${p}"><rasa-knot preset="${p}"></rasa-knot>${NAMES[p] || p}</button>`).join("");
+
+function attrs() {
+  const a = { preset: st.preset, n: st.n, loops: st.loops, width: st.width, form: st.form, tips: st.tips, centre: st.centre, twin: st.twin ? "true" : "false", ring: st.ring ? (st.ringR || "true") : "off" };
+  return a;
+}
+function apply(redraw = true) {
+  const a = attrs();
+  for (const k in a) live.setAttribute(k, a[k]);
+  live.toggleAttribute("outline", st.style === "line");
+  $("#canvas").dataset.bg = st.bg;
+  document.querySelectorAll("[data-k]").forEach((b) => b.setAttribute("aria-pressed", String(st[b.dataset.k]) === b.dataset.v));
+  document.querySelectorAll("[data-preset]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.preset === st.preset));
+  $("#loops").textContent = num(st.loops); $("#width").value = st.width; $("#widthV").textContent = num(st.width, st.width % 1 ? 1 : 0);
+  $("#ring").checked = !!st.ring; $("#twin").checked = !!st.twin;
+  $("#sizes").innerHTML = [128, 64, 32].map((px) => `<figure><rasa-knot style="width:${px}px" ${Object.entries(a).map(([k, v]) => `${k}="${v}"`).join(" ")}></rasa-knot><figcaption><bdi>${num(px)} px</bdi></figcaption></figure>`).join("");
+  const code = `<rasa-knot ${Object.entries(a).map(([k, v]) => `${k}="${v}"`).join(" ")}${st.style === "line" ? " outline" : ""} draw spin></rasa-knot>`;
+  $("#code").textContent = code;
+  if (redraw) live.redraw();
+}
+function load(p) {
+  const o = knotOptions({ preset: p });
+  st = { preset: p, n: o.n, loops: o.loops, width: o.width, form: o.form, tips: o.tips, centre: o.centre, twin: o.twin, ring: !!o.ring, ringR: o.ring || 0.88, style: st.style || "solid", bg: st.bg || "ivory" };
+  apply();
+}
+document.addEventListener("click", (e) => {
+  const p = e.target.closest("[data-preset]"); if (p) return load(p.dataset.preset);
+  const b = e.target.closest("[data-k]"); if (b) { st[b.dataset.k] = b.dataset.k === "n" ? +b.dataset.v : b.dataset.v; return apply(b.dataset.k !== "bg"); }
+  const d = e.target.closest("[data-d]"); if (d) { const L = st.twin ? st.n * 2 : st.n; st.loops = Math.max(1, Math.min(L - 1, st.loops + +d.dataset.d)); apply(); }
+});
+$("#width").addEventListener("input", (e) => { st.width = +e.target.value; apply(false); });
+$("#ring").addEventListener("change", (e) => { st.ring = e.target.checked; apply(); });
+$("#twin").addEventListener("change", (e) => { st.twin = e.target.checked; apply(); });
+const name = () => `knot-${st.preset}-${st.n}-${st.loops}`;
+$("#svgBtn").addEventListener("click", () => downloadSVG(live, name()));
+$("#pngBtn").addEventListener("click", () => downloadPNG(live, name(), 2048));
+$("#code").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("#code").textContent); } catch { /* */ } toast("کپی شد"); });
+
+const q = new URLSearchParams(location.search);
+let theme = q.get("theme"); try { theme = theme || localStorage.rkTheme; } catch { /* */ }
+html.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+$("#themeBtn").addEventListener("click", () => { html.dataset.theme = html.dataset.theme === "dark" ? "light" : "dark"; try { localStorage.rkTheme = html.dataset.theme; } catch { /* */ } });
+wire();
+st.bg = q.get("bg") || "ivory"; st.style = q.get("style") || "solid";
+load(q.get("preset") || "rasa");
+</script>
+</body>
+</html>

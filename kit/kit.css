@@ -1,4 +1,9 @@
-/* Rasa Kit · kit.css — components. Load after tokens.css. Every colour is a token. RTL first. */
+/* Rasa Kit · kit.css — core components. MIT.
+   Load after tokens.css. Every colour is a token. RTL first, logical properties.
+   Layout   .rk-wrap .rk-section .rk-head .rk-grid(.g2|.g3|.g4) .rk-bento .rk-divider
+   Surfaces .rk-card(.tick) .rk-kpi(.split|.rk-live) .rk-night .rk-swatch .rk-motif
+   Controls .rk-btn(.primary) .rk-tag(.accent|.plain) .rk-tile(s) .rk-field .rk-switch .rk-cal/.rk-day .rk-palette
+   Chrome   .rk-tabbar .rk-toast .rk-dot .rk-grad · helpers .mute .num .latin .sr (ui.css) */
 
 *,*::before,*::after{box-sizing:border-box}
 html{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-text-size-adjust:100%;overflow-x:clip;scroll-behavior:smooth}
@@ -12,7 +17,7 @@ a{color:inherit;text-decoration:none}
 .mute{color:var(--mute)}
 .latin{direction:ltr;unicode-bidi:isolate;font-family:var(--font-mono)}
 .rk-wrap{max-width:1240px;margin-inline:auto;padding-inline:clamp(14px,4vw,32px)}
-.rk-grad{background:var(--grad-live);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rk-grad{background:var(--grad-text,var(--grad-live));-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* ---------- motifs ---------- */
 .rk-motif{display:block;width:100%;height:100%;overflow:visible}
@@ -44,8 +49,8 @@ rasa-motif{display:block;color:var(--motif-1)}
 .rk-divider rasa-motif{width:40px;height:40px}
 
 /* ---------- chips, tags, dot ---------- */
-.rk-tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:var(--r-chip);background:color-mix(in oklch,var(--pri) 12%,transparent);color:var(--pri)}
-.rk-tag.accent{background:color-mix(in oklch,var(--accent) 20%,transparent);color:color-mix(in oklch,var(--accent) 70%,var(--ink))}
+.rk-tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:var(--r-chip);background:color-mix(in oklch,var(--pri) 12%,transparent);color:color-mix(in oklch,var(--pri) 80%,var(--ink))} /* tinted chip: brand text nudged toward ink keeps 4.5:1 */
+.rk-tag.accent{background:color-mix(in oklch,var(--accent) 20%,transparent);color:color-mix(in oklch,var(--accent) 30%,var(--ink))}
 .rk-tag.plain{background:var(--bg-2);color:var(--mute)}
 .rk-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--pri);animation:rk-breathe 2.4s infinite}
 @keyframes rk-breathe{0%{box-shadow:0 0 0 0 var(--glow)}70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
@@ -70,7 +75,7 @@ rasa-motif{display:block;color:var(--motif-1)}
 .rk-kpi .cmp{font-size:12px;font-weight:800;color:var(--pri)}
 .rk-kpi .cmp.down{color:var(--bad)}
 .rk-kpi .cmp small{color:var(--mute);font-weight:500}
-.rk-kpi.rk-live .label,.rk-kpi.rk-live .unit,.rk-kpi.rk-live .cmp,.rk-kpi.rk-live .cmp small{color:inherit;opacity:.85}
+.rk-kpi.rk-live .label,.rk-kpi.rk-live .unit,.rk-kpi.rk-live .cmp,.rk-kpi.rk-live .cmp small{color:inherit}
 .rk-kpi.rk-live .ic{background:color-mix(in oklch,var(--on-live) 16%,transparent);color:inherit}
 /* split KPI: both halves carry content */
 .rk-kpi.split{flex-direction:row;justify-content:space-around;text-align:center}
@@ -126,17 +131,17 @@ rasa-motif{display:block;color:var(--motif-1)}
 .rk-cal-title span{color:var(--mute);font-weight:700}
 .rk-cal-week,.rk-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
 .rk-cal-week span{font-size:11px;color:var(--mute);font-weight:800;padding-block:4px}
-.rk-cal-week .off{color:var(--bad)}
+.rk-cal-week .off{color:var(--mute)}
 .rk-day{position:relative;aspect-ratio:1;border:0;border-radius:10px;background:transparent;font-weight:800;font-size:14px;cursor:pointer;transition:background var(--t-fast) var(--ease),transform var(--t-fast) var(--ease)}
 .rk-day:hover{background:var(--bg-2)}
 .rk-day:active{transform:scale(.92)}
-.rk-day.off{color:color-mix(in oklch,var(--bad) 85%,var(--ink))}
+.rk-day.off{color:var(--mute)}
 .rk-day b{position:absolute;bottom:5px;inset-inline:calc(50% - 2px);width:4px;height:4px;border-radius:50%;background:var(--bad)}
 .rk-day.today{box-shadow:inset 0 0 0 1.5px var(--pri)}
 .rk-day.mid{background:color-mix(in oklch,var(--pri) 14%,transparent);border-radius:4px}
 .rk-day.sel{background:var(--grad-live);color:var(--on-live)}
 .rk-day.sel b{background:var(--on-live)}
-.rk-day.heat{background:color-mix(in oklch,var(--pri) var(--heat),var(--bg-2))}
+.rk-day.heat{background:color-mix(in oklch,var(--pri) var(--heat),var(--bg-2));color:var(--ink)} /* heat tops out at 45% so the digits keep 4.5:1 */
 .rk-day.heat:hover{outline:2px solid var(--pri)}
 .rk-cal-months{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .rk-cal-months button{height:52px;border-radius:var(--r-tile);border:1px solid var(--line);background:var(--card);font-weight:800;cursor:pointer}
@@ -156,7 +161,7 @@ rasa-motif{display:block;color:var(--motif-1)}
 .rk-palette li.empty{color:var(--mute);justify-content:center;cursor:default}
 
 /* ---------- toast, caret, words ---------- */
-.rk-toast{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));inset-inline-start:50%;translate:50% 0;z-index:90;display:flex;align-items:center;gap:10px;padding:11px 16px;border-radius:var(--r-tile);background:var(--card);border:1px solid var(--line);box-shadow:0 12px 40px -12px #0007;font-size:13px;font-weight:700;transform:translateY(160%);transition:transform .45s var(--ease)}
+.rk-toast{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));left:50%;translate:-50% 0;z-index:90;display:flex;align-items:center;gap:10px;padding:11px 16px;border-radius:var(--r-tile);background:var(--card);border:1px solid var(--line);box-shadow:0 12px 40px -12px #0007;font-size:13px;font-weight:700;transform:translateY(160%);transition:transform .45s var(--ease)}
 .rk-toast.on{transform:none}
 .rk-caret{display:inline-block;width:2px;height:1.1em;background:var(--pri);vertical-align:middle;animation:rk-blink 1s steps(1) infinite}
 @keyframes rk-blink{50%{opacity:0}}
@@ -174,5 +179,8 @@ rasa-motif{display:block;color:var(--motif-1)}
   body.has-tabbar .rk-toast{bottom:calc(84px + env(safe-area-inset-bottom))}
 }
 
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+/* a lone last card spans its row (symmetry rule) */
+@media (min-width:981px){.rk-grid.g4>:last-child:nth-child(4n+1){grid-column:1/-1}.rk-grid.g3>:last-child:nth-child(3n+1){grid-column:1/-1}}
+@media (max-width:980px){.rk-grid.g4>:last-child:nth-child(odd){grid-column:1/-1}}

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light" data-palette="rasa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>پلن‌ها · رسا کیت</title>
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../kit/layout.css">
+<style>
+.top{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;padding-block:clamp(36px,6vw,64px) 26px}
+.top h1{font-size:clamp(32px,5vw,56px);font-weight:900;line-height:1.15}
+.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:var(--r-tile);background:var(--bg-2);border:1px solid var(--line);width:min(320px,100%)}
+.seg button{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:6px;height:44px;border:0;background:none;font-weight:800;color:var(--mute);cursor:pointer;transition:color var(--t) var(--ease)}
+.seg button[aria-pressed=true]{color:var(--on-live)}
+.seg .thumb{position:absolute;top:4px;bottom:4px;inset-inline-start:4px;width:calc(50% - 4px);border-radius:var(--r-in);background:var(--grad-live);transition:inset-inline-start var(--t) var(--ease)}
+.seg[data-y] .thumb{inset-inline-start:50%}
+.seg .gift{font-size:10px;padding:2px 6px;border-radius:var(--r-chip);background:color-mix(in oklch,var(--pri) 14%,transparent);color:var(--pri)}
+.seg button[aria-pressed=true] .gift{background:color-mix(in oklch,var(--on-live) 18%,transparent);color:inherit}
+/* plans */
+.plans{align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:28px 20px 22px}
+.plan .ic{display:grid;place-items:center;width:52px;height:52px;border-radius:var(--r-tile);background:color-mix(in oklch,var(--pri) 12%,transparent);color:var(--pri)}
+.plan.rk-live .ic{background:color-mix(in oklch,var(--on-live) 16%,transparent);color:inherit}
+.plan .ic .rk-ic{width:24px;height:24px}
+.plan h2{font-size:20px;font-weight:900}
+.plan .price{display:flex;align-items:baseline;justify-content:center;gap:6px}
+.plan .price b{font-size:clamp(44px,5vw,56px);line-height:1}
+.plan .price small,.plan .per{font-size:12px;color:var(--mute)}
+.plan.rk-live .price small,.plan.rk-live .per{color:inherit}
+.plan .facts{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;margin-block:10px 4px}
+.plan .facts div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:var(--r-in);background:var(--bg-2)}
+.plan.rk-live .facts div{background:color-mix(in oklch,var(--on-live) 12%,transparent)}
+.plan .facts b{font-size:18px;line-height:1.2}.plan .facts small{font-size:11px;opacity:.75}
+.plan .facts .rk-ic{width:16px;height:16px;opacity:.8}
+.plan .rk-btn{width:100%;margin-top:auto;height:50px}
+.plan.rk-live .rk-btn{background:var(--on-live);color:var(--pri);border:0}
+.plan .spark{position:absolute;top:14px;inset-inline-end:14px;display:flex;align-items:center;gap:4px;padding:4px 10px;border-radius:var(--r-chip);background:var(--brand-yellow);color:var(--brand-yellow-fg);font-size:11px;font-weight:900}
+.plan .spark .rk-ic{width:13px;height:13px}
+.plan.rk-live{transform:translateY(-8px);box-shadow:0 30px 60px -30px var(--glow)}
+@media (max-width:980px){.plan.rk-live{transform:none}}
+/* comparison: a table on wide screens, one card per feature on phones */
+.cmp{margin-top:clamp(40px,6vw,70px)}
+.cmp table{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden}
+.cmp th,.cmp td{padding:14px 16px;text-align:center;border-bottom:1px solid var(--line);font-size:14px}
+.cmp tr:last-child td{border-bottom:0}
+.cmp th{font-size:13px;color:var(--mute);font-weight:800;background:var(--bg-2)}
+.cmp th.hot{background:var(--grad-live);color:var(--on-live)}
+.cmp td.hot{background:color-mix(in oklch,var(--pri) 6%,transparent)}
+.cmp td:first-child,.cmp th:first-child{text-align:start;font-weight:800}
+.cmp td:first-child .rk-ic{width:18px;height:18px;color:var(--pri);vertical-align:-4px;margin-inline-end:8px}
+.cmp .yes{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:color-mix(in oklch,var(--pri) 14%,transparent);color:var(--pri)}
+.cmp .yes .rk-ic{width:15px;height:15px}
+.cmp .no{display:inline-block;width:12px;height:2px;border-radius:2px;background:var(--line)}
+.cmp td b{font-size:16px}
+@media (max-width:760px){
+  .cmp table,.cmp tbody,.cmp tr,.cmp td{display:block;border:0;background:none}
+  .cmp thead{display:none}
+  .cmp tbody{display:grid;gap:8px}
+  .cmp tr{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:12px;border:1px solid var(--line);border-radius:var(--r-tile);background:var(--card)}
+  .cmp td{padding:6px 2px;border:0;display:flex;flex-direction:column;align-items:center;gap:4px}
+  .cmp td:first-child{grid-column:1/-1;flex-direction:row;justify-content:center;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  .cmp td:not(:first-child)::before{content:attr(data-plan);font-size:11px;color:var(--mute);font-weight:700}
+  .cmp td.hot{border-radius:var(--r-in)}
+}
+.trust{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin-top:28px;color:var(--mute);font-size:13px;font-weight:700}
+.trust span{display:flex;align-items:center;gap:8px}.trust .rk-ic{width:18px;height:18px;color:var(--pri)}
+</style>
+</head>
+<body>
+<main class="rk-wrap" id="main">
+  <section class="top">
+    <rasa-motif class="rk-medal" kind="shamseh" spin style="width:52px;height:52px"></rasa-motif>
+    <h1><span data-i18n="p.t1">پلن</span> <span class="rk-grad" data-i18n="p.t2">مناسب</span></h1>
+    <div class="seg" id="seg"><span class="thumb"></span>
+      <button type="button" data-cycle="m" aria-pressed="true" data-i18n="p.monthly">ماهانه</button>
+      <button type="button" data-cycle="y" aria-pressed="false"><span data-i18n="p.yearly">سالانه</span><span class="gift" data-i18n="p.gift">۲ ماه هدیه</span></button>
+    </div>
+  </section>
+
+  <div class="rk-grid g3 plans" id="plans" data-reveal></div>
+
+  <section class="cmp">
+    <div class="rk-head"><rasa-motif class="rk-medal" kind="khataei"></rasa-motif><h2><span data-i18n="p.c1">مقایسه</span> <span class="rk-grad" data-i18n="p.c2">کامل</span></h2></div>
+    <table id="cmp"></table>
+    <div class="trust"><span><i data-ic="shield"></i><span data-i18n="p.tr1">پرداخت امن</span></span><span><i data-ic="refresh"></i><span data-i18n="p.tr2">لغو هر ماه</span></span><span><i data-ic="message"></i><span data-i18n="p.tr3">پشتیبانی ۷ روز هفته</span></span></div>
+  </section>
+</main>
+
+<script type="module">
+import { register, t, num } from "../kit/i18n.js";
+import { site, icon, mark } from "../kit/layout.js";
+import { reveal, pop, toast } from "../kit/motion.js";
+
+register({
+  fa: { "p.t1": "پلن", "p.t2": "مناسب", "p.monthly": "ماهانه", "p.yearly": "سالانه", "p.gift": "۲ ماه هدیه", "p.n1": "پایه", "p.n2": "رشد", "p.n3": "حرفه‌ای", "p.k": "هزار تومان", "p.pm": "در ماه", "p.py": "در ماه، پرداخت سالانه",
+    "p.staff": "همکار", "p.sms": "پیامک", "p.branch": "شعبه", "p.store": "گیگ فایل", "p.inf": "نامحدود", "p.pick": "انتخاب", "p.best": "پیشنهاد ما", "p.c1": "مقایسه", "p.c2": "کامل", "p.feat": "امکان", "p.picked": "پلن {p} انتخاب شد",
+    "p.r1": "نوبت آنلاین", "p.r2": "پیش‌پرداخت", "p.r3": "یادآوری پیامکی", "p.r4": "ربات بله و تلگرام", "p.r5": "گزارش زنده", "p.r6": "چند شعبه", "p.r7": "دامنه اختصاصی", "p.r8": "همکاران",
+    "p.tr1": "پرداخت امن", "p.tr2": "لغو هر ماه", "p.tr3": "پشتیبانی ۷ روز هفته", "p.nav1": "پلن‌ها", "p.nav2": "مقایسه", "p.nav3": "سایت", "p.start": "شروع رایگان" },
+  ar: { "p.t1": "الباقة", "p.t2": "المناسبة", "p.monthly": "شهري", "p.yearly": "سنوي", "p.gift": "شهران هدية", "p.n1": "أساسية", "p.n2": "نمو", "p.n3": "احترافية", "p.k": "ألف تومان", "p.pm": "شهريًا", "p.py": "شهريًا، دفع سنوي",
+    "p.staff": "زميل", "p.sms": "رسالة", "p.branch": "فرع", "p.store": "غيغا ملفات", "p.inf": "غير محدود", "p.pick": "اختيار", "p.best": "نوصي بها", "p.c1": "مقارنة", "p.c2": "كاملة", "p.feat": "الميزة", "p.picked": "تم اختيار باقة {p}",
+    "p.r1": "حجز أونلاين", "p.r2": "عربون", "p.r3": "تذكير برسائل", "p.r4": "روبوت بله وتلغرام", "p.r5": "تقارير حية", "p.r6": "عدة فروع", "p.r7": "نطاق خاص", "p.r8": "الزملاء",
+    "p.tr1": "دفع آمن", "p.tr2": "إلغاء شهري", "p.tr3": "دعم طوال الأسبوع", "p.nav1": "الباقات", "p.nav2": "مقارنة", "p.nav3": "الموقع", "p.start": "ابدأ مجانًا" },
+  en: { "p.t1": "The right", "p.t2": "plan", "p.monthly": "Monthly", "p.yearly": "Yearly", "p.gift": "2 months free", "p.n1": "Basic", "p.n2": "Growth", "p.n3": "Pro", "p.k": "k toman", "p.pm": "per month", "p.py": "per month, billed yearly",
+    "p.staff": "staff", "p.sms": "texts", "p.branch": "branch", "p.store": "GB files", "p.inf": "Unlimited", "p.pick": "Choose", "p.best": "Our pick", "p.c1": "Full", "p.c2": "comparison", "p.feat": "Feature", "p.picked": "{p} plan chosen",
+    "p.r1": "Online booking", "p.r2": "Deposits", "p.r3": "Text reminders", "p.r4": "Bale & Telegram bot", "p.r5": "Live reports", "p.r6": "Multi-branch", "p.r7": "Custom domain", "p.r8": "Staff",
+    "p.tr1": "Secure payment", "p.tr2": "Cancel monthly", "p.tr3": "Support 7 days a week", "p.nav1": "Plans", "p.nav2": "Compare", "p.nav3": "Website", "p.start": "Start free" },
+});
+
+const $ = (s) => document.querySelector(s);
+site({ links: [{ href: "#main", key: "p.nav1", active: true }, { href: "#cmp", key: "p.nav2" }, { href: "pages/landing.html", key: "p.nav3" }], cta: { href: "pages/auth.html#register", key: "p.start" } });
+
+const PLANS = [
+  { id: "n1", ic: "sparkle", m: 290, facts: [["users", 3, "p.staff"], ["message", 300, "p.sms"]] },
+  { id: "n2", ic: "trend", m: 590, best: true, facts: [["users", 8, "p.staff"], ["message", 1000, "p.sms"]] },
+  { id: "n3", ic: "zap", m: 990, facts: [["users", 0, "p.staff"], ["message", 3000, "p.sms"]] },
+];
+let yearly = false;
+const price = (p) => (yearly ? Math.round((p.m * 10) / 12) : p.m);
+function drawPlans() {
+  $("#plans").innerHTML = PLANS.map((p) => `<div class="rk-card plan ${p.best ? "rk-live" : "tick"}">${p.best ? `<span class="rk-watermark" data-rk-mark></span><span class="spark">${icon("star")}${t("p.best")}</span>` : ""}
+    <span class="ic">${icon(p.ic)}</span><h2>${t("p." + p.id)}</h2>
+    <div class="price"><b class="num" data-p="${p.id}">${num(price(p))}</b><small>${t("p.k")}</small></div><span class="per">${t(yearly ? "p.py" : "p.pm")}</span>
+    <div class="facts">${p.facts.map(([ic, v, k]) => `<div>${icon(ic)}<b class="num">${v ? num(v) : t("p.inf")}</b><small>${t(k)}</small></div>`).join("")}</div>
+    <button type="button" class="rk-btn ${p.best ? "" : "primary"}" data-pick="${p.id}">${t("p.pick")}</button></div>`).join("");
+  mark($("#plans"));
+}
+const ROWS = [["calendar", "p.r1", [1, 1, 1]], ["wallet", "p.r2", [1, 1, 1]], ["message", "p.r3", [1, 1, 1]], ["send", "p.r4", [0, 1, 1]], ["chart", "p.r5", [0, 1, 1]], ["layers", "p.r6", [0, 0, 1]], ["globe", "p.r7", [0, 0, 1]], ["users", "p.r8", [3, 8, -1]]];
+function drawCmp() {
+  const head = `<thead><tr><th>${t("p.feat")}</th>${PLANS.map((p) => `<th class="${p.best ? "hot" : ""}">${t("p." + p.id)}</th>`).join("")}</tr></thead>`;
+  const cell = (v) => (v === 1 ? `<span class="yes">${icon("check")}</span>` : v === 0 ? '<span class="no"></span>' : v < 0 ? `<b>${t("p.inf")}</b>` : `<b class="num">${num(v)}</b>`);
+  $("#cmp").innerHTML = head + `<tbody>${ROWS.map(([ic, k, vals]) => `<tr><td>${icon(ic)}${t(k)}</td>${vals.map((v, i) => `<td class="${PLANS[i].best ? "hot" : ""}" data-plan="${t("p." + PLANS[i].id)}">${cell(v)}</td>`).join("")}</tr>`).join("")}</tbody>`;
+}
+const render = () => { drawPlans(); drawCmp(); };
+render(); document.addEventListener("rk:lang", render);
+
+$("#seg").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  yearly = b.dataset.cycle === "y"; $("#seg").toggleAttribute("data-y", yearly);
+  $("#seg").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  PLANS.forEach((p) => { const el = document.querySelector(`[data-p="${p.id}"]`); el.textContent = num(price(p)); pop(el); });
+  document.querySelectorAll(".plan .per").forEach((s) => (s.textContent = t(yearly ? "p.py" : "p.pm")));
+});
+$("#plans").addEventListener("click", (e) => { const b = e.target.closest("[data-pick]"); if (b) toast(t("p.picked", { p: t("p." + b.dataset.pick) })); });
+reveal();
+</script>
+</body>
+</html>

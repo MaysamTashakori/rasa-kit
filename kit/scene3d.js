@@ -1,12 +1,14 @@
-// Rasa Kit · scene3d.js — a living 3D tile court (کاشی) with a golden shamseh, on Three.js (MIT).
+// Rasa Kit · scene3d.js — a living 3D tile court (کاشی) with a golden shamseh, on Three.js. MIT.
 // Needs an import map entry for "three" (vendor/three.module.min.js). Load lazily: it is the heaviest module.
 // const s = await tileCourt(canvas); s.pulse(); s.dispose();
 import * as THREE from "three";
 
 const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim() || "#888";
 
+/** a living 3D tile court with a golden shamseh on a canvas; returns {pulse, dispose} */
 export async function tileCourt(canvas, { size = 30 } = {}) {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!canvas.hasAttribute("aria-label")) { canvas.setAttribute("role", "img"); canvas.setAttribute("aria-label", "حیاط کاشی سه‌بعدی با شمسهٔ طلایی"); }
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(42, 1, 0.1, 200);

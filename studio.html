@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light" data-palette="women">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>استودیو پرامپت | رسا کیت</title>
+<meta name="description" content="طراحی را با کاشی و چیپ بچین، پیش‌نمایش زنده را ببین و پرامپت نهایی را برای ایجنت هوش مصنوعی بگیر">
+<meta name="theme-color" content="#04130d">
+<link rel="icon" href="brand/rasa-symbol-dark.svg">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="kit/tokens.css">
+<link rel="stylesheet" href="kit/kit.css">
+<style id="customPal"></style>
+<style>
+/* ---------- page shell ---------- */
+.top{position:sticky;top:0;z-index:50;background:color-mix(in oklch,var(--bg) 80%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .bar{display:flex;align-items:center;gap:10px;height:60px;max-width:1680px;margin-inline:auto;padding-inline:clamp(10px,2vw,20px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:16px;white-space:nowrap;min-width:0}
+.logo .mark{display:grid;place-items:center;width:38px;height:38px;border-radius:var(--r-tile);background:var(--grad-live);flex:none}
+.logo .mark img{width:24px;height:24px}
+.logo small{display:block;font-size:11px;font-weight:500;color:var(--mute);line-height:1.2}
+.sp{flex:1}
+.seg{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:var(--r-in);background:var(--card)}
+.seg button{display:flex;align-items:center;justify-content:center;gap:6px;height:32px;min-width:36px;padding-inline:10px;border:0;border-radius:calc(var(--r-in) - 4px);background:transparent;color:var(--mute);font-weight:800;font-size:12.5px;cursor:pointer;transition:background var(--t) var(--ease),color var(--t) var(--ease)}
+.seg button[aria-pressed=true]{background:var(--pri);color:var(--pri-ink)}
+.seg button svg{width:16px;height:16px}
+.seg button:focus-visible{outline:2px solid var(--pri);outline-offset:1px}
+
+/* ---------- starters ---------- */
+.starters{max-width:1680px;margin-inline:auto;padding:14px clamp(10px,2vw,20px) 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pre{display:flex;align-items:center;gap:8px;height:42px;padding-inline:8px 14px;border:1px solid var(--line);border-radius:var(--r-tile);background:var(--card);font-weight:800;font-size:13px;cursor:pointer;transition:border-color var(--t) var(--ease),transform var(--t-fast) var(--ease)}
+.pre:hover{border-color:var(--pri)}.pre:active{transform:scale(.97)}
+.pre .ic{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:color-mix(in oklch,var(--pri) 12%,transparent);color:var(--pri)}
+.pre .ic svg{width:16px;height:16px}
+.pre.mine .ic{background:var(--bg-2);color:var(--mute)}
+.pre .x{display:grid;place-items:center;width:22px;height:22px;margin-inline-start:2px;border-radius:6px;color:var(--mute)}
+.pre .x:hover{background:var(--bg-2);color:var(--ink)}
+.pre .x svg{width:13px;height:13px}
+.starters .div{width:1px;height:26px;background:var(--line);margin-inline:4px}
+.savep{height:42px;padding-inline:12px;border:1px dashed color-mix(in oklch,var(--pri) 45%,var(--line));border-radius:var(--r-tile);background:transparent;color:var(--pri);font-weight:800;font-size:13px;display:flex;align-items:center;gap:6px;cursor:pointer}
+.savep svg{width:16px;height:16px}
+
+/* ---------- three zones ---------- */
+.studio{display:grid;grid-template-columns:minmax(300px,370px) minmax(0,1.05fr) minmax(0,1fr);gap:14px;max-width:1680px;margin-inline:auto;padding:14px clamp(10px,2vw,20px) 28px;align-items:start}
+.zone{min-width:0}
+.zhead{display:flex;align-items:center;gap:8px;min-height:44px;margin-bottom:8px}
+.zhead h2{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:900}
+.zhead h2 svg{width:18px;height:18px;color:var(--pri)}
+
+/* steps (accordion: one open at a time) */
+.steps{display:grid;gap:8px}
+.step{border:1px solid var(--line);border-radius:var(--r-card);background:var(--card);overflow:clip;transition:border-color var(--t) var(--ease)}
+.step.open{border-color:color-mix(in oklch,var(--pri) 40%,var(--line))}
+.shead{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:8px 10px;border:0;background:transparent;cursor:pointer;text-align:start}
+.shead .n{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:var(--r-in);background:var(--bg-2);font-weight:900;font-size:14px;color:var(--mute);transition:background var(--t) var(--ease),color var(--t) var(--ease)}
+.step.open .shead .n{background:var(--grad-live);color:var(--on-live)}
+.shead .ic{color:var(--pri);flex:none}.shead .ic svg{width:18px;height:18px;display:block}
+.shead b{font-weight:900;font-size:14px;white-space:nowrap}
+.shead .sum{flex:1;min-width:0;text-align:end;color:var(--mute);font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:clip;-webkit-mask:linear-gradient(to left,#000 80%,transparent);mask:linear-gradient(to left,#000 80%,transparent)}
+[dir=rtl] .shead .sum{-webkit-mask:linear-gradient(to right,#000 80%,transparent);mask:linear-gradient(to right,#000 80%,transparent)}
+.shead .chev{flex:none;color:var(--mute);transition:rotate var(--t) var(--ease)}.shead .chev svg{width:16px;height:16px;display:block}
+.step.open .shead .chev{rotate:180deg}
+.sbody{display:none;padding:4px 12px 14px}
+.step.open .sbody{display:grid;gap:12px;animation:rise .32s var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}}
+.grp{display:grid;gap:6px}
+.grp>small{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:var(--mute)}
+.grp>small i{flex:1;height:1px;background:var(--line)}
+.next{justify-self:end;display:flex;align-items:center;gap:6px;height:34px;padding-inline:12px;border:1px solid var(--line);border-radius:var(--r-in);background:var(--card);font-weight:800;font-size:12.5px;cursor:pointer;color:var(--pri)}
+.next svg{width:15px;height:15px}
+[dir=rtl] .next svg{transform:scaleX(-1)}
+
+/* tiles + chips */
+.tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,74px),1fr));gap:6px}
+.tl.c3{grid-template-columns:repeat(3,1fr)}.tl.c2{grid-template-columns:repeat(2,1fr)}.tl.c4{grid-template-columns:repeat(4,1fr)}
+.t{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:64px;padding:8px 4px;border:1px solid var(--line);border-radius:var(--r-tile);background:var(--card);font-weight:800;font-size:12px;line-height:1.3;text-align:center;cursor:pointer;transition:transform var(--t-fast) var(--ease),border-color var(--t) var(--ease),background var(--t) var(--ease)}
+.t:hover{border-color:color-mix(in oklch,var(--pri) 50%,var(--line))}
+.t:active{transform:scale(.97)}
+.t svg{width:20px;height:20px}
+.t .g{font-size:17px;font-weight:900;line-height:20px;font-family:var(--font)}
+.t[aria-pressed=true]{background:var(--grad-live);color:var(--on-live);border-color:transparent}
+.t .sw{display:flex;width:40px;height:16px;border-radius:5px;overflow:hidden;box-shadow:inset 0 0 0 1px color-mix(in oklch,var(--ink) 12%,transparent)}
+.t .sw i{flex:1}
+.t .mo{width:30px;height:30px;color:var(--motif-1)}
+.t[aria-pressed=true] .mo{--motif-1:var(--on-live);--motif-2:var(--on-live);--motif-3:var(--on-live)}
+.t .fs{font-size:19px;line-height:22px;font-weight:700}
+.t small{font-size:10px;font-weight:600;opacity:.75;direction:ltr}
+.ch{display:flex;flex-wrap:wrap;gap:6px}
+.c{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding-inline:10px;border:1px solid var(--line);border-radius:var(--r-chip);background:var(--card);font-weight:800;font-size:12px;cursor:pointer;transition:background var(--t) var(--ease),border-color var(--t) var(--ease),transform var(--t-fast) var(--ease)}
+.c:active{transform:scale(.96)}
+.c svg{width:15px;height:15px}
+.c[aria-pressed=true]{background:color-mix(in oklch,var(--pri) 14%,var(--card));border-color:color-mix(in oklch,var(--pri) 55%,transparent);color:var(--pri)}
+.c[aria-pressed=true]::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.c.rule{cursor:default;padding-inline-end:4px}
+.c.rule[data-kind=avoid]{color:var(--ink)}
+.c.rule button{display:grid;place-items:center;width:24px;height:24px;border:0;border-radius:50%;background:transparent;color:var(--mute);cursor:pointer}
+.c.rule button:hover{background:var(--bg-2);color:var(--ink)}
+.c.rule button svg{width:12px;height:12px}
+.c.rule[data-kind=avoid]::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--bad)}
+.c.rule[data-kind=must]::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--pri)}
+.addrow{display:flex;gap:6px}
+.addrow .rk-field{flex:1;padding:4px 8px}
+.addrow .rk-field input{font-size:14px;height:30px;font-weight:700}
+.addrow .rk-field .ic{width:30px;height:30px;border-radius:8px}
+.addrow .rk-icon-btn{height:auto;width:44px}
+.rk-field input,.rk-field textarea{color:var(--ink)}
+.rk-field textarea{width:100%;min-height:92px;border:0;background:transparent;outline:none;resize:vertical;font-size:14px;font-weight:600;line-height:1.9;padding-block:4px}
+.rk-field.tall{align-items:flex-start}
+.rk-field input::placeholder,.rk-field textarea::placeholder{color:color-mix(in oklch,var(--mute) 70%,transparent);font-weight:500}
+.colorf input[type=color]{width:40px;height:40px;flex:none;padding:0;border:0;border-radius:12px;background:none;cursor:pointer}
+.colorf input[type=color]::-webkit-color-swatch-wrapper{padding:0}.colorf input[type=color]::-webkit-color-swatch{border:0;border-radius:12px}
+.colorf .hex{font-family:var(--font-mono);direction:ltr;text-align:start;font-size:16px!important}
+[dir=rtl] .colorf .hex{text-align:end}
+
+/* preview */
+.pvbox{position:relative;border:1px solid var(--line);border-radius:var(--r-card);background:var(--bg-2);overflow:clip}
+.frame{direction:ltr;position:relative;margin-inline:auto;overflow:clip}
+.frame iframe{display:block;border:0;background:var(--bg);transform-origin:top left}
+.pv.phone .frame{border-inline:1px solid var(--line)}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:var(--mute)}
+
+/* prompt */
+.out .zhead .stats{display:flex;gap:12px;margin-inline-start:auto}
+.stat{display:flex;align-items:baseline;gap:4px}
+.stat b{font-size:20px;line-height:1}
+.stat small{font-size:11px;color:var(--mute)}
+.ed{position:relative;flex:1;min-height:0;border:1px solid var(--line);border-radius:var(--r-card);background:var(--card);overflow:clip;display:flex;flex-direction:column}
+.ed .tabs{display:flex;align-items:center;gap:8px;padding:8px;border-bottom:1px solid var(--line)}
+.ed pre{flex:1;min-height:0;margin:0;padding:14px 16px 18px;overflow-y:auto;overflow-x:hidden;white-space:pre-wrap;overflow-wrap:anywhere;font:500 13px/1.95 var(--font);color:var(--ink);tab-size:2}
+.ed pre[dir=ltr]{font-family:"Outfit","Vazirmatn",system-ui,sans-serif}
+.ed pre .h{display:block;font-weight:900;color:var(--pri);font-size:14.5px;margin-top:4px}
+.ed pre .h1{font-size:17px;color:var(--ink)}
+.ed pre .cl{display:block;direction:ltr;text-align:left;font-family:var(--font-mono);font-size:12px;line-height:1.7;background:var(--bg-2);padding-inline:10px;color:color-mix(in oklch,var(--ink) 85%,var(--pri))}
+.ed pre .cl.f{color:var(--mute)}
+.ed pre code{font-family:var(--font-mono);font-size:.92em;padding:0 4px;border-radius:5px;background:var(--bg-2);color:color-mix(in oklch,var(--ink) 75%,var(--pri));unicode-bidi:isolate;direction:ltr}
+.ed pre .ck{color:var(--pri);font-weight:900}
+.ed pre.json{font-family:var(--font-mono);font-size:12px;line-height:1.7}
+.acts{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin-top:10px}
+.acts .rk-btn{height:48px}
+.acts .rk-btn.primary{font-size:15px}
+
+/* desktop: preview and prompt fill the screen */
+@media (min-width:1181px){
+  .pv,.out{position:sticky;top:74px;height:calc(100dvh - 90px);min-height:560px;display:flex;flex-direction:column}
+  .pvbox{flex:1;min-height:0}
+}
+@media (max-width:1180px){
+  .studio{grid-template-columns:minmax(290px,360px) minmax(0,1fr)}
+  .pv{position:sticky;top:74px}
+  .out{grid-column:1/-1}
+  .ed pre{max-height:70vh}
+}
+@media (max-width:820px){
+  .studio{grid-template-columns:minmax(0,1fr);gap:18px}
+  .pv{position:static}
+  .out{padding-bottom:70px}
+  .acts{position:fixed;inset-inline:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;margin:0;padding:6px;border:1px solid var(--line);border-radius:var(--r-card);background:color-mix(in oklch,var(--card) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 14px 40px -16px #0008}
+  .acts .rk-btn{height:46px}
+  .rk-toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+  .logo small,.hide-s{display:none}
+  .top .bar{gap:6px}
+  .seg button{padding-inline:8px;min-width:32px}
+  .stat b{font-size:17px}
+}
+@media (max-width:400px){.acts .rk-btn span{display:none}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="bar">
+  <a class="logo" href="index.html"><span class="mark"><img src="brand/rasa-symbol-dark.svg" alt=""></span><span><span data-i18n="st_title">استودیو پرامپت</span><small data-i18n="st_kit">رسا کیت</small></span></a>
+  <div class="sp"></div>
+  <div class="seg" id="uiLang" role="group" aria-label="زبان">
+    <button type="button" data-l="fa">فا</button><button type="button" data-l="ar">ع</button><button type="button" data-l="en">En</button>
+  </div>
+  <button class="rk-icon-btn" id="themeBtn" type="button" data-i18n-title="theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg></button>
+</div></header>
+
+<nav class="starters" id="starters" aria-label="presets"></nav>
+
+<main class="studio">
+  <section class="zone ctl" aria-labelledby="hCtl">
+    <div class="zhead"><h2 id="hCtl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg><span data-i18n="st_design">طراحی</span></h2></div>
+    <div class="steps" id="steps"></div>
+  </section>
+
+  <section class="zone pv" id="pv" aria-labelledby="hPv">
+    <div class="zhead">
+      <h2 id="hPv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span data-i18n="st_preview">پیش‌نمایش</span></h2>
+      <span class="live"><i class="rk-dot"></i></span>
+      <div class="sp"></div>
+      <div class="seg" id="device" role="group">
+        <button type="button" data-d="desk" aria-pressed="true" data-i18n-title="st_desktop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button>
+        <button type="button" data-d="phone" data-i18n-title="st_phone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></button>
+      </div>
+      <button class="rk-icon-btn" type="button" id="redraw" data-i18n-title="st_redraw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 11-3-6.7L21 8M21 3v5h-5"/></svg></button>
+    </div>
+    <div class="pvbox"><div class="frame" id="frame"><iframe id="pvFrame" title="preview" loading="eager"></iframe></div></div>
+  </section>
+
+  <section class="zone out" aria-labelledby="hOut">
+    <div class="zhead">
+      <h2 id="hOut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 17l6-5-6-5M12 19h8"/></svg><span data-i18n="st_prompt">پرامپت</span></h2>
+      <div class="stats"><span class="stat"><b class="num" id="nWords">۰</b><small data-i18n="st_words">کلمه</small></span><span class="stat"><b class="num" id="nLines">۰</b><small data-i18n="st_lines">خط</small></span></div>
+    </div>
+    <div class="ed">
+      <div class="tabs"><div class="seg" id="tabs" role="tablist">
+        <button type="button" role="tab" data-t="fa">فارسی</button><button type="button" role="tab" data-t="en">English</button><button type="button" role="tab" data-t="md">Markdown</button><button type="button" role="tab" data-t="json">JSON</button>
+      </div></div>
+      <pre id="code" tabindex="0" aria-readonly="true"></pre>
+    </div>
+    <div class="acts">
+      <button class="rk-btn primary" type="button" id="copyBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 012-2h8"/></svg><span data-i18n="copy">کپی</span></button>
+      <button class="rk-btn" type="button" id="dlBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg><span data-i18n="st_dl">دانلود</span></button>
+      <button class="rk-btn" type="button" id="shareBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1M14 10a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/></svg><span data-i18n="st_share">لینک</span></button>
+    </div>
+  </section>
+</main>
+
+<script type="module">
+import "./kit/islimi.js";
+import { register, initLang, setLang, lang, num, t } from "./kit/i18n.js";
+import { toast, pop, themeReveal } from "./kit/motion.js";
+import { OPTIONS, DEFAULT_STATE, PRESETS, RULE_CHIPS, normalize, encodeState, decodeState, presetState, sectionsFor,
+  buildPrompt, buildSpec, buildJSON, buildPreview, overridesCSS, label, chipLabel } from "./kit/studio.js";
+
+const $ = (s, r = document) => r.querySelector(s), html = document.documentElement;
+const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+/* ---------- UI strings (fa / ar / en) ---------- */
+register({
+  fa: { st_title: "استودیو پرامپت", st_kit: "رسا کیت", st_design: "طراحی", st_preview: "پیش‌نمایش", st_prompt: "پرامپت", st_words: "کلمه", st_lines: "خط",
+    st_dl: "دانلود", st_share: "لینک", st_desktop: "دسکتاپ", st_phone: "موبایل", st_redraw: "از نو", st_save: "ذخیره", st_saved: "ذخیره شد", st_removed: "حذف شد",
+    st_link: "لینک کپی شد", st_down: "دانلود شد", st_reset: "بخش‌ها برای این صفحه چیده شد", st_add: "افزودن", st_none: "هیچ",
+    s_lang: "زبان", s_page: "صفحه", s_aud: "مخاطب", s_look: "ظاهر", s_art: "هنر ایرانی", s_motion: "حرکت", s_sec: "بخش‌ها", s_brand: "برند", s_stack: "خروجی",
+    g_kind: "کسب‌وکار", g_gender: "سالن", g_tone: "لحن", g_aud: "مخاطب", g_pal: "پالت", g_custom: "رنگ اصلی", g_theme: "تم", g_font: "قلم متن", g_display: "قلم تیتر",
+    g_density: "تراکم", g_corners: "گوشه", g_motif: "نقش", g_place: "جای نقش", g_int: "شدت", g_motion: "حرکت", g_d3: "سه‌بعدی", g_sec: "بخش", g_chart: "نمودار",
+    g_brand: "نام برند", g_logo: "لوگو", g_notes: "محتوای واقعی", g_must: "حتماً", g_avoid: "هرگز", g_stack: "خروجی",
+    ph_brand: "نگارستان", ph_aud: "بانوان ۲۵ تا ۴۵ ساله تهران", ph_logo: "نشان طلایی، حرف ن", ph_notes: "متن، قیمت، ساعت کاری، داده واقعی…", ph_rule: "قاعده تازه" },
+  ar: { st_title: "استوديو الأوامر", st_kit: "رسا كيت", st_design: "التصميم", st_preview: "معاينة", st_prompt: "الأمر", st_words: "كلمة", st_lines: "سطر",
+    st_dl: "تنزيل", st_share: "رابط", st_desktop: "سطح المكتب", st_phone: "جوال", st_redraw: "إعادة", st_save: "حفظ", st_saved: "تم الحفظ", st_removed: "حُذف",
+    st_link: "تم نسخ الرابط", st_down: "تم التنزيل", st_reset: "رُتبت الأقسام لهذه الصفحة", st_add: "إضافة", st_none: "لا شيء",
+    s_lang: "اللغة", s_page: "الصفحة", s_aud: "الجمهور", s_look: "المظهر", s_art: "الفن الإيراني", s_motion: "الحركة", s_sec: "الأقسام", s_brand: "العلامة", s_stack: "المخرجات",
+    g_kind: "النشاط", g_gender: "الصالون", g_tone: "النبرة", g_aud: "الجمهور", g_pal: "الألوان", g_custom: "لون أساسي", g_theme: "السمة", g_font: "خط النص", g_display: "خط العناوين",
+    g_density: "الكثافة", g_corners: "الزوايا", g_motif: "الزخارف", g_place: "المواضع", g_int: "الشدة", g_motion: "الحركة", g_d3: "ثلاثي الأبعاد", g_sec: "الأقسام", g_chart: "الرسوم",
+    g_brand: "اسم العلامة", g_logo: "الشعار", g_notes: "المحتوى الحقيقي", g_must: "لا بد", g_avoid: "أبدا", g_stack: "المخرجات",
+    ph_brand: "نكارستان", ph_aud: "نساء من ٢٥ إلى ٤٥ عاما", ph_logo: "شعار ذهبي", ph_notes: "نصوص، أسعار، ساعات العمل…", ph_rule: "قاعدة جديدة" },
+  en: { st_title: "Prompt Studio", st_kit: "Rasa Kit", st_design: "Design", st_preview: "Preview", st_prompt: "Prompt", st_words: "words", st_lines: "lines",
+    st_dl: "Download", st_share: "Link", st_desktop: "Desktop", st_phone: "Phone", st_redraw: "Redraw", st_save: "Save", st_saved: "Saved", st_removed: "Removed",
+    st_link: "Link copied", st_down: "Downloaded", st_reset: "Sections set for this page", st_add: "Add", st_none: "None",
+    s_lang: "Language", s_page: "Page", s_aud: "Audience", s_look: "Look", s_art: "Iranian art", s_motion: "Motion", s_sec: "Sections", s_brand: "Brand", s_stack: "Output",
+    g_kind: "Business", g_gender: "Salon", g_tone: "Tone", g_aud: "Audience", g_pal: "Palette", g_custom: "Primary", g_theme: "Theme", g_font: "Body font", g_display: "Title font",
+    g_density: "Density", g_corners: "Corners", g_motif: "Motifs", g_place: "Placement", g_int: "Intensity", g_motion: "Motion", g_d3: "3D", g_sec: "Sections", g_chart: "Charts",
+    g_brand: "Brand name", g_logo: "Logo", g_notes: "Real content", g_must: "Must", g_avoid: "Never", g_stack: "Output",
+    ph_brand: "Negarestan", ph_aud: "Women 25–45 in Tehran", ph_logo: "Gold mark, letter N", ph_notes: "Copy, prices, hours, real data…", ph_rule: "New rule" },
+});
+
+/* ---------- icons ---------- */
+const P = {
+  rocket: '<path d="M5 15c-1 2-1 4-1 4s2 0 4-1M9 15l-3-3c2-6 7-9 13-9 0 6-3 11-9 13z"/><circle cx="14" cy="10" r="2"/>',
+  grid: '<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
+  chart: '<path d="M3 3v18h18M7 15l4-4 4 4 5-6"/>', sliders: '<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
+  bag: '<path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 016 0v2"/>', calcheck: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18M9 16l2 2 4-4"/>',
+  lock: '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/>', tag: '<path d="M3 12V3h9l9 9-9 9zM7.5 7.5h.01"/>',
+  image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/>', doc: '<path d="M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6"/>',
+  compass: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>', scissors: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/>',
+  pulse: '<path d="M3 12h4l3-8 4 16 3-8h4"/>', home: '<path d="M3 11l9-8 9 8M5 10v10h14V10"/>', cup: '<path d="M4 8h13v5a6 6 0 01-6 6h-1a6 6 0 01-6-6zM17 10h2a2 2 0 010 4h-2M8 2v3M12 2v3"/>',
+  cap: '<path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5"/>', coins: '<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',
+  spark: '<path d="M12 2l2.4 5.6L20 8l-4.2 4 1.2 6L12 15l-5 3 1.2-6L4 8l5.6-.4z"/>', flower: '<circle cx="12" cy="12" r="2.5"/><path d="M12 9.5C10 6 10 3 12 2c2 1 2 4 0 7.5M14.5 12c3.5-2 6.5-2 7.5 0-1 2-4 2-7.5 0M12 14.5c2 3.5 2 6.5 0 7.5-2-1-2-4 0-7.5M9.5 12C6 14 3 14 2 12c1-2 4-2 7.5 0"/>',
+  diamond: '<path d="M6 3h12l4 6-10 12L2 9zM2 9h20M9 3l3 18M15 3l-3 18"/>', users: '<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0114 0M17 11a4 4 0 000-8M22 21a7 7 0 00-5-6.7"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  moon: '<path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/>', dense: '<path d="M4 6h16M4 10h16M4 14h16M4 18h16"/>', rows: '<path d="M4 6h16M4 12h16M4 18h16"/>', airy: '<path d="M4 5h16M4 19h16"/><circle cx="12" cy="12" r="1"/>',
+  sq0: '<rect x="4" y="4" width="16" height="16" rx="0.5"/>', sq1: '<rect x="4" y="4" width="16" height="16" rx="3"/>', sq2: '<rect x="4" y="4" width="16" height="16" rx="6"/>',
+  layout: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 10h18M10 21v-7"/>', divider: '<path d="M3 12h6M15 12h6"/><path d="M12 9l3 3-3 3-3-3z"/>',
+  pattern: '<path d="M12 2l3 3-3 3-3-3zM5 9l3 3-3 3-3-3zM19 9l3 3-3 3-3-3zM12 16l3 3-3 3-3-3z"/>', card: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 17h6M12 7l2 2-2 2-2-2z"/>',
+  i1: '<path d="M6 18v-3"/><path d="M12 18v-3M18 18v-3" opacity=".25"/>', i2: '<path d="M6 18v-3M12 18V9"/><path d="M18 18V4" opacity=".25"/>', i3: '<path d="M6 18v-3M12 18V9M18 18V4"/>',
+  flat: '<path d="M3 12h18"/>', film: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/>',
+  none: '<circle cx="12" cy="12" r="9"/><path d="M6 18L18 6"/>', cube: '<path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/>',
+  map: '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/>', dome: '<path d="M3 20h18M5 20v-6a7 7 0 0114 0v6M12 4v3M9 20v-4h6v4"/>',
+  grid4: '<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/>',
+  hash: '<path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/>', cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/>',
+  table: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 10v10"/>', edit: '<path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/>',
+  quote: '<path d="M7 7h4v6c0 2-1 3-3 4M15 7h4v6c0 2-1 3-3 4"/>', help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 .5c0 1.5-2.5 2-2.5 3.5M12 17h.01"/>',
+  sparkles: '<path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8zM19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>',
+  footer: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 16h18"/>', phone: '<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M9 18h6"/>',
+  command: '<path d="M9 6a3 3 0 10-3 3h12a3 3 0 10-3-3v12a3 3 0 103-3H6a3 3 0 103 3z"/>', bars: '<path d="M6 20V10M12 20V4M18 20v-7"/>',
+  rose: '<path d="M12 12V3a9 9 0 019 9zM12 12l-6.4 6.4A9 9 0 013 12zM12 12h9a9 9 0 01-2.6 6.4"/>', radial: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 3a9 9 0 019 9M12 7a5 5 0 015 5"/>',
+  flow: '<path d="M3 6h4c5 0 5 12 10 12h4M3 18h4c2 0 3-2 4-4M17 6h4"/>', heat: '<rect x="3" y="3" width="5" height="5"/><rect x="10" y="3" width="5" height="5" opacity=".5"/><rect x="17" y="3" width="4" height="5" opacity=".25"/><rect x="3" y="10" width="5" height="5" opacity=".5"/><rect x="10" y="10" width="5" height="5"/><rect x="17" y="10" width="4" height="5" opacity=".5"/><rect x="3" y="17" width="5" height="4" opacity=".25"/><rect x="10" y="17" width="5" height="4" opacity=".5"/><rect x="17" y="17" width="4" height="4"/>',
+  code: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>', atom: '<circle cx="12" cy="12" r="1.5"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/>',
+  file: '<path d="M14 3H6v18h12V7zM14 3v4h4M12 11v6M9 14l3 3 3-3"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', chev: '<path d="M6 9l6 6 6-6"/>', arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>', save: '<path d="M5 3h11l3 3v15H5zM8 3v5h8M8 21v-7h8v7"/>', globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/>',
+  eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', palette: '<path d="M12 3a9 9 0 000 18c1.5 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 004-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/>',
+  type: '<path d="M4 7V5h16v2M12 5v14M9 19h6"/>', badge: '<circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/>', text: '<path d="M4 6h16M4 12h16M4 18h10"/>',
+};
+const ic = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[k] || P.spark}</svg>`;
+
+/* ---------- state ---------- */
+let S = (location.hash.length > 3 && decodeState(location.hash)) || (() => { try { return localStorage.rkStudioLast && decodeState(localStorage.rkStudioLast); } catch { return null; } })() || normalize(DEFAULT_STATE);
+let openStep = 0, tab = null, device = innerWidth < 821 ? "phone" : "desk";
+const L = () => lang();
+const lab = (g, id) => label(g, id, L());
+const sep = () => (L() === "en" ? ", " : "، ");
+
+function set(patch, { rebuild = false } = {}) {
+  S = normalize({ ...S, ...patch });
+  if (rebuild) renderSteps(); else syncSteps();
+  update();
+}
+
+/* ---------- controls ---------- */
+const tiles = (key, group, opts, { multi = false, cls = "", inner } = {}) =>
+  `<div class="tl ${cls}" data-k="${key}" data-multi="${multi ? 1 : ""}">${opts.map((x) => {
+    const id = x.id ?? x;
+    return `<button type="button" class="t" data-v="${esc(id)}">${inner ? inner(x) : (x.ic?.startsWith("g:") ? `<span class="g">${x.ic.slice(2)}</span>` : ic(x.ic))}<span>${esc(x[L()] ?? id)}</span></button>`;
+  }).join("")}</div>`;
+const chips = (key, group, opts, { multi = true, inner } = {}) =>
+  `<div class="ch" data-k="${key}" data-multi="${multi ? 1 : ""}">${opts.map((x) => `<button type="button" class="c" data-v="${esc(x.id ?? x)}">${inner ? inner(x) : (x.ic ? ic(x.ic) : "")}<span>${esc(x[L()] ?? x)}</span></button>`).join("")}</div>`;
+const grp = (key, body) => `<div class="grp"><small>${t(key)}<i></i></small>${body}</div>`;
+const field = (icn, key, val, { ph = "", area = false, cls = "", extra = "" } = {}) =>
+  `<label class="rk-field ${area ? "tall" : ""} ${cls}"><span class="ic">${ic(icn)}</span><span class="body"><small>${t(key)}</small>${area
+    ? `<textarea data-f="${key}" placeholder="${esc(t(ph))}" rows="4">${esc(val)}</textarea>`
+    : `<input data-f="${key}" value="${esc(val)}" placeholder="${esc(t(ph))}" autocomplete="off">`}</span>${extra}</label>`;
+const ruleBox = (kind) => grp(kind === "must" ? "g_must" : "g_avoid", `<div class="ch" data-rules="${kind}"></div>
+  <div class="addrow"><label class="rk-field"><span class="ic">${ic(kind === "must" ? "plus" : "x")}</span><span class="body"><input data-add="${kind}" placeholder="${esc(t("ph_rule"))}" aria-label="${esc(t("ph_rule"))}" autocomplete="off"></span></label>
+  <button type="button" class="rk-icon-btn" data-addbtn="${kind}" aria-label="${esc(t("st_add"))}">${ic("plus")}</button></div>`);
+
+const STEPS = [
+  { id: "lang", ic: "globe", key: "s_lang", body: () => tiles("lang", "lang", OPTIONS.lang, { cls: "c4" }), sum: () => lab("lang", S.lang) },
+  { id: "page", ic: "layout", key: "s_page", body: () => tiles("page", "page", OPTIONS.page), sum: () => lab("page", S.page) },
+  { id: "aud", ic: "users", key: "s_aud", sum: () => lab("kind", S.kind) + (S.kind === "salon" ? " · " + lab("gender", S.gender) : ""),
+    body: () => grp("g_kind", tiles("kind", "kind", OPTIONS.kind)) + `<div data-show="salon">${grp("g_gender", tiles("gender", "gender", OPTIONS.gender, { cls: "c3" }))}</div>`
+      + grp("g_tone", chips("tone", "tone", OPTIONS.tone)) + field("users", "g_aud", S.audience, { ph: "ph_aud" }) },
+  { id: "look", ic: "palette", key: "s_look", sum: () => `${lab("palette", S.palette)} · ${lab("theme", S.theme)} · ${S.font}`,
+    body: () => grp("g_pal", tiles("palette", "palette", OPTIONS.palette, { cls: "c3", inner: (x) => `<span class="sw">${x.sw.map((c) => `<i style="background:${c}"></i>`).join("")}</span>` }))
+      + `<div class="rk-field colorf"><input type="color" data-color value="${S.custom || "#5a2550"}" aria-label="${esc(t("g_custom"))}"><span class="body"><small>${t("g_custom")}</small><input class="hex" data-hex value="${esc(S.custom)}" aria-label="${esc(t("g_custom"))} HEX" lang="en" placeholder="#5a2550" maxlength="7" autocomplete="off" spellcheck="false"></span><button type="button" class="rk-icon-btn" data-clearcolor aria-label="${esc(t("delete"))}">${ic("x")}</button></div>`
+      + grp("g_theme", tiles("theme", "theme", OPTIONS.theme, { cls: "c2" }))
+      + grp("g_font", chips("font", "font", OPTIONS.font, { multi: false, inner: (f) => `<span style="font-family:'${f}';font-size:15px">${f === "Outfit" ? "Aa" : "آب"}</span>` }))
+      + grp("g_display", chips("display", "display", OPTIONS.display, { multi: false, inner: (f) => `<span style="font-family:'${f}';font-size:15px">${f === "Outfit" ? "Aa" : "آب"}</span>` }))
+      + grp("g_density", tiles("density", "density", OPTIONS.density, { cls: "c3" }))
+      + grp("g_corners", tiles("corners", "corners", OPTIONS.corners, { cls: "c3" })) },
+  { id: "art", ic: "spark", key: "s_art", sum: () => S.motifs.map((m) => lab("motif", m)).join(sep()) || t("st_none"),
+    body: () => grp("g_motif", tiles("motifs", "motif", OPTIONS.motif, { multi: true, cls: "c3", inner: (x) => `<rasa-motif class="mo" kind="${x.id}"></rasa-motif>` }))
+      + grp("g_place", tiles("place", "place", OPTIONS.place, { multi: true, cls: "c4" }))
+      + grp("g_int", tiles("intensity", "intensity", OPTIONS.intensity, { cls: "c3" })) },
+  { id: "motion", ic: "pulse", key: "s_motion", sum: () => lab("motion", S.motion) + (S.d3 !== "none" ? " · " + lab("d3", S.d3) : ""),
+    body: () => grp("g_motion", tiles("motion", "motion", OPTIONS.motion, { cls: "c3" })) + grp("g_d3", tiles("d3", "d3", OPTIONS.d3, { cls: "c4" })) },
+  { id: "sec", ic: "grid4", key: "s_sec", sum: () => num(S.sections.length) + " · " + S.sections.slice(0, 3).map((x) => lab("section", x)).join(sep()),
+    body: () => grp("g_sec", chips("sections", "section", OPTIONS.section)) + `<div data-show="charts">${grp("g_chart", chips("charts", "chart", OPTIONS.chart))}</div>` },
+  { id: "brand", ic: "badge", key: "s_brand", sum: () => S.brand || "",
+    body: () => field("badge", "g_brand", S.brand, { ph: "ph_brand" }) + field("image", "g_logo", S.logo, { ph: "ph_logo" }) + field("text", "g_notes", S.notes, { ph: "ph_notes", area: true })
+      + ruleBox("must") + ruleBox("avoid") },
+  { id: "stack", ic: "code", key: "s_stack", body: () => tiles("stack", "stack", OPTIONS.stack, { cls: "c3" }), sum: () => lab("stack", S.stack) },
+];
+const FIELD = { g_aud: "audience", g_brand: "brand", g_logo: "logo", g_notes: "notes" };
+
+function renderSteps() {
+  $("#steps").innerHTML = STEPS.map((st, i) => `<section class="step${i === openStep ? " open" : ""}" data-i="${i}">
+    <button type="button" class="shead" aria-expanded="${i === openStep}"><span class="n">${num(i + 1)}</span><span class="ic">${ic(st.ic)}</span><b>${t(st.key)}</b><span class="sum"></span><span class="chev">${ic("chev")}</span></button>
+    <div class="sbody">${st.body()}${i < STEPS.length - 1 ? `<button type="button" class="next" data-next>${t("next")}${ic("arrow")}</button>` : ""}</div></section>`).join("");
+  syncSteps();
+}
+function syncSteps() {
+  document.querySelectorAll("#steps [data-k]").forEach((box) => {
+    const v = S[box.dataset.k];
+    box.querySelectorAll("[data-v]").forEach((b) => b.setAttribute("aria-pressed", Array.isArray(v) ? v.includes(b.dataset.v) : v === b.dataset.v));
+  });
+  document.querySelectorAll("#steps .step").forEach((el, i) => { el.querySelector(".sum").textContent = STEPS[i].sum(); });
+  document.querySelectorAll("[data-show=salon]").forEach((el) => (el.hidden = S.kind !== "salon"));
+  document.querySelectorAll("[data-show=charts]").forEach((el) => (el.hidden = !S.sections.includes("charts")));
+  for (const kind of ["must", "avoid"]) {
+    const box = $(`[data-rules=${kind}]`); if (!box) continue;
+    box.innerHTML = S[kind].map((v, i) => `<span class="c rule" data-kind="${kind}"><span>${esc(chipLabel(kind, v, L()))}</span><button type="button" data-del="${kind}:${i}" aria-label="${esc(t("delete"))}">${ic("x")}</button></span>`).join("");
+  }
+  const hx = $("[data-hex]"); if (hx && document.activeElement !== hx) hx.value = S.custom;
+}
+
+/* events on the controls */
+$("#steps").addEventListener("click", (e) => {
+  const head = e.target.closest(".shead"), nx = e.target.closest("[data-next]");
+  if (head || nx) {
+    const i = +e.target.closest(".step").dataset.i;
+    openStep = nx ? i + 1 : (openStep === i ? -1 : i);
+    document.querySelectorAll("#steps .step").forEach((el, j) => { el.classList.toggle("open", j === openStep); el.querySelector(".shead").setAttribute("aria-expanded", j === openStep); });
+    const op = document.querySelector("#steps .step.open");
+    if (op && nx) op.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    return;
+  }
+  const b = e.target.closest("[data-v]"), box = b?.closest("[data-k]");
+  if (b && box) {
+    const k = box.dataset.k, v = b.dataset.v;
+    if (box.dataset.multi) { const a = S[k].includes(v) ? S[k].filter((x) => x !== v) : [...S[k], v]; set({ [k]: a }); }
+    else if (k === "page" && v !== S.page) { set({ page: v, sections: sectionsFor(v) }); toast(t("st_reset")); }
+    else if (k === "kind" && v === "salon" && S.kind !== "salon") set({ kind: v, palette: S.gender === "men" ? "men" : "women" });
+    else if (k === "gender") set({ gender: v, palette: v === "men" ? "men" : v === "women" ? "women" : S.palette });
+    else set({ [k]: v });
+    return;
+  }
+  const del = e.target.closest("[data-del]");
+  if (del) { const [kind, i] = del.dataset.del.split(":"); set({ [kind]: S[kind].filter((_, j) => j !== +i) }); return; }
+  const add = e.target.closest("[data-addbtn]"); if (add) addRule(add.dataset.addbtn);
+  if (e.target.closest("[data-clearcolor]")) set({ custom: "" });
+});
+function addRule(kind) {
+  const inp = $(`[data-add=${kind}]`), v = inp.value.trim(); if (!v) return;
+  inp.value = ""; set({ [kind]: [...S[kind], v] });
+}
+$("#steps").addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.dataset.add) { e.preventDefault(); addRule(e.target.dataset.add); } });
+$("#steps").addEventListener("input", (e) => {
+  const f = e.target.dataset.f;
+  if (f && FIELD[f]) { S = normalize({ ...S, [FIELD[f]]: e.target.value }); syncSums(); update(); }
+  if (e.target.matches("[data-color]")) set({ custom: e.target.value });
+  if (e.target.matches("[data-hex]")) { const v = e.target.value.trim(); if (/^#[0-9a-f]{6}$/i.test(v)) { set({ custom: v }); $("[data-color]").value = v; } }
+});
+const syncSums = () => document.querySelectorAll("#steps .step").forEach((el, i) => { el.querySelector(".sum").textContent = STEPS[i].sum(); });
+
+/* ---------- starters + own presets ---------- */
+const mine = () => { try { return JSON.parse(localStorage.rkStudioPresets || "[]"); } catch { return []; } };
+function renderStarters() {
+  const own = mine();
+  $("#starters").innerHTML = PRESETS.map((p) => `<button type="button" class="pre" data-pre="${p.id}"><span class="ic">${ic(p.ic)}</span>${esc(p[L()])}</button>`).join("")
+    + `<span class="div"></span>` + own.map((p, i) => `<span class="pre mine" role="button" tabindex="0" data-own="${i}"><span class="ic">${ic("save")}</span>${esc(p.name)}<span class="x" role="button" tabindex="0" data-rm="${i}" aria-label="${esc(t("delete"))}">${ic("x")}</span></span>`).join("")
+    + `<button type="button" class="savep" id="saveP">${ic("plus")}${t("st_save")}</button>`;
+}
+$("#starters").addEventListener("click", (e) => {
+  const rm = e.target.closest("[data-rm]");
+  if (rm) { const own = mine(); own.splice(+rm.dataset.rm, 1); localStorage.rkStudioPresets = JSON.stringify(own); renderStarters(); toast(t("st_removed")); return; }
+  const pr = e.target.closest("[data-pre]");
+  if (pr) { S = presetState(PRESETS.find((p) => p.id === pr.dataset.pre)); renderSteps(); update(); pop(pr); return; }
+  const ow = e.target.closest("[data-own]");
+  if (ow) { const st = decodeState(mine()[+ow.dataset.own]?.s || ""); if (st) { S = st; renderSteps(); update(); } return; }
+  if (e.target.closest("#saveP")) {
+    const own = mine(); const name = (S.brand || lab("page", S.page)) + " " + num(own.length + 1);
+    own.push({ name, s: encodeState(S) }); localStorage.rkStudioPresets = JSON.stringify(own.slice(-12)); renderStarters(); toast(t("st_saved"));
+  }
+});
+$("#starters").addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-own],[data-rm]")) { e.preventDefault(); e.target.click(); } });
+
+/* ---------- preview ---------- */
+const frame = $("#pvFrame"), frameBox = $("#frame");
+const base = new URL("./", location.href).href;
+let pvTimer, lastDoc = "";
+function renderPreview(force = false) {
+  const doc = buildPreview(S, base);
+  if (!force && doc === lastDoc) return;
+  lastDoc = doc;
+  let y = 0; try { y = frame.contentWindow.scrollY; } catch { /* */ }
+  frame.onload = () => { try { frame.contentWindow.scrollTo(0, y); } catch { /* */ } };
+  frame.srcdoc = doc;
+}
+function fitFrame() {
+  const box = $(".pvbox"), W = box.clientWidth;
+  const wide = innerWidth > 1180;
+  const H = wide ? box.clientHeight : Math.min(Math.max(520, innerHeight * 0.72), 760);
+  if (!wide) box.style.height = H + "px"; else box.style.height = "";
+  const vw = device === "phone" ? 375 : Math.max(1100, W);
+  const k = Math.min(1, W / vw);
+  frame.style.width = vw + "px"; frame.style.height = H / k + "px"; frame.style.transform = `scale(${k})`;
+  frameBox.style.width = vw * k + "px"; frameBox.style.height = H + "px";
+  $("#pv").classList.toggle("phone", device === "phone");
+}
+new ResizeObserver(fitFrame).observe($(".pvbox"));
+addEventListener("resize", fitFrame);
+$("#device").addEventListener("click", (e) => { const b = e.target.closest("[data-d]"); if (!b) return; device = b.dataset.d;
+  $("#device").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); fitFrame(); });
+$("#redraw").addEventListener("click", () => renderPreview(true));
+
+/* ---------- prompt editor ---------- */
+const outText = () => tab === "fa" ? buildPrompt(S, "fa") : tab === "en" ? buildPrompt(S, "en") : tab === "md" ? buildSpec(S) : buildJSON(S);
+function paint(txt) {
+  const pre = $("#code");
+  pre.dir = tab === "fa" ? "rtl" : "ltr"; pre.className = tab === "json" ? "json" : "";
+  if (tab === "json") { pre.textContent = txt; return; }
+  let inCode = false;
+  pre.innerHTML = txt.split("\n").map((ln) => {
+    if (ln.startsWith("```")) { inCode = !inCode; return `<span class="cl f">${esc(ln)}</span>`; }
+    if (inCode) return `<span class="cl">${esc(ln) || " "}</span>`;
+    let h = esc(ln).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+    if (/^# /.test(ln)) return `<span class="h h1">${h.slice(2)}</span>`;
+    if (/^## /.test(ln)) return `<span class="h">${h.slice(3)}</span>`;
+    h = h.replace(/^- \[ \]/, '<span class="ck">☐</span>');
+    return h;
+  }).join("\n").replace(/(<\/span>)\n(?=<span class="(?:cl|h))/g, "$1").replace(/(<span class="(?:cl[^"]*|h[^"]*)">[^\n]*?<\/span>)\n/g, "$1");
+}
+function update() {
+  // studio follows the chosen palette
+  html.dataset.palette = S.palette;
+  $("#customPal").textContent = S.custom ? overridesCSS({ ...S, font: "Vazirmatn", display: "Vazirmatn", corners: "crisp" }) : "";
+  const txt = outText(); paint(txt);
+  const w = (txt.match(/\S+/g) || []).length, n = txt.split("\n").length;
+  const nw = $("#nWords"), nl = $("#nLines");
+  if (nw.textContent !== num(w)) { nw.textContent = num(w); pop(nw); }
+  nl.textContent = num(n);
+  const h = encodeState(S);
+  history.replaceState(null, "", h ? "#s=" + h : location.pathname);
+  try { localStorage.rkStudioLast = h; } catch { /* */ }
+  clearTimeout(pvTimer); pvTimer = setTimeout(renderPreview, 260);
+}
+$("#tabs").addEventListener("click", (e) => { const b = e.target.closest("[data-t]"); if (!b) return; tab = b.dataset.t; syncTabs(); update(); });
+const syncTabs = () => $("#tabs").querySelectorAll("button").forEach((x) => { x.setAttribute("aria-pressed", x.dataset.t === tab); x.setAttribute("aria-selected", x.dataset.t === tab); });
+
+async function copyText(txt) {
+  try { await navigator.clipboard.writeText(txt); return true; } catch {
+    const ta = document.createElement("textarea"); ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.append(ta); ta.select();
+    const ok = document.execCommand("copy"); ta.remove(); return ok;
+  }
+}
+$("#copyBtn").addEventListener("click", async () => { if (await copyText(outText())) toast(t("copied")); });
+$("#shareBtn").addEventListener("click", async () => { if (await copyText(location.href)) toast(t("st_link")); });
+$("#dlBtn").addEventListener("click", () => {
+  const ext = tab === "json" ? "json" : "md", name = `rasa-${tab === "md" ? "spec" : tab === "json" ? "spec" : "prompt-" + tab}-${S.page}.${ext}`;
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([outText()], { type: ext === "json" ? "application/json" : "text/markdown" })); a.download = name;
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); toast(t("st_down"));
+});
+
+/* ---------- language + theme ---------- */
+const syncLangBtns = () => $("#uiLang").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.l === L()));
+$("#uiLang").addEventListener("click", (e) => { const b = e.target.closest("[data-l]"); if (b) setLang(b.dataset.l); });
+document.addEventListener("rk:lang", () => {
+  if (!tab || tab === "fa" || tab === "en") tab = L() === "en" ? "en" : "fa";
+  document.title = `${t("st_title")} | ${t("st_kit")}`;
+  syncLangBtns(); syncTabs(); renderSteps(); renderStarters(); update();
+});
+try { if (localStorage.rkStudioTheme) html.dataset.theme = localStorage.rkStudioTheme; } catch { /* */ }
+$("#themeBtn").addEventListener("click", (e) => themeReveal(() => { html.dataset.theme = html.dataset.theme === "dark" ? "light" : "dark"; try { localStorage.rkStudioTheme = html.dataset.theme; } catch { /* */ } }, e.clientX, e.clientY));
+addEventListener("hashchange", () => { const st = decodeState(location.hash); if (st && encodeState(st) !== encodeState(S)) { S = st; renderSteps(); update(); } });
+
+$("#device").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x.dataset.d === device));
+initLang("fa");
+fitFrame();
+</script>
+</body>
+</html>

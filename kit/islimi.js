@@ -1,4 +1,4 @@
-// Rasa Kit · islimi.js — Iranian motifs drawn in code (original geometry, MIT).
+// Rasa Kit · islimi.js — Iranian motifs drawn in code, original geometry. MIT.
 // شمسه، ترنج فرش، گل شاه‌عباسی، بته‌جقه، برگ اسلیمی، گل ختایی، گره‌چینی خاتم، حاشیه‌ی فرش، ساقه‌ی اسلیمی.
 // Every builder returns SVG markup in a 0,0-centred space. Colours come from CSS tokens:
 //   .m-line (stroke --motif-1) · .m-f1/.m-f2/.m-f3 (fills --motif-1/2/3) · .m-soft (faint fill)

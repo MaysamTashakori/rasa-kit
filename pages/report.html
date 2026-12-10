@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light" data-palette="rasa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>گزارش · رسا کیت</title>
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../kit/layout.css">
+<script src="../vendor/echarts.min.js" defer></script>
+<style>
+.cover{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding-block:clamp(30px,5vw,60px) 10px}
+.cover rasa-motif{width:84px;height:84px}
+.cover h1{font-size:clamp(34px,5.4vw,60px);font-weight:900;line-height:1.1}
+.cover .unit{font-size:13px;color:var(--mute)}
+.months{display:flex;gap:6px;padding:4px;border-radius:var(--r-tile);background:var(--bg-2);border:1px solid var(--line)}
+.months button{height:40px;min-width:96px;padding-inline:14px;border:0;border-radius:var(--r-in);background:none;font-weight:800;color:var(--mute);cursor:pointer}
+.months button[aria-pressed=true]{background:var(--grad-live);color:var(--on-live)}
+.heads{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:22px;border-block:1px solid var(--line)}
+.heads div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:18px 8px}
+.heads div+div{border-inline-start:1px solid var(--line)}
+.heads b{font-size:clamp(28px,3.4vw,40px);line-height:1.1}
+.heads small{font-size:12px;color:var(--mute)}
+.heads .d{font-size:12px;font-weight:800;color:var(--pri)}
+@media (max-width:640px){.heads{grid-template-columns:repeat(2,1fr)}.heads div:nth-child(3){border-inline-start:0}.heads div:nth-child(n+3){border-top:1px solid var(--line)}}
+/* big number first */
+.big{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;margin-bottom:18px}
+.big b{font-size:clamp(56px,9vw,96px);line-height:1;letter-spacing:-.03em}
+.big .lbl{font-size:15px;font-weight:800}
+.big .cap{font-size:13px;color:var(--mute)}
+.big .cap .up{color:var(--pri);font-weight:800}
+.fig{padding:6px 4px 10px}
+.fig .t{display:flex;justify-content:center;gap:8px;font-size:13px;font-weight:800;padding:12px 12px 0}
+.fig .t small{font-weight:500;color:var(--mute)}
+.ch{height:300px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.pair .rk-card{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;padding:18px 10px}
+.pair b{font-size:30px;line-height:1.15}.pair small{color:var(--mute);font-size:12px}
+.prose{font-size:16px;line-height:2.1;color:color-mix(in oklch,var(--ink) 85%,var(--mute));margin-block:14px;text-align:justify}
+.rank{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.rank li{display:grid;grid-template-columns:32px 1fr auto;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-in);background:var(--card)}
+.rank .n{display:grid;place-items:center;width:32px;height:32px;border-radius:var(--r-in);background:var(--bg-2);font-size:13px}
+.rank li:first-child .n{background:var(--grad-live);color:var(--on-live)}
+.rank b{font-size:14px}.rank .v{font-size:16px}
+.rank .bar{height:5px;border-radius:5px;background:var(--bg-2);margin-top:6px;overflow:hidden}.rank .bar i{display:block;height:100%;background:var(--grad-live);border-radius:5px;transition:width .6s var(--ease)}
+.sum{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:s}
+.sum li{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:16px;padding:16px;border:1px solid var(--line);border-radius:var(--r-tile);background:var(--card)}
+.sum li .n{display:grid;place-items:center;width:44px;height:44px;border-radius:var(--r-tile);background:color-mix(in oklch,var(--pri) 12%,transparent);color:var(--pri);font-size:18px}
+.sum li b{font-size:24px;line-height:1.2;display:block}
+.sum li span{font-size:14px;color:var(--mute)}
+.endmark{display:flex;justify-content:center;margin-block:10px 30px}.endmark rasa-motif{width:120px;height:150px}
+</style>
+</head>
+<body>
+<main class="rk-doc" id="doc">
+  <nav class="rk-toc" aria-label="toc"></nav>
+
+  <header class="cover">
+    <rasa-motif kind="shamseh" draw spin></rasa-motif>
+    <h1><span data-i18n="r.t1">گزارش</span> <span class="rk-grad" id="mName"></span></h1>
+    <span class="unit" data-i18n="r.unit">ارقام به میلیون تومان</span>
+    <div class="months" id="months"></div>
+    <div class="heads" id="heads"></div>
+  </header>
+
+  <section class="rk-chapter" id="ch1">
+    <div class="rk-chapter-div"><span class="n num" data-num="1"></span><div class="rk-divider"><rasa-motif kind="shamseh" spin></rasa-motif></div><h2 data-i18n="r.c1">درآمد</h2></div>
+    <div class="big"><b class="num" data-v="rev"></b><span class="lbl" data-i18n="r.mt">میلیون تومان</span><span class="cap"><span class="up" data-d="rev"></span> <span class="vs"></span></span></div>
+    <div class="rk-card fig"><div class="t"><span data-i18n="r.daily">درآمد روزانه</span><small class="mnow"></small></div><div class="ch" id="chArea"></div></div>
+    <div class="pair"><div class="rk-card tick"><b class="num" data-v="avg"></b><small data-i18n="r.avg">میانگین هر نوبت، هزار تومان</small></div><div class="rk-card tick"><b class="num" data-v="dep"></b><small data-i18n="r.dep">پیش‌پرداخت، میلیون تومان</small></div></div>
+  </section>
+
+  <section class="rk-chapter" id="ch2">
+    <div class="rk-chapter-div"><span class="n num" data-num="2"></span><div class="rk-divider"><rasa-motif kind="khataei"></rasa-motif></div><h2 data-i18n="r.c2">مشتریان</h2></div>
+    <div class="big"><b class="num" data-v="new"></b><span class="lbl" data-i18n="r.newc">مشتری تازه</span><span class="cap"><span class="up" data-d="new"></span> <span class="vs"></span></span></div>
+    <p class="prose" data-i18n="r.p2"></p>
+    <div class="rk-card fig"><div class="t"><span data-i18n="r.flow">از کانال تا پرداخت</span><small data-i18n="r.people">نفر</small></div><div class="ch" id="chFlow"></div></div>
+  </section>
+
+  <section class="rk-chapter" id="ch3">
+    <div class="rk-chapter-div"><span class="n num" data-num="3"></span><div class="rk-divider"><rasa-motif kind="shah-abbasi"></rasa-motif></div><h2 data-i18n="r.c3">خدمات</h2></div>
+    <div class="big"><b class="num" data-v="book"></b><span class="lbl" data-i18n="r.books">نوبت انجام‌شده</span><span class="cap"><span class="up" data-d="book"></span> <span class="vs"></span></span></div>
+    <div class="rk-card fig"><div class="t"><span data-i18n="r.share">سهم از درآمد</span><small class="mnow"></small></div><div class="ch" id="chRose"></div></div>
+    <ol class="rank" id="rank"></ol>
+  </section>
+
+  <section class="rk-chapter" id="ch4">
+    <div class="rk-chapter-div"><span class="n num" data-num="4"></span><div class="rk-divider"><rasa-motif kind="leaf"></rasa-motif></div><h2 data-i18n="r.c4">جمع‌بندی</h2></div>
+    <ol class="sum" id="sum"></ol>
+    <div class="endmark"><rasa-motif kind="toranj" draw></rasa-motif></div>
+  </section>
+</main>
+
+<script type="module">
+import { register, t, num, dateFmt, delta, conf } from "../kit/i18n.js";
+import { site, docToc } from "../kit/layout.js";
+import { pop } from "../kit/motion.js";
+
+register({
+  fa: { "r.t1": "گزارش", "r.unit": "ارقام به میلیون تومان", "r.c1": "درآمد", "r.c2": "مشتریان", "r.c3": "خدمات", "r.c4": "جمع‌بندی", "r.mt": "میلیون تومان", "r.vs": "در برابر {m}",
+    "r.daily": "درآمد روزانه", "r.avg": "میانگین هر نوبت، هزار تومان", "r.dep": "پیش‌پرداخت، میلیون تومان", "r.newc": "مشتری تازه", "r.flow": "از کانال تا پرداخت", "r.people": "نفر",
+    "r.books": "نوبت انجام‌شده", "r.share": "سهم از درآمد", "r.h1": "درآمد", "r.h2": "نوبت", "r.h3": "مشتری تازه", "r.h4": "رضایت", "r.nav": "داشبورد",
+    "r.p2": "بیشتر مشتری‌های تازه از اینستاگرام و بله آمده‌اند. هر کس مشاوره گرفته، به احتمال زیاد نوبت هم گرفته است؛ ریزش اصلی پیش از مشاوره است.",
+    "r.s1": "رشد درآمد ماه", "r.s2": "مشتری از بله", "r.s3": "حضور با یادآوری", "r.s4": "پیش‌پرداخت وصول‌شده", "r.pct": "٪",
+    "s.color": "رنگ و لایت", "s.cut": "کوتاهی", "s.nails": "ناخن", "s.skin": "پوست", "s.makeup": "میکاپ",
+    "f.insta": "اینستاگرام", "f.bale": "بله", "f.site": "سایت", "f.consult": "مشاوره", "f.book": "رزرو", "f.pay": "پرداخت", "f.drop": "انصراف" },
+  ar: { "r.t1": "تقرير", "r.unit": "الأرقام بالمليون تومان", "r.c1": "الدخل", "r.c2": "العملاء", "r.c3": "الخدمات", "r.c4": "الخلاصة", "r.mt": "مليون تومان", "r.vs": "مقابل {m}",
+    "r.daily": "الدخل اليومي", "r.avg": "متوسط الموعد، ألف تومان", "r.dep": "العربون، مليون تومان", "r.newc": "عميل جديد", "r.flow": "من القناة إلى الدفع", "r.people": "شخص",
+    "r.books": "موعد منجز", "r.share": "الحصة من الدخل", "r.h1": "الدخل", "r.h2": "المواعيد", "r.h3": "عملاء جدد", "r.h4": "الرضا", "r.nav": "لوحة القيادة",
+    "r.p2": "معظم العملاء الجدد جاؤوا من إنستغرام وبله. من حصل على استشارة حجز غالبًا؛ الخسارة الأساسية تقع قبل الاستشارة.",
+    "r.s1": "نمو دخل الشهر", "r.s2": "عملاء من بله", "r.s3": "الحضور مع التذكير", "r.s4": "العربون المحصّل", "r.pct": "٪",
+    "s.color": "صبغة", "s.cut": "قص", "s.nails": "أظافر", "s.skin": "بشرة", "s.makeup": "مكياج",
+    "f.insta": "إنستغرام", "f.bale": "بله", "f.site": "الموقع", "f.consult": "استشارة", "f.book": "حجز", "f.pay": "دفع", "f.drop": "انسحاب" },
+  en: { "r.t1": "Report:", "r.unit": "Figures in million toman", "r.c1": "Revenue", "r.c2": "Clients", "r.c3": "Services", "r.c4": "Summary", "r.mt": "million toman", "r.vs": "vs {m}",
+    "r.daily": "Daily revenue", "r.avg": "Average per booking, k toman", "r.dep": "Deposits, M toman", "r.newc": "new clients", "r.flow": "Channel to payment", "r.people": "people",
+    "r.books": "bookings done", "r.share": "Share of revenue", "r.h1": "Revenue", "r.h2": "Bookings", "r.h3": "New clients", "r.h4": "Rating", "r.nav": "Dashboard",
+    "r.p2": "Most new clients came from Instagram and Bale. Whoever had a consultation usually booked; the main drop happens before the consultation.",
+    "r.s1": "monthly revenue growth", "r.s2": "clients from Bale", "r.s3": "show-up with reminders", "r.s4": "deposits collected", "r.pct": "%",
+    "s.color": "Colour", "s.cut": "Haircut", "s.nails": "Nails", "s.skin": "Skin", "s.makeup": "Make-up",
+    "f.insta": "Instagram", "f.bale": "Bale", "f.site": "Website", "f.consult": "Consult", "f.book": "Booking", "f.pay": "Payment", "f.drop": "Dropped" },
+});
+
+const $ = (s) => document.querySelector(s), $$ = (s) => document.querySelectorAll(s);
+const monthName = (off) => { const d = new Date(); d.setDate(15); d.setMonth(d.getMonth() + off); return dateFmt({ month: "long" }).format(d); };
+// two months of fictional data: index 0 = this month, 1 = last month (compared with the one before it)
+const M = [
+  { rev: 482, avg: 375, dep: 96, new: 342, book: 1284, rate: 4.8, d: { rev: 18, new: 9, book: 12 }, daily: [12, 14, 13, 18, 22, 25, 16, 13, 15, 17, 19, 24, 27, 18, 14, 15, 16, 20, 23, 28, 19, 15, 16, 17, 21, 24, 30, 20, 16, 17],
+    svc: [168, 112, 84, 63, 55], flow: [420, 260, 150, 430, 140, 790, 80], sum: [18, 31, 92, 96] },
+  { rev: 408, avg: 352, dep: 71, new: 314, book: 1146, rate: 4.6, d: { rev: 7, new: 4, book: 5 }, daily: [11, 12, 12, 15, 18, 21, 13, 12, 13, 15, 16, 20, 23, 15, 12, 13, 14, 17, 19, 24, 16, 13, 14, 15, 18, 21, 25, 17, 14, 15],
+    svc: [141, 101, 77, 52, 37], flow: [380, 210, 140, 380, 150, 690, 90], sum: [7, 24, 88, 89] },
+];
+let mi = 0;
+const AREA_X = [], AREA_Y = [], ROSE = [], NODES = [], LINKS = [];
+const SV = ["s.color", "s.cut", "s.nails", "s.skin", "s.makeup"];
+function fill() {
+  const m = M[mi];
+  AREA_X.splice(0, AREA_X.length, ...m.daily.map((_, i) => num(i + 1)));
+  AREA_Y.splice(0, AREA_Y.length, ...m.daily);
+  ROSE.splice(0, ROSE.length, ...SV.map((k, i) => ({ name: t(k), value: m.svc[i] })));
+  NODES.splice(0, NODES.length, ...["f.insta", "f.bale", "f.site", "f.consult", "f.book", "f.pay", "f.drop"].map((k) => t(k)));
+  const [a, b, c, d, e, f, g] = m.flow, L = [["f.insta", "f.consult", a], ["f.bale", "f.book", b], ["f.site", "f.consult", c], ["f.consult", "f.book", d], ["f.consult", "f.drop", e], ["f.book", "f.pay", f], ["f.book", "f.drop", g]];
+  LINKS.splice(0, LINKS.length, ...L.map(([s, x, v]) => ({ source: t(s), target: t(x), value: v })));
+}
+function render(animate = false) {
+  const m = M[mi], pct = t("r.pct");
+  $("#mName").textContent = monthName(-mi);
+  $("#months").innerHTML = [0, 1].map((i) => `<button type="button" data-m="${i}" aria-pressed="${i === mi}">${monthName(-i)}</button>`).join("");
+  $("#heads").innerHTML = [["rev", "r.h1"], ["book", "r.h2"], ["new", "r.h3"], ["rate", "r.h4"]].map(([k, l]) => `<div><b class="num">${num(m[k], k === "rate" ? 1 : 0)}</b><small>${t(l)}</small>${m.d[k] ? `<span class="d">${delta(m.d[k])}</span>` : ""}</div>`).join("");
+  $$("[data-v]").forEach((e) => { e.textContent = num(m[e.dataset.v]); if (animate) pop(e); });
+  $$("[data-d]").forEach((e) => (e.textContent = delta(m.d[e.dataset.d])));
+  $$(".vs").forEach((e) => (e.textContent = t("r.vs", { m: monthName(-mi - 1) })));
+  $$(".mnow").forEach((e) => (e.textContent = monthName(-mi)));
+  const top = Math.max(...m.svc);
+  $("#rank").innerHTML = SV.map((k, i) => `<li><span class="n num">${num(i + 1)}</span><span><b>${t(k)}</b><div class="bar"><i style="width:${(m.svc[i] / top) * 100}%"></i></div></span><b class="v num">${num(m.svc[i])}</b></li>`).join("");
+  $("#sum").innerHTML = m.sum.map((v, i) => `<li><span class="n num">${num(i + 1)}</span><div><b class="num">${num(v)}${pct}</b><span>${t("r.s" + (i + 1))}</span></div></li>`).join("");
+  fill();
+}
+site({ links: [{ href: "#ch1", key: "r.c1" }, { href: "#ch2", key: "r.c2" }, { href: "#ch3", key: "r.c3" }, { href: "#ch4", key: "r.c4" }], cta: { href: "pages/dashboard.html", key: "r.nav" } });
+render();
+docToc();
+document.addEventListener("rk:lang", () => render());
+
+let charts = [];
+addEventListener("load", async () => {
+  const C = await import("../kit/charts.js");
+  charts = [C.area($("#chArea"), AREA_X, AREA_Y), C.flow($("#chFlow"), NODES, LINKS), C.rose($("#chRose"), ROSE)];
+});
+$("#months").addEventListener("click", (e) => { const b = e.target.closest("[data-m]"); if (!b || +b.dataset.m === mi) return; mi = +b.dataset.m; render(true); charts.forEach((c) => c.redraw()); });
+</script>
+</body>
+</html>

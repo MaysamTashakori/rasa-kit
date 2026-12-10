@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light" data-palette="lapis">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>کتاب نشان رسا · رسا کیت</title>
+<meta name="theme-color" content="#091a4d">
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/palettes-extra.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../kit/brand.css">
+<style>
+/* page layout only; the blocks live in kit/brand.css */
+.top{position:sticky;top:0;z-index:50;background:color-mix(in oklch,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .rk-wrap{display:flex;align-items:center;gap:10px;height:60px}
+.top .home{display:flex;align-items:center;gap:10px;font-weight:900;color:var(--c30)}
+[data-theme=dark] .top .home{color:var(--ink)}
+.top .home rasa-knot{width:34px}
+.sp{flex:1}
+.langs{display:flex;border:1px solid var(--line);border-radius:var(--r-in);overflow:clip}
+.langs button{height:38px;min-width:42px;padding-inline:8px;border:0;background:transparent;font-size:12px;font-weight:800;cursor:pointer;color:var(--mute)}
+.langs button[aria-pressed=true]{background:var(--c30);color:var(--pri-ink)}
+
+.cover{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.6vh,22px);min-height:min(100svh,940px);padding:48px 16px 40px;background:var(--grad-night);color:#fff;text-align:center;--k-ink:var(--c10);--k-core:var(--c10)}
+.cover::before{content:"";position:absolute;inset:22px;border:1px solid color-mix(in oklch,var(--c10) 45%,transparent);border-radius:var(--r-hero);pointer-events:none}
+.cover .mark{width:clamp(210px,min(38vw,44svh),420px)}
+.cover .rb-name b{--name:clamp(54px,9vw,96px);color:#fff}
+.cover .rb-name small{--name:clamp(54px,9vw,96px);letter-spacing:.3em;margin-inline-end:-.3em}
+.cover .kind{font-size:13px;opacity:.92} /* no letter-spacing: Persian letters must stay joined */
+.cover .hair{width:72px;height:1px;background:var(--c10)}
+.toc{display:grid;grid-template-columns:repeat(5,auto);justify-content:center;gap:6px;margin-top:8px}
+@media (max-width:640px){.toc{grid-template-columns:repeat(2,1fr);width:min(100%,340px)}}
+.toc a{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding-inline:12px;border-radius:var(--r-chip);border:1px solid color-mix(in oklch,#fff 16%,transparent);font-size:12px;font-weight:700;color:#fff}
+.toc a b{color:var(--c10);font-weight:800}
+
+.pair{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (max-width:760px){.pair{grid-template-columns:1fr}}
+.pair .rb-frame{min-height:min(440px,80vw)}
+.pair .rb-frame rasa-knot{width:min(300px,62%)}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:14px}
+.legend span{display:inline-flex;gap:6px;align-items:center;height:30px;padding-inline:12px;border-radius:var(--r-chip);background:var(--bg-2);font-size:12px}
+.legend b{font-family:var(--font-mono);color:var(--rb-gold-ink)}
+.cons{width:min(640px,100%);margin-inline:auto}
+.seals{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (max-width:760px){.seals{grid-template-columns:1fr}}
+.seals .rb-frame{min-height:340px}
+.seals rasa-seal{width:min(300px,80%)}
+.locks{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (max-width:860px){.locks{grid-template-columns:1fr}}
+.locks .rb-frame{min-height:260px}
+.locks .rb-lockup.stack{--mark:92px;--name:46px}
+.locks .rb-lockup.row{--mark:84px;--name:44px}
+@media (max-width:420px){.locks .rb-lockup.row{--mark:62px;--name:34px}}
+footer{padding:36px 16px 48px;text-align:center;color:var(--mute);font-size:12px;border-top:1px solid var(--line)}
+footer rasa-knot{width:40px;margin:0 auto 10px}
+</style>
+</head>
+<body>
+<header class="top"><div class="rk-wrap">
+  <a class="home" href="../index.html"><rasa-knot preset="rasa"></rasa-knot><span data-i18n="brand">رسا</span></a>
+  <div class="sp"></div>
+  <div class="langs" id="langs"><button type="button" data-l="fa">فا</button><button type="button" data-l="ar">ع</button><button type="button" data-l="en">EN</button></div>
+  <button class="rk-icon-btn" id="themeBtn" type="button" data-i18n-title="theme" aria-label="تم"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg></button>
+</div></header>
+
+<!-- cover -->
+<section class="cover" id="cover">
+  <rasa-knot class="mark" id="heroMark" preset="rasa" outline draw spin label="رسا"></rasa-knot>
+  <span class="rb-name"><b data-i18n="brand">رسا</b><small>Rasa Studio</small></span>
+  <i class="hair"></i>
+  <span class="kind" data-i18n="book">کتاب نشان</span>
+  <nav class="toc" id="toc"></nav>
+</section>
+
+<main class="rk-wrap">
+<!-- 01 mark -->
+<section class="rb-chapter" id="mark">
+  <div class="rb-head"><span class="no num">۰۱</span><h2 data-i18n="c1">نشان</h2><p data-i18n="c1p">یک رشته، سه دور، هشت گلبرگ</p></div>
+  <div class="pair">
+    <div class="rb-frame"><rasa-knot id="markSolid" preset="rasa" draw spin></rasa-knot></div>
+    <div class="rb-frame night"><rasa-knot id="markLine" preset="rasa" outline draw spin></rasa-knot></div>
+  </div>
+</section>
+
+<!-- 02 construction -->
+<section class="rb-chapter" id="construction">
+  <div class="rb-head"><span class="no num">۰۲</span><h2 data-i18n="c2">ساختار</h2><p data-i18n="c2p">یک دایره و چهار قرینه</p></div>
+  <div class="rb-frame"><div class="cons" id="cons"></div></div>
+  <div class="legend" id="legend"></div>
+</section>
+
+<!-- 03 clear space + sizes -->
+<section class="rb-chapter" id="space">
+  <div class="rb-head"><span class="no num">۰۳</span><h2 data-i18n="c3">حریم و اندازه</h2><p data-i18n="c3p">x برابر قطر قلب نشان</p></div>
+  <div class="pair">
+    <div class="rb-frame"><div class="cons" id="clear" style="width:min(340px,100%)"></div></div>
+    <div class="rb-frame"><div class="rb-sizes" id="sizes"></div></div>
+  </div>
+</section>
+
+<!-- 04 colour -->
+<section class="rb-chapter" id="colour">
+  <div class="rb-head"><span class="no num">۰۴</span><h2 data-i18n="c4">رنگ</h2><p data-i18n="c4p">۶۰ پایه، ۳۰ لاجورد، ۱۰ زر</p></div>
+  <div id="chips"></div>
+  <div class="rb-ratio" aria-hidden="true"><i class="num" style="flex:60;background:#f6f2e9;color:#0e1633">۶۰</i><i class="num" style="flex:30;background:#1c3c96;color:#fff">۳۰</i><i class="num" style="flex:10;background:#c9a24c;color:#0e1633">۱۰</i></div>
+</section>
+
+<!-- 05 type -->
+<section class="rb-chapter" id="type">
+  <div class="rb-head"><span class="no num">۰۵</span><h2 data-i18n="c5">حروف</h2><p data-i18n="c5p">کوفی برای نام، وزیرمتن برای متن</p></div>
+  <div class="rb-type">
+    <div><span class="big" style="font-family:'Reem Kufi'" data-i18n="brand">رسا</span><span class="name">Reem Kufi</span><span class="w"><span data-i18n="tName">نام و تیتر</span></span></div>
+    <div><span class="big" style="font-family:Vazirmatn;font-weight:900">۱۴۰۵</span><span class="name">Vazirmatn</span><span class="w"><span style="font-weight:400" data-i18n="tText">متن</span><span style="font-weight:700" data-i18n="tUi">رابط</span><span style="font-weight:900" data-i18n="tNum">عدد</span></span></div>
+    <div><span class="row" style="font-family:'Aref Ruqaa';font-size:clamp(34px,6vw,56px)" data-i18n="seal">رسا استودیو</span><span class="name">Aref Ruqaa</span><span class="w"><span data-i18n="tSeal">مهر</span></span></div>
+    <div><span class="row" style="font-family:Outfit;font-size:clamp(28px,5vw,46px);letter-spacing:.24em;direction:ltr">RASA STUDIO</span><span class="name">Outfit</span><span class="w">Latin</span></div>
+  </div>
+</section>
+
+<!-- 06 seal -->
+<section class="rb-chapter" id="seal">
+  <div class="rb-head"><span class="no num">۰۶</span><h2 data-i18n="c6">مهر</h2><p data-i18n="c6p">نام روی دایره، گره در قلب</p></div>
+  <div class="seals">
+    <div class="rb-frame"><rasa-seal class="js-seal" sub="RASA STUDIO · 2026" text="رسا استودیو"></rasa-seal></div>
+    <div class="rb-frame night"><rasa-seal class="js-seal gold" sub="RASA STUDIO · 2026" text="رسا استودیو"></rasa-seal></div>
+  </div>
+</section>
+
+<!-- 07 lockups -->
+<section class="rb-chapter" id="lockups">
+  <div class="rb-head"><span class="no num">۰۷</span><h2 data-i18n="c7">ترکیب‌ها</h2><p data-i18n="c7p">همه‌ی سطرها هم‌عرض</p></div>
+  <div class="locks">
+    <div class="rb-frame"><rasa-lockup class="js-lock" layout="stack" name="رسا" sub="Rasa Studio"></rasa-lockup></div>
+    <div class="rb-frame night"><rasa-lockup class="js-lock" layout="stack" name="رسا" sub="Rasa Studio"></rasa-lockup></div>
+    <div class="rb-frame"><rasa-lockup class="js-lock" layout="row" name="رسا" sub="Rasa Studio"></rasa-lockup></div>
+    <div class="rb-frame night"><rasa-lockup class="js-lock" layout="row" name="رسا" sub="Rasa Studio"></rasa-lockup></div>
+  </div>
+</section>
+
+<!-- 08 applications -->
+<section class="rb-chapter" id="mockups">
+  <div class="rb-head"><span class="no num">۰۸</span><h2 data-i18n="c8">اقلام</h2><p data-i18n="c8p">نشان کوچک، حاشیه زیاد</p></div>
+  <div class="rb-mocks" id="mocks"></div>
+</section>
+
+<!-- 09 do / don't -->
+<section class="rb-chapter" id="dos">
+  <div class="rb-head"><span class="no num">۰۹</span><h2 data-i18n="c9">درست و نادرست</h2></div>
+  <div class="rb-dos">
+    <div class="rb-do"><div class="stage"><rasa-knot preset="rasa"></rasa-knot></div><small data-i18n="d1">روی عاجی</small></div>
+    <div class="rb-do on-lapis"><div class="stage"><rasa-knot preset="rasa"></rasa-knot></div><small data-i18n="d2">روی لاجورد</small></div>
+    <div class="rb-do on-night"><div class="stage"><rasa-knot preset="rasa" outline></rasa-knot></div><small data-i18n="d3">روی شب</small></div>
+    <div class="rb-do no stretch"><div class="stage"><rasa-knot preset="rasa"></rasa-knot></div><small data-i18n="d4">کشیده نکنید</small></div>
+    <div class="rb-do no recolor"><div class="stage"><rasa-knot preset="rasa"></rasa-knot></div><small data-i18n="d5">رنگ تازه نه</small></div>
+    <div class="rb-do no glow"><div class="stage"><rasa-knot preset="rasa"></rasa-knot></div><small data-i18n="d6">سایه و درخشش نه</small></div>
+  </div>
+</section>
+
+<!-- 10 files -->
+<section class="rb-chapter" id="files">
+  <div class="rb-head"><span class="no num">۱۰</span><h2 data-i18n="c10">فایل‌ها</h2></div>
+  <div class="rb-dl" id="dl"></div>
+</section>
+</main>
+
+<footer><rasa-knot preset="rasa"></rasa-knot><span data-i18n="foot">رسا کیت · متن‌باز</span></footer>
+
+<script type="module">
+import "../kit/knot.js";
+import { constructionSVG, clearspaceSVG, chips, mockup, wire } from "../kit/brand.js";
+import { register, initLang, setLang, lang, num, t } from "../kit/i18n.js";
+
+register({
+  fa: { brand: "رسا", book: "کتاب نشان", seal: "رسا استودیو", c1: "نشان", c1p: "یک رشته، سه دور، هشت گلبرگ", c2: "ساختار", c2p: "یک دایره و چهار قرینه",
+    c3: "حریم و اندازه", c3p: "x برابر قطر قلب نشان", c4: "رنگ", c4p: "۶۰ پایه، ۳۰ لاجورد، ۱۰ زر", c5: "حروف", c5p: "کوفی برای نام، وزیرمتن برای متن",
+    c6: "مهر", c6p: "نام روی دایره، گره در قلب", c7: "ترکیب‌ها", c7p: "همه‌ی سطرها هم‌عرض", c8: "اقلام", c8p: "نشان کوچک، حاشیه زیاد", c9: "درست و نادرست", c10: "فایل‌ها",
+    tName: "نام و تیتر", tText: "متن", tUi: "رابط", tNum: "عدد", tSeal: "مهر", d1: "روی عاجی", d2: "روی لاجورد", d3: "روی شب", d4: "کشیده نکنید", d5: "رنگ تازه نه", d6: "سایه و درخشش نه",
+    foot: "رسا کیت · متن‌باز", ivory: "عاجی", lapis: "لاجورد", gold: "زر", night: "شب لاجوردی", sky: "لاجورد روشن",
+    m_card: "کارت ویزیت", m_back: "پشت کارت", m_lh: "سربرگ", m_env: "پاکت", m_sign: "تابلو", m_app: "آیکن اپ", m_stamp: "مهر", m_tag: "برچسب",
+    l_R: "گلبرگ بلند", l_s: "گلبرگ کوتاه", l_r: "ریشه", l_o: "حلقه", l_c: "قلب", f_solid: "نشان", f_line: "خطی", f_seal: "مهر", f_small: "کوچک",
+    min: "کمینه", line1: "دفتر طراحی", line2: "تهران، ایران" },
+  ar: { brand: "رسا", book: "كتاب الهوية", seal: "رسا ستوديو", c1: "العلامة", c1p: "خيط واحد، ثلاث دورات، ثماني بتلات", c2: "البناء", c2p: "دائرة واحدة وتناظر رباعي",
+    c3: "المساحة والحجم", c3p: "x يساوي قطر قلب العلامة", c4: "اللون", c4p: "٦٠ أساس، ٣٠ لازورد، ١٠ ذهب", c5: "الخط", c5p: "الكوفي للاسم، وزيرمتن للنص",
+    c6: "الختم", c6p: "الاسم على الدائرة، والعقدة في القلب", c7: "التركيبات", c7p: "كل الأسطر بعرض واحد", c8: "التطبيقات", c8p: "علامة صغيرة وهامش واسع", c9: "الصواب والخطأ", c10: "الملفات",
+    tName: "الاسم والعناوين", tText: "نص", tUi: "واجهة", tNum: "أرقام", tSeal: "ختم", d1: "على العاجي", d2: "على اللازورد", d3: "على الليل", d4: "لا تمطّها", d5: "لا ألوان جديدة", d6: "لا ظل ولا توهج",
+    foot: "رسا كيت · مفتوح المصدر", ivory: "عاجي", lapis: "لازورد", gold: "ذهب", night: "ليل لازوردي", sky: "لازورد فاتح",
+    m_card: "بطاقة عمل", m_back: "ظهر البطاقة", m_lh: "ورقة رسمية", m_env: "ظرف", m_sign: "لافتة", m_app: "أيقونة التطبيق", m_stamp: "ختم", m_tag: "بطاقة تعليق",
+    l_R: "بتلة طويلة", l_s: "بتلة قصيرة", l_r: "الجذر", l_o: "الحلقة", l_c: "القلب", f_solid: "العلامة", f_line: "خطي", f_seal: "ختم", f_small: "صغير",
+    min: "الحد الأدنى", line1: "استوديو تصميم", line2: "طهران، إيران" },
+  en: { brand: "Rasa", book: "Brand book", seal: "Rasa Studio", c1: "Mark", c1p: "One strand, three turns, eight lobes", c2: "Construction", c2p: "One circle, four-fold symmetry",
+    c3: "Space and size", c3p: "x is the width of the mark's heart", c4: "Colour", c4p: "60 base, 30 lapis, 10 gold", c5: "Type", c5p: "Kufic for the name, Vazirmatn for text",
+    c6: "Seal", c6p: "The name on the circle, the knot at the heart", c7: "Lockups", c7p: "Every line one width", c8: "Applications", c8p: "A small mark, wide margins", c9: "Do and don't", c10: "Files",
+    tName: "Name and titles", tText: "Text", tUi: "Interface", tNum: "Numbers", tSeal: "Seal", d1: "On ivory", d2: "On lapis", d3: "On night", d4: "Don't stretch", d5: "No new colours", d6: "No shadow or glow",
+    foot: "Rasa Kit · open source", ivory: "Ivory", lapis: "Lapis", gold: "Gold", night: "Lapis night", sky: "Light lapis",
+    m_card: "Business card", m_back: "Card back", m_lh: "Letterhead", m_env: "Envelope", m_sign: "Sign", m_app: "App icon", m_stamp: "Stamp", m_tag: "Tag",
+    l_R: "long lobe", l_s: "short lobe", l_r: "root", l_o: "ring", l_c: "heart", f_solid: "Mark", f_line: "Line", f_seal: "Seal", f_small: "Small",
+    min: "minimum", line1: "Design studio", line2: "Tehran, Iran" },
+});
+
+const $ = (s) => document.querySelector(s), html = document.documentElement;
+const CH = [["mark", "c1"], ["construction", "c2"], ["space", "c3"], ["colour", "c4"], ["type", "c5"], ["seal", "c6"], ["lockups", "c7"], ["mockups", "c8"], ["dos", "c9"], ["files", "c10"]];
+
+function paint() {
+  $("#toc").innerHTML = CH.map(([id, k], i) => `<a href="#${id}"><b>${num(i + 1)}</b>${t(k)}</a>`).join("");
+  document.querySelectorAll(".rb-head .no").forEach((el, i) => (el.textContent = num(i + 1, 0).padStart(2, num(0))));
+  $("#cons").innerHTML = constructionSVG({ preset: "rasa" });
+  $("#legend").innerHTML = [["R", "l_R"], ["s", "l_s"], ["r", "l_r"], ["o", "l_o"], ["c", "l_c"]].map(([k, l]) => `<span><b>${k}</b>${t(l)}</span>`).join("");
+  $("#clear").innerHTML = clearspaceSVG({ preset: "rasa" });
+  $("#sizes").innerHTML = [128, 64, 32, 24].map((px) => `<figure><rasa-knot preset="rasa" style="width:${px}px"></rasa-knot><figcaption><bdi>${num(px)} px</bdi>${px === 24 ? " · " + t("min") : ""}</figcaption></figure>`).join("");
+  chips($("#chips"), [{ name: t("ivory"), hex: "#f6f2e9", share: 60 }, { name: t("lapis"), hex: "#1c3c96", share: 30 }, { name: t("gold"), hex: "#c9a24c", share: 10 },
+    { name: t("night"), hex: "#091a4d" }, { name: t("sky"), hex: "#7f9cec" }]);
+  const B = { name: t("brand"), sub: "Rasa Studio", preset: "rasa", line1: t("line1"), line2: t("line2"), web: "rasa-studio.ir" };
+  $("#mocks").innerHTML = [["card", "m_card"], ["card-back", "m_back"], ["letterhead", "m_lh"], ["envelope", "m_env"], ["sign", "m_sign"], ["app", "m_app"], ["stamp", "m_stamp"], ["tag", "m_tag"]]
+    .map(([k, l]) => `<figure class="rb-mock">${mockup(k, B)}<small>${t(l)}</small></figure>`).join("");
+  document.querySelectorAll(".js-seal").forEach((s) => s.setAttribute("text", t("seal")));
+  document.querySelectorAll(".js-lock").forEach((s) => s.setAttribute("name", t("brand")));
+  $("#dl").innerHTML = [["solid", "f_solid", 'preset="rasa"', ""], ["line", "f_line", 'preset="rasa" outline', "night"], ["seal", "f_seal", 'preset="seal"', ""], ["small", "f_small", 'preset="compass"', ""]]
+    .map(([id, l, a, cls]) => `<div><div class="stage ${cls}"><rasa-knot id="dl-${id}" ${a}></rasa-knot></div><b>${t(l)}</b><span class="btns">` +
+      `<button type="button" class="rk-btn" data-rb-download="#dl-${id}" data-name="rasa-${id}">SVG</button>` +
+      `<button type="button" class="rk-btn" data-rb-download="#dl-${id}" data-format="png" data-name="rasa-${id}">PNG</button></span></div>`).join("");
+  document.querySelectorAll(".rb-ratio i").forEach((el, i) => (el.textContent = num([60, 30, 10][i])));
+  document.querySelectorAll("#langs [data-l]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.l === lang()));
+}
+
+document.addEventListener("rk:lang", paint);
+$("#langs").addEventListener("click", (e) => { const b = e.target.closest("[data-l]"); if (b) setLang(b.dataset.l); });
+const q = new URLSearchParams(location.search);
+let theme = q.get("theme"); try { theme = theme || localStorage.rkTheme; } catch { /* */ }
+html.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+$("#themeBtn").addEventListener("click", () => { html.dataset.theme = html.dataset.theme === "dark" ? "light" : "dark"; try { localStorage.rkTheme = html.dataset.theme; } catch { /* */ } });
+if (q.get("lang")) setLang(q.get("lang")); else initLang("fa");
+wire();
+</script>
+</body>
+</html>

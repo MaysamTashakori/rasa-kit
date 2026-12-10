@@ -15,8 +15,9 @@ description: >
 
 # Rasa Kit (رسا کیت)
 
-Everything lives next to this file. Open `index.html` through a local server first: it is the live catalogue,
-and every section is a copy-paste example. Repo: https://github.com/MaysamTashakori/rasa-kit
+Everything lives next to this file. Open `index.html` through a local server first: it is the live catalogue and a hub to
+the studio, 3D, components, pages, dashboards and deck; every section is a copy-paste example. To brief another agent,
+build the prompt in `studio.html`. Repo: https://github.com/MaysamTashakori/rasa-kit
 
 | Path | What |
 |---|---|
@@ -30,6 +31,21 @@ and every section is a copy-paste example. Repo: https://github.com/MaysamTashak
 | `kit/motion.js` | `countUp`, `pop`, `reveal` (`data-reveal`, `data-count`), `scrollWords`, `themeReveal`, `toast`, `typeInto`. |
 | `kit/palette.js` | `commandPalette(items)` for Ctrl/⌘+K. |
 | `kit/scene3d.js` | `tileCourt(canvas)` 3D tiles + golden shamseh; `pulse()` on live events. Lazy-load it. |
+| `kit/i18n.js` | فارسی / العربية / English: `setLang`, `initLang`, `t`, `register`, `num`, `digits`, `dateFmt`, `delta`; event `rk:lang`. `<html data-font>` keeps your font. |
+| `kit/layout.css` · `kit/layout.js` | App shell `shell({active,nav,tabs})` (sidebar → icon rail → phone tab bar + sheet), top bar with search/lang/palette/theme/notifications, customizer, `site()` header + carpet footer, auth split, document layout with `docToc()`. |
+| `kit/ui.css` · `kit/ui.js` | Tabs, accordion, dialog/bottom sheet (`dialog.rk-dialog`, `dialog.rk-sheet`), menu, popover (`.rk-popover`), tooltip, stepper, timeline, ring, avatar, pager, empty state, rating, slider, upload, OTP, copy field, QR placeholder, ticket, `confirmDialog()`, `initChrome()`. |
+| `kit/table.js` | `<rasa-table>`: search (normalises ی/ي ک/ك, ZWNJ, any digits), sort, status chips, column picker, density, bulk bar, pager, CSV with BOM, cards on phones, never sideways scroll. |
+| `kit/form.js` | `data-rk-validate` forms: mobile, national code, Sheba, email; money in words; `<rasa-datefield>`; `<rasa-wizard>`. |
+| `kit/dash.css` · `kit/dash.js` | Dashboard blocks: KPI + sparkline, period switch, range calendar, compare, drill drawer, ticker, ranked list, alarms, export PNG/CSV, seeded data. |
+| `kit/deck.css` · `kit/deck.js` | `<rasa-deck>` 16:9 slides scaled to screen, 17 layouts, keys, overview, notes, print, phone feed. See `docs/DECK.md`. |
+| `kit/knot.js` · `knot.html` | `knotSVG(opts)`, `knotPaths(opts)`, `<rasa-knot preset n loops width ring centre tips draw spin label>`: original interlaced knot marks woven over and under. `knot.html` is the knot studio. |
+| `kit/brand.css` · `kit/brand.js` · `pages/brand.html` | Brand book: `constructionSVG`, `clearspaceSVG`, `chips`, `<rasa-seal>`, `<rasa-lockup>`, `mockup(kind, brand)`, `downloadSVG/PNG`, `wire(root)`. |
+| `kit/palettes-extra.css` | `data-palette="lapis"`: lapis and gold, 60/30/10 (`--c60`, `--c30`, `--c10`); imported by tokens.css. |
+| `docs/ACCESSIBILITY.md` | What the kit guarantees (WCAG 2.2 AA) and how to keep it: keyboard, contrast per palette, chart names, reduced motion. |
+| `kit/three/iran-map.js` | `iranMap(el,{values,labels,onPick,onHover})` → `{pulse, setValues, focus, setView, setSpin, dispose}`. Province data ODbL (`data/NOTICE.md`). |
+| `kit/three/scenes.js` | `shamsehDome`, `girihWall`, `carpetWave`, `dataTowers`, `lightRibbons`, `tileCourt`: thin outlines + light ribbons, token colours, pause off-screen. |
+| `kit/studio.js` · `studio.html` | Prompt studio: choose page, language, palette, motifs, sections, 3D → final prompt (fa/en), Markdown and JSON spec. `buildPrompt(state, lang)`. |
+| `3d.html` · `components.html` · `pages/` · `dashboards/` | Live examples to copy: 3D studio, component gallery, ~13 pages, 6 dashboards (analytics, sales, crm, finance, salon, observatory). |
 | `fonts/fonts.css` | 16 free fonts (OFL / public domain), licences in `fonts/licenses`. |
 | `vendor/` | ECharts 6, Three.js r182 (local copies, no CDN). |
 | `brand/` | Rasa Studio marks (not MIT: only for Rasa Studio work). |
@@ -82,7 +98,9 @@ Nothing else moves. On phones hide the vines.
 6. **Alive = small:** one breathing dot or glow, a pen drawing once, count-up, pop on change. No shine sweeps, no particle storms.
 7. **Crisp corners** (tokens `--r-*`), pills only for chips. Tiles instead of dropdowns for 2–5 choices.
 8. **Minimal text:** titles 1–3 words, no helper paragraphs.
-9. **Self-host everything** (fonts, libraries): Iranian networks and offline reports.
+9. **60/30/10 colour:** 60% calm base, 30% brand colour, 10% gold accent only as light (`--c60/--c30/--c10`).
+10. **3D is delicate and abstract:** thin outlines, faint light ribbons, view switch, one object per view.
+11. **Self-host everything** (fonts, libraries): Iranian networks and offline reports.
 
 ## Before you call it done
 

@@ -1,0 +1,520 @@
+/* Rasa Kit · deck.css — <rasa-deck> boards, layouts, phone feed and print. MIT.
+   Load after tokens.css + kit.css.
+   A slide is a 1440×810 board drawn in board pixels and scaled to the screen (--k).
+   Under 700px the deck becomes a feed of cards ([feed]); the --d-* type scale switches with it. */
+
+rasa-deck{
+  --k:1; --p:0%;
+  --d-hero:92px; --d-h2:54px; --d-lead:30px; --d-body:28px; --d-small:21px; --d-big:230px; --d-num:88px; --d-q:46px;
+  --d-pad:60px 84px 56px; --d-gap:28px;
+  --gold-grad:linear-gradient(100deg,#b8913a,#e7c66a 40%,#fbe7a6 55%,#d8b25a);
+  position:relative; display:grid; grid-template-rows:minmax(0,1fr) auto; block-size:100dvh; inline-size:100%;
+  overflow:clip; background:var(--bg); color:var(--ink); font-family:var(--font); line-height:1.7;
+}
+rasa-deck *,rasa-deck *::before,rasa-deck *::after{box-sizing:border-box}
+rasa-deck :where(h1,h2,h3,h4,p,ol,ul,figure,blockquote){margin:0}
+rasa-deck :where(ol,ul){padding:0;list-style:none}
+rasa-deck .rk-flip{transform:none}
+[dir=rtl] rasa-deck .rk-flip{transform:scaleX(-1)}
+rasa-deck aside.notes{display:none}
+
+/* ---------- stage + board ---------- */
+.rk-deck-stage{position:relative;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;overflow:clip;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+rasa-deck .rk-slide{
+  grid-area:1/1; place-self:center; inline-size:1440px; block-size:810px; flex:none;
+  position:relative; isolation:isolate; overflow:clip;
+  display:flex; flex-direction:column; gap:var(--d-gap); padding:var(--d-pad);
+  border:1px solid color-mix(in oklch,var(--pri) 16%,var(--line)); border-radius:var(--r-hero);
+  background:
+    radial-gradient(70% 90% at 100% 0%,color-mix(in oklch,var(--pri) 8%,transparent),transparent 60%),
+    radial-gradient(60% 70% at 0% 100%,color-mix(in oklch,var(--motif-2) 7%,transparent),transparent 62%),
+    var(--card);
+  box-shadow:0 1px 0 color-mix(in oklch,#fff 6%,transparent) inset,0 50px 120px -70px rgb(0 0 0 / .55);
+  transform:scale(var(--k)); opacity:0; visibility:hidden;
+  transition:opacity var(--t-slow) var(--ease),visibility 0s linear var(--t-slow),translate var(--t-slow) var(--ease);
+  translate:0 14px;
+}
+rasa-deck .rk-slide.on{opacity:1;visibility:visible;translate:none;transition:opacity var(--t-slow) var(--ease),translate var(--t-slow) var(--ease)}
+/* the corner pattern: a khatam star lattice fading into the board (drawn here, no image) */
+rasa-deck .rk-slide::before{
+  content:""; position:absolute; z-index:-1; pointer-events:none; inset-block-end:-60px; inset-inline-start:-60px; inline-size:620px; block-size:440px;
+  background:var(--motif-1); opacity:.14;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.5'%3E%3Crect x='23' y='23' width='26' height='26'/%3E%3Crect x='23' y='23' width='26' height='26' transform='rotate(45 36 36)'/%3E%3Cpath d='M0 36h9M63 36h9M36 0v9M36 63v9'/%3E%3C/g%3E%3C/svg%3E") 0 0/72px 72px,radial-gradient(closest-side,#000,transparent);
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.5'%3E%3Crect x='23' y='23' width='26' height='26'/%3E%3Crect x='23' y='23' width='26' height='26' transform='rotate(45 36 36)'/%3E%3Cpath d='M0 36h9M63 36h9M36 0v9M36 63v9'/%3E%3C/g%3E%3C/svg%3E") 0 0/72px 72px,radial-gradient(closest-side,#000,transparent);
+  -webkit-mask-composite:source-in; mask-composite:intersect;
+}
+/* big outlined slide number behind the content */
+rasa-deck .rk-wm{position:absolute;z-index:-1;inset-block-start:-34px;inset-inline-end:44px;font-style:normal;font-size:250px;font-weight:900;line-height:1;color:transparent;-webkit-text-stroke:1.5px color-mix(in oklch,var(--pri) 24%,transparent);pointer-events:none;font-variant-numeric:tabular-nums}
+
+/* ---------- shared slide parts ---------- */
+.rk-sh{flex:none;display:flex;align-items:center;gap:22px}
+.rk-sn{flex:none;display:grid;place-items:center;inline-size:72px;block-size:72px;border-radius:var(--r-tile);font-size:26px;font-weight:900;color:var(--pri);
+  background:color-mix(in oklch,var(--pri) 11%,transparent);border:1px solid color-mix(in oklch,var(--pri) 36%,transparent);box-shadow:0 0 0 6px color-mix(in oklch,var(--pri) 5%,transparent);font-variant-numeric:tabular-nums}
+.rk-sh h2{font-size:var(--d-h2);font-weight:900;line-height:1.3}
+.rk-kick{display:flex;align-items:center;gap:10px;font-size:var(--d-small);font-weight:700;color:var(--mute)}
+.rk-kick::before{content:"";inline-size:9px;block-size:9px;border-radius:50%;background:var(--pri);box-shadow:0 0 10px var(--pri)}
+.rk-lead{flex:none;font-size:var(--d-lead);line-height:1.8;color:color-mix(in oklch,var(--ink) 74%,var(--mute));padding-inline-start:22px;border-inline-start:4px solid color-mix(in oklch,var(--pri) 60%,transparent)}
+.rk-body{flex:1;min-block-size:0;display:grid;gap:var(--d-gap)}
+rasa-deck .rk-slide em{font-style:normal;background:var(--grad-text,var(--grad-live));-webkit-background-clip:text;background-clip:text;color:transparent}
+rasa-deck .rk-slide mark{color:inherit;background:color-mix(in oklch,var(--accent) 28%,transparent);padding-inline:.25em;border-radius:6px;box-shadow:inset 0 -3px 0 color-mix(in oklch,var(--accent) 70%,transparent)}
+.rk-pill{display:inline-flex;align-items:center;gap:10px;inline-size:max-content;font-size:var(--d-small);font-weight:800;padding:6px 16px;border-radius:var(--r-chip);color:var(--motif-1);border:1px solid color-mix(in oklch,var(--motif-1) 40%,transparent);background:color-mix(in oklch,var(--motif-1) 10%,transparent)}
+.rk-pill::before{content:"";inline-size:8px;block-size:8px;border-radius:50%;background:currentColor;animation:rk-breathe 2.4s infinite}
+.rk-ltr{direction:ltr;unicode-bidi:isolate}
+
+/* step builds: hidden until «next» (board only) */
+rasa-deck:not([feed]) .rk-slide [data-step]{transition:opacity 420ms var(--ease),translate 420ms var(--ease),filter 420ms var(--ease)}
+rasa-deck:not([feed]) .rk-slide [data-step]:not(.rk-shown){opacity:0;translate:0 16px;filter:blur(2px)}
+
+/* night surfaces: cover, chapter, end */
+rasa-deck .rk-slide:is([data-layout=cover],[data-layout=chapter],[data-layout=end]){
+  --ink:#fff; --mute:color-mix(in oklch,#fff 66%,transparent); --line:color-mix(in oklch,#fff 14%,transparent);
+  background:var(--grad-night); border-color:color-mix(in oklch,var(--motif-1) 26%,transparent); color:var(--ink);
+}
+rasa-deck .rk-slide:is([data-layout=cover],[data-layout=chapter],[data-layout=end]) em{background:linear-gradient(100deg,var(--motif-1),var(--motif-2));-webkit-background-clip:text;background-clip:text}
+.rk-bg{position:absolute!important;inset:0;z-index:-2;opacity:.12;--motif-1:var(--motif-2);-webkit-mask:radial-gradient(closest-side,#000 25%,transparent);mask:radial-gradient(closest-side,#000 25%,transparent)}
+.rk-band{position:absolute!important;inset-inline:0;inset-block-end:0;block-size:46px;opacity:.55}
+
+/* flower medallion (flowerSVG) */
+.rk-fl{display:block;inline-size:100%;block-size:100%;overflow:visible}
+.rk-fl .k{fill:none;stroke:var(--fl-bg,var(--night-1));stroke-width:20}
+.rk-fl .l{fill:color-mix(in oklch,var(--motif-2) 8%,transparent);stroke:var(--motif-1);stroke-width:6}
+.rk-fl .c{fill:var(--motif-1)}
+.rk-fl-slot{display:block}
+.rk-turn{animation:rk-spin 120s linear infinite}
+
+/* the gold Rasa credit */
+.rk-gold{display:inline-flex;align-items:center;gap:10px;inline-size:max-content;max-inline-size:100%;font-size:20px;font-weight:600;color:var(--mute);padding:10px 20px 10px 18px;border-radius:var(--r-in);
+  border:1px solid color-mix(in oklch,#e7c66a 32%,transparent);background:color-mix(in oklch,#000 12%,transparent);transition:border-color var(--t) var(--ease),translate var(--t) var(--ease)}
+.rk-gold:hover{border-color:#e7c66a;translate:0 -2px}
+.rk-gold img{inline-size:30px;block-size:34px;object-fit:contain}
+.rk-gold b{font-weight:900;font-size:1.1em;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rk-gold .rk-heart{font-style:normal;color:var(--pomegranate);font-size:.9em;line-height:1}
+.rk-by{display:flex;align-items:center;gap:16px}
+.rk-by .rk-fl-slot{inline-size:64px;block-size:64px;padding:6px;border-radius:var(--r-tile);border:1px solid color-mix(in oklch,var(--motif-1) 35%,transparent);background:color-mix(in oklch,#000 18%,transparent)}
+.rk-by small{display:block;font-size:18px;color:var(--motif-1);font-weight:700}
+.rk-by b{display:block;font-size:30px;font-weight:900;line-height:1.3}
+
+/* ---------- cover ---------- */
+[data-layout=cover]{display:grid!important;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:center;gap:40px!important}
+[data-layout=cover] .rk-dcopy{display:flex;flex-direction:column;gap:26px;align-items:flex-start}
+[data-layout=cover] h1{font-size:var(--d-hero);font-weight:900;line-height:1.2}
+[data-layout=cover] h1 em{display:block}
+[data-layout=cover] .rk-sub{font-size:var(--d-lead);color:var(--mute);max-inline-size:30ch;line-height:1.8}
+[data-layout=cover] .rk-dfoot{display:flex;flex-wrap:wrap;align-items:center;gap:24px;margin-block-start:10px}
+.rk-dmedal{position:relative;justify-self:center;inline-size:400px;aspect-ratio:520/660;--m-sw:1.3}
+.rk-dmedal::before{content:"";position:absolute;inset:16%;border-radius:50%;z-index:-1;background:radial-gradient(closest-side,color-mix(in oklch,var(--motif-1) 30%,transparent),transparent);animation:rk-deck-glow 5s ease-in-out infinite}
+@keyframes rk-deck-glow{50%{transform:scale(1.12);opacity:.6}}
+
+/* ---------- chapter ---------- */
+[data-layout=chapter]{align-items:center;justify-content:center;text-align:center;gap:18px!important}
+[data-layout=chapter] .rk-cnum{display:block;font-style:normal;font-size:120px;font-weight:900;line-height:1;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums;padding-block:.08em}
+[data-layout=chapter] .rk-dring{position:relative;inline-size:220px;block-size:220px;padding:24px;margin-block-end:10px;border-radius:50%;border:1px solid color-mix(in oklch,var(--motif-1) 30%,transparent);box-shadow:0 0 0 14px color-mix(in oklch,var(--motif-1) 5%,transparent),0 0 80px -10px color-mix(in oklch,var(--motif-1) 40%,transparent)}
+[data-layout=chapter] .rk-kick{color:var(--motif-1);font-size:24px}
+[data-layout=chapter] .rk-kick::before{background:var(--motif-1);box-shadow:0 0 10px var(--motif-1)}
+[data-layout=chapter] h2{font-size:92px;font-weight:900;line-height:1.2}
+[data-layout=chapter] .rk-sub{font-size:var(--d-lead);color:var(--mute)}
+[data-layout=chapter] .rk-vine{position:absolute;inset-block-start:50%;translate:0 -50%;inline-size:330px;block-size:150px;opacity:.6;--m-sw:1.6}
+[data-layout=chapter] .rk-vine.s{inset-inline-start:30px}
+[data-layout=chapter] .rk-vine.e{inset-inline-end:30px;transform:scaleX(-1)}
+
+/* ---------- statement ---------- */
+[data-layout=statement]{align-items:center;justify-content:center;text-align:center;gap:34px!important}
+[data-layout=statement] .rk-divider{inline-size:min(560px,80%);margin:0}
+[data-layout=statement] .rk-divider rasa-motif{inline-size:56px;block-size:56px}
+[data-layout=statement] h2{font-size:76px;font-weight:900;line-height:1.45;max-inline-size:20ch}
+[data-layout=statement] .rk-sub{font-size:var(--d-lead);color:var(--mute)}
+
+/* ---------- bignum ---------- */
+[data-layout=bignum]{align-items:center;justify-content:center;text-align:center;gap:6px!important}
+[data-layout=bignum] .rk-ghost{position:absolute;z-index:-1;inset:0;margin:auto;inline-size:620px;block-size:620px;opacity:.09;--m-sw:1.2}
+.rk-big{display:flex;align-items:baseline;justify-content:center;gap:14px;font-size:var(--d-big);font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums}
+.rk-big .v{background:var(--grad-text,var(--grad-live));-webkit-background-clip:text;background-clip:text;color:transparent;padding-block:.06em}
+.rk-big .u{font-size:.24em;color:var(--mute);font-weight:800}
+[data-layout=bignum] h2{font-size:52px;font-weight:900;line-height:1.4}
+[data-layout=bignum] .rk-sub{font-size:var(--d-lead);color:var(--mute)}
+
+/* ---------- kpis (2–4 symmetric cards) ---------- */
+.rk-kcards{flex:1;min-block-size:0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:24px;align-content:center}
+.rk-k{position:relative;overflow:clip;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:46px 22px 40px;border-radius:var(--r-card);
+  border:1px solid color-mix(in oklch,var(--pri) 22%,var(--line));background:linear-gradient(170deg,color-mix(in oklch,var(--pri) 8%,var(--card)),var(--card));box-shadow:0 26px 50px -40px color-mix(in oklch,var(--pri) 70%,#000)}
+.rk-k::before{content:"";position:absolute;inset-block-start:0;inset-inline:22%;block-size:3px;background:linear-gradient(90deg,transparent,var(--pri),transparent)}
+.rk-k .ic{display:grid;place-items:center;inline-size:78px;block-size:78px;border-radius:var(--r-tile);color:var(--pri);background:color-mix(in oklch,var(--pri) 13%,transparent);margin-block-end:6px}
+.rk-k .ic>*{inline-size:40px;block-size:40px}
+.rk-k .v{font-size:var(--d-num);font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums}
+.rk-k .u{font-size:calc(var(--d-num) * .3);font-weight:800;color:var(--mute);margin-inline-start:6px}
+.rk-k .l{font-size:var(--d-body);font-weight:800}
+.rk-k .c{font-size:var(--d-small);color:var(--mute)}
+
+/* ---------- split (text | visual) ---------- */
+[data-layout=split] .rk-body{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);align-items:stretch}
+[data-layout=split][data-flip] .rk-visual{order:-1}
+.rk-text{display:flex;flex-direction:column;justify-content:center;gap:26px;min-inline-size:0}
+.rk-list{display:flex;flex-direction:column;gap:18px}
+.rk-list li{position:relative;font-size:var(--d-body);line-height:1.7;padding-inline-start:52px}
+.rk-list li::before{content:"";position:absolute;inset-inline-start:0;inset-block-start:.3em;inline-size:34px;block-size:34px;border-radius:10px;border:1px solid color-mix(in oklch,var(--pri) 45%,transparent);
+  background:color-mix(in oklch,var(--pri) 16%,transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23888' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+.rk-list li b{font-weight:900}
+.rk-visual{position:relative;display:grid;place-items:center;min-block-size:0;padding:34px;border-radius:var(--r-card);border:1px solid color-mix(in oklch,var(--pri) 22%,var(--line));
+  background:radial-gradient(80% 80% at 50% 40%,color-mix(in oklch,var(--motif-1) 14%,transparent),transparent 70%),color-mix(in oklch,var(--bg-2) 60%,var(--card))}
+.rk-visual>rasa-motif,.rk-visual>.rk-fl-slot{inline-size:auto;block-size:100%;max-block-size:470px;aspect-ratio:520/660}
+.rk-visual figcaption{position:absolute;inset-block-end:16px;inset-inline:0;text-align:center;font-size:var(--d-small);color:var(--mute)}
+
+/* ---------- compare (2–3 columns) ---------- */
+.rk-cols{position:relative;flex:1;min-block-size:0;display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:34px}
+.rk-col{--c:var(--pri);display:flex;flex-direction:column;gap:20px;padding:34px 36px;border-radius:var(--r-card);border:1px solid color-mix(in oklch,var(--c) 34%,var(--line));
+  background:linear-gradient(170deg,color-mix(in oklch,var(--c) 11%,var(--card)),var(--card))}
+.rk-col:nth-child(2){--c:var(--motif-2)}
+.rk-col:nth-child(3){--c:var(--motif-1)}
+.rk-col h3{display:flex;align-items:center;gap:16px;font-size:36px;font-weight:900}
+.rk-col h3 .ic{flex:none;display:grid;place-items:center;inline-size:64px;block-size:64px;border-radius:var(--r-tile);color:var(--c);background:color-mix(in oklch,var(--c) 16%,transparent)}
+.rk-col h3 .ic>*{inline-size:38px;block-size:38px}
+.rk-col li{position:relative;font-size:var(--d-body);padding-inline-start:30px;line-height:1.7}
+.rk-col li::before{content:"";position:absolute;inset-inline-start:2px;inset-block-start:.7em;inline-size:12px;block-size:12px;border-radius:3px;rotate:45deg;background:var(--c)}
+.rk-col ul{display:flex;flex-direction:column;gap:14px}
+.rk-cols[data-vs][data-n="2"]::after{content:attr(data-vs);position:absolute;inset-inline:0;inset-block-start:50%;translate:0 -50%;margin-inline:auto;inline-size:max-content;
+  padding:8px 18px;border-radius:var(--r-chip);font-size:22px;font-weight:900;color:var(--pri-ink);background:var(--grad-live);box-shadow:0 12px 30px -12px #000}
+
+/* ---------- steps: a numbered chain ---------- */
+.rk-steps{flex:1;min-block-size:0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:22px;align-content:center}
+.rk-steps>li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+.rk-steps>li:not(:last-child)::before{content:"";position:absolute;z-index:-1;inset-block-start:56px;inset-inline-start:50%;inline-size:calc(100% + 22px);block-size:3px;background:linear-gradient(90deg,var(--pri),color-mix(in oklch,var(--motif-2) 70%,transparent))}
+.rk-steps .rk-n{display:grid;place-items:center;inline-size:112px;block-size:112px;border-radius:50%;font-size:48px;font-weight:900;color:var(--pri-ink);background:var(--grad-live);
+  box-shadow:0 0 0 10px color-mix(in oklch,var(--pri) 12%,var(--card)),0 20px 40px -18px var(--pri)}
+.rk-steps h3{font-size:32px;font-weight:900;margin-block-start:10px}
+.rk-steps p{font-size:var(--d-small);color:var(--mute);line-height:1.7;max-inline-size:16ch}
+
+/* ---------- timeline: stations on a line ---------- */
+.rk-line{position:relative;flex:1;min-block-size:0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:24px;align-content:center}
+.rk-line>li:not(:last-child)::after{content:"";position:absolute;z-index:1;inset-block-start:40px;inset-inline-start:calc(50% + 24px);inline-size:calc(100% - 24px);block-size:3px;border-radius:3px;background:linear-gradient(90deg,var(--pri),var(--motif-2))}
+.rk-line>li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:84px 22px 30px;border-radius:var(--r-card);
+  border:1px solid color-mix(in oklch,var(--pri) 24%,var(--line));background:linear-gradient(175deg,color-mix(in oklch,var(--pri) 8%,var(--card)),var(--card))}
+.rk-line>li::before{content:"";position:absolute;inset-block-start:26px;inset-inline:0;margin-inline:auto;inline-size:30px;block-size:30px;border-radius:50%;border:4px solid var(--pri);background:var(--card);
+  box-shadow:0 0 0 8px color-mix(in oklch,var(--pri) 15%,transparent),0 0 22px var(--pri)}
+.rk-line b{font-size:40px;font-weight:900;color:var(--pri);line-height:1.2}
+.rk-line h3{font-size:30px;font-weight:900}
+.rk-line p{font-size:var(--d-small);color:var(--mute);line-height:1.7}
+
+/* ---------- table ---------- */
+.rk-tablebox{flex:1;min-block-size:0;display:flex;align-items:center}
+.rk-dtable{inline-size:100%;border-collapse:separate;border-spacing:0;font-size:26px;border:1px solid var(--line);border-radius:var(--r-card);overflow:clip}
+.rk-dtable th{font-size:20px;font-weight:800;color:var(--mute);text-align:start;padding:18px 26px;background:color-mix(in oklch,var(--pri) 9%,var(--card));border-block-end:1px solid var(--line)}
+.rk-dtable td{padding:20px 26px;border-block-end:1px solid var(--line);background:var(--card)}
+.rk-dtable tr:last-child td{border-block-end:0}
+.rk-dtable td:first-child{font-weight:900}
+.rk-dtable .n{font-weight:900;font-variant-numeric:tabular-nums;text-align:center}
+.rk-dtable th.n{text-align:center}
+.rk-dtable .bar{display:block;block-size:8px;margin-block-start:8px;border-radius:4px;background:var(--line);overflow:clip}
+.rk-dtable .bar i{display:block;block-size:100%;inline-size:var(--w,50%);background:var(--grad-live);border-radius:inherit}
+.rk-note{font-size:var(--d-small);color:var(--mute)}
+
+/* ---------- chart ---------- */
+[data-layout=chart] .rk-body{grid-template-columns:minmax(0,1fr) 300px}
+.rk-chart{min-block-size:0;block-size:100%;inline-size:100%;border-radius:var(--r-card);border:1px solid var(--line);background:var(--card);padding:12px}
+.rk-dside{display:flex;flex-direction:column;justify-content:center;gap:18px}
+.rk-dside .rk-k{padding:30px 18px}
+
+/* ---------- quote ---------- */
+[data-layout=quote]{align-items:center;justify-content:center;text-align:center;gap:30px!important}
+[data-layout=quote] .rk-orn{inline-size:120px;block-size:120px;--m-sw:1.4}
+[data-layout=quote] blockquote{font-size:64px;font-weight:800;line-height:1.55;max-inline-size:22ch}
+[data-layout=quote] cite{display:grid;grid-template-columns:80px auto 80px;align-items:center;gap:18px;font-style:normal;font-size:var(--d-small);font-weight:800;color:var(--mute)}
+[data-layout=quote] cite::before,[data-layout=quote] cite::after{content:"";block-size:1px;background:linear-gradient(90deg,transparent,var(--motif-1))}
+[data-layout=quote] cite::after{background:linear-gradient(270deg,transparent,var(--motif-1))}
+
+/* ---------- grid (tiles) ---------- */
+.rk-dtiles{flex:1;min-block-size:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:22px;counter-reset:rkt}
+.rk-dtiles.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.rk-dtiles>*{counter-increment:rkt;position:relative;overflow:clip;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:22px;border-radius:var(--r-card);
+  border:1px solid color-mix(in oklch,var(--pri) 20%,var(--line));background:radial-gradient(90% 80% at 50% 0%,color-mix(in oklch,var(--motif-1) 12%,transparent),transparent 65%),var(--card);transition:translate var(--t) var(--ease),border-color var(--t) var(--ease)}
+.rk-dtiles>*:hover{translate:0 -4px;border-color:color-mix(in oklch,var(--pri) 55%,transparent)}
+.rk-dtiles>*::after{content:counter(rkt);position:absolute;z-index:-1;inset-block-start:-8px;inset-inline-end:14px;font-size:84px;font-weight:900;line-height:1;color:transparent;-webkit-text-stroke:1.5px color-mix(in oklch,var(--pri) 26%,transparent)}
+[lang=fa] .rk-dtiles>*::after{content:counter(rkt,persian)}
+[lang=ar] .rk-dtiles>*::after{content:counter(rkt,arabic-indic)}
+.rk-dtiles rasa-motif{inline-size:120px;block-size:120px;--m-sw:1.5}
+.rk-dtiles b{font-size:32px;font-weight:900}
+.rk-dtiles small{font-size:var(--d-small);color:var(--mute)}
+
+/* ---------- formula / definition ---------- */
+[data-layout=formula] .rk-body{place-items:center;align-content:center}
+.rk-formula{inline-size:min(1040px,100%);display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;padding:46px 50px;border-radius:var(--r-hero);
+  border:1px solid color-mix(in oklch,var(--pri) 42%,var(--line));background:radial-gradient(90% 120% at 50% 0%,color-mix(in oklch,var(--pri) 14%,transparent),transparent 70%),color-mix(in oklch,var(--card) 80%,transparent);box-shadow:inset 0 0 50px -24px var(--pri)}
+.rk-formula .eq{direction:ltr;unicode-bidi:isolate;font-size:84px;font-weight:900;line-height:1.3;font-variant-numeric:tabular-nums;text-shadow:0 0 30px color-mix(in oklch,var(--pri) 35%,transparent)}
+.rk-formula .eq .op{color:var(--pri);font-weight:700;padding-inline:.2em}
+.rk-formula .cap{font-size:var(--d-small);color:var(--mute)}
+.rk-def{font-size:36px;font-weight:700;line-height:1.8;text-align:center;max-inline-size:30ch}
+
+/* ---------- quiz ---------- */
+.rk-quiz{flex:1;min-block-size:0;display:flex;flex-direction:column;gap:30px}
+.rk-q{font-size:var(--d-q);font-weight:900;line-height:1.5;text-align:center}
+.rk-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.rk-opt{position:relative;display:flex;align-items:center;gap:20px;min-block-size:104px;padding:16px 22px;border-radius:var(--r-tile);border:1px solid var(--line);background:var(--card);
+  font:inherit;font-size:34px;font-weight:800;color:var(--ink);text-align:start;cursor:pointer;transition:border-color var(--t) var(--ease),background var(--t) var(--ease),translate var(--t-fast) var(--ease),opacity var(--t) var(--ease)}
+.rk-opt:hover{border-color:color-mix(in oklch,var(--pri) 50%,transparent)}
+.rk-opt:active{translate:0 2px}
+.rk-opt .l{flex:none;display:grid;place-items:center;inline-size:64px;block-size:64px;border-radius:var(--r-in);font-size:26px;font-weight:900;color:var(--pri);background:color-mix(in oklch,var(--pri) 12%,transparent);border:1px solid color-mix(in oklch,var(--pri) 30%,transparent)}
+.rk-quiz.done .rk-opt{cursor:default;opacity:.55}
+.rk-opt.ok{opacity:1!important;border-color:var(--pri);background:color-mix(in oklch,var(--pri) 13%,var(--card));box-shadow:0 0 0 4px color-mix(in oklch,var(--pri) 14%,transparent)}
+.rk-opt.ok .l{color:var(--pri-ink);background:var(--grad-live);border-color:transparent}
+.rk-opt.ok::after{content:"";margin-inline-start:auto;inline-size:34px;block-size:34px;background:var(--pri);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.rk-opt.no{opacity:.8!important;text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--mute)}
+.rk-opt.no::after{content:"";margin-inline-start:auto;inline-size:14px;block-size:14px;border-radius:50%;background:var(--bad)}
+.rk-qfoot{display:flex;align-items:center;justify-content:center;gap:24px;min-block-size:64px}
+.rk-reveal{font:inherit;font-size:24px;font-weight:900;block-size:60px;padding-inline:30px;border-radius:var(--r-in);border:1px solid color-mix(in oklch,var(--pri) 45%,transparent);background:color-mix(in oklch,var(--pri) 10%,var(--card));color:var(--pri);cursor:pointer;transition:opacity var(--t) var(--ease)}
+.rk-why{display:none;font-size:var(--d-body);font-weight:700;color:var(--ink);padding:12px 24px;border-radius:var(--r-in);background:color-mix(in oklch,var(--pri) 9%,transparent);border-inline-start:4px solid var(--pri)}
+.rk-quiz.done .rk-reveal{display:none}
+.rk-quiz.done .rk-why{display:block;animation:rk-deck-rise .45s var(--ease) both}
+@keyframes rk-deck-rise{from{opacity:0;translate:0 10px}}
+
+/* ---------- summary: a numbered recap ---------- */
+.rk-sum{flex:1;min-block-size:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 30px;align-content:center}
+.rk-sum>li{display:flex;align-items:center;gap:26px;padding:24px 28px;border-radius:var(--r-card);border:1px solid var(--line);background:var(--card);font-size:var(--d-body);font-weight:700;line-height:1.6}
+.rk-sum .rk-n{flex:none;font-size:64px;font-weight:900;line-height:1;background:var(--grad-text,var(--grad-live));-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums;min-inline-size:1.4em;text-align:center}
+
+/* ---------- end ---------- */
+[data-layout=end]{align-items:center;justify-content:center;text-align:center;gap:22px!important}
+[data-layout=end]>.rk-fl-slot{inline-size:170px;block-size:170px}
+[data-layout=end] h2{font-size:130px;font-weight:900;line-height:1.15}
+[data-layout=end] .rk-sub{font-size:var(--d-lead);color:var(--mute)}
+[data-layout=end] .rk-dfoot{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:24px;margin-block-start:14px}
+
+/* ---------- motion: alive, but only small things move ---------- */
+/* a carpet-style inner frame with lachak arcs in the four corners */
+rasa-deck .rk-slide::after{content:"";position:absolute;z-index:-1;inset:14px;pointer-events:none;border:1px solid color-mix(in oklch,var(--motif-1) 24%,transparent);border-radius:calc(var(--r-hero) - 6px);
+  --arc:color-mix(in oklch,var(--motif-1) 42%,transparent);
+  background:
+    radial-gradient(circle at 0 0,transparent 34px,var(--arc) 35px 36px,transparent 37px 44px,var(--arc) 45px 45.8px,transparent 46.8px) 0 0/64px 64px no-repeat,
+    radial-gradient(circle at 100% 0,transparent 34px,var(--arc) 35px 36px,transparent 37px 44px,var(--arc) 45px 45.8px,transparent 46.8px) 100% 0/64px 64px no-repeat,
+    radial-gradient(circle at 0 100%,transparent 34px,var(--arc) 35px 36px,transparent 37px 44px,var(--arc) 45px 45.8px,transparent 46.8px) 0 100%/64px 64px no-repeat,
+    radial-gradient(circle at 100% 100%,transparent 34px,var(--arc) 35px 36px,transparent 37px 44px,var(--arc) 45px 45.8px,transparent 46.8px) 100% 100%/64px 64px no-repeat}
+/* the entering slide comes from the side you travel to */
+rasa-deck:not([feed]) .rk-slide.on{animation:rk-deck-enter .75s var(--ease) both}
+@keyframes rk-deck-enter{from{opacity:0;translate:var(--dx,0px) 0}}
+/* parts build in turn: head, lead, blocks */
+rasa-deck .rk-slide.on .rk-a{animation:rk-deck-up .8s var(--ease) both;animation-delay:calc(110ms + var(--i,0) * 90ms)}
+@keyframes rk-deck-up{from{opacity:0;translate:0 24px;filter:blur(4px)}}
+rasa-deck[feed] .rk-slide:not(.on) .rk-a{opacity:0}
+rasa-deck .rk-slide.on .rk-wm{animation:rk-deck-wm 1.4s var(--ease) both}
+@keyframes rk-deck-wm{from{opacity:0;translate:0 40px}}
+/* titles arrive word by word (never letter by letter) */
+[data-words] .rk-w{display:inline-block}
+[data-layout=cover] h1 em.rk-w{display:block}
+rasa-deck .rk-slide.on [data-words] .rk-w{animation:rk-deck-word .75s var(--ease) both;animation-delay:calc(240ms + var(--w,0) * 85ms)}
+@keyframes rk-deck-word{from{opacity:0;translate:0 .4em;filter:blur(6px)}}
+/* step reveals: a soft rise, and motifs inside are drawn by pen (deck.js) */
+rasa-deck:not([feed]) .rk-slide [data-step]:not(.rk-shown){scale:.97}
+rasa-deck:not([feed]) .rk-slide [data-step]{transition:opacity 480ms var(--ease),translate 480ms var(--ease),filter 480ms var(--ease),scale 480ms var(--ease)}
+/* chains grow from one station to the next as they appear */
+.rk-steps>li:not(:last-child)::before{transition:inline-size .8s var(--ease) .1s}
+.rk-steps>li:has(+ li[data-step]:not(.rk-shown))::before{inline-size:0}
+.rk-line>li:not(:last-child)::after{transition:inline-size .8s var(--ease) .1s}
+.rk-line>li:has(+ li[data-step]:not(.rk-shown))::after{inline-size:0}
+.rk-steps>li.rk-shown .rk-n,.rk-slide.on .rk-steps>li:not([data-step]) .rk-n{animation:rk-deck-pop .65s var(--ease) both}
+.rk-k.rk-shown .ic,.rk-slide.on .rk-k:not([data-step]) .ic{animation:rk-deck-pop .65s var(--ease) both .12s}
+@keyframes rk-deck-pop{0%{opacity:0;scale:.55}60%{opacity:1;scale:1.08}100%{scale:1}}
+/* the newest station breathes */
+.rk-line>li.rk-shown:not(:has(+ li.rk-shown))::before,.rk-line>li:not([data-step]):last-child::before{animation:rk-deck-beat 2.4s ease-in-out infinite}
+@keyframes rk-deck-beat{50%{box-shadow:0 0 0 14px color-mix(in oklch,var(--pri) 7%,transparent),0 0 34px var(--pri)}}
+/* table bars grow */
+.rk-dtable .bar i{transition:inline-size 1.1s var(--ease) .2s}
+.rk-dtable tr[data-step]:not(.rk-shown) .bar i{inline-size:0}
+rasa-deck .rk-slide.on .rk-dtable tr:not([data-step]) .bar i{animation:rk-deck-grow 1.2s var(--ease) both .4s}
+@keyframes rk-deck-grow{from{inline-size:0}}
+/* quiz answers */
+.rk-opt.ok{animation:rk-deck-bump .55s var(--ease)}
+.rk-opt.no{animation:rk-deck-shake .45s var(--ease)}
+@keyframes rk-deck-bump{40%{scale:1.035}}
+@keyframes rk-deck-shake{20%,60%{translate:-7px 0}40%,80%{translate:7px 0}}
+/* chapter: an orbit with one travelling gold point */
+[data-layout=chapter] .rk-dring::before,[data-layout=chapter] .rk-dring::after{content:"";position:absolute;inset:-18px;border-radius:50%;pointer-events:none}
+[data-layout=chapter] .rk-dring::after{border:1.5px dashed color-mix(in oklch,var(--motif-1) 40%,transparent);animation:rk-spin 80s linear infinite}
+[data-layout=chapter] .rk-dring::before{background:radial-gradient(circle at 50% 0,var(--motif-1) 0 5px,color-mix(in oklch,var(--motif-1) 30%,transparent) 6px 9px,transparent 10px);animation:rk-spin 16s linear infinite}
+/* slow drift of the background lattice */
+.rk-bg{animation:rk-deck-drift 70s linear infinite alternate}
+@keyframes rk-deck-drift{to{translate:0 -64px}}
+rasa-deck .rk-slide.on::before{animation:rk-deck-lattice 48s linear infinite}
+@keyframes rk-deck-lattice{to{-webkit-mask-position:72px 72px,0 0;mask-position:72px 72px,0 0}}
+[data-layout=statement] .rk-divider rasa-motif{animation:rk-spin 40s linear infinite}
+
+/* ---------- chrome: progress, bar, notes, overview ---------- */
+.rk-deck-progress{position:absolute;z-index:5;inset-block-start:0;inset-inline:0;block-size:3px;pointer-events:none}
+.rk-deck-progress i{display:block;block-size:100%;inline-size:var(--p);background:var(--grad-live);box-shadow:0 0 14px var(--glow);transition:inline-size var(--t) var(--ease)}
+.rk-deck-bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;block-size:64px;padding-inline:14px;border-block-start:1px solid var(--line);background:color-mix(in oklch,var(--bg) 88%,transparent)}
+.rk-deck-tools,.rk-deck-slot{display:flex;align-items:center;gap:6px;min-inline-size:0}
+.rk-deck-slot{justify-content:flex-end;flex-wrap:wrap}
+.rk-deck-nav{display:flex;align-items:center;gap:8px}
+/* tablet-width boards: a slimmer bar; slot items marked data-deck-wide step aside */
+@media (max-width:1000px){rasa-deck:not([feed]) .rk-deck-meter i{inline-size:56px}rasa-deck:not([feed]) .rk-deck-tools{gap:4px}rasa-deck:not([feed]) .rk-deck-slot [data-deck-wide]{display:none}}
+.rk-deck-btn{display:grid;place-items:center;inline-size:42px;block-size:42px;border-radius:var(--r-in);border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:translate var(--t-fast) var(--ease),border-color var(--t) var(--ease),opacity var(--t) var(--ease)}
+.rk-deck-btn:hover{border-color:color-mix(in oklch,var(--pri) 50%,transparent)}
+.rk-deck-btn:active{translate:0 1px}
+.rk-deck-btn:disabled{opacity:.35;cursor:default}
+.rk-deck-btn.main{background:var(--pri);border-color:var(--pri);color:var(--pri-ink)}
+.rk-deck-btn svg{inline-size:20px;block-size:20px}
+rasa-deck[overview] [data-act=overview],rasa-deck[notes] [data-act=notes]{border-color:var(--pri);color:var(--pri)}
+.rk-deck-meter{display:flex;align-items:center;gap:12px;block-size:42px;padding-inline:14px;border-radius:var(--r-in);border:1px solid var(--line);background:var(--card)}
+.rk-deck-count{font-size:15px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--pri)}
+.rk-deck-meter i{display:block;inline-size:120px;block-size:4px;border-radius:4px;background:var(--line);overflow:clip}
+.rk-deck-meter i span{display:block;block-size:100%;inline-size:var(--p);background:var(--grad-live);border-radius:inherit;transition:inline-size var(--t) var(--ease)}
+.rk-deck-sr{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%)}
+
+.rk-deck-notes{display:none;position:absolute;z-index:6;inset-block-end:76px;inset-inline-end:14px;inline-size:min(440px,calc(100% - 28px));max-block-size:60%;overflow:auto;padding:16px 18px;border-radius:var(--r-card);
+  border:1px solid var(--line);background:color-mix(in oklch,var(--card) 94%,transparent);backdrop-filter:blur(12px);box-shadow:0 30px 60px -30px rgb(0 0 0 / .5)}
+rasa-deck[notes] .rk-deck-notes{display:block;animation:rk-deck-rise .3s var(--ease) both}
+.rk-deck-notes header{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute);margin-block-end:8px}
+.rk-deck-notes header b{color:var(--pri);font-size:14px}
+.rk-deck-nb{font-size:17px;line-height:1.9}
+.rk-deck-notes footer{margin-block-start:12px;padding-block-start:10px;border-block-start:1px solid var(--line);font-size:14px;font-weight:700}
+.rk-deck-notes footer small{color:var(--mute);font-weight:500}
+
+.rk-deck-ov{display:none;position:absolute;z-index:8;inset:0 0 64px;overflow-y:auto;overscroll-behavior:contain;padding:22px;background:color-mix(in oklch,var(--bg) 92%,transparent);backdrop-filter:blur(10px)}
+rasa-deck[overview] .rk-deck-ov{display:block;animation:rk-deck-rise .3s var(--ease) both}
+.rk-deck-ovgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;max-inline-size:1400px;margin-inline:auto}
+.rk-deck-ovgrid button{display:flex;flex-direction:column;gap:8px;padding:6px;border-radius:var(--r-tile);border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:inherit;transition:border-color var(--t) var(--ease),translate var(--t) var(--ease)}
+.rk-deck-ovgrid button:hover{border-color:color-mix(in oklch,var(--pri) 50%,transparent);translate:0 -2px}
+.rk-deck-ovgrid button.on{border-color:var(--pri);box-shadow:0 0 0 3px color-mix(in oklch,var(--pri) 20%,transparent)}
+.rk-deck-ovgrid button b{font-size:13px;font-weight:900;color:var(--mute);font-variant-numeric:tabular-nums}
+.rk-deck-thumb{position:relative;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;aspect-ratio:16/9;overflow:clip;border-radius:calc(var(--r-tile) - 4px);pointer-events:none}
+.rk-deck-thumb .rk-slide{transform:scale(var(--tk,.16))!important;transition:none!important;translate:none!important;box-shadow:none}
+.rk-clone,.rk-clone *,.rk-clone::before{animation:none!important}
+.rk-deck-thumb{contain:size;inline-size:100%}
+
+/* ---------- phone feed: a column of readable cards ---------- */
+rasa-deck[feed]{display:block;block-size:auto;overflow:visible;
+  --d-hero:clamp(34px,10vw,46px); --d-h2:clamp(23px,6.4vw,30px); --d-lead:17.5px; --d-body:17px; --d-small:14.5px; --d-big:clamp(54px,16vw,110px); --d-num:clamp(34px,10vw,44px); --d-q:22px;
+  --d-pad:26px clamp(16px,4.6vw,24px) 28px; --d-gap:18px}
+rasa-deck[feed] .rk-deck-stage{display:flex;flex-direction:column;gap:14px;padding:12px clamp(8px,2.6vw,14px) 18px;overflow:visible;touch-action:auto}
+rasa-deck[feed] .rk-slide{inline-size:auto;block-size:auto;min-inline-size:0;transform:none;opacity:1;visibility:visible;translate:none;transition:none;scroll-margin-block-start:10px;box-shadow:0 20px 50px -44px rgb(0 0 0 / .6)}
+rasa-deck[feed] .rk-slide::before{inline-size:100%;block-size:60%;inset-inline-start:0;inset-block-end:0}
+rasa-deck[feed] .rk-wm{font-size:120px;inset-block-start:-16px;inset-inline-end:14px}
+rasa-deck[feed] .rk-slide::after{inset:8px}
+rasa-deck[feed] .rk-sh{gap:14px;align-items:flex-start}
+rasa-deck[feed] .rk-sn{inline-size:48px;block-size:48px;font-size:17px;box-shadow:none}
+rasa-deck[feed] .rk-lead{padding-inline-start:14px;border-inline-start-width:3px}
+rasa-deck[feed] .rk-body{display:flex;flex-direction:column}
+rasa-deck[feed] .rk-gold{font-size:15px;padding:8px 14px}
+rasa-deck[feed] .rk-gold img{inline-size:22px;block-size:26px}
+rasa-deck[feed] .rk-by b{font-size:21px}
+rasa-deck[feed] .rk-by small{font-size:14px}
+rasa-deck[feed] .rk-by .rk-fl-slot{inline-size:50px;block-size:50px}
+rasa-deck[feed] [data-layout=cover]{display:flex!important;flex-direction:column-reverse;align-items:stretch;padding-block-end:66px}
+rasa-deck[feed] [data-layout=cover] .rk-dcopy{gap:16px}
+rasa-deck[feed] .rk-dmedal{inline-size:min(56vw,230px)}
+rasa-deck[feed] .rk-band{block-size:34px}
+rasa-deck[feed] [data-layout=chapter]{padding-block:44px}
+rasa-deck[feed] [data-layout=chapter] .rk-cnum{font-size:64px}
+rasa-deck[feed] [data-layout=chapter] .rk-dring{inline-size:150px;block-size:150px;padding:16px;box-shadow:0 0 0 8px color-mix(in oklch,var(--motif-1) 5%,transparent)}
+rasa-deck[feed] [data-layout=chapter] h2{font-size:clamp(36px,11vw,52px)}
+rasa-deck[feed] [data-layout=chapter] .rk-kick{font-size:16px}
+rasa-deck[feed] [data-layout=chapter] .rk-vine{display:none}
+rasa-deck[feed] [data-layout=statement]{padding-block:44px}
+rasa-deck[feed] [data-layout=statement] h2{font-size:clamp(26px,7.6vw,36px)}
+rasa-deck[feed] [data-layout=statement] .rk-divider rasa-motif{inline-size:38px;block-size:38px}
+rasa-deck[feed] [data-layout=bignum]{padding-block:40px}
+rasa-deck[feed] [data-layout=bignum] .rk-ghost{inline-size:100%;block-size:100%}
+rasa-deck[feed] [data-layout=bignum] h2{font-size:clamp(22px,6.4vw,30px)}
+rasa-deck[feed] .rk-big{flex-wrap:wrap;gap:8px}
+rasa-deck[feed] .rk-big .u{font-size:.3em}
+rasa-deck[feed] .rk-kcards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+rasa-deck[feed] .rk-kcards>:last-child:nth-child(odd){grid-column:1/-1}
+rasa-deck[feed] .rk-k{padding:22px 10px 18px;gap:4px}
+rasa-deck[feed] .rk-k .ic{inline-size:48px;block-size:48px}
+rasa-deck[feed] .rk-k .ic>*{inline-size:26px;block-size:26px}
+rasa-deck[feed] .rk-k .l{font-size:16px}
+rasa-deck[feed] .rk-list{gap:12px}
+rasa-deck[feed] .rk-list li{padding-inline-start:38px}
+rasa-deck[feed] .rk-list li::before{inline-size:26px;block-size:26px;border-radius:8px;background-size:16px}
+rasa-deck[feed] .rk-visual{padding:22px;block-size:260px}
+rasa-deck[feed] .rk-visual>rasa-motif{max-block-size:220px}
+rasa-deck[feed] .rk-cols{display:flex;flex-direction:column;gap:14px}
+rasa-deck[feed] .rk-cols::after{display:none}
+rasa-deck[feed] .rk-col{padding:20px;gap:12px}
+rasa-deck[feed] .rk-col h3{font-size:22px;gap:12px}
+rasa-deck[feed] .rk-col h3 .ic{inline-size:44px;block-size:44px}
+rasa-deck[feed] .rk-col h3 .ic>*{inline-size:26px;block-size:26px}
+rasa-deck[feed] .rk-col li{padding-inline-start:24px}
+rasa-deck[feed] .rk-col li::before{inline-size:9px;block-size:9px}
+/* steps and timeline turn into a vertical connected line */
+rasa-deck[feed] .rk-steps,rasa-deck[feed] .rk-line{display:flex;flex-direction:column;gap:0}
+rasa-deck[feed] .rk-steps>li{display:grid;grid-template-columns:54px minmax(0,1fr);column-gap:16px;align-items:start;text-align:start;padding-block-end:20px}
+rasa-deck[feed] .rk-steps>li:not(:last-child)::before{inset-inline-start:26px;inset-block:56px 0;inline-size:2px;block-size:auto;background:linear-gradient(var(--pri),color-mix(in oklch,var(--pri) 15%,transparent))}
+rasa-deck[feed] .rk-steps .rk-n{grid-row:span 2;inline-size:54px;block-size:54px;font-size:22px;box-shadow:0 0 0 5px color-mix(in oklch,var(--pri) 12%,var(--card))}
+rasa-deck[feed] .rk-steps h3{font-size:19px;margin:8px 0 0}
+rasa-deck[feed] .rk-steps p{max-inline-size:none}
+rasa-deck[feed] .rk-line>li{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:baseline;text-align:start;padding:14px 16px 14px;margin-inline-start:30px;margin-block-end:12px;overflow:visible}
+rasa-deck[feed] .rk-line>li::before{inset-block-start:18px;inset-inline-start:-32px;margin:0;inline-size:18px;block-size:18px;border-width:3px;box-shadow:0 0 0 5px color-mix(in oklch,var(--pri) 15%,transparent)}
+rasa-deck[feed] .rk-line>li::after{content:"";z-index:0;block-size:auto;border-radius:0;position:absolute;inset-inline-start:-24px;inset-block:38px -14px;inline-size:2px;background:color-mix(in oklch,var(--pri) 35%,transparent)}
+rasa-deck[feed] .rk-line>li:last-child::after{display:none}
+rasa-deck[feed] .rk-line>li:not(:last-child)::after{inset-inline-start:-24px;inline-size:2px}
+rasa-deck[feed] .rk-line b{font-size:20px;grid-row:span 2}
+rasa-deck[feed] .rk-line h3{font-size:18px}
+/* table → cards */
+rasa-deck[feed] .rk-dtable,rasa-deck[feed] .rk-dtable tbody,rasa-deck[feed] .rk-dtable tr,rasa-deck[feed] .rk-dtable td{display:block;inline-size:100%}
+rasa-deck[feed] .rk-dtable{border:0;font-size:16px;overflow:visible}
+rasa-deck[feed] .rk-dtable thead{display:none}
+rasa-deck[feed] .rk-dtable tr{border:1px solid var(--line);border-radius:var(--r-tile);overflow:clip;margin-block-end:10px;background:var(--card)}
+rasa-deck[feed] .rk-dtable td{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;text-align:end;border-block-end:1px solid var(--line)}
+rasa-deck[feed] .rk-dtable td::before{content:attr(data-label);flex:none;font-size:13px;font-weight:700;color:var(--mute);text-align:start}
+rasa-deck[feed] .rk-dtable td:first-child{background:color-mix(in oklch,var(--pri) 9%,var(--card));font-size:18px}
+rasa-deck[feed] .rk-dtable .bar{inline-size:80px;margin:0}
+rasa-deck[feed] .rk-dtable td.n{justify-content:space-between}
+rasa-deck[feed] [data-layout=chart] .rk-chart{block-size:280px}
+rasa-deck[feed] .rk-dside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+rasa-deck[feed] .rk-dside .rk-k{padding:18px 8px}
+rasa-deck[feed] [data-layout=quote]{padding-block:40px}
+rasa-deck[feed] [data-layout=quote] blockquote{font-size:clamp(24px,7vw,32px)}
+rasa-deck[feed] [data-layout=quote] .rk-orn{inline-size:76px;block-size:76px}
+rasa-deck[feed] [data-layout=quote] cite{grid-template-columns:36px auto 36px}
+rasa-deck[feed] .rk-dtiles,rasa-deck[feed] .rk-dtiles.c4{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;gap:12px}
+rasa-deck[feed] .rk-dtiles>*{padding:16px 8px}
+rasa-deck[feed] .rk-dtiles>*::after{font-size:48px}
+rasa-deck[feed] .rk-dtiles rasa-motif{inline-size:70px;block-size:70px}
+rasa-deck[feed] .rk-dtiles b{font-size:18px}
+rasa-deck[feed] .rk-formula{padding:24px 14px}
+rasa-deck[feed] .rk-formula .eq{font-size:clamp(28px,9vw,42px)}
+rasa-deck[feed] .rk-def{font-size:19px}
+rasa-deck[feed] .rk-quiz{gap:16px}
+rasa-deck[feed] .rk-opts{grid-template-columns:minmax(0,1fr);gap:10px}
+rasa-deck[feed] .rk-opt{min-block-size:60px;font-size:18px;gap:12px;padding:10px 12px}
+rasa-deck[feed] .rk-opt .l{inline-size:40px;block-size:40px;font-size:16px}
+rasa-deck[feed] .rk-opt.ok::after{inline-size:22px;block-size:22px}
+rasa-deck[feed] .rk-opt.no::after{inline-size:10px;block-size:10px}
+rasa-deck[feed] .rk-reveal{font-size:17px;block-size:48px}
+rasa-deck[feed] .rk-sum{display:flex;flex-direction:column;gap:10px}
+rasa-deck[feed] .rk-sum>li{gap:14px;padding:14px 16px}
+rasa-deck[feed] .rk-sum .rk-n{font-size:34px}
+rasa-deck[feed] [data-layout=end]{padding-block:44px 70px}
+rasa-deck[feed] [data-layout=end] h2{font-size:clamp(52px,16vw,72px)}
+rasa-deck[feed] [data-layout=end]>.rk-fl-slot{inline-size:110px;block-size:110px}
+rasa-deck[feed] .rk-deck-bar{position:sticky;z-index:9;inset-block-end:0;grid-template-columns:auto 1fr;block-size:60px;padding-inline:10px;backdrop-filter:blur(12px)}
+rasa-deck[feed] .rk-deck-tools{display:none}
+rasa-deck[feed] .rk-deck-nav{order:2;justify-self:end}
+rasa-deck[feed] .rk-deck-meter i{inline-size:clamp(30px,12vw,70px)}
+rasa-deck[feed] .rk-deck-slot{justify-content:flex-start;flex-wrap:nowrap}
+rasa-deck[feed] .rk-deck-progress{position:fixed}
+
+/* ---------- print: one board per A4 landscape page ---------- */
+@page{size:A4 landscape;margin:0}
+@media print{
+  html,body{background:#fff!important}
+  rasa-deck,rasa-deck[feed]{display:block!important;block-size:auto!important;overflow:visible!important;background:none!important;
+    --d-hero:92px; --d-h2:54px; --d-lead:30px; --d-body:28px; --d-small:21px; --d-big:230px; --d-num:88px; --d-q:46px; --d-pad:60px 84px 56px; --d-gap:28px}
+  .rk-deck-bar,.rk-deck-progress,.rk-deck-notes,.rk-deck-ov,.rk-reveal{display:none!important}
+  rasa-deck .rk-deck-stage{display:block!important;overflow:visible!important;padding:0!important}
+  rasa-deck .rk-slide,rasa-deck[feed] .rk-slide{display:flex;inline-size:1440px!important;block-size:810px!important;zoom:.775;margin:72px auto 0!important;transform:none!important;translate:none!important;opacity:1!important;visibility:visible!important;
+    break-after:page;break-inside:avoid;box-shadow:none!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  rasa-deck .rk-slide:last-child{break-after:auto}
+  rasa-deck .rk-slide [data-step]{opacity:1!important;translate:none!important;filter:none!important}
+  rasa-deck .rk-slide,rasa-deck .rk-slide *,rasa-deck .rk-slide::before{animation:none!important}
+  rasa-deck .rk-a,rasa-deck .rk-w{opacity:1!important;filter:none!important;translate:none!important}
+  .rk-dtable .bar i{inline-size:var(--w,50%)!important}
+  rasa-deck rasa-motif .m-line{stroke-dasharray:none!important}
+  rasa-deck rasa-motif .m-fade{opacity:1!important}
+}
+
+@media (prefers-reduced-motion:reduce){
+  rasa-deck .rk-slide,rasa-deck .rk-slide [data-step]{transition:none!important}
+  rasa-deck .rk-turn,.rk-dmedal::before,rasa-deck .rk-slide,rasa-deck .rk-slide *,rasa-deck .rk-slide::before,rasa-deck .rk-slide *::before,rasa-deck .rk-slide *::after,.rk-bg{animation:none!important}
+  rasa-deck[feed] .rk-slide:not(.on) .rk-a{opacity:1}
+}

@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light" data-palette="rasa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رسا کیت | کامپوننت‌ها</title>
+<meta name="description" content="کامپوننت‌های رسا کیت: جدول پیشرفته، فرم، ویزارد، پنجره، منو و همه‌ی اجزای رابط برای فارسی، عربی و انگلیسی">
+<link rel="icon" href="brand/rasa-symbol-dark.svg">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="kit/tokens.css">
+<link rel="stylesheet" href="kit/kit.css">
+<link rel="stylesheet" href="kit/ui.css">
+<style>
+/* page-only layout */
+body{--rk-sticky:62px}
+.top{position:sticky;top:0;z-index:50;background:color-mix(in oklch,var(--bg) 80%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .rk-wrap{display:flex;align-items:center;gap:10px;height:62px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:17px;white-space:nowrap}
+.logo img{width:36px;height:36px}
+.logo small{display:block;font-size:11px;font-weight:500;color:var(--mute);line-height:1}
+.sp{flex:1}
+.pal-dots{display:flex;gap:6px}
+.pal-dots button{width:22px;height:22px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
+.pal-dots button[aria-pressed=true]{box-shadow:0 0 0 2px var(--pri)}
+@media (max-width:760px){.pal-dots,.logo small{display:none}}
+@media (max-width:400px){.logo span{display:none}}
+
+.intro{padding-block:clamp(30px,6vw,64px) 0;text-align:center;display:grid;justify-items:center;gap:14px}
+.intro rasa-motif{width:min(180px,40vw);height:min(180px,40vw)}
+.intro h1{font-size:clamp(34px,7vw,72px);font-weight:900;line-height:1.1}
+.intro .go{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.jump{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:6px}
+.jump a{display:inline-flex;align-items:center;gap:6px;height:34px;padding-inline:12px;border-radius:var(--r-chip);border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:800;transition:border-color var(--t) var(--ease)}
+.jump a:hover{border-color:var(--pri)}
+.rk-section{padding-block:clamp(40px,7vw,84px)}
+
+/* demo cards */
+.demos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.demos.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.demos>.wide{grid-column:1/-1}
+@media (max-width:980px){.demos.three{grid-template-columns:repeat(2,minmax(0,1fr))}.demos.three>:last-child:nth-child(odd){grid-column:1/-1}}
+@media (max-width:700px){.demos,.demos.three{grid-template-columns:minmax(0,1fr)}}
+.demo{display:flex;flex-direction:column;min-width:0}
+.demo>h3{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 14px 0;font-size:13px;font-weight:800;color:var(--mute)}
+.demo>h3 .latin{font-size:11px;font-weight:700;color:var(--pri);background:color-mix(in oklch,var(--pri) 10%,transparent);padding:1px 8px;border-radius:var(--r-chip)}
+.demo .stage{flex:1;display:grid;gap:12px;align-content:center;padding:16px;min-width:0}
+.demo .stage.center{justify-items:center;text-align:center}
+.demo .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.snip{border-top:1px solid var(--line)}
+.snip summary{display:flex;align-items:center;justify-content:center;gap:6px;height:38px;cursor:pointer;list-style:none;font-size:12px;font-weight:800;color:var(--mute);transition:color var(--t) var(--ease)}
+.snip summary::-webkit-details-marker{display:none}
+.snip summary:hover,.snip[open] summary{color:var(--pri)}
+.snip pre{margin:0;padding:12px 14px 14px;max-height:280px;overflow-y:auto;overflow-x:hidden;background:var(--bg-2);font:12px/1.7 var(--font-mono);white-space:pre-wrap;overflow-wrap:anywhere;direction:ltr;text-align:left;color:var(--ink)}
+.tabp{display:flex;justify-content:center;gap:clamp(14px,5vw,40px);padding:8px 0;text-align:center}
+.tabp>div{display:grid}
+.tabp b{font-size:clamp(26px,4vw,36px);line-height:1.2}
+.tabp small{font-size:12px;color:var(--mute)}
+.skel-card{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:var(--r-tile)}
+.skel-card div{display:grid;gap:8px}
+.pop-mini{display:grid;justify-items:center;gap:8px;text-align:center;min-width:200px}
+.pop-mini b{font-size:15px}
+.sheet-tiles{display:grid;gap:10px}
+.dlg-form{display:grid;gap:10px}
+.mini-kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+footer{border-top:1px solid var(--line);padding-block:28px 34px;color:var(--mute);font-size:13px;text-align:center}
+footer code{direction:ltr;display:inline-block;font-family:var(--font-mono);margin-top:8px}
+footer code .a{color:#8a3aa8}footer code .b{color:#8a5a00}footer code .c{color:#36702a}footer code .h{color:#b23a48} /* One Light tones: 4.5:1 on paper */
+[data-theme=dark] footer code .a{color:#c678dd}[data-theme=dark] footer code .b{color:#e5c07b}[data-theme=dark] footer code .c{color:#98c379}[data-theme=dark] footer code .h{color:#e06c75}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="rk-wrap">
+  <a class="logo" href="index.html"><img src="brand/rasa-symbol-dark.svg" alt=""><span><span data-i18n="kit">رسا کیت</span><small data-i18n="pgTitle">کامپوننت‌ها</small></span></a>
+  <div class="sp"></div>
+  <div class="pal-dots" id="palDots"></div>
+  <div id="langBox"></div>
+  <button class="rk-icon-btn" id="themeBtn" type="button"></button>
+</div></header>
+
+<main>
+<section class="rk-wrap intro">
+  <rasa-motif kind="shamseh" draw spin></rasa-motif>
+  <h1><span data-i18n="all">همه‌ی</span> <span class="rk-grad" data-i18n="pgTitle">کامپوننت‌ها</span></h1>
+  <div class="rk-tags"><span class="rk-tag">ui.js</span><span class="rk-tag">table.js</span><span class="rk-tag">form.js</span><span class="rk-tag plain">فا · ع · EN</span></div>
+  <div class="go">
+    <a class="rk-btn primary" href="pages/list.html"><i data-icon="list"></i><span data-i18n="pgList">صفحه‌ی فهرست</span></a>
+    <a class="rk-btn" href="pages/wizard.html"><i data-icon="ticket"></i><span data-i18n="pgWizard">صفحه‌ی ویزارد</span></a>
+  </div>
+  <nav class="jump" aria-label="sections">
+    <a href="#nav" data-i18n="sNav">ناوبری</a><a href="#overlay" data-i18n="sOverlay">لایه‌ها</a><a href="#feedback" data-i18n="sFeedback">بازخورد</a>
+    <a href="#people" data-i18n="sPeople">افراد و برچسب</a><a href="#inputs" data-i18n="sInputs">ورودی‌ها</a><a href="#forms" data-i18n="sForms">فرم و ویزارد</a>
+    <a href="#lists" data-i18n="sLists">فهرست‌ها</a><a href="#base" data-i18n="sBase">پایه</a>
+  </nav>
+</section>
+
+<!-- ============ navigation ============ -->
+<section class="rk-section rk-wrap" id="nav">
+  <div class="rk-head"><rasa-motif class="rk-medal" kind="khataei"></rasa-motif><h2 class="rk-grad" data-i18n="sNav">ناوبری</h2><div class="rk-tags"><span class="rk-tag">rasa-tabs · rasa-pager · rasa-stepper</span></div></div>
+  <div class="demos">
+    <div class="rk-card tick demo"><h3><span data-i18n="dTabs">زبانه</span><span class="latin">rasa-tabs</span></h3>
+      <div class="stage" data-demo>
+<rasa-tabs>
+  <button type="button" data-tab><i data-icon="calendar"></i><span data-i18n="today">امروز</span></button>
+  <button type="button" data-tab><i data-icon="chart"></i><span data-i18n="week">هفته</span></button>
+  <button type="button" data-tab><i data-icon="users"></i><span data-i18n="customers">مشتری</span></button>
+  <div data-panel class="tabp"><div><b class="num" data-num="342">342</b><small data-i18n="bookings">رزرو</small></div><div><b class="num" data-num="38">38</b><small data-i18n="cancels">لغو</small></div></div>
+  <div data-panel class="tabp"><div><b class="num" data-num="2140">2140</b><small data-i18n="bookings">رزرو</small></div><div><b class="num" data-num="186">186</b><small data-i18n="cancels">لغو</small></div></div>
+  <div data-panel class="tabp"><div><b class="num" data-num="1284">1284</b><small data-i18n="newCust">تازه</small></div><div><b class="num" data-num="73">73</b><small data-i18n="returning">بازگشتی ٪</small></div></div>
+</rasa-tabs>
+      </div></div>
+    <div class="rk-card tick demo"><h3><span data-i18n="dSegTabs">زبانه‌ی تکه‌ای</span><span class="latin">variant="segmented"</span></h3>
+      <div class="stage center" data-demo>
+<rasa-tabs variant="segmented">
+  <button type="button" data-tab data-i18n="day">روز</button>
+  <button type="button" data-tab data-i18n="week">هفته</button>
+  <button type="button" data-tab data-i18n="month">ماه</button>
+  <div data-panel class="tabp"><div><b class="num" data-num="48">48</b><small data-i18n="bookings">رزرو</small></div></div>
+  <div data-panel class="tabp"><div><b class="num" data-num="312">312</b><small data-i18n="bookings">رزرو</small></div></div>
+  <div data-panel class="tabp"><div><b class="num" data-num="1390">1390</b><small data-i18n="bookings">رزرو</small></div></div>
+</rasa-tabs>
+      </div></div>
+    <div class="rk-card tick demo"><h3><span data-i18n="dCrumbs">مسیر</span><span class="latin">.rk-crumbs</span></h3>
+      <div class="stage center" data-demo>
+<nav class="rk-crumbs" data-i18n-title="uiCrumbs">
+  <ol>
+    <li><a href="#nav"><i data-icon="home" data-size="16"></i><span data-i18n="home">خانه</span></a></li>
+    <li><a href="#nav" data-i18n="bookings">رزرو</a></li>
+    <li><span aria-current="page" data-i18n="detail">جزئیات</span></li>
+  </ol>
+</nav>
+      </div></div>
+    <div class="rk-card tick demo"><h3><span data-i18n="dPager">صفحه‌بندی</span><span class="latin">rasa-pager</span></h3>
+      <div class="stage center" data-demo>
+<rasa-pager pages="12" page="4"></rasa-pager>
+      </div></div>
+    <div class="rk-card tick demo wide"><h3><span data-i18n="dStepper">گام‌ها</span><span class="latin">rasa-stepper</span></h3>
+      <div class="stage" data-demo>
+<rasa-stepper id="stepDemo" steps="cService|cDay|cPay|cDone" current="1"></rasa-stepper>
+<div class="row">
+  <button type="button" class="rk-btn" id="stPrev" data-i18n="prev">قبلی</button>
+  <button type="button" class="rk-btn primary" id="stNext" data-i18n="next">بعدی</button>
+</div>
+      </div></div>
+  </div>
+</section>
+
+<div class="rk-wrap"><div class="rk-divider"><rasa-motif kind="shamseh"></rasa-motif></div></div>
+
+<!-- ============ overlays ============ -->
+<section class="rk-section rk-wrap" id="overlay">
+  <div class="rk-head"><rasa-motif class="rk-medal" kind="shah-abbasi"></rasa-motif><h2 class="rk-grad" data-i18n="sOverlay">لایه‌ها</h2><div class="rk-tags"><span class="rk-tag">dialog · popover API</span></div></div>
+  <div class="demos three">
+    <div class="rk-card tick demo"><h3><span data-i18n="dDialog">پنجره</span><span class="latin">dialog.rk-dialog</span></h3>
+      <div class="stage center" data-demo>
+<button type="button" class="rk-btn primary" data-rk-open="dlgDemo"><i data-icon="edit"></i><span data-i18n="edit">ویرایش</span></button>
+<dialog class="rk-dialog" id="dlgDemo" aria-labelledby="dlgT">
+  <form class="rk-dlg-box dlg-form" method="dialog">
+    <div class="rk-dlg-head"><h3 id="dlgT" data-i18n="editBooking">ویرایش رزرو</h3><button type="button" class="rk-icon-btn" data-rk-close data-i18n-title="close"><i data-icon="x"></i></button></div>
+    <label class="rk-field"><span class="ic"><i data-icon="user" data-size="20"></i></span><span class="body"><small data-i18n="name">نام</small><input value="نگار رضایی" autocomplete="name" autofocus></span></label>
+    <label class="rk-field"><span class="ic"><i data-icon="money" data-size="20"></i></span><span class="body"><small data-i18n="deposit">پیش‌پرداخت</small><input data-rk-money value="250000" inputmode="numeric"></span><span class="unit" data-i18n="toman">تومان</span></label>
+    <div class="rk-words"></div>
+    <button type="submit" class="rk-btn primary block"><i data-icon="check"></i><span data-i18n="save">ذخیره</span></button>
+  </form>
+</dialog>
+      </div></div>
+    <div class="rk-card tick demo"><h3><span data-i18n="dSheet">کشو</span><span class="latin">dialog.rk-sheet</span></h3>
+      <div class="stage center" data-demo>
+<button type="button" class="rk-btn" data-rk-open="sheetDemo"><i data-icon="filter"></i><span data-i18n="filter">فیلتر</span></button>
+<dialog class="rk-sheet" id="sheetDemo" aria-labelledby="shT">
+  <div class="rk-dlg-box sheet-tiles">
+    <div class="rk-dlg-head"><h3 id="shT" data-i18n="filter">فیلتر</h3><button type="button" class="rk-icon-btn" data-rk-close data-i18n-title="close"><i data-icon="x"></i></button></div>
+    <div class="rk-tiles" role="radiogroup">
+      <label class="rk-tile"><input type="radio" name="shK"><i data-icon="scissors" data-size="24"></i><span data-i18n="svcCut">کوتاهی</span></label>
+      <label class="rk-tile"><input type="radio" name="shK"><i data-icon="drop" data-size="24"></i><span data-i18n="svcColor">رنگ</span></label>
+      <label class="rk-tile"><input type="radio" name="shK"><i data-icon="nail" data-size="24"></i><span data-i18n="svcNail">ناخن</span></label>
+    </div>
+    <label class="rk-switch rk-field"><span style="font-weight:800" data-i18n="onlyPaid">فقط پرداخت‌شده</span><input type="checkbox"><i></i></label>
+    <button type="button" class="rk-btn primary block" data-rk-close><i data-icon="check"></i><span data-i18n="apply">اعمال</span></button>
+  </div>
+</dialog>
+      </div></div>
+    <div class="rk-card tick demo"><h3><span data-i18n="dConfirm">تأیید</span><span class="latin">confirmDialog()</span></h3>
+      <div class="stage center" data-demo data-snip-js="const ok = await confirmDialog({ title: t('cancelQ'), icon: 'trash' });">
+<button type="button" class="rk-btn" id="confirmBtn"><i data-icon="trash"></i><span data-i18n="delete">حذف</span></button>
+      </div></div>
+    <div class="rk-card tick demo"><h3><span data-i18n="dMenu">منو</span><span class="latin">rasa-menu</span></h3>
+      <div class="stage center" data-demo>
+<rasa-menu id="menuDemo">
+  <button type="button" data-trigger class="rk-btn"><i data-icon="more"></i><span data-i18n="uiMenu">گزینه‌ها</span></button>
+  <div data-menu>
+    <button type="button" data-value="edit"><i data-icon="edit"></i><span data-i18n="edit">ویرایش</span></button>
+    <button type="button" data-value="send"><i data-icon="send"></i><span data-i18n="remind">یادآوری</span></button>
+    <button type="button" data-value="copy"><i data-icon="copy"></i><span data-i18n="copy">کپی</span></button>
+    <hr>
+    <button type="button" data-value="delete"><i data-icon="trash"></i><span data-i18n="delete">حذف</span></button>
+  </div>
+</rasa-menu>
+      </div></div>
+    <div class="rk-card tick demo"><h3><span data-i18n="dTip">راهنما</span><span class="latin">data-tip</span></h3>
+      <div class="stage center" data-demo>
+<div class="row">
+  <button type="button" class="rk-icon-btn" data-tip-key="edit" data-i18n-title="edit"><i data-icon="edit"></i></button>
+  <button type="button" class="rk-icon-btn" data-tip-key="remind" data-i18n-title="remind"><i data-icon="send"></i></button>
+  <button type="button" class="rk-icon-btn" data-tip-key="export" data-i18n-title="export"><i data-icon="download"></i></button>
+</div>
+      </div></div>
+    <div class="rk-card tick demo"><h3><span data-i18n="dPop">پاپ‌اور</span><span class="latin">rasa-popover</span></h3>
+      <div class="stage center" data-demo>
+<rasa-popover align="center">
+  <button type="button" data-trigger class="rk-btn"><i data-icon="percent"></i><span data-i18n="capacity">ظرفیت</span></button>
+  <div data-pop class="pop-mini">
+    <rasa-ring value="76" size="96"></rasa-ring>
+    <b data-i18n="capTomorrow">ظرفیت فردا</b>
+  </div>
+</rasa-popover>
+      </div></div>
+  </div>
+</section>
+
+<!-- ============ feedback ============ -->
+<section class="rk-section rk-wrap" id="feedback">
+  <div class="rk-head"><rasa-motif class="rk-medal" kind="boteh"></rasa-motif><h2 class="rk-grad" data-i18n="sFeedback">بازخورد</h2><div class="rk-tags"><span class="rk-tag plain" data-i18n="redDot">قرمز فقط به‌اندازه‌ی یک نقطه</span></div></div>
+  <div class="demos">
+    <div class="rk-card tick demo wide"><h3><span data-i18n="dAlert">پیام</span><span class="latin">.rk-alert</span></h3>
+      <div class="stage" data-demo>
+<div class="rk-alert" data-tone="ok" role="status"><span class="ic"><i data-icon="check"></i></span><span class="txt"><b data-i18n="aPaid">پرداخت انجام شد</b><small data-i18n="aPaidS">رسید برای مشتری پیامک شد</small></span><button type="button" class="rk-icon-btn" data-rk-dismiss data-i18n-title="uiDismiss"><i data-icon="x" data-size="16"></i></button></div>
+<div class="rk-alert" data-tone="warn" role="status"><span class="ic"><i data-icon="clock"></i></span><span class="txt"><b data-i18n="aCap">ظرفیت فردا رو به پایان است</b><small data-i18n="aCapS">سه نوبت آزاد مانده</small></span><button type="button" class="rk-icon-btn" data-rk-dismiss data-i18n-title="uiDismiss"><i data-icon="x" data-size="16"></i></button></div>
+<div class="rk-alert" data-tone="bad" role="alert"><span class="ic"><i data-icon="alert"></i></span><span class="txt"><b data-i18n="aSms">پیامک ارسال نشد</b><small data-i18n="aSmsS">اعتبار پنل پیامک تمام شده</small></span><button type="button" class="rk-icon-btn" data-rk-dismiss data-i18n-title="uiDismiss"><i data-icon="x" data-size="16"></i></button></div>
+<div class="rk-alert live"><span class="ic"><i data-icon="sparkle"></i></span><span class="txt"><b data-i18n="aNew">۱۲ رزرو تازه از اینستاگرام</b><small data-i18n="aNewS">در برابر دیروز ▲ ۱۸٪</small></span></div>
+      </div></div>
+    <div class="rk-card tick demo"><h3><span data-i18n="dEmpty">حالت خالی</span><span class="latin">rasa-empty</span></h3>
+      <div class="stage center" data-demo>
+<rasa-empty kind="boteh" title-key="emptyT">
+  <button type="button" class="rk-btn primary" id="toastBtn"><i data-icon="plus"></i><span data-i18n="newBooking">رزرو تازه</span></button>
+</rasa-empty>
+      </div></div>
+    <div class="rk-card tick demo"><h3><span data-i18n="dProgress">پیشرفت</span><span class="latin">.rk-bar · rasa-ring</span></h3>
+      <div class="stage center" data-demo>
+<div class="row">
+  <rasa-ring value="76" size="110" label-key="capacity"></rasa-ring>
+  <rasa-ring value="42" size="110" label-key="returning"></rasa-ring>
+</div>
+<div class="rk-progress" style="width:100%">
+  <div class="row" style="justify-content:space-between"><span data-i18n="monthGoal">هدف ماه</span><b class="num" data-num="68">68</b></div>
+  <span class="rk-bar lg"><i style="--v:68%"></i></span>
+</div>
+      </div></div>
+    <div class="rk-card tick demo wide"><h3><span data-i18n="dSkel">اسکلت</span><span class="latin">.rk-skel</span></h3>
+      <div class="stage" data-demo>
+<div class="mini-kpi" aria-busy="true">
+  <div class="skel-card"><span class="rk-skel circle"></span><div><span class="rk-skel lg"></span><span class="rk-skel w70"></span></div></div>
+  <div class="skel-card"><span class="rk-skel circle"></span><div><span class="rk-skel lg"></span><span class="rk-skel w40"></span></div></div>
+</div>
+      </div></div>
+  </div>
+</section>
+
+<div class="rk-wrap"><div class="rk-divider"><rasa-motif kind="shamseh"></rasa-motif></div></div>
+
+<!-- ============ people & tags ============ -->
+<section class="rk-section rk-wrap" id="people">
+  <div class="rk-head"><rasa-motif class="rk-medal" kind="leaf"></rasa-motif><h2 class="rk-grad" data-i18n="sPeople">افراد و برچسب</h2><div class="rk-tags"><span class="rk-tag">rasa-avatar · .rk-chip · .rk-badge</span></div></div>
+  <div class="demos three">
+    <div class="rk-card tick demo"><h3><span data-i18n="dAvatar">آواتار</span><span class="latin">rasa-avatar</span></h3>
+      <div class="stage center" data-demo>
+<div class="row">
+  <rasa-avatar name="نگار رضایی" size="52"></rasa-avatar>
+  <rasa-avatar name="آرش کریمی" size="52"></rasa-avatar>
+  <rasa-avatar name="Sara Ahmadi" size="52"></rasa-avatar>
+</div>
+<div class="rk-avatars">
+  <rasa-avatar name="مریم نوری"></rasa-avatar><rasa-avatar name="حامد صالحی"></rasa-avatar><rasa-avatar name="الهام شریفی"></rasa-avatar><rasa-avatar name="رضا محمدی"></rasa-avatar>
+  <span class="rk-avatar more" style="--s:40px"><span class="num">+<span data-num="9">9</span></span></span>
+</div>
+      </div></div>
+    <div class="rk-card tick demo"><h3><span data-i18n="dChips">تراشه</span><span class="latin">.rk-chip</span></h3>
+      <div class="stage center" data-demo>
+<div class="rk-chips" style="justify-content:center">
+  <span class="rk-chip"><i data-icon="map" data-size="15"></i><span data-i18n="cityTehran">تهران</span><button type="button" data-rk-remove data-i18n-title="uiRemove"><i data-icon="x" data-size="12"></i></button></span>
+  <span class="rk-chip"><i data-icon="map" data-size="15"></i><span data-i18n="cityShiraz">شیراز</span><button type="button" data-rk-remove data-i18n-title="uiRemove"><i data-icon="x" data-size="12"></i></button></span>
+  <span class="rk-chip"><i data-icon="map" data-size="15"></i><span data-i18n="cityIsfahan">اصفهان</span><button type="button" data-rk-remove data-i18n-title="uiRemove"><i data-icon="x" data-size="12"></i></button></span>
+  <span class="rk-chip on"><i data-icon="check" data-size="15"></i><span data-i18n="paid">پرداخت‌شده</span></span>
+</div>
+      </div></div>
+    <div class="rk-card tick demo"><h3><span data-i18n="dBadge">نشان و وضعیت</span><span class="latin">.rk-badge · .rk-status</span></h3>
+      <div class="stage center" data-demo>
+<div class="row">
+  <span class="rk-badged"><button type="button" class="rk-icon-btn" data-i18n-title="notif"><i data-icon="bell"></i></button><span class="rk-badge num" data-num="3">3</span></span>
+  <span class="rk-badge brand num" data-num="12">12</span>
+  <span class="rk-badge soft" data-i18n="newTag">تازه</span>
+</div>
+<div class="row">
+  <span class="rk-status" data-tone="ok" data-i18n="paid">پرداخت‌شده</span>
+  <span class="rk-status" data-tone="wait" data-i18n="pending">در انتظار</span>
+  <span class="rk-status" data-tone="bad" data-i18n="canceled">لغوشده</span>
+</div>
+      </div></div>
+  </div>
+</section>
+
+<!-- ============ inputs ============ -->
+<section class="rk-section rk-wrap" id="inputs">
+  <div class="rk-head"><rasa-motif class="rk-medal" kind="khataei"></rasa-motif><h2 class="rk-grad" data-i18n="sInputs">ورودی‌ها</h2><div class="rk-tags"><span class="rk-tag plain" data-i18n="designed">هر کنترل یک شیء طراحی‌شده</span></div></div>
+  <div class="demos">
+    <div class="rk-card tick demo"><h3><span data-i18n="dMoney">مبلغ به حروف</span><span class="latin">data-rk-money</span></h3>
+      <div class="stage" data-demo>
+<label class="rk-field"><span class="ic"><i data-icon="wallet" data-size="20"></i></span><span class="body"><small data-i18n="deposit">پیش‌پرداخت</small><input data-rk-money value="1250000" inputmode="numeric"></span><span class="unit" data-i18n="toman">تومان</span></label>
+<div class="rk-words"></div>
+      </div></div>
+    <div class="rk-card tick demo"><h3><span data-i18n="dSlider">لغزنده</span><span class="latin">.rk-slider</span></h3>
+      <div class="stage" data-demo>
+<label class="rk-field rk-slider"><span class="ic"><i data-icon="percent" data-size="20"></i></span><span class="body"><small data-i18n="discount">تخفیف</small><b class="num" data-out>15</b></span><span class="unit" data-i18n="pct">٪</span>
+  <input type="range" class="rk-range" min="0" max="50" step="5" value="15"></label>
+      </div></div>
+    <div class="rk-card tick demo"><h3><span data-i18n="dSeg">انتخاب تکه‌ای</span><span class="latin">.rk-seg</span></h3>
+      <div class="stage" data-demo>
+<div class="rk-seg" role="radiogroup">
+  <label><input type="radio" name="segDemo" checked><span><i data-icon="home" data-size="16"></i><span data-i18n="inPerson">حضوری</span></span></label>
+  <label><input type="radio" name="segDemo"><span><i data-icon="globe" data-size="16"></i><span data-i18n="online">آنلاین</span></span></label>
+  <label><input type="radio" name="segDemo"><span><i data-icon="phone" data-size="16"></i><span data-i18n="byPhone">تلفنی</span></span></label>
+</div>
+      </div></div>
+    <div class="rk-card tick demo"><h3><span data-i18n="dRating">امتیاز</span><span class="latin">rasa-rating</span></h3>
+      <div class="stage center" data-demo>
+<rasa-rating value="4" name="rate"></rasa-rating>
+      </div></div>
+    <div class="rk-card tick demo"><h3><span data-i18n="dOtp">کد یک‌بارمصرف</span><span class="latin">rasa-otp</span></h3>
+      <div class="stage center" data-demo>
+<rasa-otp length="6" name="otp" id="otpDemo"></rasa-otp>
+      </div></div>
+    <div class="rk-card tick demo"><h3><span data-i18n="dCopy">کپی</span><span class="latin">rasa-copy</span></h3>
+      <div class="stage" data-demo>
+<rasa-copy value="IR560170000000345678901234" label-key="sheba" icon="bank"></rasa-copy>
+<rasa-copy value="K7Q-M4X" label-key="trackCode" icon="ticket"></rasa-copy>
+      </div></div>
+    <div class="rk-card tick demo"><h3><span data-i18n="dDate">تاریخ</span><span class="latin">rasa-datefield</span></h3>
+      <div class="stage" data-demo>
+<rasa-datefield name="day" label-key="day"></rasa-datefield>
+      </div></div>
+    <div class="rk-card tick demo"><h3><span data-i18n="dTiles">کاشی و کلید</span><span class="latin">.rk-tiles · .rk-switch</span></h3>
+      <div class="stage" data-demo>
+<div class="rk-tiles" role="radiogroup">
+  <label class="rk-tile"><input type="radio" name="tlDemo" checked><i data-icon="scissors" data-size="24"></i><span data-i18n="svcCut">کوتاهی</span></label>
+  <label class="rk-tile"><input type="radio" name="tlDemo"><i data-icon="drop" data-size="24"></i><span data-i18n="svcColor">رنگ</span></label>
+  <label class="rk-tile"><input type="radio" name="tlDemo"><i data-icon="nail" data-size="24"></i><span data-i18n="svcNail">ناخن</span></label>
+</div>
+<label class="rk-switch rk-field"><span style="font-weight:800" data-i18n="smsRemind">یادآوری پیامکی</span><input type="checkbox" checked><i></i></label>
+      </div></div>
+    <div class="rk-card tick demo wide"><h3><span data-i18n="dUpload">بارگذاری</span><span class="latin">rasa-upload</span></h3>
+      <div class="stage" data-demo>
+<rasa-upload accept="image/*,.pdf" multiple name="docs" max-mb="5" id="upDemo"></rasa-upload>
+      </div></div>
+  </div>
+</section>
+
+<div class="rk-wrap"><div class="rk-divider"><rasa-motif kind="shamseh"></rasa-motif></div></div>
+
+<!-- ============ forms & wizard ============ -->
+<section class="rk-section rk-wrap" id="forms">
+  <div class="rk-head"><rasa-motif class="rk-medal" kind="shamseh" spin></rasa-motif><h2 class="rk-grad" data-i18n="sForms">فرم و ویزارد</h2><div class="rk-tags"><span class="rk-tag">form.js</span><span class="rk-tag plain" data-i18n="checks">همراه · کد ملی · شبا · ایمیل</span></div></div>
+  <div class="demos">
+    <div class="rk-card tick demo"><h3><span data-i18n="dValid">اعتبارسنجی</span><span class="latin">form[data-rk-validate]</span></h3>
+      <div class="stage" data-demo>
+<form class="rk-form" data-rk-validate id="validDemo">
+  <label class="rk-field"><span class="ic"><i data-icon="phone" data-size="20"></i></span><span class="body"><small data-i18n="mobile">همراه</small><input name="mobile" data-rule="mobile" required inputmode="tel" autocomplete="tel" placeholder="۰۹۱۲۳۴۵۶۷۸۹" data-i18n-ph="phMobile"></span></label>
+  <label class="rk-field"><span class="ic"><i data-icon="id" data-size="20"></i></span><span class="body"><small data-i18n="ncode">کد ملی</small><input name="ncode" data-rule="ncode" required inputmode="numeric"></span></label>
+  <label class="rk-field"><span class="ic"><i data-icon="bank" data-size="20"></i></span><span class="body"><small data-i18n="sheba">شبا</small><input name="sheba" data-rule="sheba" class="latin" dir="ltr" placeholder="IR…"></span></label>
+  <label class="rk-field"><span class="ic"><i data-icon="mail" data-size="20"></i></span><span class="body"><small data-i18n="email">ایمیل</small><input name="email" data-rule="email" type="email" class="latin" dir="ltr" autocomplete="email" placeholder="name@mail.ir"></span></label>
+  <button type="submit" class="rk-btn primary block"><i data-icon="check"></i><span data-i18n="submit">ثبت</span></button>
+</form>
+      </div></div>
+    <div class="rk-card tick demo"><h3><span data-i18n="dTicket">رسید</span><span class="latin">.rk-ticket · rasa-qr</span></h3>
+      <div class="stage" data-demo>
+<article class="rk-ticket">
+  <div class="rk-ticket-top">
+    <rasa-motif kind="shamseh"></rasa-motif>
+    <span class="k" data-i18n="yourTurn">نوبت شما</span>
+    <span class="big" data-i18n="svcColor">رنگ</span>
+    <div class="rk-ticket-facts">
+      <div><small data-i18n="day">روز</small><b data-i18n="tkDay">پنجشنبه ۲۰ آذر</b></div>
+      <div><small data-i18n="time">ساعت</small><b class="num" data-i18n="tkTime">۱۷:۳۰</b></div>
+    </div>
+  </div>
+  <div class="rk-ticket-bot">
+    <rasa-qr text="K7Q-M4X" size="84"></rasa-qr>
+    <div class="rk-ticket-code"><small data-i18n="trackCode">کد پیگیری</small><b>K7Q-M4X</b></div>
+  </div>
+</article>
+      </div></div>
+    <div class="rk-card tick demo wide"><h3><span data-i18n="dWizard">ویزارد</span><span class="latin">rasa-wizard</span></h3>
+      <div class="stage" data-demo>
+<rasa-wizard id="wzDemo">
+  <section data-step="cService">
+    <div class="rk-tiles" role="radiogroup">
+      <label class="rk-tile"><input type="radio" name="wzK" required><i data-icon="scissors" data-size="24"></i><span data-i18n="svcCut">کوتاهی</span></label>
+      <label class="rk-tile"><input type="radio" name="wzK"><i data-icon="drop" data-size="24"></i><span data-i18n="svcColor">رنگ</span></label>
+      <label class="rk-tile"><input type="radio" name="wzK"><i data-icon="nail" data-size="24"></i><span data-i18n="svcNail">ناخن</span></label>
+    </div>
+  </section>
+  <section data-step="cDay"><rasa-datefield name="wzDay" label-key="day" required min="today"></rasa-datefield></section>
+  <section data-step="cVerify">
+    <label class="rk-field"><span class="ic"><i data-icon="phone" data-size="20"></i></span><span class="body"><small data-i18n="mobile">همراه</small><input name="wzMob" data-rule="mobile" required inputmode="tel" autocomplete="tel"></span></label>
+  </section>
+</rasa-wizard>
+      </div></div>
+  </div>
+</section>
+
+<!-- ============ lists ============ -->
+<section class="rk-section rk-wrap" id="lists">
+  <div class="rk-head"><rasa-motif class="rk-medal" kind="girih" tiles="2"></rasa-motif><h2 class="rk-grad" data-i18n="sLists">فهرست‌ها</h2><div class="rk-tags"><span class="rk-tag">rasa-table · rasa-timeline · .rk-acc</span><span class="rk-tag plain" data-i18n="noScroll">بدون اسکرول افقی</span></div></div>
+  <div class="demos">
+    <div class="rk-card tick demo wide"><h3><span data-i18n="dTable">جدول پیشرفته</span><span class="latin">rasa-table</span></h3>
+      <div class="stage" data-demo data-snip-js="table.columns = [{ key: 'name', t: 'name', type: 'avatar', sub: 'phone' }, { key: 'city', t: 'city', hideOn: 'sm' }, { key: 'date', t: 'date', type: 'date' }, { key: 'amount', t: 'amount', type: 'money' }, { key: 'status', t: 'status', type: 'status' }];
+table.statuses = { paid: { t: 'paid', tone: 'ok' }, pending: { t: 'pending', tone: 'wait' }, canceled: { t: 'canceled', tone: 'bad' } };
+table.bulk = [{ key: 'remind', t: 'remind', icon: 'send' }];
+table.rows = [{ id: 1, name: 'نگار رضایی', phone: '09121234567', city: 'تهران', date: '2026-12-10', amount: 450000, status: 'paid' }, …];">
+<rasa-table id="tableDemo" page-size="5" label="Bookings" export-name="bookings"></rasa-table>
+      </div></div>
+    <div class="rk-card tick demo"><h3><span data-i18n="dTimeline">خط زمان</span><span class="latin">rasa-timeline</span></h3>
+      <div class="stage" data-demo data-snip-js="timeline.items = [{ at: '2026-12-09T09:10', title: 'رزرو ثبت شد', icon: 'calendar' }, { at: '2026-12-09T11:40', title: 'پیش‌پرداخت', icon: 'wallet' }];">
+<rasa-timeline id="tlDemo"></rasa-timeline>
+      </div></div>
+    <div class="rk-card tick demo"><h3><span data-i18n="dAcc">آکاردئون</span><span class="latin">.rk-acc</span></h3>
+      <div class="stage" data-demo>
+<div class="rk-acc" data-rk-accordion="single">
+  <details open><summary><span class="ic"><i data-icon="clock"></i></span><span data-i18n="q1">لغو تا چه زمانی؟</span></summary><div class="rk-acc-body" data-i18n="a1">تا ۲۴ ساعت پیش از نوبت، پیش‌پرداخت کامل برمی‌گردد.</div></details>
+  <details><summary><span class="ic"><i data-icon="wallet"></i></span><span data-i18n="q2">پیش‌پرداخت چقدر است؟</span></summary><div class="rk-acc-body" data-i18n="a2">بیست درصد مبلغ خدمت، هنگام رزرو.</div></details>
+  <details><summary><span class="ic"><i data-icon="send"></i></span><span data-i18n="q3">یادآوری کی می‌رسد؟</span></summary><div class="rk-acc-body" data-i18n="a3">یک روز و دو ساعت پیش از نوبت، با پیامک.</div></details>
+</div>
+      </div></div>
+  </div>
+</section>
+
+<div class="rk-wrap"><div class="rk-divider"><rasa-motif kind="shamseh"></rasa-motif></div></div>
+
+<!-- ============ base (existing kit.css) ============ -->
+<section class="rk-section rk-wrap" id="base">
+  <div class="rk-head"><rasa-motif class="rk-medal" kind="toranj"></rasa-motif><h2 class="rk-grad" data-i18n="sBase">پایه</h2><div class="rk-tags"><span class="rk-tag">kit.css · calendar.js</span></div></div>
+  <div class="demos">
+    <div class="rk-card tick demo"><h3><span data-i18n="dKpi">کارت آماری</span><span class="latin">.rk-kpi</span></h3>
+      <div class="stage" data-demo>
+<div class="mini-kpi">
+  <div class="rk-card rk-kpi rk-live"><span class="ic"><i data-icon="calendar" data-size="20"></i></span><span class="label" data-i18n="todayBookings">رزرو امروز</span><span class="value num" data-num="342">342</span><span class="cmp" data-i18n="vsYesterday">▲ ۱۸٪ در برابر دیروز</span></div>
+  <div class="rk-card tick rk-kpi"><span class="ic"><i data-icon="users" data-size="20"></i></span><span class="label" data-i18n="newCust">تازه</span><span class="value num" data-num="1284">1284</span><span class="cmp" data-i18n="vsAban">▲ ۱۲٪ در برابر آبان</span></div>
+</div>
+      </div></div>
+    <div class="rk-card tick demo"><h3><span data-i18n="dCal">تقویم</span><span class="latin">rasa-calendar</span></h3>
+      <div class="stage" data-demo>
+<rasa-calendar mode="range"></rasa-calendar>
+      </div></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="rk-wrap">
+  <rasa-motif kind="border" style="height:40px;margin-bottom:18px"></rasa-motif>
+  <div data-i18n="foot">رسا کیت · کد با مجوز MIT · داده‌ها نمایشی‌اند</div>
+  <code lang="en" dir="ltr"><span class="h">&lt;Made</span> <span class="a">with</span>=<span class="b">{♥}</span> <span class="a">by</span>=<span class="c">"Maysam Tashakori"</span> <span class="h">/&gt;</span></code>
+</div></footer>
+
+<script>
+/* capture each demo's markup BEFORE the modules upgrade it, and add a «کد» toggle */
+document.querySelectorAll("[data-demo]").forEach((st) => {
+  const lines = st.innerHTML.replace(/^\n+|\s+$/g, "").split("\n");
+  const ind = Math.min(...lines.filter((l) => l.trim()).map((l) => l.match(/^ */)[0].length));
+  let code = lines.map((l) => l.slice(ind)).join("\n");
+  if (st.dataset.snipJs) code += "\n\n<script type=\"module\">\n" + st.dataset.snipJs + "\n<\/script>";
+  const d = document.createElement("details"); d.className = "snip";
+  d.innerHTML = '<summary><span data-i18n="code">کد</span></summary><pre><code></code></pre>';
+  d.querySelector("code").textContent = code;
+  st.after(d);
+});
+</script>
+<script type="module">
+import { t, register, num } from "./kit/i18n.js";
+import { initChrome, confirmDialog } from "./kit/ui.js";
+import "./kit/table.js";
+import "./kit/form.js";
+import { reveal, toast } from "./kit/motion.js";
+
+// [fa, ar, en]
+const S = {
+  kit: ["رسا کیت", "رسا كيت", "Rasa Kit"], pgTitle: ["کامپوننت‌ها", "المكوّنات", "Components"], all: ["همه‌ی", "كل", "All"],
+  pgList: ["صفحه‌ی فهرست", "صفحة القائمة", "List page"], pgWizard: ["صفحه‌ی ویزارد", "صفحة المعالج", "Wizard page"],
+  sNav: ["ناوبری", "التنقل", "Navigation"], sOverlay: ["لایه‌ها", "الطبقات", "Overlays"], sFeedback: ["بازخورد", "التنبيهات", "Feedback"],
+  sPeople: ["افراد و برچسب", "الأشخاص والوسوم", "People and tags"], sInputs: ["ورودی‌ها", "المدخلات", "Inputs"], sForms: ["فرم و ویزارد", "النماذج والمعالج", "Forms and wizard"],
+  sLists: ["فهرست‌ها", "القوائم", "Lists"], sBase: ["پایه", "الأساس", "Base"],
+  dTabs: ["زبانه", "تبويبات", "Tabs"], dSegTabs: ["زبانه‌ی تکه‌ای", "تبويبات مجزأة", "Segmented tabs"], dCrumbs: ["مسیر", "المسار", "Breadcrumbs"],
+  dPager: ["صفحه‌بندی", "ترقيم الصفحات", "Pagination"], dStepper: ["گام‌ها", "الخطوات", "Stepper"], dDialog: ["پنجره", "نافذة", "Dialog"], dSheet: ["کشو", "درج جانبي", "Sheet"],
+  dConfirm: ["تأیید", "تأكيد", "Confirm"], dMenu: ["منو", "قائمة", "Menu"], dTip: ["راهنما", "تلميح", "Tooltip"], dPop: ["پاپ‌اور", "منبثقة", "Popover"],
+  dAlert: ["پیام", "رسالة", "Alert"], dEmpty: ["حالت خالی", "حالة فارغة", "Empty state"], dProgress: ["پیشرفت", "التقدّم", "Progress"], dSkel: ["اسکلت", "هيكل التحميل", "Skeleton"],
+  dAvatar: ["آواتار", "الصورة الرمزية", "Avatar"], dChips: ["تراشه", "رقائق", "Chips"], dBadge: ["نشان و وضعیت", "شارة وحالة", "Badge and status"],
+  dMoney: ["مبلغ به حروف", "المبلغ كتابةً", "Amount in words"], dSlider: ["لغزنده", "منزلق", "Slider"], dSeg: ["انتخاب تکه‌ای", "اختيار مجزأ", "Segmented"],
+  dRating: ["امتیاز", "التقييم", "Rating"], dOtp: ["کد یک‌بارمصرف", "رمز لمرة واحدة", "One-time code"], dCopy: ["کپی", "نسخ", "Copy"], dDate: ["تاریخ", "التاريخ", "Date"],
+  dTiles: ["کاشی و کلید", "بلاطات ومفتاح", "Tiles and switch"], dUpload: ["بارگذاری", "الرفع", "Upload"], dValid: ["اعتبارسنجی", "التحقق", "Validation"],
+  dTicket: ["رسید", "الإيصال", "Receipt"], dWizard: ["ویزارد", "المعالج", "Wizard"], dTable: ["جدول پیشرفته", "جدول متقدم", "Data table"],
+  dTimeline: ["خط زمان", "الخط الزمني", "Timeline"], dAcc: ["آکاردئون", "أكورديون", "Accordion"], dKpi: ["کارت آماری", "بطاقة مؤشر", "KPI card"], dCal: ["تقویم", "التقويم", "Calendar"],
+  code: ["کد", "الكود", "Code"], week: ["هفته", "أسبوع", "Week"], day: ["روز", "اليوم", "Day"], month: ["ماه", "شهر", "Month"], time: ["ساعت", "الساعة", "Time"],
+  customers: ["مشتری", "العملاء", "Customers"], bookings: ["رزرو", "الحجوزات", "Bookings"], cancels: ["لغو", "إلغاء", "Cancels"], newCust: ["مشتری تازه", "عملاء جدد", "New customers"],
+  returning: ["بازگشتی", "عائدون", "Returning"], detail: ["جزئیات", "التفاصيل", "Details"],
+  cService: ["خدمت", "الخدمة", "Service"], cDay: ["روز", "اليوم", "Day"], cPay: ["پرداخت", "الدفع", "Payment"], cDone: ["رسید", "الإيصال", "Receipt"], cVerify: ["تأیید", "التحقق", "Verify"],
+  editBooking: ["ویرایش رزرو", "تعديل الحجز", "Edit booking"], deposit: ["پیش‌پرداخت", "العربون", "Deposit"], apply: ["اعمال", "تطبيق", "Apply"], onlyPaid: ["فقط پرداخت‌شده", "المدفوعة فقط", "Paid only"],
+  svcCut: ["کوتاهی", "قص", "Cut"], svcColor: ["رنگ", "صبغة", "Colour"], svcNail: ["ناخن", "أظافر", "Nails"], remind: ["یادآوری", "تذكير", "Remind"],
+  capacity: ["ظرفیت", "السعة", "Capacity"], capTomorrow: ["ظرفیت پرشده‌ی فردا", "إشغال الغد", "Tomorrow's occupancy"], cancelQ: ["این رزرو لغو شود؟", "إلغاء هذا الحجز؟", "Cancel this booking?"],
+  redDot: ["قرمز فقط به‌اندازه‌ی یک نقطه", "الأحمر نقطة صغيرة فقط", "Red only as a dot"],
+  aPaid: ["پرداخت انجام شد", "تم الدفع", "Payment received"], aPaidS: ["رسید برای مشتری پیامک شد", "أُرسل الإيصال للعميل", "Receipt sent to the customer"],
+  aCap: ["ظرفیت فردا رو به پایان است", "سعة الغد توشك على النفاد", "Tomorrow is almost full"], aCapS: ["سه نوبت آزاد مانده", "بقيت ثلاثة مواعيد", "Three slots left"],
+  aSms: ["پیامک ارسال نشد", "لم تُرسل الرسالة", "SMS not sent"], aSmsS: ["اعتبار پنل پیامک تمام شده", "رصيد الرسائل انتهى", "SMS credit has run out"],
+  aNew: ["۱۲ رزرو تازه از اینستاگرام", "١٢ حجزًا جديدًا من إنستغرام", "12 new bookings from Instagram"], aNewS: ["▲ ۱۸٪ در برابر دیروز", "▲ ١٨٪ مقابل أمس", "▲ 18% vs yesterday"],
+  emptyT: ["هنوز رزروی نیست", "لا حجوزات بعد", "No bookings yet"], newBooking: ["رزرو تازه", "حجز جديد", "New booking"], toastMsg: ["نوبت ثبت شد", "تم تسجيل الموعد", "Booking saved"],
+  monthGoal: ["هدف ماه ٪", "هدف الشهر ٪", "Monthly goal %"], notif: ["اعلان‌ها", "الإشعارات", "Notifications"], newTag: ["تازه", "جديد", "New"],
+  paid: ["پرداخت‌شده", "مدفوع", "Paid"], pending: ["در انتظار", "قيد الانتظار", "Pending"], canceled: ["لغوشده", "ملغى", "Canceled"], done: ["انجام‌شده", "منجز", "Done"],
+  cityTehran: ["تهران", "طهران", "Tehran"], cityShiraz: ["شیراز", "شيراز", "Shiraz"], cityIsfahan: ["اصفهان", "أصفهان", "Isfahan"],
+  designed: ["هر کنترل یک شیء طراحی‌شده", "كل عنصر تحكم مصمَّم", "Every control is designed"], discount: ["تخفیف", "خصم", "Discount"], pct: ["٪", "٪", "%"],
+  inPerson: ["حضوری", "حضوري", "In person"], online: ["آنلاین", "عبر الإنترنت", "Online"], byPhone: ["تلفنی", "هاتفي", "By phone"], smsRemind: ["یادآوری پیامکی", "تذكير بالرسائل", "SMS reminder"],
+  checks: ["همراه · کد ملی · شبا · ایمیل", "الجوال · الرقم الوطني · الآيبان · البريد", "Mobile · national code · IBAN · email"],
+  mobile: ["همراه", "الجوال", "Mobile"], ncode: ["کد ملی", "الرقم الوطني", "National code"], sheba: ["شبا", "الآيبان", "IBAN"], email: ["ایمیل", "البريد", "Email"],
+  phMobile: ["۰۹۱۲۳۴۵۶۷۸۹", "٠٩١٢٣٤٥٦٧٨٩", "09123456789"], formOk: ["همه‌ی فیلدها درست است", "كل الحقول صحيحة", "All fields are valid"],
+  yourTurn: ["نوبت شما", "موعدك", "Your booking"], tkDay: ["پنجشنبه ۲۰ آذر", "الخميس ١١ ديسمبر", "Thu, Dec 11"], tkTime: ["۱۷:۳۰", "١٧:٣٠", "17:30"], trackCode: ["کد پیگیری", "رمز التتبع", "Tracking code"],
+  noScroll: ["بدون اسکرول افقی", "بلا تمرير أفقي", "No sideways scroll"], city: ["شهر", "المدينة", "City"], service: ["خدمت", "الخدمة", "Service"],
+  q1: ["لغو تا چه زمانی؟", "حتى متى يمكن الإلغاء؟", "When can I cancel?"], a1: ["تا ۲۴ ساعت پیش از نوبت، پیش‌پرداخت کامل برمی‌گردد.", "حتى ٢٤ ساعة قبل الموعد يُرد العربون كاملًا.", "Up to 24 hours before, the deposit is refunded in full."],
+  q2: ["پیش‌پرداخت چقدر است؟", "كم العربون؟", "How much is the deposit?"], a2: ["بیست درصد مبلغ خدمت، هنگام رزرو.", "عشرون بالمئة من سعر الخدمة عند الحجز.", "Twenty percent of the price, at booking."],
+  q3: ["یادآوری کی می‌رسد؟", "متى يصل التذكير؟", "When is the reminder sent?"], a3: ["یک روز و دو ساعت پیش از نوبت، با پیامک.", "قبل الموعد بيوم وبساعتين، برسالة نصية.", "One day and two hours before, by SMS."],
+  todayBookings: ["رزرو امروز", "حجوزات اليوم", "Today's bookings"], vsYesterday: ["▲ ۱۸٪ در برابر دیروز", "▲ ١٨٪ مقابل أمس", "▲ 18% vs yesterday"], vsAban: ["▲ ۱۲٪ در برابر آبان", "▲ ١٢٪ مقابل نوفمبر", "▲ 12% vs November"],
+  foot: ["رسا کیت · کد با مجوز MIT · داده‌ها نمایشی‌اند", "رسا كيت · الكود برخصة MIT · البيانات تجريبية", "Rasa Kit · code under MIT · sample data"],
+  tlBooked: ["رزرو ثبت شد", "تم الحجز", "Booked"], tlPaid: ["پیش‌پرداخت", "دُفع العربون", "Deposit paid"], tlRemind: ["یادآوری پیامکی", "أُرسل التذكير", "Reminder sent"],
+  tlArrived: ["مشتری رسید", "وصل العميل", "Customer arrived"], tlDone: ["خدمت انجام شد", "اكتملت الخدمة", "Service done"], tlRated: ["امتیاز ۵ از ۵", "تقييم ٥ من ٥", "Rated 5 of 5"],
+};
+const dict = { fa: {}, ar: {}, en: {} };
+for (const [k, [fa, ar, en]] of Object.entries(S)) { dict.fa[k] = fa; dict.ar[k] = ar; dict.en[k] = en; }
+register(dict);
+
+const $ = (s) => document.querySelector(s);
+
+/* stepper demo */
+const sd = $("#stepDemo");
+$("#stPrev").onclick = () => (sd.current = Math.max(0, sd.current - 1));
+$("#stNext").onclick = () => (sd.current = Math.min(4, sd.current + 1));
+
+/* overlays */
+$("#confirmBtn").onclick = async () => { if (await confirmDialog({ title: t("cancelQ"), icon: "trash", ok: t("delete") })) toast(t("canceled")); };
+$("#menuDemo").addEventListener("select", (e) => toast(`${t("uiMenu")}: ${t(e.detail.value === "send" ? "remind" : e.detail.value)}`));
+$("#toastBtn").onclick = () => toast(t("toastMsg"));
+$("#dlgDemo").addEventListener("close", (e) => e.target.returnValue !== "" && toast(t("save")));
+$("#otpDemo").addEventListener("complete", (e) => toast(`${t("uiOtp")} ✓`));
+$("#validDemo").addEventListener("submit", (e) => { e.preventDefault(); toast(t("formOk")); });
+$("#wzDemo").addEventListener("complete", () => toast(t("toastMsg")));
+
+/* timeline */
+const base = new Date(); base.setHours(9, 10, 0, 0); base.setDate(base.getDate() - 1);
+const at = (d, h, m) => { const x = new Date(base); x.setDate(x.getDate() + d); x.setHours(h, m); return x; };
+const tl = $("#tlDemo");
+const drawTl = () => (tl.items = [
+  { at: at(0, 9, 10), title: t("tlBooked"), icon: "calendar" }, { at: at(0, 11, 40), title: t("tlPaid"), icon: "wallet", note: `${num(450000)} ${t("toman")}` },
+  { at: at(0, 19, 0), title: t("tlRemind"), icon: "send" }, { at: at(1, 16, 55), title: t("tlArrived"), icon: "user" },
+  { at: at(1, 18, 20), title: t("tlDone"), icon: "check" }, { at: at(1, 21, 5), title: t("tlRated"), icon: "star" },
+]);
+drawTl(); document.addEventListener("rk:lang", drawTl);
+
+/* table demo */
+const NAMES = [["نگار رضایی", "Negar Rezaei"], ["آرش کریمی", "Arash Karimi"], ["مریم نوری", "Maryam Nouri"], ["حامد صالحی", "Hamed Salehi"], ["الهام شریفی", "Elham Sharifi"],
+  ["رضا محمدی", "Reza Mohammadi"], ["سارا احمدی", "Sara Ahmadi"], ["کیان یزدانی", "Kian Yazdani"], ["پریسا مرادی", "Parisa Moradi"], ["امید حسینی", "Omid Hosseini"],
+  ["شیما کاظمی", "Shima Kazemi"], ["بهراد فرهادی", "Behrad Farhadi"]];
+const CITY = [["cityTehran"], ["cityShiraz"], ["cityIsfahan"]], ST = ["paid", "pending", "paid", "canceled", "paid", "pending"];
+const table = $("#tableDemo");
+const fillTable = () => {
+  const en = document.documentElement.lang === "en";
+  table.rows = NAMES.map(([fa, e], i) => ({ id: i + 1, name: en ? e : fa, phone: `0912${String(3456789 + i * 7919).slice(0, 7)}`, city: t(CITY[i % 3][0]),
+    date: new Date(Date.now() - i * 864e5 * 1.7), amount: [450000, 1200000, 380000, 2650000, 720000, 990000][i % 6], status: ST[i % 6] }));
+};
+table.columns = [{ key: "name", t: "name", type: "avatar", sub: "phone" }, { key: "city", t: "city", hideOn: "sm" }, { key: "date", t: "date", type: "date" },
+  { key: "amount", t: "amount", type: "money" }, { key: "status", t: "status", type: "status" }];
+table.statuses = { paid: { t: "paid", tone: "ok" }, pending: { t: "pending", tone: "wait" }, canceled: { t: "canceled", tone: "bad" } };
+table.bulk = [{ key: "remind", t: "remind", icon: "send" }];
+table.addEventListener("bulk", (e) => { toast(`${t("remind")} · ${e.detail.rows.length}`); table.clearSelection(); });
+fillTable(); document.addEventListener("rk:lang", fillTable);
+
+initChrome({ lang: "#langBox", theme: "#themeBtn", palettes: "#palDots" });
+reveal();
+</script>
+</body>
+</html>

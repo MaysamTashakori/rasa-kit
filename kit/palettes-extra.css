@@ -1,0 +1,35 @@
+/* Rasa Kit · palettes-extra.css — extra palettes, same token set as tokens.css. MIT.
+   Load after (or @import into) tokens.css:  <html data-palette="lapis" data-theme="light|dark">
+
+   Lapis (لاجورد و زر): a formal lapis and gold palette, built 60 · 30 · 10
+     60  --c60  calm base: ivory paper by day, true black by night (bg, cards, lines)
+     30  --c30  lapis: surfaces, buttons, charts, night gradients
+     10  --c10  gold, used only as light: hairlines, ticks, active marks, the knot's heart */
+
+html[data-palette="lapis"]{
+  --lapis-900:#081338; --lapis-800:#0f2466; --lapis-700:#17337f; --lapis-600:#1c3c96; --lapis-500:#2a53bd; --lapis-300:#7f9cec;
+  --gold-600:#a8822f; --gold-500:#c9a24c; --gold-300:#e6cf8e; --ivory:#f6f2e9;
+
+  --pri:var(--lapis-600); --pri-2:var(--lapis-500); --pri-ink:#fff;
+  --live-1:#2c5ac8; --live-2:var(--lapis-600); --live-3:var(--lapis-800);
+  --accent:var(--gold-500); --accent-ink:#0e1633;
+  --motif-1:var(--gold-500); --motif-2:#3c6ad6; --motif-3:var(--ivory);
+  --night-0:#02050f; --night-1:#091a4d; --night-2:var(--lapis-600);
+  --on-live:#fff;
+
+  --c60:var(--bg); --c30:var(--pri); --c10:var(--accent);
+  --hair:color-mix(in oklch,var(--c10) 60%,transparent); /* gold hairline */
+  --k-ink:var(--pri); --k-core:var(--c10);               /* knot marks: lapis strands, gold heart */
+}
+html[data-palette="lapis"]:not([data-theme="dark"]){
+  --bg:var(--ivory); --bg-2:#efe9dc; --card:#fffdf8; --line:#e5dccb; --ink:#0e1633; --mute:#5c6479;
+}
+html[data-palette="lapis"][data-theme="dark"]{
+  --bg:#000; --bg-2:#04070f; --card:#070c1b; --line:#16203d; --ink:#eef0f7; --mute:#8a93ad;
+  --pri:#6d8ff0; --pri-2:#2a53bd; --pri-ink:#02050f;
+  --live-1:#3a63d0; --live-2:#2a50b8; --live-3:#17337f;
+  --accent:#dcc07a; --accent-ink:#081338;
+  --motif-1:#dcc07a; --motif-2:#7f9cec; --motif-3:var(--ivory);
+  --on-live:#fff;
+  --k-ink:#dcc07a; --k-core:#dcc07a;
+}

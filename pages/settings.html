@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light" data-palette="rasa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تنظیمات · رسا کیت</title>
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../kit/layout.css">
+<style>
+.set{display:grid;grid-template-columns:240px minmax(0,1fr);gap:var(--rk-gap);align-items:start}
+/* section rail: tiles on phones, a sticky list on desktop */
+.rail{position:sticky;top:calc(var(--rk-top) + 14px);display:flex;flex-direction:column;gap:4px;padding:8px}
+.rail a{display:flex;align-items:center;gap:10px;height:44px;padding-inline:12px;border-radius:var(--r-in);font-weight:800;font-size:14px;color:var(--mute);transition:background var(--t) var(--ease),color var(--t) var(--ease)}
+.rail a:hover{background:var(--bg-2);color:var(--ink)}
+.rail a[aria-current]{background:var(--grad-live);color:var(--on-live)}
+.groups{display:flex;flex-direction:column;gap:var(--rk-gap)}
+.grp{scroll-margin-top:calc(var(--rk-top) + 14px)}
+.grp>header{display:flex;align-items:center;gap:12px;padding:16px 18px 6px}
+.grp>header .ic{display:grid;place-items:center;width:42px;height:42px;border-radius:var(--r-tile);background:color-mix(in oklch,var(--pri) 12%,transparent);color:var(--pri)}
+.grp>header h2{font-size:17px;font-weight:900}
+.grp .gb{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 18px 18px}
+.grp .gb>.full{grid-column:1/-1}
+/* a switch row = icon square + word + switch + saved tick */
+.row{position:relative;display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-in);background:var(--card);cursor:pointer;transition:border-color var(--t) var(--ease)}
+.row:hover{border-color:color-mix(in oklch,var(--pri) 40%,var(--line))}
+.row .ic{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;background:var(--bg-2);color:var(--pri)}
+.row .ic .rk-ic{width:19px;height:19px}
+.row b{flex:1;font-size:14px}
+.row.rk-switch{justify-content:flex-start}
+.saved{position:absolute;top:-8px;inset-inline-end:10px;display:flex;align-items:center;gap:4px;padding:2px 8px;border-radius:var(--r-chip);background:var(--grad-live);color:var(--on-live);font-size:10.5px;font-weight:800;opacity:0;transform:translateY(4px);transition:opacity var(--t) var(--ease),transform var(--t) var(--ease);pointer-events:none}
+.saved .rk-ic{width:12px;height:12px}
+.saved.on{opacity:1;transform:none}
+.tiles4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tiles3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tiles4 .rk-tile,.tiles3 .rk-tile{min-height:82px}
+.tiles4 .rk-tile .num{font-size:20px}
+.sub{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:var(--mute);margin-bottom:6px}
+.field-wrap{position:relative}
+/* sessions */
+.dev{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-in)}
+.dev .ic{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--bg-2);color:var(--pri)}
+.dev .ic .rk-ic{width:19px;height:19px}
+.dev div{flex:1;min-width:0}.dev b{display:block;font-size:14px}.dev small{font-size:11.5px;color:var(--mute)}
+.dev .rk-tag{flex:none}
+.dev button{flex:none;height:36px}
+@media (max-width:980px){.set{grid-template-columns:1fr}.rail{position:static;display:grid;grid-template-columns:repeat(5,1fr);padding:6px}.rail a{flex-direction:column;justify-content:center;height:64px;gap:4px;font-size:11.5px;padding:4px}}
+@media (max-width:560px){.grp .gb{grid-template-columns:1fr}.tiles4{grid-template-columns:repeat(2,1fr)}.rail{grid-template-columns:repeat(5,1fr);gap:2px}.rail a span{font-size:10.5px}}
+</style>
+</head>
+<body data-page="settings">
+<main>
+  <div class="rk-page-head">
+    <div class="rk-page-title"><span class="rk-title-mark"><span data-rk-mark></span></span>
+      <div><ol class="rk-crumbs"><li><a href="dashboard.html" data-i18n="home">خانه</a></li><li data-i18n="rk.nav.settings">تنظیمات</li></ol><h1 data-i18n="rk.nav.settings">تنظیمات</h1></div></div>
+    <div class="rk-actions"><span class="rk-tag"><i class="rk-dot"></i><span data-i18n="st.auto">ذخیره خودکار</span></span></div>
+  </div>
+
+  <div class="set">
+    <nav class="rk-card rail" id="rail">
+      <a href="#account"><i data-ic="user"></i><span data-i18n="st.g1">حساب</span></a>
+      <a href="#notify"><i data-ic="bell"></i><span data-i18n="st.g2">اعلان</span></a>
+      <a href="#look"><i data-ic="palette"></i><span data-i18n="st.g3">ظاهر</span></a>
+      <a href="#security"><i data-ic="shield"></i><span data-i18n="st.g4">امنیت</span></a>
+      <a href="#pay"><i data-ic="wallet"></i><span data-i18n="st.g5">پرداخت</span></a>
+    </nav>
+
+    <div class="groups">
+      <section class="rk-card grp" id="account"><header><span class="ic"><i data-ic="user"></i></span><h2 data-i18n="st.g1">حساب</h2></header>
+        <div class="gb">
+          <div class="field-wrap"><label class="rk-field"><span class="ic"><i data-ic="user"></i></span><span class="body"><small data-i18n="st.name">نام</small><input data-k="name" autocomplete="name" data-i18n-ph="rk.user"></span></label><span class="saved"><i data-ic="check"></i><span data-i18n="st.saved">ذخیره شد</span></span></div>
+          <div class="field-wrap"><label class="rk-field"><span class="ic"><i data-ic="phone"></i></span><span class="body"><small data-i18n="st.mob">موبایل</small><input data-k="mob" class="latin" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="0912 000 0000"></span></label><span class="saved"><i data-ic="check"></i><span data-i18n="st.saved">ذخیره شد</span></span></div>
+          <div class="full"><div class="sub"><i data-ic="globe"></i><span data-i18n="lang">زبان</span></div><div class="tiles3" id="langTiles"></div></div>
+        </div></section>
+
+      <section class="rk-card grp" id="notify"><header><span class="ic"><i data-ic="bell"></i></span><h2 data-i18n="st.g2">اعلان</h2></header>
+        <div class="gb" id="notifyRows"></div></section>
+
+      <section class="rk-card grp" id="look"><header><span class="ic"><i data-ic="palette"></i></span><h2 data-i18n="st.g3">ظاهر</h2></header>
+        <div class="gb">
+          <div class="full"><div class="sub"><i data-ic="palette"></i><span data-i18n="rk.palette">پالت</span></div><div class="tiles3" id="palTiles"></div></div>
+          <div><div class="sub"><i data-ic="sun"></i><span data-i18n="theme">تم</span></div><div class="tiles3" style="grid-template-columns:1fr 1fr" id="themeTiles"></div></div>
+          <div><div class="sub"><i data-ic="rows"></i><span data-i18n="rk.density">تراکم</span></div><div class="tiles3" id="denTiles"></div></div>
+        </div></section>
+
+      <section class="rk-card grp" id="security"><header><span class="ic"><i data-ic="shield"></i></span><h2 data-i18n="st.g4">امنیت</h2></header>
+        <div class="gb" id="secRows"></div>
+        <div class="gb" style="padding-top:0">
+          <div class="dev full"><span class="ic"><i data-ic="monitor"></i></span><div><b>Chrome · Windows</b><small data-i18n="st.here">همین دستگاه · تهران</small></div><span class="rk-tag"><i class="rk-dot"></i><span data-i18n="st.now">اکنون</span></span></div>
+          <div class="dev full" id="dev2"><span class="ic"><i data-ic="phone"></i></span><div><b>Safari · iPhone</b><small data-i18n="st.there">۲ روز پیش · شیراز</small></div><button type="button" class="rk-btn" id="kick"><i data-ic="logout"></i><span data-i18n="rk.signout">خروج</span></button></div>
+        </div></section>
+
+      <section class="rk-card grp" id="pay"><header><span class="ic"><i data-ic="wallet"></i></span><h2 data-i18n="st.g5">پرداخت</h2></header>
+        <div class="gb">
+          <div class="full field-wrap"><div class="sub"><i data-ic="wallet"></i><span data-i18n="st.dep">پیش‌پرداخت</span></div><div class="tiles4" id="depTiles"></div><span class="saved"><i data-ic="check"></i><span data-i18n="st.saved">ذخیره شد</span></span></div>
+          <div id="payRows" style="display:contents"></div>
+        </div></section>
+    </div>
+  </div>
+</main>
+
+<script type="module">
+import { register, t, num, setLang, lang, LANGS } from "../kit/i18n.js";
+import { shell, icon, setPref, prefs, PALETTES } from "../kit/layout.js";
+import { toast, reduced } from "../kit/motion.js";
+
+register({
+  fa: { "st.auto": "ذخیره خودکار", "st.g1": "حساب", "st.g2": "اعلان", "st.g3": "ظاهر", "st.g4": "امنیت", "st.g5": "پرداخت", "st.name": "نام", "st.mob": "موبایل", "st.saved": "ذخیره شد",
+    "st.sms": "پیامک", "st.bale": "بله", "st.mail": "ایمیل", "st.week": "خلاصه هفتگی", "st.new": "رزرو تازه", "st.cancel": "لغو نوبت", "st.2fa": "ورود دومرحله‌ای", "st.alert": "هشدار ورود",
+    "st.here": "همین دستگاه · تهران", "st.there": "۲ روز پیش · شیراز", "st.now": "اکنون", "st.dep": "پیش‌پرداخت", "st.none": "بدون", "st.full": "کامل", "st.invoice": "فاکتور خودکار", "st.refund": "بازگشت وجه", "st.out": "خارج شد" },
+  ar: { "st.auto": "حفظ تلقائي", "st.g1": "الحساب", "st.g2": "الإشعارات", "st.g3": "المظهر", "st.g4": "الأمان", "st.g5": "الدفع", "st.name": "الاسم", "st.mob": "الجوال", "st.saved": "تم الحفظ",
+    "st.sms": "رسائل", "st.bale": "بله", "st.mail": "البريد", "st.week": "ملخص أسبوعي", "st.new": "حجز جديد", "st.cancel": "إلغاء موعد", "st.2fa": "تحقق بخطوتين", "st.alert": "تنبيه الدخول",
+    "st.here": "هذا الجهاز · طهران", "st.there": "قبل يومين · شيراز", "st.now": "الآن", "st.dep": "العربون", "st.none": "بدون", "st.full": "كامل", "st.invoice": "فاتورة تلقائية", "st.refund": "استرداد", "st.out": "تم الخروج" },
+  en: { "st.auto": "Auto-save", "st.g1": "Account", "st.g2": "Alerts", "st.g3": "Look", "st.g4": "Security", "st.g5": "Payment", "st.name": "Name", "st.mob": "Mobile", "st.saved": "Saved",
+    "st.sms": "Text", "st.bale": "Bale", "st.mail": "Email", "st.week": "Weekly digest", "st.new": "New booking", "st.cancel": "Cancellation", "st.2fa": "Two-step login", "st.alert": "Login alert",
+    "st.here": "This device · Tehran", "st.there": "2 days ago · Shiraz", "st.now": "Now", "st.dep": "Deposit", "st.none": "None", "st.full": "Full", "st.invoice": "Auto invoice", "st.refund": "Refunds", "st.out": "Signed out" },
+});
+
+const $ = (s) => document.querySelector(s);
+const KEY = "rkSettings";
+const S = (() => { try { return JSON.parse(localStorage[KEY] || "{}"); } catch { return {}; } })();
+const save = (k, v, host) => { S[k] = v; try { localStorage[KEY] = JSON.stringify(S); } catch { /* */ } const tag = host?.querySelector(".saved") || host?.parentElement?.querySelector(".saved"); if (tag) { tag.classList.add("on"); clearTimeout(tag.t); tag.t = setTimeout(() => tag.classList.remove("on"), 1400); } };
+
+const sw = (k, ic, def) => `<label class="row rk-switch"><span class="ic">${icon(ic)}</span><b data-i18n="st.${k}">${t("st." + k)}</b><input type="checkbox" data-sw="${k}" ${(S[k] ?? def) ? "checked" : ""}><i></i><span class="saved">${icon("check")}<span data-i18n="st.saved">${t("st.saved")}</span></span></label>`;
+$("#notifyRows").innerHTML = sw("sms", "message", true) + sw("bale", "send", true) + sw("mail", "mail", false) + sw("week", "chart", true) + sw("new", "calendar", true) + sw("cancel", "x", true);
+$("#secRows").innerHTML = sw("2fa", "lock", true) + sw("alert", "bell", true);
+$("#payRows").innerHTML = sw("invoice", "card", true) + sw("refund", "refresh", false);
+document.addEventListener("change", (e) => { const c = e.target.closest("[data-sw]"); if (c) save(c.dataset.sw, c.checked, c.closest(".row")); });
+
+/* inline fields save on blur / Enter */
+document.querySelectorAll("[data-k]").forEach((inp) => {
+  inp.value = S[inp.dataset.k] ?? "";
+  const commit = () => { if ((S[inp.dataset.k] ?? "") !== inp.value) save(inp.dataset.k, inp.value, inp.closest(".field-wrap")); };
+  inp.addEventListener("blur", commit); inp.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); inp.blur(); } });
+});
+
+/* tile pickers: language, palette, theme, density (shared with the customizer), deposit */
+function tiles() {
+  $("#langTiles").innerHTML = Object.entries(LANGS).map(([k, c]) => `<button type="button" class="rk-tile" data-rk-lang="${k}" aria-pressed="${lang() === k}"><span class="rk-lang-code latin">${k.toUpperCase()}</span><span lang="${k}">${c.name}</span></button>`).join("");
+  const p = prefs();
+  $("#palTiles").innerHTML = PALETTES.map(([k, c]) => `<button type="button" class="rk-tile" data-rk-pref="palette" data-v="${k}" aria-pressed="${p.palette === k}"><span class="rk-swatch">${c.map((x) => `<i style="background:${x}"></i>`).join("")}</span><span>${t("rk.p." + k)}</span></button>`).join("");
+  $("#themeTiles").innerHTML = [["light", "sun"], ["dark", "moon"]].map(([v, ic]) => `<button type="button" class="rk-tile" data-rk-pref="theme" data-v="${v}" aria-pressed="${p.theme === v}">${icon(ic)}<span>${t("rk." + v)}</span></button>`).join("");
+  $("#denTiles").innerHTML = ["compact", "cozy", "roomy"].map((v) => `<button type="button" class="rk-tile" data-rk-pref="density" data-v="${v}" aria-pressed="${p.density === v}">${icon("rows")}<span>${t("rk." + v)}</span></button>`).join("");
+  const dep = S.dep ?? 20;
+  $("#depTiles").innerHTML = [0, 20, 50, 100].map((v) => `<button type="button" class="rk-tile" data-dep="${v}" aria-pressed="${dep === v}">${v === 0 ? `${icon("x")}<span>${t("st.none")}</span>` : v === 100 ? `${icon("check")}<span>${t("st.full")}</span>` : `<span class="num">${num(v)}٪</span>`}</button>`).join("");
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b || !b.closest(".groups")) return;
+  if (b.dataset.rkLang) { setLang(b.dataset.rkLang); toast(t("st.saved")); }
+  else if (b.dataset.rkPref) { setPref(b.dataset.rkPref, b.dataset.v, e); toast(t("st.saved")); }
+  else if (b.dataset.dep) { save("dep", +b.dataset.dep, b.closest(".field-wrap")); b.parentElement.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); }
+});
+document.addEventListener("rk:pref", tiles);
+
+/* section rail follows the scroll */
+const links = [...document.querySelectorAll("#rail a")];
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) links.forEach((a) => a.toggleAttribute("aria-current", a.getAttribute("href") === "#" + e.target.id)); }), { rootMargin: "-30% 0px -60% 0px" });
+document.querySelectorAll(".grp").forEach((g) => io.observe(g));
+links[0].setAttribute("aria-current", "");
+
+$("#kick").addEventListener("click", () => { const d = $("#dev2"); d.animate([{ opacity: 1 }, { opacity: 0, transform: "translateY(-6px)" }], { duration: reduced() ? 0 : 260, fill: "forwards" }).finished.then(() => d.remove()); toast(t("st.out")); });
+
+shell({ active: "settings" });
+tiles(); document.addEventListener("rk:lang", tiles);
+</script>
+</body>
+</html>

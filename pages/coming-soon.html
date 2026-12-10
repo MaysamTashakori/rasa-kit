@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark" data-palette="rasa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>به‌زودی · رسا کیت</title>
+<link rel="icon" href="../brand/rasa-symbol-dark.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../kit/layout.css">
+<style>
+/* always a night surface, whatever the theme */
+body{position:relative;isolation:isolate;min-height:100dvh;display:flex;flex-direction:column;background:var(--grad-night);color:#fff;overflow:hidden}
+.bg{position:absolute;inset:0;z-index:-1;opacity:.12;--motif-1:var(--motif-2);-webkit-mask:radial-gradient(closest-side,#000 30%,transparent);mask:radial-gradient(closest-side,#000 30%,transparent);animation:drift 90s linear infinite}
+@keyframes drift{to{transform:translateY(-80px)}}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:16px clamp(16px,4vw,40px)}
+.bar a{display:flex;align-items:center;gap:10px;font-weight:900}.bar img{width:36px;height:36px}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,3vh,24px);padding:10px 16px 90px;text-align:center}
+.med{width:clamp(150px,22vw,230px);aspect-ratio:520/660;--m-sw:1.3;position:relative}
+.med::before{content:"";position:absolute;inset:18%;border-radius:50%;z-index:-1;background:radial-gradient(closest-side,color-mix(in oklch,var(--motif-1) 30%,transparent),transparent);animation:glow 5s ease-in-out infinite}
+@keyframes glow{50%{transform:scale(1.12);opacity:.6}}
+h1{font-size:clamp(40px,7vw,80px);font-weight:900;line-height:1.05}
+h1 em{font-style:normal;background:linear-gradient(100deg,var(--motif-1),var(--motif-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(480px,100%)}
+.count div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 4px;border-radius:var(--r-tile);background:color-mix(in oklch,#fff 7%,transparent);border:1px solid color-mix(in oklch,#fff 12%,transparent)}
+.count b{font-size:clamp(28px,5vw,42px);line-height:1.1}
+.count small{font-size:11px;opacity:.9}
+.notify{display:flex;gap:8px;width:min(480px,100%)}
+.notify .rk-field{flex:1;background:color-mix(in oklch,#fff 8%,transparent);border-color:color-mix(in oklch,#fff 16%,transparent);color:#fff}
+.notify .rk-field .ic{background:color-mix(in oklch,#fff 10%,transparent);color:var(--motif-1)}
+.notify .rk-field small{color:#fff;opacity:.9}
+.notify .rk-field input{direction:ltr;text-align:end}
+html[dir=ltr] .notify .rk-field input{text-align:start}
+.notify .rk-btn{height:auto;min-height:58px}
+.notify .rk-btn:disabled{opacity:.45}
+.band{position:absolute;inset-inline:0;bottom:0;height:56px;--motif-2:var(--motif-1)}
+.credit{position:absolute;bottom:64px;inset-inline:0;display:flex;justify-content:center}
+.credit .rk-credit .t{color:#e06c75}.credit .rk-credit .a{color:#c678dd}.credit .rk-credit .s{color:#98c379}.credit .rk-credit .b{color:#e5c07b} /* night page: One Dark tones */
+@media (max-width:480px){.notify{flex-direction:column}.notify .rk-btn{min-height:52px}}
+</style>
+</head>
+<body>
+<rasa-motif class="bg" kind="girih" tiles="14"></rasa-motif>
+<div class="bar"><a href="index.html"><img src="../brand/rasa-symbol-dark.svg" alt=""><span data-i18n="rk.brand">رسا کیت</span></a><span id="ctl"></span></div>
+<main id="main">
+  <rasa-motif class="med" kind="toranj" draw spin></rasa-motif>
+  <h1><em data-i18n="rk.nav.soon">به‌زودی</em></h1>
+  <div class="count" id="count">
+    <div><b class="num" data-u="d"></b><small data-i18n="cs.d">روز</small></div><div><b class="num" data-u="h"></b><small data-i18n="cs.h">ساعت</small></div>
+    <div><b class="num" data-u="m"></b><small data-i18n="cs.m">دقیقه</small></div><div><b class="num" data-u="s"></b><small data-i18n="cs.s">ثانیه</small></div>
+  </div>
+  <form class="notify" id="form" novalidate>
+    <label class="rk-field"><span class="ic"><i data-ic="phone"></i></span><span class="body"><small data-i18n="cs.mob">موبایل برای خبر</small><input id="mob" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="۰۹۱۲ ۰۰۰ ۰۰۰۰"></span></label>
+    <button type="submit" class="rk-btn primary" id="go" disabled><i data-ic="bell"></i><span data-i18n="cs.tell">خبرم کن</span></button>
+  </form>
+</main>
+<div class="credit" id="credit"></div>
+<rasa-motif class="band" kind="border"></rasa-motif>
+<script type="module">
+import { register, t, num, digits } from "../kit/i18n.js";
+import { controls, credit, hydrateIcons } from "../kit/layout.js";
+import { toast, pop } from "../kit/motion.js";
+import { enDigits } from "../kit/fa.js";
+register({
+  fa: { "cs.d": "روز", "cs.h": "ساعت", "cs.m": "دقیقه", "cs.s": "ثانیه", "cs.mob": "موبایل برای خبر", "cs.tell": "خبرم کن", "cs.ok": "خبرت می‌کنیم" },
+  ar: { "cs.d": "يوم", "cs.h": "ساعة", "cs.m": "دقيقة", "cs.s": "ثانية", "cs.mob": "الجوال للإشعار", "cs.tell": "أبلغني", "cs.ok": "سنبلغك" },
+  en: { "cs.d": "days", "cs.h": "hours", "cs.m": "minutes", "cs.s": "seconds", "cs.mob": "Mobile for the news", "cs.tell": "Tell me", "cs.ok": "We'll let you know" },
+});
+const $ = (s) => document.querySelector(s);
+controls($("#ctl"), { onNight: true, custom: false });
+$("#credit").innerHTML = credit(); hydrateIcons();
+// launch: the first day of next month, 10:00
+const now = new Date(), launch = new Date(now.getFullYear(), now.getMonth() + 1, 1, 10);
+const prev = {};
+function tick() {
+  let s = Math.max(0, Math.floor((launch - Date.now()) / 1000));
+  const v = { d: Math.floor(s / 86400), h: Math.floor((s % 86400) / 3600), m: Math.floor((s % 3600) / 60), s: s % 60 };
+  for (const k in v) { const el = $(`[data-u="${k}"]`); el.textContent = num(v[k]); if (prev[k] !== undefined && prev[k] !== v[k] && k !== "s") pop(el); prev[k] = v[k]; }
+}
+tick(); setInterval(tick, 1000); document.addEventListener("rk:lang", tick);
+const mob = $("#mob");
+mob.addEventListener("input", () => { const d = enDigits(mob.value).replace(/\D/g, "").slice(0, 11); mob.value = digits(d); mob.dataset.v = d; $("#go").disabled = !/^09\d{9}$/.test(d); });
+$("#form").addEventListener("submit", (e) => { e.preventDefault(); if ($("#go").disabled) return; toast(t("cs.ok")); mob.value = ""; $("#go").disabled = true; });
+</script>
+</body>
+</html>

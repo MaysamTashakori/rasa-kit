@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light" data-palette="rasa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>کارها · رسا کیت</title>
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../kit/layout.css">
+<style>
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--rk-gap);align-items:start}
+.col{display:flex;flex-direction:column;min-height:200px;background:color-mix(in oklch,var(--bg-2) 70%,transparent);border:1px solid var(--line);border-radius:var(--r-card);transition:border-color var(--t) var(--ease),background var(--t) var(--ease)}
+.col.over{border-color:var(--pri);background:color-mix(in oklch,var(--pri) 6%,var(--bg-2))}
+.col>header{display:flex;align-items:center;gap:10px;padding:12px 12px 8px}
+.col>header .ic{display:grid;place-items:center;width:34px;height:34px;border-radius:var(--r-in);background:var(--card);color:var(--pri);border:1px solid var(--line)}
+.col:last-child>header .ic{background:var(--grad-live);color:var(--on-live);border:0}
+.col>header .ic .rk-ic{width:17px;height:17px}
+.col>header b{flex:1;font-size:14px}
+.col>header .cnt{min-width:26px;height:24px;padding-inline:7px;display:grid;place-items:center;border-radius:var(--r-chip);background:var(--card);font-size:12px;border:1px solid var(--line)}
+.col>header .rk-icon-btn{width:32px;height:32px;background:transparent;border-color:transparent}
+.col>header .rk-icon-btn:hover{background:var(--card);border-color:var(--line)}
+.list{display:flex;flex-direction:column;gap:8px;padding:4px 10px 12px;flex:1;min-height:60px}
+.card{position:relative;display:flex;flex-direction:column;gap:10px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-tile);cursor:grab;user-select:none;transition:border-color var(--t) var(--ease),box-shadow var(--t) var(--ease),transform var(--t-fast) var(--ease)}
+.card:hover{border-color:color-mix(in oklch,var(--pri) 40%,var(--line))}
+.card:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.card.dragging{opacity:.4}
+.card[aria-grabbed=true]{border-color:var(--pri);box-shadow:0 0 0 4px color-mix(in oklch,var(--pri) 18%,transparent),0 18px 40px -18px #0006;transform:rotate(-1.2deg)}
+.card .top{display:flex;align-items:center;gap:6px}
+.card .top .rk-tag{background:color-mix(in oklch,var(--c) 15%,transparent);color:color-mix(in oklch,var(--c) 50%,var(--ink))}
+.card .top .grip{margin-inline-start:auto;color:var(--mute);opacity:.6;display:grid}
+.card .top .grip .rk-ic{width:16px;height:16px}
+.card b{font-size:14px;line-height:1.5}
+.card .prog{height:4px;border-radius:4px;background:var(--bg-2);overflow:hidden}.card .prog i{display:block;height:100%;background:var(--grad-live);border-radius:4px}
+.card .meta{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--mute)}
+.card .meta span{display:flex;align-items:center;gap:4px}.card .meta .rk-ic{width:14px;height:14px}
+.avs{display:flex}.card .meta .avs span{display:grid;gap:0;position:relative;place-items:center;width:24px;height:24px;border-radius:8px;background:var(--grad-live);color:var(--on-live);font-size:11px;font-weight:900;box-shadow:0 0 0 2px var(--card)}
+.avs span:first-child{z-index:1}
+.card .meta .avs span+span{margin-inline-start:-6px;background:color-mix(in oklch,var(--motif-1) 70%,var(--card));color:#1b1306}
+.move{position:absolute;top:8px;inset-inline-end:8px;display:none;width:30px;height:30px}
+.ph{height:64px;border:2px dashed color-mix(in oklch,var(--pri) 45%,var(--line));border-radius:var(--r-tile);background:color-mix(in oklch,var(--pri) 5%,transparent)}
+.adder{display:flex;gap:6px;padding:0 10px 10px}
+.adder input{flex:1;min-width:0;height:40px;padding-inline:12px;border:1px solid var(--line);border-radius:var(--r-in);background:var(--card);outline:none}
+.adder input:focus{border-color:var(--pri)}
+.adder .rk-icon-btn{flex:none}
+.done-col .card b{text-decoration:line-through;text-decoration-color:color-mix(in oklch,var(--mute) 60%,transparent)}
+.hint{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;font-size:12px;color:var(--mute)}
+.hint kbd{font-family:var(--font-mono);font-size:11px;border:1px solid var(--line);border-radius:6px;padding:1px 6px;background:var(--card)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.movebox{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:1100px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.board{grid-template-columns:minmax(0,1fr)}.card{cursor:default}.card .top .grip{display:none}.move{display:grid}.hint{display:none}.card .top{padding-inline-end:34px}}
+</style>
+</head>
+<body data-page="kanban">
+<main>
+  <div class="rk-page-head">
+    <div class="rk-page-title"><span class="rk-title-mark"><span data-rk-mark></span></span>
+      <div><ol class="rk-crumbs"><li><a href="dashboard.html" data-i18n="home">خانه</a></li><li data-i18n="rk.nav.kanban">کارها</li></ol><h1><span data-i18n="k.t1">تابلو</span> <span class="rk-grad" data-i18n="k.t2">کارها</span></h1></div></div>
+    <div class="rk-actions"><span class="hint"><kbd>Space</kbd><span data-i18n="k.h1">بردار</span><kbd>←→</kbd><span data-i18n="k.h2">جابه‌جا</span><kbd>Esc</kbd><span data-i18n="cancel">انصراف</span></span>
+      <button type="button" class="rk-icon-btn" id="reset" data-i18n-title="rk.reset"><i data-ic="refresh"></i></button></div>
+  </div>
+  <div class="board" id="board"></div>
+  <p class="sr" aria-live="polite" id="live"></p>
+</main>
+<aside class="rk-sheet" id="moveSheet"><div class="rk-sheet-grip"></div><b style="text-align:center" data-i18n="k.moveTo">انتقال به</b><div class="movebox" id="moveBox"></div></aside>
+
+<script type="module">
+import { register, t, num, dateFmt, conf } from "../kit/i18n.js";
+import { shell, icon, sheet } from "../kit/layout.js";
+import { pop, toast } from "../kit/motion.js";
+
+register({
+  fa: { "k.t1": "تابلو", "k.t2": "کارها", "k.h1": "بردار", "k.h2": "جابه‌جا", "k.c1": "تازه", "k.c2": "در کار", "k.c3": "بررسی", "k.c4": "انجام‌شده", "k.add": "کار تازه", "k.moveTo": "انتقال به", "k.move": "جابه‌جایی",
+    "k.grab": "{x} برداشته شد", "k.drop": "{x} در «{c}»", "k.cancel": "لغو شد", "k.l1": "طراحی", "k.l2": "بازاریابی", "k.l3": "مالی", "k.l4": "سالن",
+    "k.a": "پوستر کمپین دی", "k.b": "قیمت‌گذاری خدمات تازه", "k.c": "جلسه با تأمین‌کننده رنگ", "k.d": "پیامک تولد مشتری‌ها", "k.e": "عکاسی نمونه‌کار", "k.f": "تسویه حساب آذر",
+    "k.g": "آموزش همکار تازه", "k.h": "ویترین اینستاگرام", "k.i": "خرید صندلی تازه", "k.j": "گزارش ماهانه" },
+  ar: { "k.t1": "لوحة", "k.t2": "المهام", "k.h1": "التقط", "k.h2": "حرّك", "k.c1": "جديد", "k.c2": "قيد العمل", "k.c3": "مراجعة", "k.c4": "منجز", "k.add": "مهمة جديدة", "k.moveTo": "نقل إلى", "k.move": "نقل",
+    "k.grab": "تم التقاط {x}", "k.drop": "{x} في «{c}»", "k.cancel": "أُلغي", "k.l1": "تصميم", "k.l2": "تسويق", "k.l3": "مالية", "k.l4": "الصالون",
+    "k.a": "ملصق حملة الشتاء", "k.b": "تسعير الخدمات الجديدة", "k.c": "اجتماع مع مورد الصبغة", "k.d": "رسائل أعياد الميلاد", "k.e": "تصوير الأعمال", "k.f": "تسوية حساب الشهر",
+    "k.g": "تدريب زميلة جديدة", "k.h": "واجهة إنستغرام", "k.i": "شراء كرسي جديد", "k.j": "التقرير الشهري" },
+  en: { "k.t1": "Task", "k.t2": "board", "k.h1": "pick up", "k.h2": "move", "k.c1": "New", "k.c2": "Doing", "k.c3": "Review", "k.c4": "Done", "k.add": "New task", "k.moveTo": "Move to", "k.move": "Move",
+    "k.grab": "{x} picked up", "k.drop": "{x} in «{c}»", "k.cancel": "Cancelled", "k.l1": "Design", "k.l2": "Marketing", "k.l3": "Finance", "k.l4": "Salon",
+    "k.a": "Winter campaign poster", "k.b": "Price the new services", "k.c": "Meet the colour supplier", "k.d": "Birthday texts to clients", "k.e": "Portfolio photo shoot", "k.f": "Close the month's books",
+    "k.g": "Train the new stylist", "k.h": "Instagram highlights", "k.i": "Buy a new chair", "k.j": "Monthly report" },
+});
+
+const $ = (s) => document.querySelector(s);
+const COLS = [["c1", "sparkle"], ["c2", "zap"], ["c3", "eye"], ["c4", "check"]];
+const LBL = { l1: "var(--motif-2)", l2: "var(--pri)", l3: "var(--motif-1)", l4: "var(--live-3)" };
+const SEED = { c1: [["a", "l1", 0, 3, "نس"], ["d", "l2", 0, 5, "م"], ["i", "l4", 0, 9, "ر"]], c2: [["b", "l3", 40, 2, "ن"], ["e", "l1", 65, 4, "سه"], ["h", "l2", 20, 6, "م"]],
+  c3: [["c", "l4", 90, 1, "ر"], ["j", "l3", 80, 2, "ن"]], c4: [["f", "l3", 100, -1, "ن"], ["g", "l4", 100, -2, "سه"]] };
+const load = () => { try { return JSON.parse(localStorage.rkKanban) || structuredClone(SEED); } catch { return structuredClone(SEED); } };
+let S = load();
+const save = () => { try { localStorage.rkKanban = JSON.stringify(S); } catch { /* */ } };
+const title = (c) => (c[0].startsWith("u:") ? c[0].slice(2) : t("k." + c[0]));
+const due = (d) => { const x = new Date(); x.setDate(x.getDate() + d); return dateFmt({ day: "numeric", month: "short" }).format(x); };
+
+function render(focusId) {
+  $("#board").innerHTML = COLS.map(([id, ic]) => `<section class="col ${id === "c4" ? "done-col" : ""}" data-col="${id}" aria-label="${t("k." + id)}">
+    <header><span class="ic">${icon(ic)}</span><b>${t("k." + id)}</b><span class="cnt num" data-cnt="${id}">${num(S[id].length)}</span><button type="button" class="rk-icon-btn" data-add="${id}" aria-label="${t("k.add")}">${icon("plus")}</button></header>
+    <div class="list" role="list">${S[id].map((c) => `<article class="card" role="listitem" tabindex="0" draggable="true" data-id="${c[0]}" aria-grabbed="false" style="--c:${LBL[c[1]]}">
+      <div class="top"><span class="rk-tag">${t("k." + c[1])}</span><span class="grip">${icon("grip")}</span></div>
+      <b>${title(c)}</b>${c[2] && c[2] < 100 ? `<div class="prog"><i style="width:${c[2]}%"></i></div>` : ""}
+      <div class="meta"><span>${icon("calendar")}${due(c[3])}</span><span class="avs">${c[4].split("").slice(0, 2).map((a) => `<span>${a}</span>`).join("")}</span></div>
+      <button type="button" class="rk-icon-btn move" data-move="${c[0]}" aria-label="${t("k.move")}">${icon("dots")}</button></article>`).join("")}</div></section>`).join("");
+  if (focusId) document.querySelector(`[data-id="${CSS.escape(focusId)}"]`)?.focus();
+}
+const find = (id) => { for (const k in S) { const i = S[k].findIndex((c) => c[0] === id); if (i > -1) return [k, i]; } };
+function moveCard(id, toCol, toIdx) {
+  const [from, i] = find(id); const [card] = S[from].splice(i, 1);
+  if (toCol === "c4") card[2] = 100; else if (card[2] === 100) card[2] = 80;
+  S[toCol].splice(Math.max(0, Math.min(toIdx ?? S[toCol].length, S[toCol].length)), 0, card);
+  save(); render(id);
+  [from, toCol].forEach((c) => pop(document.querySelector(`[data-cnt="${c}"]`)));
+  announce(t("k.drop", { x: title(card), c: t("k." + toCol) }));
+}
+const announce = (s) => { $("#live").textContent = s; };
+
+/* native drag and drop with a live placeholder */
+let dragId = null; const ph = Object.assign(document.createElement("div"), { className: "ph" });
+const after = (list, y) => [...list.querySelectorAll(".card:not(.dragging)")].find((c) => { const r = c.getBoundingClientRect(); return y < r.top + r.height / 2; });
+$("#board").addEventListener("dragstart", (e) => { const c = e.target.closest(".card"); if (!c) return; dragId = c.dataset.id; e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", dragId); requestAnimationFrame(() => c.classList.add("dragging")); });
+$("#board").addEventListener("dragend", () => { document.querySelectorAll(".dragging").forEach((c) => c.classList.remove("dragging")); ph.remove(); document.querySelectorAll(".col.over").forEach((c) => c.classList.remove("over")); dragId = null; });
+$("#board").addEventListener("dragover", (e) => {
+  const col = e.target.closest(".col"); if (!col || !dragId) return; e.preventDefault();
+  document.querySelectorAll(".col.over").forEach((c) => c !== col && c.classList.remove("over")); col.classList.add("over");
+  const list = col.querySelector(".list"), ref = after(list, e.clientY); ref ? list.insertBefore(ph, ref) : list.append(ph);
+});
+$("#board").addEventListener("drop", (e) => {
+  const col = e.target.closest(".col"); if (!col || !dragId) return; e.preventDefault();
+  const list = col.querySelector(".list"), idx = [...list.children].filter((x) => x === ph || !x.classList.contains("dragging")).indexOf(ph);
+  ph.remove(); moveCard(dragId, col.dataset.col, idx < 0 ? undefined : idx);
+});
+
+/* keyboard: Space/Enter picks up, arrows move (logical: start/end follow the language), Space drops, Esc cancels */
+let held = null, origin = null;
+$("#board").addEventListener("keydown", (e) => {
+  const c = e.target.closest(".card"); if (!c || e.target.closest("button")) return;
+  const id = c.dataset.id;
+  if (e.key === " " || e.key === "Enter") { e.preventDefault();
+    if (held) { held = null; render(id); announce(t("k.drop", { x: title(S[find(id)[0]][find(id)[1]]), c: t("k." + find(id)[0]) })); }
+    else { held = id; origin = find(id); c.setAttribute("aria-grabbed", "true"); announce(t("k.grab", { x: title(S[origin[0]][origin[1]]) })); }
+    return; }
+  if (e.key === "Escape" && held) { const [k, i] = find(held); const [card] = S[k].splice(i, 1); S[origin[0]].splice(origin[1], 0, card); save(); held = null; render(id); announce(t("k.cancel")); return; }
+  if (!held) return;
+  const rtl = conf().dir === "rtl", [k, i] = find(held), ci = COLS.findIndex((x) => x[0] === k);
+  let to = null;
+  if (e.key === "ArrowUp") to = [k, i - 1]; if (e.key === "ArrowDown") to = [k, i + 1];
+  if (e.key === "ArrowLeft") to = [COLS[ci + (rtl ? 1 : -1)]?.[0], i]; if (e.key === "ArrowRight") to = [COLS[ci + (rtl ? -1 : 1)]?.[0], i];
+  if (!to || !to[0] || to[1] < 0) return; e.preventDefault();
+  const [card] = S[k].splice(i, 1); S[to[0]].splice(Math.min(to[1], S[to[0]].length), 0, card); save(); render(held);
+  const n = document.querySelector(`[data-id="${CSS.escape(held)}"]`); n.setAttribute("aria-grabbed", "true"); n.focus();
+  document.querySelectorAll("[data-cnt]").forEach((x) => (x.textContent = num(S[x.dataset.cnt].length)));
+});
+
+/* phones: a move sheet instead of dragging; add task inline */
+let moving = null;
+$("#board").addEventListener("click", (e) => {
+  const m = e.target.closest("[data-move]");
+  if (m) { moving = m.dataset.move; const cur = find(moving)[0];
+    $("#moveBox").innerHTML = COLS.map(([id, ic]) => `<button type="button" class="rk-tile" data-to="${id}" aria-pressed="${id === cur}">${icon(ic)}${t("k." + id)}</button>`).join(""); sheet($("#moveSheet"), true); return; }
+  const a = e.target.closest("[data-add]");
+  if (a) { const list = a.closest(".col"); if (list.querySelector(".adder")) return list.querySelector(".adder input").focus();
+    list.querySelector("header").insertAdjacentHTML("afterend", `<form class="adder"><input placeholder="${t("k.add")}" aria-label="${t("k.add")}"><button type="submit" class="rk-icon-btn" aria-label="${t("save")}">${icon("check")}</button></form>`);
+    const f = list.querySelector(".adder"); f.querySelector("input").focus();
+    f.addEventListener("submit", (ev) => { ev.preventDefault(); const v = f.querySelector("input").value.trim(); if (!v) return; S[list.dataset.col].unshift(["u:" + v, "l4", 0, 7, "ن"]); save(); render(); toast(v); });
+    f.querySelector("input").addEventListener("keydown", (ev) => { if (ev.key === "Escape") f.remove(); });
+  }
+});
+$("#moveBox").addEventListener("click", (e) => { const b = e.target.closest("[data-to]"); if (!b || !moving) return; sheet($("#moveSheet"), false); moveCard(moving, b.dataset.to); moving = null; });
+$("#reset").addEventListener("click", () => { S = structuredClone(SEED); save(); render(); });
+
+shell({ active: "kanban" });
+render(); document.addEventListener("rk:lang", () => render());
+</script>
+</body>
+</html>
