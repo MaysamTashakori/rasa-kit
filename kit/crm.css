@@ -1,11 +1,5 @@
-﻿/* Rasa Kit Â· crm.css â€” customer 360, deal pipeline and a social profile. MIT.
-   One card system for three screens that share a shape:
-   .rk-360     a customer 360: identity header, score, KPI strip, tabs, timeline, notes
-   .rk-pipe    a deal pipeline: columns of deal cards with value and stage
-   .rk-social  a social profile: cover, avatar, stats, follow, posts
-   All widths are min(100%, â€¦): nothing scrolls sideways. */
-
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• customer 360 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+/* Rasa Kit · crm.css — customer 360, deal pipeline and a social profile. MIT. */
+/* ·"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"· customer 360 ·"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"· */
 .rk-360{display:grid;gap:var(--rk-gap,12px)}
 .rk-360-head{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;
   padding:16px;border-radius:var(--r-card);border:1px solid var(--line);background:var(--card);overflow:clip;isolation:isolate}
@@ -71,7 +65,7 @@
 .rk-note .row small{font-size:12px;color:var(--mute)}
 .rk-note .row .rk-btn{height:34px;font-size:13px;padding-inline:12px}
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• deal pipeline â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+/* ·"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"· deal pipeline ·"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"· */
 .rk-pipe{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:start}
 .rk-pipe-col{display:grid;gap:8px;padding:10px;border-radius:var(--r-tile);background:var(--bg-2);border:1px solid var(--line)}
 .rk-pipe-col>.h{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;font-weight:800;color:var(--mute)}
@@ -91,7 +85,7 @@
 .rk-deal.ghost{opacity:.55;border-style:dashed}
 .rk-pipe-col.over{outline:2px dashed var(--pri);outline-offset:2px}
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• social profile â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+/* ·"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"· social profile ·"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"· */
 .rk-social{display:grid;gap:12px}
 .rk-social-cover{position:relative;height:clamp(110px,18vw,190px);border-radius:var(--r-card) var(--r-card) 0 0;overflow:clip;
   background:var(--grad-night);isolation:isolate}

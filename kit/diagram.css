@@ -1,12 +1,5 @@
-﻿/* Rasa Kit Â· diagram.css â€” flowcharts, graphs, molecules and lesson boards. MIT.
-   Four diagram families on one grid system, all drawn in SVG by diagram.js:
-   .rk-flow      boxes, diamonds, edges with labels (flowchart / process map)
-   .rk-fn        a function plot with axes, grid, shaded area and a moving point
-   .rk-mol       atoms, bonds, benzene, water, a reaction arrow
-   .rk-lesson    a lesson board: eyebrow, formula, figure, checkpoint question
-   Nothing scrolls sideways: every SVG has a viewBox and width:100%. */
-
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• shared diagram frame â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+/* Rasa Kit · diagram.css — flowcharts, graphs, molecules and lesson boards. MIT. */
+/* ·"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"· shared diagram frame ·"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"· */
 .rk-diagram{position:relative;display:grid;gap:10px;width:100%;min-width:0;overflow:clip}
 .rk-diagram>svg{display:block;width:100%;height:auto;margin-inline:auto;overflow:visible;touch-action:pan-y}
 .rk-diagram figcaption,.rk-diagram .cap{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--mute);line-height:1.8}
@@ -15,7 +8,7 @@
 .rk-diagram-tools .rk-btn{height:34px;padding-inline:11px;font-size:13px}
 .rk-diagram-tools .rk-btn[aria-pressed=true]{background:var(--grad-live);color:var(--on-live);border-color:transparent}
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• flowchart â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+/* ·"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"· flowchart ·"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"· */
 .rk-flow .f-edge{fill:none;stroke:color-mix(in oklch,var(--ink) 30%,transparent);stroke-width:1.6;stroke-linecap:round;
   transition:stroke var(--t) var(--ease),stroke-width var(--t) var(--ease)}
 .rk-flow .f-edge.hot{stroke:var(--pri);stroke-width:2.4}
@@ -43,7 +36,7 @@
 .rk-flow .f-badge{fill:var(--pri);stroke:0}
 .rk-flow .f-badge-t{fill:var(--on-live);font-size:11px;font-weight:900;font-family:var(--font)}
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• function plot â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+/* ·"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"· function plot ·"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"· */
 .rk-fn .fn-grid line{stroke:color-mix(in oklch,var(--ink) 9%,transparent);stroke-width:1}
 .rk-fn .fn-axis line,.rk-fn .fn-axis path{stroke:color-mix(in oklch,var(--ink) 34%,transparent);stroke-width:1.6;fill:none}
 .rk-fn .fn-tick{fill:var(--mute);font-size:11px;font-family:var(--font-mono);direction:ltr}
@@ -61,7 +54,7 @@
 .rk-fn .fn-legend i{width:14px;height:3px;border-radius:2px;background:var(--pri)}
 .rk-fn .fn-legend i.c2{background:var(--motif-1)}.rk-fn .fn-legend i.c3{background:var(--bad)}
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• molecule â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+/* ·"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"· molecule ·"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"· */
 .rk-mol .m-bond{stroke:color-mix(in oklch,var(--ink) 62%,transparent);stroke-width:2;stroke-linecap:round}
 .rk-mol .m-bond.dbl{stroke-width:1.6}
 .rk-mol .m-bond.arom{stroke:color-mix(in oklch,var(--ink) 34%,transparent);stroke-width:1.4;stroke-dasharray:3 3}
@@ -79,7 +72,7 @@
 .rk-mol .m-atom.pulse{animation:mol-pulse 2.6s var(--ease-in-out) infinite;transform-box:fill-box;transform-origin:center}
 @keyframes mol-pulse{50%{opacity:.55}}
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• lesson board â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+/* ·"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"· lesson board ·"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"··"· */
 .rk-lesson{position:relative;display:grid;gap:clamp(12px,2vw,20px);padding:clamp(18px,3.2vw,34px);
   border-radius:var(--r-hero);border:1px solid var(--line);background:var(--card);overflow:clip;isolation:isolate}
 .rk-lesson::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--grad-live);border-start-start-radius:inherit;border-start-end-radius:inherit}

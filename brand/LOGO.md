@@ -13,7 +13,7 @@
 | `rasa-mark-mono.svg` | تک‌رنگ با `currentColor` برای واترمارک و تایپوگرافی |
 | `rasa-logo-motion.svg` | ترکیب کامل موشن (زمینهٔ شب، نشان، نام فارسی/انگلیسی و امضا) |
 | `rasa-logo-motion-animated.svg` | نسخهٔ متحرک سبک برای هیرو |
-| `rasa-horizontal-light.svg` / `-dark.svg` | قفل افقی (نشان + نام) — نسخهٔ پیشین |
+| `rasa-horizontal-light.svg` / `-dark.svg` | قفل افقی (نشان + نام) · نسخهٔ پیشین |
 
 ## رنگ‌ها
 

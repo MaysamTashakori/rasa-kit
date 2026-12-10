@@ -1,7 +1,4 @@
-﻿/* Rasa Kit Â· layout.css â€” app shell, site header/footer, auth split, document layout, customizer. MIT.
-   Load after kit.css.
-   Logical properties only: the same CSS serves fa/ar (rtl) and en (ltr). Every colour is a token. */
-
+/* Rasa Kit · layout.css — the app shell: sidebar, topbar, page head, footer, credit. MIT. */
 :root{
   --rk-side:252px; --rk-rail:78px; --rk-top:64px; --rk-gap:14px; --rk-pad:clamp(14px,2.2vw,28px); --rk-max:1320px; --rk-read:72ch;
   --rk-link-h:42px;
@@ -15,7 +12,7 @@ html[data-density=roomy]{--rk-top:72px;--rk-gap:20px;--rk-pad:clamp(18px,3vw,40p
 /* direction-aware icons (chevrons, arrows) */
 .rk-ic{width:20px;height:20px;flex:none}
 html[dir=rtl] .rk-flip{transform:scaleX(-1)}
-.rk-flip.back{transform:scaleX(-1)} html[dir=rtl] .rk-flip.back{transform:none} /* Â«previousÂ» chevrons/arrows */
+.rk-flip.back{transform:scaleX(-1)} html[dir=rtl] .rk-flip.back{transform:none} /* «previous» chevrons/arrows */
 .rk-logo-d{display:none}
 html[data-theme=dark] .rk-logo-l{display:none} html[data-theme=dark] .rk-logo-d{display:block}
 .rk-sp{flex:1}

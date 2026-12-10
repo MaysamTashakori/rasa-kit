@@ -1,4 +1,4 @@
-// Rasa Kit · knot.js — interlaced knot marks (گره) from one circle and n-fold symmetry, original geometry. MIT.
+// Rasa Kit · knot.js · interlaced knot marks (گره) from one circle and n-fold symmetry, original geometry. MIT.
 //
 //   knotSVG(opts)   → a full <svg> string (colours from CSS: --k-ink, --k-core, --k-ring, falling back to --motif-1/--accent)
 //   knotPaths(opts) → the geometry: strands, crossings (who is over), centre radius, viewBox; for construction sheets

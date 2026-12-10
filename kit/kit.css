@@ -1,10 +1,4 @@
-﻿/* Rasa Kit Â· kit.css â€” core components. MIT.
-   Load after tokens.css. Every colour is a token. RTL first, logical properties.
-   Layout   .rk-wrap .rk-section .rk-head .rk-grid(.g2|.g3|.g4) .rk-bento .rk-divider
-   Surfaces .rk-card(.tick) .rk-kpi(.split|.rk-live) .rk-night .rk-swatch .rk-motif
-   Controls .rk-btn(.primary) .rk-tag(.accent|.plain) .rk-tile(s) .rk-field .rk-switch .rk-cal/.rk-day .rk-palette
-   Chrome   .rk-tabbar .rk-toast .rk-dot .rk-grad Â· helpers .mute .num .latin .sr (ui.css) */
-
+/* Rasa Kit · kit.css — core components: card, kpi, btn, tag, field, grid, calendar, toast. MIT. */
 *,*::before,*::after{box-sizing:border-box}
 html{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-text-size-adjust:100%;overflow-x:clip;scroll-behavior:smooth}
 body{margin:0;min-height:100dvh;font-size:var(--fs-md);line-height:var(--lh);transition:background var(--t) var(--ease),color var(--t) var(--ease)}
@@ -58,7 +52,7 @@ rasa-motif{display:block;color:var(--motif-1)}
 .rk-card.alive:hover{transform:translateY(-2px);box-shadow:0 22px 50px -34px var(--glow)}
 .rk-card.glass{background:color-mix(in oklch,var(--card) 62%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 @media (prefers-reduced-motion:reduce){.rk-card.alive::after,.rk-card.alive.tick::before{animation:none}}
-/* the user's own Â«calmÂ» switch (super-admin â†’ motion) */
+/* the user's own «calm» switch (super-admin ·  motion) */
 html[data-motion=calm] *,html[data-motion=calm] *::before,html[data-motion=calm] *::after{animation-duration:.001s!important;animation-delay:0s!important;transition-duration:.001s!important}
 
 /* ---------- section head (centred, symmetric) ---------- */
@@ -68,7 +62,7 @@ html[data-motion=calm] *,html[data-motion=calm] *::before,html[data-motion=calm]
 .rk-head .rk-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
 .rk-section{padding-block:clamp(48px,8vw,104px)}
 
-/* ---------- divider medallion: line Â· shamseh Â· line ---------- */
+/* ---------- divider medallion: line · shamseh · line ---------- */
 .rk-divider{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;color:var(--motif-1);margin-block:8px}
 .rk-divider::before,.rk-divider::after{content:"";height:1px;background:linear-gradient(90deg,transparent,currentColor)}
 .rk-divider::after{background:linear-gradient(270deg,transparent,currentColor)}
@@ -109,7 +103,7 @@ html[data-motion=calm] *,html[data-motion=calm] *::before,html[data-motion=calm]
 .rk-kpi.split>*{flex:1;display:flex;flex-direction:column;align-items:center}
 .rk-kpi .mini{width:100%;max-width:140px;height:110px}
 
-/* ---------- grids (symmetric: 4â†’2â†’1, never 3+1) ---------- */
+/* ---------- grids (symmetric: 4· 2· 1, never 3+1) ---------- */
 .rk-grid{display:grid;gap:12px}
 .rk-grid.g4{grid-template-columns:repeat(4,1fr)}
 .rk-grid.g3{grid-template-columns:repeat(3,1fr)}
@@ -212,7 +206,7 @@ html[data-motion=calm] *,html[data-motion=calm] *::before,html[data-motion=calm]
 @media (min-width:981px){.rk-grid.g4>:last-child:nth-child(4n+1){grid-column:1/-1}.rk-grid.g3>:last-child:nth-child(3n+1){grid-column:1/-1}}
 @media (max-width:980px){.rk-grid.g4>:last-child:nth-child(odd){grid-column:1/-1}}
 
-/* signature pill: «Made with ♥ by Maysam Tashakori» as a designed mark, never raw JSX */
+/* signature pill: ·Made with e by Maysam Tashakori· as a designed mark, never raw JSX */
 .rk-credit{
   display:inline-flex;align-items:center;vertical-align:middle;
   font-family:var(--font-display);font-size:13px;line-height:1;

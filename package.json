@@ -1,15 +1,49 @@
-﻿{
+{
   "name": "rasa-kit",
-  "version": "0.8.1",
+  "version": "0.8.2",
   "description": "Ø±Ø³Ø§ Ú©ÛŒØª: the design base for every Rasa Studio product. Persian, Arabic and English web design kit: official logo, motifs, Jalali calendar, charts, agent store, commerce, command center, social, bots, RAG, inbox/CRM, skills, motion, Gantt and a license server. No build step.",
   "license": "MIT",
   "author": "Maysam Tashakori (Rasa Studio)",
   "homepage": "https://github.com/MaysamTashakori/rasa-kit",
-  "repository": { "type": "git", "url": "git+https://github.com/MaysamTashakori/rasa-kit.git" },
-  "bugs": { "url": "https://github.com/MaysamTashakori/rasa-kit/issues" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MaysamTashakori/rasa-kit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/MaysamTashakori/rasa-kit/issues"
+  },
   "type": "module",
-  "keywords": ["persian", "farsi", "arabic", "rtl", "jalali", "design-system", "design-tokens", "web-components", "echarts", "threejs", "islimi", "iran", "dashboard", "gantt", "report", "xlsx"],
-  "sideEffects": ["*.css", "./kit/islimi.js", "./kit/calendar.js", "./kit/ui.js", "./kit/table.js", "./kit/form.js", "./kit/deck.js", "./kit/knot.js", "./kit/brand.js", "./kit/market.js", "./kit/theme.js"],
+  "keywords": [
+    "persian",
+    "farsi",
+    "arabic",
+    "rtl",
+    "jalali",
+    "design-system",
+    "design-tokens",
+    "web-components",
+    "echarts",
+    "threejs",
+    "islimi",
+    "iran",
+    "dashboard",
+    "gantt",
+    "report",
+    "xlsx"
+  ],
+  "sideEffects": [
+    "*.css",
+    "./kit/islimi.js",
+    "./kit/calendar.js",
+    "./kit/ui.js",
+    "./kit/table.js",
+    "./kit/form.js",
+    "./kit/deck.js",
+    "./kit/knot.js",
+    "./kit/brand.js",
+    "./kit/market.js",
+    "./kit/theme.js"
+  ],
   "exports": {
     "./tokens.css": "./kit/tokens.css",
     "./kit.css": "./kit/kit.css",
@@ -68,12 +102,40 @@
     "./fonts/*": "./fonts/*",
     "./vendor/*": "./vendor/*"
   },
-  "files": ["kit", "fonts", "vendor", "data", "brand", "docs", "pages", "dashboards", "templates", "agents", "server", "skill", "index.html", "studio.html", "3d.html", "components.html", "knot.html", "RULES.md", "README.md", "CHANGELOG.md", "LICENSE", "install.ps1", "install.sh"],
+  "files": [
+    "kit",
+    "fonts",
+    "vendor",
+    "data",
+    "brand",
+    "docs",
+    "pages",
+    "dashboards",
+    "templates",
+    "agents",
+    "server",
+    "skill",
+    "index.html",
+    "studio.html",
+    "3d.html",
+    "components.html",
+    "knot.html",
+    "RULES.md",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "install.ps1",
+    "install.sh"
+  ],
   "scripts": {
     "serve": "python -m http.server 8812",
     "check": "node scripts/check.mjs",
-    "server": "node server/index.mjs"
+    "server": "node server/index.mjs",
+    "audit": "node scripts/audit.mjs",
+    "type": "node scripts/type-scale.mjs --check"
   },
   "peerDependenciesMeta": {},
-  "engines": { "node": ">=18" }
+  "engines": {
+    "node": ">=18"
+  }
 }

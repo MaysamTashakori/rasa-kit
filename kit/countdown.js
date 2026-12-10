@@ -1,4 +1,4 @@
-// Rasa Kit · countdown.js — روزشمار: days, hours, minutes, seconds, live. MIT.
+// Rasa Kit · countdown.js · روزشمار: days, hours, minutes, seconds, live. MIT.
 // countdown(el, { to: "2027-03-20T18:00", label?, compact?, onDone? })
 // <rasa-countdown to="2027-03-20T18:00" label="افتتاح"></rasa-countdown>
 // Persian digits follow the page language; reduced motion keeps the numbers still (no pulse).

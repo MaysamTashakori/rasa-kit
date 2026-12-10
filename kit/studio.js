@@ -1,4 +1,4 @@
-// Rasa Kit · studio.js — the Prompt Studio logic (استودیو پرامپت). MIT.
+// Rasa Kit · studio.js · the Prompt Studio logic (استودیو پرامپت). MIT.
 // Pure module: no DOM work at import time, so it runs in the browser and in Node.
 //   buildPrompt(state, "fa"|"en")  → the final prompt for an AI agent (Markdown text)
 //   buildSpec(state)               → a compact Markdown design spec

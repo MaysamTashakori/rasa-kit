@@ -1,4 +1,4 @@
-/* Rasa Kit · command.css — «مرکز فرماندهی»: one dark live strip, symmetric cards, islimi hairlines. MIT.
+/* Rasa Kit · command.css · «مرکز فرماندهی»: one dark live strip, symmetric cards, islimi hairlines. MIT.
    Load with tokens.css + kit.css. Pairs with spark.js. */
 
 .cc{--cc-r:18px;background:var(--bg);color:var(--ink);min-height:100vh}

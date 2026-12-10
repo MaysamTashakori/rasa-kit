@@ -93,8 +93,8 @@ node scripts/build-offline.mjs templates/report.html dist/board.html --password 
 
 دو لایه داری:
 
-1. **پالت‌های آماده** — `data-palette="rasa|isfahan|firouzeh|zaferan|anar|pesteh|yazd|gol|kerman|lapis|night|men|women|jahesh|sepah"`.
-2. **موتور تم** — یک رنگ برند بده، بقیهٔ توکن‌ها ساخته می‌شوند:
+1. **پالت‌های آماده** · `data-palette="rasa|isfahan|firouzeh|zaferan|anar|pesteh|yazd|gol|kerman|lapis|night|men|women|jahesh|sepah"`.
+2. **موتور تم** · یک رنگ برند بده، بقیهٔ توکن‌ها ساخته می‌شوند:
 
 ```js
 import { setTheme } from "rasa-kit/theme";

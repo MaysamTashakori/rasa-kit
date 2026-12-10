@@ -1,4 +1,4 @@
-/* Rasa Kit · countdown.css — روزشمار, four symmetric units, one breathing tick. MIT. */
+/* Rasa Kit · countdown.css · روزشمار, four symmetric units, one breathing tick. MIT. */
 
 .rk-cd-host{display:grid;gap:10px;justify-items:center}
 .rk-cd-host .cd-label{font-size:12.5px;color:var(--mute)}

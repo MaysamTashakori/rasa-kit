@@ -22,7 +22,7 @@
 |---|---|---|
 | پوستهٔ پنل (سایدبار، نوار بالا، تب‌بار موبایل) | `kit/layout.js` · `layout.css` | `shell({ active })` — `pages/dashboard.html` |
 | هدر/فوتر سایت | `kit/layout.js` | `site({ links, cta })` — `templates/site.html` |
-| فهرست گزارش + نوار پیشرفت | `kit/layout.js` | `docToc()` — `templates/report.html` |
+| فهرست گزارش + نوار پیشرفت | `kit/layout.js` | `docToc()` · `templates/report.html` |
 | شخصی‌سازی (پالت/تم/زبان/فونت/تراکم) | `kit/layout.js` | `customizer()` |
 | تب | `kit/ui.js` | `<rasa-tabs>` |
 | منو | `kit/ui.js` | `<rasa-menu>` |
@@ -51,7 +51,7 @@
 |---|---|---|
 | جدول پیشرفته | `kit/table.js` | `<rasa-table>`: ستون‌ها، فیلتر، جست‌وجو، مرتب‌سازی، کارت موبایل، انتخاب گروهی |
 | میله/سطح/رز/حلقه/رادار/سنکی/حرارتی/شمعی/واترفال/تری‌مپ/اسکتر | `kit/charts.js` | `bars`, `area`, `radialBars`, `rose`, `ring`, `flow`, `heatGrid`, `radar`, `treemap`, `scatter`, `candles` |
-| گانت شمسی | `kit/gantt.js` | `gantt(el, { rows, today, onPick })` — تولتیپ، پیشرفت، نقطهٔ عطف، خط امروز |
+| گانت شمسی | `kit/gantt.js` | `gantt(el, { rows, today, onPick })` · تولتیپ، پیشرفت، نقطهٔ عطف، خط امروز |
 | ماتریس ریسک | `kit/matrix.js` | `riskMatrix(el, { cells, onPick })` |
 | نوار بازار | `kit/market.js` | `ticker`, `orderBook`, `sectorHeat` |
 | جرقه | `kit/spark.js` | `sparkSVG(values)` |
@@ -72,7 +72,7 @@
 | اعتبارسنجی | `kit/form.js` | `<form data-rk-validate>`؛ موبایل، کد ملی، شبا، ایمیل، پول |
 | ویزارد | `pages/wizard.html`, `templates/forms.html` | سه مرحله با اعتبارسنجی هر مرحله |
 
-**قالب‌های کامل فرم:** `templates/forms.html` — ورود، ثبت‌نام، تسویه، نظرسنجی، ویزارد، تنظیمات و نوار کنترل‌ها.
+**قالب‌های کامل فرم:** `templates/forms.html` · ورود، ثبت‌نام، تسویه، نظرسنجی، ویزارد، تنظیمات و نوار کنترل‌ها.
 
 ## گزارش و خروجی
 
@@ -84,7 +84,7 @@
 | XLSX واقعی | `kit/export.js` | `exportXLSX(name, sheets)`؛ شیت RTL، عدد واقعی، بدون وابستگی |
 | PNG | `kit/export.js` | `exportPNG(canvasOrECharts)` |
 | چاپ یک بلوک | `kit/export.js` | `printBlock(el, title)` |
-| PDF | `kit/export.js` | `exportPDF(el, title)` — چاپ A4، «ذخیره به PDF» |
+| PDF | `kit/export.js` | `exportPDF(el, title)` · چاپ A4، «ذخیره به PDF» |
 | قالب‌بندی عدد و پول | `kit/format.js` | `group`, `moneySmart`, `moneyParts` |
 | تاریخ شمسی و نسبی | `kit/format.js` | `jalali`, `fromJalali`, `relative`, `monthGrid` |
 | مودال پیشرفته | `kit/modal.js` | `modal`, `confirmModal`, `formModal`, `drawer` |

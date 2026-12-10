@@ -1,8 +1,4 @@
-﻿/* Rasa Kit Â· map.css â€” interactive maps: Iran provinces, cities, districts. MIT.
-   <rasa-map> draws the country from data/iran-provinces.json, colours provinces by
-   value, zooms to a province, drops city pins and shows a details panel.
-   A neighbourhood list is data, not geometry: .rk-districts renders it as tiles. */
-
+/* Rasa Kit · map.css — interactive maps: provinces, cities, districts. MIT. */
 .rk-map{position:relative;display:grid;gap:12px;isolation:isolate}
 .rk-map-stage{position:relative;overflow:clip;border-radius:var(--r-hero);
   background:
@@ -91,7 +87,7 @@
 .rk-map-ramp{display:flex;gap:2px}
 .rk-map-ramp i{width:16px;height:16px;border-radius:4px;display:block}
 
-/* â”€â”€ districts / neighbourhood tiles â”€â”€ */
+/* ···· districts / neighbourhood tiles ···· */
 .rk-districts{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
 .rk-dist{display:grid;gap:2px;padding:11px 12px;border-radius:var(--r-tile);border:1px solid var(--line);
   background:var(--card);color:var(--ink);text-align:start;font:inherit;cursor:pointer;
@@ -101,7 +97,7 @@
 .rk-dist b{font-size:14px;font-weight:800}
 .rk-dist small{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
 
-/* breadcrumb: Ú©Ø´ÙˆØ± â€º Ø§Ø³ØªØ§Ù† â€º Ø´Ù‡Ø± â€º Ù…Ø­Ù„Ù‡ */
+/* breadcrumb: کش··ر ⬺ استا·  ⬺ ش·!ر ⬺ ·&ح··! */
 .rk-crumbs{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:12px;color:var(--mute)}
 .rk-crumbs button{border:0;background:none;color:var(--mute);font:inherit;font-size:12px;padding:2px 4px;
   border-radius:6px;cursor:pointer}

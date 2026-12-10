@@ -1,4 +1,4 @@
-// Rasa Kit · scene3d.js — a living 3D tile court (کاشی) with a golden shamseh, on Three.js. MIT.
+// Rasa Kit · scene3d.js · a living 3D tile court (کاشی) with a golden shamseh, on Three.js. MIT.
 // Needs an import map entry for "three" (vendor/three.module.min.js). Load lazily: it is the heaviest module.
 // const s = await tileCourt(canvas); s.pulse(); s.dispose();
 import * as THREE from "three";

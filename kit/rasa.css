@@ -1,12 +1,7 @@
-﻿/* Rasa Kit Â· rasa.css â€” the one stylesheet. MIT.
-   `<link rel="stylesheet" href="kit/rasa.css">` and the whole kit is loaded, in the right order:
-   tokens (palettes, light/dark) â†’ components â†’ layout â†’ UI elements â†’ sections â†’ brand dock â†’ motion.
-   A product may still add its own layer AFTER this file (deck.css, dash.css, commerce.css, brand.css).
-   Order is the contract: never re-import a single file below this line in a page. */
-
+/* Rasa Kit · rasa.css — the one stylesheet. MIT. */
 @import url("tokens.css");     /* palettes, surfaces, type scale, motion */
 @import url("kit.css");        /* core: card, kpi, btn, tag, field, grid, calendar, toast, credit */
-@import url("ui.css");         /* elements: dialog, tabs, table, timeline, stepper, dropâ€¦ */
+@import url("ui.css");         /* elements: dialog, tabs, table, timeline, stepper, drop⬦ */
 @import url("layout.css");     /* app shell: sidebar, topbar, page head, footer */
 @import url("sections.css");   /* marketing blocks: navbar, hero, features, pricing, faq */
 @import url("branding.css");   /* super-admin dock and theme controls */

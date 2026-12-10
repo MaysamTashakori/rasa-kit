@@ -1,4 +1,4 @@
-// Rasa Kit · i18n.js — one kit, three languages: فارسی (rtl), العربية (rtl), English (ltr). MIT.
+// Rasa Kit · i18n.js · one kit, three languages: فارسی (rtl), العربية (rtl), English (ltr). MIT.
 // setLang("ar") flips dir, font, digits, calendar and every [data-i18n] string, then fires "rk:lang".
 // Components read lang() / num() / dateFmt() so they follow the page language automatically.
 
