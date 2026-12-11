@@ -1,376 +1,482 @@
 <!doctype html>
-<html lang="fa" dir="rtl" data-palette="isfahan">
+<html lang="fa" dir="rtl" data-theme="light" data-palette="isfahan">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ویترین فروشگاه · رسا کیت</title>
-<meta name="description" content="ویترین فروشگاه آنلاین · رسا کیت">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>سوییت فروشگاه · رسا</title>
+<meta name="description" content="داشبورد، سفارش‌ها، محصولات، مالی، پرداخت‌ها و تنظیمات یک فروشگاه آنلاین — همه در یک صفحه.">
 <link rel="icon" href="../brand/rasa-symbol-light.svg">
-<link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="../kit/rasa.css">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/rasa.css">
 <link rel="stylesheet" href="../kit/dash.css">
-<script src="../vendor/echarts.min.js" defer></script>
 <style>
-  /* shopfront strip */
-  .sh-live{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;align-items:start}
-  @media (max-width:900px){.sh-live{grid-template-columns:minmax(0,1fr)}}
-  .sh-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(146px,1fr));gap:10px;align-content:start;min-width:0}
-  .sh-prod{display:flex;flex-direction:column;gap:6px;padding:11px;border:1px solid var(--line);border-radius:var(--r-tile);background:var(--card);min-width:0;
-    transition:border-color var(--t) var(--ease),transform var(--t) var(--ease),box-shadow var(--t) var(--ease)}
-  .sh-prod:hover{border-color:color-mix(in oklch,var(--pri) 45%,var(--line));transform:translateY(-2px);box-shadow:0 12px 28px -20px #0008}
-  .sh-open{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer;border-radius:9px}
-  .sh-open:focus-visible{outline:2px solid var(--pri);outline-offset:3px}
-  .sh-emoji{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:color-mix(in oklch,var(--pri) 12%,transparent);font-size:19px;line-height:1}
-  .sh-name{font-size:13px;font-weight:800;line-height:1.35;overflow-wrap:anywhere}
-  .sh-cat{font-size:12px;font-weight:600;color:var(--mute)}
-  .sh-price{font-size:13px;font-weight:900;color:color-mix(in oklch,var(--pri) 82%,var(--ink))}
-  .sh-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:2px}
-  .sh-stock{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--mute);white-space:nowrap}
-  .sh-add{display:inline-flex;align-items:center;gap:3px;height:26px;padding-inline:8px;border:0;border-radius:8px;background:var(--grad-live);color:var(--on-live);
-    font:inherit;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;
-    transition:transform var(--t-fast) var(--ease),filter var(--t) var(--ease),background var(--t) var(--ease),color var(--t) var(--ease)}
-  .sh-add .rk-ic{width:12px;height:12px}
-  .sh-add:hover{filter:brightness(1.07)}
-  .sh-add:active{transform:scale(.94)}
-  .sh-add.on{background:color-mix(in oklch,var(--pri) 20%,var(--bg-2));color:var(--pri)}
-  .sh-add:disabled{background:var(--bg-2);color:var(--mute);cursor:not-allowed;filter:none}
-  .sh-feedwrap{display:flex;flex-direction:column;gap:2px;min-width:0}
-  .sh-feedwrap>h4{display:flex;align-items:center;gap:6px;margin:0 0 2px;font-size:12px;font-weight:800;color:var(--mute)}
-  .sh-feedwrap .rk-feed{min-width:0}
-  .sh-shipwrap{display:flex;flex-direction:column;gap:6px;margin-top:12px}
-  .sh-shiplbl{font-size:12px;font-weight:800;color:var(--mute)}
-  .sh-shipbtn{width:100%;border:1px solid transparent;background:var(--bg-2);font:inherit;color:inherit;cursor:pointer;
-    transition:border-color var(--t) var(--ease),background var(--t) var(--ease)}
-  .sh-shipbtn:hover{border-color:var(--line);background:color-mix(in oklch,var(--pri) 7%,var(--bg-2))}
-  .sh-shipbtn small{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
-  .sh-shipbtn .rk-ic{width:13px;height:13px;color:var(--pri)}
-  /* cart chip in the cell head */
-  .sh-cart{display:inline-flex;flex:none;align-items:center;gap:5px;padding:4px 9px;border-radius:var(--r-chip);
-    background:color-mix(in oklch,var(--pri) 11%,transparent);color:color-mix(in oklch,var(--pri) 78%,var(--ink));
-    font-size:12px;font-weight:800;white-space:nowrap}
-  .sh-cart .rk-ic{width:13px;height:13px}
-  /* trend pair */
-  .sh-trend{display:grid;gap:6px;min-width:0}
-  .sh-t{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:800;color:var(--mute)}
-  .sh-t span span{color:var(--ink);font-weight:800}
-  .sh-t i{display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--pri);margin-inline-end:5px;vertical-align:middle}
-  .sh-t i.m{background:var(--pri-2)}
-  .sh-t small{font-size:12px;font-weight:600;color:var(--mute)}
-  /* target numbers */
-  .sh-stats b{font-size:15px;line-height:1.4;overflow-wrap:anywhere}
-  /* toast */
-  .sh-toast{max-width:calc(100vw - 24px)}
-  .sh-toast .rk-ic{width:16px;height:16px;color:var(--pri)}
-  .sh-toast span{min-width:0;overflow-wrap:anywhere}
+.sh{--gap:12px}
+/* tabs */
+.sh-tabs{display:flex;gap:4px;overflow:auto;scrollbar-width:none;padding:4px;border-radius:14px;border:1px solid var(--line);background:var(--bg-2)}
+.sh-tabs::-webkit-scrollbar{display:none}
+.sh-tabs button{flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding-inline:14px;border:0;border-radius:10px;
+  background:none;color:var(--mute);font:inherit;font-size:12.5px;font-weight:900;cursor:pointer;white-space:nowrap}
+.sh-tabs button svg{width:15px;height:15px}
+.sh-tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 10px -6px #0006}
+
+/* kpis */
+.sh-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:900px){.sh-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sh-k{display:grid;gap:4px;padding:12px 13px;border-radius:14px;border:1px solid var(--line);background:var(--card);min-width:0}
+.sh-k .l{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:900;color:var(--mute)}
+.sh-k .l svg{width:14px;height:14px;color:var(--pri)}
+.sh-k b{font-size:clamp(19px,2.2vw,24px);font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh-k .d{font-size:11px;font-weight:900}
+.sh-k .d.up{color:var(--ok)}.sh-k .d.dn{color:var(--bad)}
+.sh-k svg.sp{width:100%;height:26px;overflow:visible}
+.sh-k .sp path{fill:none;stroke:var(--pri-2);stroke-width:1.6;stroke-linecap:round}
+
+/* table */
+.sh-tw{overflow-x:auto;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.sh-tb{width:100%;border-collapse:collapse;font-size:12px;min-width:620px}
+.sh-tb th{position:sticky;top:0;background:var(--bg-2);color:var(--mute);font-size:10.5px;font-weight:900;text-align:start;
+  padding:8px 10px;border-block-end:1px solid var(--line);white-space:nowrap}
+.sh-tb td{padding:8px 10px;border-block-end:1px solid color-mix(in oklch,var(--line) 60%,transparent);white-space:nowrap}
+.sh-tb tr:last-child td{border-block-end:0}
+.sh-tb tbody tr:hover{background:color-mix(in oklch,var(--pri) 5%,transparent)}
+.sh-tb .m{font-variant-numeric:tabular-nums;font-weight:900}
+.sh-tb .code{font-family:var(--font-mono);direction:ltr;unicode-bidi:isolate;font-size:11px;color:var(--mute)}
+.chip{display:inline-flex;align-items:center;gap:4px;height:21px;padding-inline:7px;border-radius:6px;font-size:10.5px;font-weight:900}
+.chip.ok{background:color-mix(in oklch,var(--ok) 16%,transparent);color:var(--ok)}
+.chip.wait{background:color-mix(in oklch,var(--warn) 18%,transparent);color:var(--warn)}
+.chip.bad{background:color-mix(in oklch,var(--bad) 15%,transparent);color:var(--bad)}
+.chip.info{background:color-mix(in oklch,var(--pri) 14%,transparent);color:var(--pri)}
+
+/* filters */
+.sh-f{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.sh-f input,.sh-f select{height:34px;padding-inline:9px;border-radius:9px;border:1px solid var(--line);background:var(--card);
+  color:var(--ink);font:inherit;font-size:12px;outline:none;min-width:0}
+.sh-f input{flex:1;min-width:140px}
+.sh-f input:focus,.sh-f select:focus{border-color:color-mix(in oklch,var(--pri) 50%,var(--line))}
+
+/* funnel + bars */
+.sh-funnel{display:grid;gap:7px}
+.sh-funnel .r{display:grid;grid-template-columns:88px minmax(0,1fr) 62px;gap:8px;align-items:center;font-size:11.5px}
+.sh-funnel .r span{color:var(--mute);font-weight:800;white-space:nowrap}
+.sh-funnel .r .t{height:9px;border-radius:99px;background:color-mix(in oklch,var(--ink) 8%,transparent);overflow:hidden}
+.sh-funnel .r .t i{display:block;height:100%;border-radius:99px;background:var(--grad-live)}
+.sh-funnel .r b{text-align:end;font-variant-numeric:tabular-nums;font-weight:900}
+.sh-bars{display:flex;align-items:flex-end;gap:7px;height:132px}
+.sh-bars .b{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%}
+.sh-bars .b i{width:100%;border-radius:5px 5px 2px 2px;background:var(--grad-live);min-height:3px}
+.sh-bars .b small{font-size:10px;color:var(--mute);font-weight:800}
+.sh-bars .b b{font-size:10px;font-weight:900;font-variant-numeric:tabular-nums}
+
+/* donut */
+.sh-donut{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}
+.sh-donut .ring{width:104px;height:104px;border-radius:50%;position:relative;flex:none;
+  background:conic-gradient(var(--pri) 0 34%, var(--pri-2) 34% 58%, var(--accent) 58% 78%, var(--motif-2) 78% 92%, color-mix(in oklch,var(--mute) 40%,transparent) 92% 100%)}
+.sh-donut .ring::after{content:"";position:absolute;inset:26%;border-radius:50%;background:var(--card);border:1px solid var(--line)}
+.sh-donut ul{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:11.5px}
+.sh-donut li{display:flex;align-items:center;gap:6px;color:var(--mute);font-weight:800}
+.sh-donut li i{width:8px;height:8px;border-radius:3px;flex:none}
+.sh-donut li b{margin-inline-start:auto;color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* toggles */
+.sh-set{display:grid;gap:6px}
+.sh-set .it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:9px;align-items:center;padding:9px 10px;border-radius:11px;
+  border:1px solid var(--line);background:var(--card)}
+.sh-set .ic{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:color-mix(in oklch,var(--pri) 12%,transparent);color:var(--pri)}
+.sh-set .ic svg{width:15px;height:15px}
+.sh-set .tx{display:grid;gap:0;min-width:0;line-height:1.4}
+.sh-set .tx b{font-size:12.5px;font-weight:900}
+.sh-set .tx small{font-size:11px;color:var(--mute)}
+.sw{position:relative;width:38px;height:22px;border-radius:99px;border:1px solid var(--line);background:var(--bg-2);cursor:pointer;flex:none;transition:.2s}
+.sw::after{content:"";position:absolute;inset-block:2px;inset-inline-start:2px;width:16px;height:16px;border-radius:50%;background:var(--mute);transition:translate .2s var(--ease),background .2s}
+.sw[aria-pressed=true]{background:color-mix(in oklch,var(--live-1) 28%,transparent);border-color:color-mix(in oklch,var(--live-1) 50%,var(--line))}
+.sw[aria-pressed=true]::after{translate:16px 0;background:var(--live-1)}
+
+/* live list */
+.sh-live{display:grid;gap:3px;max-height:260px;overflow:auto}
+.sh-live .it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 7px;border-radius:9px}
+.sh-live .it:hover{background:var(--bg-2)}
+.sh-live .av{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:color-mix(in oklch,var(--pri) 12%,transparent);color:var(--pri);font-size:10.5px;font-weight:900}
+.sh-live .tx{display:grid;gap:0;min-width:0;line-height:1.35}
+.sh-live .tx b{font-size:11.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh-live .tx small{font-size:10.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh-live .v{font-size:11px;font-weight:900;font-variant-numeric:tabular-nums}
+/* cart + checkout */
+.sh-cart{position:fixed;inset-block-end:18px;inset-inline-start:18px;z-index:118;display:inline-flex;align-items:center;gap:8px;height:46px;
+  padding-inline:14px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink);font:inherit;font-size:12.5px;
+  font-weight:900;cursor:pointer;box-shadow:0 14px 34px -18px #0009}
+.sh-cart b{display:grid;place-items:center;min-width:20px;height:20px;padding-inline:5px;border-radius:99px;background:var(--pri);color:var(--pri-ink);font-size:11px}
+.sh-drawer{position:fixed;inset-block:0;inset-inline-start:0;z-index:130;width:min(400px,100vw);display:flex;flex-direction:column;
+  background:var(--card);border-inline-end:1px solid var(--line);box-shadow:30px 0 80px -40px #000c;
+  translate:-100% 0;transition:translate .28s var(--ease);visibility:hidden}
+.sh-drawer.open{translate:0 0;visibility:visible}
+.sh-drawer .h{display:flex;align-items:center;gap:8px;padding:12px 14px;border-block-end:1px solid var(--line);background:var(--bg-2)}
+.sh-drawer .h b{font-size:13px}.sh-drawer .h .sp{flex:1}
+.sh-drawer .body{flex:1;overflow:auto;padding:10px 12px;display:grid;gap:6px;align-content:start}
+.sh-line{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px;border-radius:10px;border:1px solid var(--line)}
+.sh-line .n{font-size:11.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh-line .q{display:flex;align-items:center;gap:4px}
+.sh-line .q button{width:24px;height:24px;border-radius:7px;border:1px solid var(--line);background:none;color:var(--mute);cursor:pointer;font-weight:900}
+.sh-line .q b{min-width:18px;text-align:center;font-size:11.5px;font-variant-numeric:tabular-nums}
+.sh-line .p{font-size:11.5px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sh-sum{display:grid;gap:4px;padding:10px 12px;border-block-start:1px solid var(--line);font-size:12px}
+.sh-sum .r{display:flex;justify-content:space-between;color:var(--mute);font-weight:800}
+.sh-sum .r b{color:var(--ink);font-variant-numeric:tabular-nums}
+.sh-sum .r.total{font-size:14px;color:var(--ink);font-weight:900;padding-top:4px;border-block-start:1px dashed var(--line);margin-top:4px}
+.sh-drawer .foot{display:grid;gap:6px;padding:10px 12px 14px;border-block-start:1px solid var(--line)}
+.sh-drawer .foot .rk-btn{height:42px;justify-content:center}
+.sh-coupon{display:flex;gap:5px}
+.sh-coupon input{flex:1;min-width:0;height:34px;padding-inline:9px;border-radius:9px;border:1px solid var(--line);background:var(--bg-2);color:var(--ink);font:inherit;font-size:12px;outline:none}
+.sh-coupon button{height:34px;padding-inline:10px;border-radius:9px;border:1px solid var(--line);background:none;color:var(--mute);font:inherit;font-size:11.5px;font-weight:900;cursor:pointer}
+.sh-receipt{display:grid;gap:6px;padding:12px;border-radius:12px;border:1px dashed var(--line);background:var(--bg-2);font-size:12px;line-height:1.8}
+.sh-receipt b{font-size:13px}
+.sh-toast{position:fixed;inset-block-end:20px;inset-inline-start:50%;translate:-50% 0;z-index:2000;padding:10px 14px;border-radius:99px;
+  background:var(--ink);color:var(--bg);font-size:12.5px;font-weight:900;box-shadow:0 18px 40px -18px #000;opacity:0;pointer-events:none;transition:.2s}
+.sh-toast.on{opacity:1;translate:-50% -6px}
+
 </style>
 </head>
 <body>
-<main class="rk-main rk-dash" data-dash>
+<main class="rk-main rk-dash sh" data-dash>
   <header class="rk-page-head">
     <div class="rk-page-title"><span class="rk-title-mark"><i data-ic="tag"></i></span>
-      <div><h1><span data-brand>فروشگاه رسا</span> <span class="rk-grad" data-i18n="sh.t2"></span></h1>
-        <div class="rk-dash-sub"><i class="rk-dot"></i><span data-today></span><span>·</span><span data-span></span></div></div></div>
-    <div data-dash-tools></div>
+      <div><h1><span data-brand>فروشگاه رسا</span> <span class="rk-grad">سوییت</span></h1>
+        <div class="rk-dash-sub"><i class="rk-dot"></i><span id="sub">۶ ابزار · یک فروشگاه</span></div></div></div>
   </header>
 
-  <section class="rk-dash-kpis"><article id="kOrd"></article><article id="kRev"></article><article id="kAov"></article><article id="kConv"></article></section>
-
-  <section class="rk-dash-bento">
-    <article class="rk-card rk-cell s12" data-cell="live">
-      <header class="rk-cell-head"><div class="t"><b data-i18n="sh.liveTitle"></b><small><i class="rk-dot"></i> <span data-i18n="sh.liveSub"></span></small></div>
-        <b class="sh-cart" id="cartChip"></b></header>
-      <div class="body" style="justify-content:flex-start">
-        <div class="sh-live">
-          <div class="sh-strip" id="strip"></div>
-          <div class="sh-feedwrap"><h4><span data-i18n="sh.liveOrders"></span></h4><div id="feed"></div></div>
-        </div>
-        <div class="sh-shipwrap"><b class="sh-shiplbl" data-i18n="sh.shipTitle"></b><div class="rk-trio sh-ship" id="ship"></div></div>
-      </div>
-    </article>
-
-    <article class="rk-card rk-cell s6" data-cell="funnel"><header class="rk-cell-head"><div class="t"><b data-i18n="sh.funnelTitle"></b><small data-span></small></div></header>
-      <div class="body"><div class="ch" id="cFunnel" style="--h:300px"></div></div></article>
-    <article class="rk-card rk-cell s6" data-cell="heat"><header class="rk-cell-head"><div class="t"><b data-i18n="sh.heat"></b><small data-i18n="sh.heatSub"></small></div></header>
-      <div class="body"><div class="ch" id="cHeat" style="--h:300px"></div></div></article>
-
-    <article class="rk-card rk-cell s7" data-cell="best"><header class="rk-cell-head"><div class="t"><b data-i18n="sh.best"></b><small data-span></small></div></header>
-      <div class="body"><ul id="best" class="rk-rank"></ul></div></article>
-    <article class="rk-card rk-cell s5" data-cell="cats"><header class="rk-cell-head"><div class="t"><b data-i18n="sh.cats"></b><small data-i18n="sh.catsSub"></small></div></header>
-      <div class="body"><div class="ch" id="cCats" style="--h:300px"></div></div></article>
-
-    <article class="rk-card rk-cell s7" data-cell="trend"><header class="rk-cell-head"><div class="t"><b data-i18n="sh.trend"></b><small data-span></small></div></header>
-      <div class="body">
-        <div class="sh-trend">
-          <div class="sh-t"><span><i></i><span data-i18n="sh.tRev"></span></span><small data-cmp></small></div>
-          <div class="ch" id="cTre" style="--h:150px"></div>
-          <div class="sh-t"><span><i class="m"></i><span data-i18n="sh.tOrders"></span></span></div>
-          <div class="ch" id="cTro" style="--h:150px"></div>
-        </div>
-      </div></article>
-    <article class="rk-card rk-cell s5" data-cell="target"><header class="rk-cell-head"><div class="t"><b data-i18n="sh.goal"></b><small id="monthName"></small></div></header>
-      <div class="body" style="justify-content:flex-start">
-        <div id="goal"></div>
-        <div class="rk-pair sh-stats"><div class="rk-stat"><small data-i18n="sh.forecast"></small><b class="num" id="fc"></b></div>
-          <div class="rk-stat"><small data-i18n="sh.left"></small><b class="num" id="left"></b></div></div>
-      </div></article>
-  </section>
+  <nav class="sh-tabs" role="tablist" id="tabs"></nav>
+  <div id="view"></div>
 </main>
+<div class="sh-toast" id="toast"></div>
+<button type="button" class="sh-cart" id="cartBtn">🛒 سبد <b id="cartN">۰</b><span id="cartT"></span></button>
+<aside class="sh-drawer" id="cart" role="dialog" aria-label="سبد خرید">
+  <div class="h"><b>سبد خرید</b><span class="sp"></span><button class="rk-icon-btn" id="cartX" aria-label="بستن">✕</button></div>
+  <div class="body" id="cartBody"></div>
+  <div class="sh-sum" id="cartSum"></div>
+  <div class="foot">
+    <div class="sh-coupon"><input id="coupon" placeholder="کد تخفیف (RASA30)"><button id="applyC">اعمال</button></div>
+    <button class="rk-btn primary" id="pay">پرداخت و ثبت سفارش</button>
+  </div>
+</aside>
 
 <script type="module">
-import { register, t, num, lang, dateFmt } from "../kit/i18n.js";
+import { register, num, dateFmt } from "../kit/i18n.js";
 import { shell, icon } from "../kit/layout.js";
-import { dashboard, DASH_NAV, DASH_TABS, kpi, plot, trendOpt, heatOpt, roseOpt, funnelOpt, ranked, feed, feedPush, goal,
-  moneyText, person, L, gen, esc, ic } from "../kit/dash.js";
+import { DASH_NAV, DASH_TABS } from "../kit/dash.js";
 import { brandScope, brand, setBrand, applyBrand, superAdmin } from "../kit/branding.js";
+import { botDock } from "../kit/bot.js";
 
-register({
-  fa: { "sh.t1": "ویترین", "sh.t2": "فروشگاه", "sh.orders": "سفارش‌ها", "sh.rev": "درآمد", "sh.aov": "میانگین سبد", "sh.conv": "نرخ تبدیل",
-    "sh.liveTitle": "ویترین زنده", "sh.liveSub": "به‌روزرسانی خودکار", "sh.liveOrders": "سفارش‌های زنده", "sh.cart": "سبد: {n}",
-    "sh.add": "افزودن", "sh.added": "افزوده شد", "sh.addedMsg": "«{p}» به سبد اضافه شد", "sh.stockN": "{n} عدد", "sh.soldout": "ناموجود", "sh.units": "{n} عدد",
-    "sh.shipTitle": "ارسال امروز", "sh.shipPrep": "آماده‌سازی", "sh.shipWay": "در راه", "sh.shipDone": "تحویل‌شده",
-    "sh.funnelTitle": "قیف فروش", "sh.f1": "بازدید", "sh.f2": "افزودن به سبد", "sh.f3": "شروع پرداخت", "sh.f4": "خرید", "sh.sessions": "بازدیدها", "sh.ordersTitle": "سفارش‌ها",
-    "sh.heat": "ساعت خرید", "sh.heatSub": "روز هفته × ساعت", "sh.hour": "ساعت {h}",
-    "sh.d0": "شنبه", "sh.d1": "یکشنبه", "sh.d2": "دوشنبه", "sh.d3": "سه‌شنبه", "sh.d4": "چهارشنبه", "sh.d5": "پنجشنبه", "sh.d6": "جمعه",
-    "sh.best": "پرفروش‌ها", "sh.cats": "دسته‌ها", "sh.catsSub": "سهم از درآمد", "sh.trend": "روند سفارش و درآمد", "sh.tOrders": "سفارش", "sh.tRev": "درآمد",
-    "sh.goal": "هدف ماه", "sh.mtd": "فروش تا امروز", "sh.forecast": "پیش‌بینی پایان ماه", "sh.left": "مانده تا هدف", "sh.newOrder": "سفارش {c}",
-    "sh.c.code": "کد", "sh.c.customer": "مشتری", "sh.c.product": "کالا", "sh.c.cat": "دسته", "sh.c.amount": "مبلغ", "sh.c.status": "وضعیت", "sh.c.at": "زمان", "sh.c.stage": "مرحله",
-    "sh.c.day": "روز", "sh.c.hour": "ساعت", "sh.c.stock": "موجودی", "sh.c.units": "تعداد", "sh.c.count": "تعداد",
-    "sh.st.done": "تحویل شد", "sh.st.shipped": "ارسال شد", "sh.st.wait": "در انتظار ارسال", "sh.st.paid": "پرداخت شد", "sh.st.back": "مرجوعی" },
-  ar: { "sh.t1": "واجهة", "sh.t2": "المتجر", "sh.orders": "الطلبات", "sh.rev": "الإيرادات", "sh.aov": "متوسط السلة", "sh.conv": "معدل التحويل",
-    "sh.liveTitle": "الواجهة الحية", "sh.liveSub": "تحديث تلقائي", "sh.liveOrders": "طلبات مباشرة", "sh.cart": "السلة: {n}",
-    "sh.add": "أضف", "sh.added": "تمت الإضافة", "sh.addedMsg": "أُضيف «{p}» إلى السلة", "sh.stockN": "{n} قطعة", "sh.soldout": "نفد", "sh.units": "{n} قطعة",
-    "sh.shipTitle": "شحن اليوم", "sh.shipPrep": "قيد التجهيز", "sh.shipWay": "في الطريق", "sh.shipDone": "تم التسليم",
-    "sh.funnelTitle": "مسار البيع", "sh.f1": "الزيارات", "sh.f2": "إضافة إلى السلة", "sh.f3": "بدء الدفع", "sh.f4": "شراء", "sh.sessions": "الزيارات", "sh.ordersTitle": "الطلبات",
-    "sh.heat": "ساعات الشراء", "sh.heatSub": "أيام الأسبوع × الساعة", "sh.hour": "الساعة {h}",
-    "sh.d0": "السبت", "sh.d1": "الأحد", "sh.d2": "الاثنين", "sh.d3": "الثلاثاء", "sh.d4": "الأربعاء", "sh.d5": "الخميس", "sh.d6": "الجمعة",
-    "sh.best": "الأكثر مبيعًا", "sh.cats": "الفئات", "sh.catsSub": "الحصة من الإيراد", "sh.trend": "اتجاه الطلبات والإيرادات", "sh.tOrders": "الطلبات", "sh.tRev": "الإيرادات",
-    "sh.goal": "هدف الشهر", "sh.mtd": "المبيعات حتى اليوم", "sh.forecast": "توقع نهاية الشهر", "sh.left": "المتبقي للهدف", "sh.newOrder": "طلب {c}",
-    "sh.c.code": "الرمز", "sh.c.customer": "العميل", "sh.c.product": "المنتج", "sh.c.cat": "الفئة", "sh.c.amount": "المبلغ", "sh.c.status": "الحالة", "sh.c.at": "الوقت", "sh.c.stage": "المرحلة",
-    "sh.c.day": "اليوم", "sh.c.hour": "الساعة", "sh.c.stock": "المخزون", "sh.c.units": "الكمية", "sh.c.count": "العدد",
-    "sh.st.done": "تم التسليم", "sh.st.shipped": "تم الشحن", "sh.st.wait": "بانتظار الشحن", "sh.st.paid": "مدفوع", "sh.st.back": "مرتجع" },
-  en: { "sh.t1": "Storefront", "sh.t2": "shop", "sh.orders": "Orders", "sh.rev": "Revenue", "sh.aov": "Avg. basket", "sh.conv": "Conversion",
-    "sh.liveTitle": "Live shopfront", "sh.liveSub": "Auto-refreshing", "sh.liveOrders": "Live orders", "sh.cart": "Cart: {n}",
-    "sh.add": "Add", "sh.added": "Added", "sh.addedMsg": "\"{p}\" added to cart", "sh.stockN": "{n} in stock", "sh.soldout": "Sold out", "sh.units": "{n} units",
-    "sh.shipTitle": "Shipping today", "sh.shipPrep": "Packing", "sh.shipWay": "In transit", "sh.shipDone": "Delivered",
-    "sh.funnelTitle": "Sales funnel", "sh.f1": "Visits", "sh.f2": "Add to cart", "sh.f3": "Checkout", "sh.f4": "Purchase", "sh.sessions": "Sessions", "sh.ordersTitle": "Orders",
-    "sh.heat": "Purchase hours", "sh.heatSub": "Weekday × hour", "sh.hour": "{h}:00",
-    "sh.d0": "Sat", "sh.d1": "Sun", "sh.d2": "Mon", "sh.d3": "Tue", "sh.d4": "Wed", "sh.d5": "Thu", "sh.d6": "Fri",
-    "sh.best": "Best sellers", "sh.cats": "Categories", "sh.catsSub": "Share of revenue", "sh.trend": "Orders & revenue trend", "sh.tOrders": "Orders", "sh.tRev": "Revenue",
-    "sh.goal": "Month target", "sh.mtd": "Sales to date", "sh.forecast": "Month-end forecast", "sh.left": "Left to target", "sh.newOrder": "Order {c}",
-    "sh.c.code": "Code", "sh.c.customer": "Customer", "sh.c.product": "Product", "sh.c.cat": "Category", "sh.c.amount": "Amount", "sh.c.status": "Status", "sh.c.at": "Time", "sh.c.stage": "Stage",
-    "sh.c.day": "Day", "sh.c.hour": "Hour", "sh.c.stock": "Stock", "sh.c.units": "Units", "sh.c.count": "Count",
-    "sh.st.done": "Delivered", "sh.st.shipped": "Shipped", "sh.st.wait": "Awaiting shipping", "sh.st.paid": "Paid", "sh.st.back": "Returned" },
-});
+register({ fa: { "sh.brand": "فروشگاه رسا" }, ar: { "sh.brand": "متجر رسا" }, en: { "sh.brand": "Rasa Shop" } });
 shell({ active: "shop", nav: DASH_NAV, tabs: DASH_TABS, home: "index.html" });
 const $ = (s) => document.querySelector(s);
-const d = dashboard({ seed: "shop", period: "30d", palette: "isfahan" });
+const P = (n) => num(n);
+/* grouped money text: keep the thousands separator, then localise the digits */
+const fa = (s) => String(s).replace(/[0-9]/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]);
+const grp = (n, dec = 0) => {
+  const v = Number(n) || 0;
+  const [i, f] = v.toFixed(dec).split(".");
+  return fa(i.replace(/\B(?=(\d{3})+(?!\d))/g, "٬") + (f ? "٫" + f : ""));
+};
+const M = (n) => grp((Number(n) || 0) / 1e6, 1) + " م";
+const money = (n) => grp(n);
 
-/* ---------- catalogue (price in toman, emoji only, no external assets) ---------- */
-const CATS = [["عطر", "العطور", "Perfume"], ["کیف", "الحقائب", "Bags"], ["شال", "الشالات", "Scarves"], ["ساعت", "الساعات", "Watches"], ["کفش", "الأحذية", "Shoes"], ["اکسسوری", "الإكسسوارات", "Accessories"]];
-const CATW = [0.26, 0.19, 0.14, 0.18, 0.17, 0.06];
+/* ================= data ================= */
 const PRODUCTS = [
-  [["عطر گل سرخ", "عطر الورد", "Rose perfume"], 0, 2.85e6, "🌹"],
-  [["کیف چرم دستی", "حقيبة جلد يدوية", "Leather handbag"], 1, 4.2e6, "👜"],
-  [["شال ابریشم ترمه", "شال حريري", "Silk shawl"], 2, 1.35e6, "🧣"],
-  [["ساعت مچی کلاسیک", "ساعة يد كلاسيكية", "Classic watch"], 3, 6.4e6, "⌚"],
-  [["کفش چرم آکسفورد", "حذاء جلد أوكسفورد", "Oxford shoes"], 4, 3.6e6, "👞"],
-  [["دستبند نقره", "سوار فضة", "Silver bracelet"], 5, 1.9e6, "💎"],
+  { n: "عطر گل سرخ ۵۰ml", c: "عطر", price: 2_400_000, cost: 1_380_000, stock: 42, sold: 186 },
+  { n: "کیف چرم دست‌دوز", c: "کیف", price: 4_800_000, cost: 2_900_000, stock: 8, sold: 94 },
+  { n: "شال ابریشم ترمه", c: "پوشاک", price: 1_950_000, cost: 1_050_000, stock: 26, sold: 141 },
+  { n: "ساعت مچی کلاسیک", c: "اکسسوری", price: 6_200_000, cost: 3_800_000, stock: 5, sold: 61 },
+  { n: "کفش چرم زنانه", c: "کفش", price: 3_400_000, cost: 2_100_000, stock: 0, sold: 78 },
+  { n: "دستبند نقره", c: "اکسسوری", price: 1_250_000, cost: 690_000, stock: 64, sold: 203 },
+  { n: "عطر مردانه وود", c: "عطر", price: 2_900_000, cost: 1_650_000, stock: 31, sold: 112 },
+  { n: "روسری ابریشم", c: "پوشاک", price: 980_000, cost: 520_000, stock: 12, sold: 167 },
 ];
-const STOCK = [14, 3, 22, 0, 6, 19];
-const ST = { done: "ok", shipped: "info", wait: "warn", paid: "ok", back: "bad" };
-const STATW = [{ k: "done", w: 54 }, { k: "shipped", w: 20 }, { k: "wait", w: 12 }, { k: "paid", w: 9 }, { k: "back", w: 5 }];
-const STAGES = ["sh.f1", "sh.f2", "sh.f3", "sh.f4"];
-const DAYS = ["sh.d0", "sh.d1", "sh.d2", "sh.d3", "sh.d4", "sh.d5", "sh.d6"];
-const WDAY = [6, 0, 1, 2, 3, 4, 5]; // Saturday first
-const DAYW = [1.08, 1.0, 0.97, 0.99, 1.04, 1.12, 1.2];
-const HRS = Array.from({ length: 16 }, (_, i) => i + 8); // 08 → 23
-const BASE = { ord: 480, price: 2.4e6 };
-
-/* ---------- rows ---------- */
-const COLS = () => [{ key: "code", label: t("sh.c.code"), type: "code" }, { key: "customer", label: t("sh.c.customer") }, { key: "product", label: t("sh.c.product") },
-  { key: "cat", label: t("sh.c.cat") }, { key: "amount", label: t("sh.c.amount"), type: "money" }, { key: "status", label: t("sh.c.status"), type: "status" },
-  { key: "at", label: t("sh.c.at"), type: "date" }];
-const SESS_COLS = () => [{ key: "code", label: t("sh.c.code"), type: "code" }, { key: "customer", label: t("sh.c.customer") }, { key: "product", label: t("sh.c.product") },
-  { key: "cat", label: t("sh.c.cat") }, { key: "stage", label: t("sh.c.stage") }, { key: "at", label: t("sh.c.at"), type: "date" }];
-
-const slotAt = (c, g, w, h) => {
-  const ds = c.dates.filter((x) => x.getDay() === w), base = ds.length ? g.pick(ds) : c.dates[c.dates.length - 1];
-  return new Date(base.getFullYear(), base.getMonth(), base.getDate(), h, g.pick([4, 17, 32, 48]), 0, 0);
-};
-/** orders, filtered: {bucket, product, cat, status, weekday, hour, day} */
-function orders(c, f = {}, n = 34) {
-  return c.rows("ord|" + JSON.stringify(f), n, (g) => {
-    const pool = (f.cat != null ? PRODUCTS.map((p, i) => ({ p, i })).filter((x) => x.p[1] === f.cat) : PRODUCTS.map((p, i) => ({ p, i })));
-    const pick = f.product != null ? { p: PRODUCTS[f.product], i: f.product } : g.pick(pool.length ? pool : PRODUCTS.map((p, i) => ({ p, i })));
-    const p = pick.p, st = f.status || g.weighted(STATW).k, qty = g.int(1, 2);
-    const at = f.hour != null ? slotAt(c, g, f.weekday, f.hour) : f.day ? new Date(+f.day + (9 + g.float(0, 13)) * 36e5) : c.at(g, f.bucket);
-    return { code: g.code(), customer: person(g.int(0, 19)), product: L(p[0]), cat: L(CATS[p[1]]), amount: p[2] * qty,
-      status: { tone: ST[st], label: t("sh.st." + st) }, at };
-  }).sort((a, b) => b.at - a.at);
-}
-const open = (c, chip, f, n) => d.drill({ title: t("sh.ordersTitle"), chip: [chip, c.span], cols: COLS(), rows: orders(c, f, n), name: "orders" });
-
-/** sessions for the funnel: one table, each row reached the clicked stage */
-function sessions(c, stage, n = 30) {
-  return c.rows("sess|" + stage, n, (g) => {
-    const p = g.pick(PRODUCTS);
-    return { code: g.code(), customer: person(g.int(0, 19)), product: L(p[0]), cat: L(CATS[p[1]]), stage: t(STAGES[stage]), at: c.at(g) };
-  }).sort((a, b) => b.at - a.at);
-}
-
-/* ---------- KPIs ---------- */
-d.add((c) => {
-  const o = c.pair("orders", BASE.ord), r = c.pair("rev", BASE.ord * BASE.price);
-  kpi($("#kOrd"), { label: t("sh.orders"), icon: "cart", ...o, cmp: c.cmp });
-  kpi($("#kRev"), { label: t("sh.rev"), icon: "wallet", money: true, ...r, cmp: c.cmp });
-  kpi($("#kAov"), { label: t("sh.aov"), icon: "tag", money: true, value: r.value / Math.max(1, o.value), prev: r.prev / Math.max(1, o.prev),
-    spark: r.spark.map((v, i) => v / Math.max(1, o.spark[i])), ends: r.ends, cmp: c.cmp });
-  kpi($("#kConv"), { label: t("sh.conv"), icon: "chart", ...c.ratio("conv", 3.2, 0.3), dec: 1, unit: lang() === "en" ? "%" : "٪", cmp: c.cmp });
+const NAMES = ["سارا موسوی", "علی رضایی", "نگار احمدی", "رضا کریمی", "مریم توکلی", "حسین نوری", "الهام صادقی", "امیر قاسمی", "پریسا رحیمی", "کیان فرهادی"];
+const CITIES = ["تهران", "کرج", "اصفهان", "مشهد", "شیراز", "تبریز"];
+const ST = [["ok", "تحویل شد"], ["info", "در حال آماده‌سازی"], ["wait", "در انتظار پرداخت"], ["bad", "مرجوع شد"]];
+const g = (() => { let a = 20261211; return () => { a = (a + 0x6d2b79f5) | 0; let x = Math.imul(a ^ (a >>> 15), 1 | a); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }; })();
+const ORDERS = Array.from({ length: 16 }, (_, i) => {
+  const p = PRODUCTS[Math.floor(g() * PRODUCTS.length)], qty = 1 + Math.floor(g() * 3);
+  const s = ST[Math.floor(g() * (i < 3 ? 2 : 4))];
+  return { id: 8421 - i, name: NAMES[Math.floor(g() * NAMES.length)], city: CITIES[Math.floor(g() * CITIES.length)],
+    item: p.n, qty, total: p.price * qty, st: s[0], stn: s[1], at: `${P(9 + (i % 12))}:${P(10 + (i * 7) % 50)}` };
 });
+const TX = Array.from({ length: 10 }, (_, i) => {
+  const o = ORDERS[i];
+  return { id: "TRX-" + (9200 - i), order: o.id, gw: ["زرین‌پال", "زیبال", "کیف پول"][i % 3], total: o.total,
+    st: i % 7 === 3 ? "bad" : i % 5 === 0 ? "wait" : "ok", stn: i % 7 === 3 ? "برگشت" : i % 5 === 0 ? "در انتظار" : "موفق" };
+});
+const REV = [18.4, 22.1, 19.8, 26.3, 31.2, 28.7, 34.5, 41.2];
+const DAYS = ["شنبه", "یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه", "امروز"];
 
-/* ---------- live shopfront: product strip + add-to-cart + toast ---------- */
-let CART = 0;
-const toastEl = document.createElement("div");
-toastEl.className = "rk-toast sh-toast";
-document.body.append(toastEl);
-let toastT = 0;
-const toast = (msg) => {
-  toastEl.innerHTML = ic("check") + `<span>${esc(msg)}</span>`;
-  toastEl.classList.remove("on");
-  requestAnimationFrame(() => toastEl.classList.add("on"));
-  clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove("on"), 2400);
+/* ================= helpers ================= */
+const chip = (k, t) => `<span class="chip ${k}">${t}</span>`;
+const spark = (vals, w = 120, h = 26) => {
+  const mn = Math.min(...vals), mx = Math.max(...vals), sp = mx - mn || 1;
+  return vals.map((v, i) => `${i ? "L" : "M"}${((i / (vals.length - 1)) * w).toFixed(1)} ${(h - ((v - mn) / sp) * (h - 4) - 2).toFixed(1)}`).join(" ");
 };
-const syncCart = () => { $("#cartChip").innerHTML = ic("cart") + `<span>${esc(t("sh.cart", { n: num(CART) }))}</span>`; };
-const stripEl = $("#strip");
-function renderStrip() {
-  stripEl.innerHTML = PRODUCTS.map((p, i) => {
-    const left = STOCK[i], tone = left === 0 ? "bad" : left <= 5 ? "warn" : "ok";
-    return `<article class="sh-prod">
-      <button type="button" class="sh-open" data-p="${i}">
-        <span class="sh-emoji" aria-hidden="true">${p[3]}</span>
-        <span class="sh-name">${esc(L(p[0]))}</span>
-        <span class="sh-cat">${esc(L(CATS[p[1]]))}</span>
-        <span class="sh-price num">${esc(moneyText(p[2]))}</span>
-      </button>
-      <span class="sh-foot">
-        <span class="sh-stock"><i class="rk-sdot ${tone}"></i>${esc(left ? t("sh.stockN", { n: num(left) }) : t("sh.soldout"))}</span>
-        <button type="button" class="sh-add" data-add="${i}"${left ? "" : " disabled"}>${icon("plus")}<span>${esc(t("sh.add"))}</span></button>
-      </span></article>`;
-  }).join("");
+const kpiCard = (label, value, delta, iconName, vals) => `<article class="sh-k">
+  <span class="l">${icon(iconName)}${label}</span><b>${value}</b>
+  <span class="d ${delta >= 0 ? "up" : "dn"}">${delta >= 0 ? "▲" : "▼"} ${P(Math.abs(delta))}٪ نسبت به دورهٔ قبل</span>
+  ${vals ? `<svg class="sp" viewBox="0 0 120 26" preserveAspectRatio="none"><path d="${spark(vals)}"/></svg>` : ""}</article>`;
+
+/* ================= views ================= */
+const VIEWS = {
+  overview: () => `
+    <section class="sh-kpis">
+      ${kpiCard("درآمد امروز", M(41_200_000), 12, "wallet", REV)}
+      ${kpiCard("سفارش‌ها", P(317), 8, "tag", [180, 210, 190, 240, 280, 260, 300, 317])}
+      ${kpiCard("میانگین سبد", M(1_520_000), 3, "cart", [1.2, 1.35, 1.3, 1.42, 1.38, 1.47, 1.5, 1.52])}
+      ${kpiCard("نرخ تبدیل", P(4.1) + "٪", -1, "chart", [4.6, 4.4, 4.5, 4.2, 4.3, 4.1, 4.2, 4.1])}
+    </section>
+    <section class="rk-dash-bento" style="margin-top:12px">
+      <article class="rk-card rk-cell s7"><header class="rk-cell-head"><div class="t"><b>فروش هفته</b><small>میلیون تومان</small></div></header>
+        <div class="body" style="justify-content:flex-start"><div class="sh-bars">${REV.map((v, i) => `<div class="b"><b>${P(v)}</b><i style="block-size:${(v / Math.max(...REV)) * 100}%"></i><small>${DAYS[i]}</small></div>`).join("")}</div></div></article>
+      <article class="rk-card rk-cell s5"><header class="rk-cell-head"><div class="t"><b>قیف فروش</b><small>۳۰ روز</small></div></header>
+        <div class="body" style="justify-content:flex-start"><div class="sh-funnel">
+          ${[["بازدید", 48200, 100], ["افزودن به سبد", 8640, 18], ["شروع پرداخت", 3120, 6.5], ["خرید", 1980, 4.1]].map(([n, v, p]) => `<div class="r"><span>${n}</span><div class="t"><i style="inline-size:${p}%"></i></div><b>${P(v)}</b></div>`).join("")}
+        </div></div></article>
+      <article class="rk-card rk-cell s5"><header class="rk-cell-head"><div class="t"><b>دسته‌ها</b><small>سهم فروش</small></div></header>
+        <div class="body" style="justify-content:flex-start"><div class="sh-donut"><div class="ring"></div><ul>
+          <li><i style="background:var(--pri)"></i>عطر <b>۳۴٪</b></li><li><i style="background:var(--pri-2)"></i>پوشاک <b>۲۴٪</b></li>
+          <li><i style="background:var(--accent)"></i>اکسسوری <b>۲۰٪</b></li><li><i style="background:var(--motif-2)"></i>کیف <b>۱۴٪</b></li>
+          <li><i style="background:var(--mute)"></i>کفش <b>۸٪</b></li></ul></div></div></article>
+      <article class="rk-card rk-cell s7"><header class="rk-cell-head"><div class="t"><b>سفارش‌های زنده</b><small>همین حالا</small></div></header>
+        <div class="body" style="justify-content:flex-start"><div class="sh-live" id="live"></div></div></article>
+    </section>`,
+
+  orders: () => `
+    <section class="rk-card rk-cell"><header class="rk-cell-head"><div class="t"><b>سفارش‌ها</b><small id="oc"></small></div></header>
+      <div class="body" style="justify-content:flex-start">
+        <div class="sh-f"><input id="oq" placeholder="جست‌وجو در شماره، مشتری یا کالا…"><select id="os"><option value="">همهٔ وضعیت‌ها</option><option>تحویل شد</option><option>در حال آماده‌سازی</option><option>در انتظار پرداخت</option><option>مرجوع شد</option></select><select id="oc2"><option value="">همهٔ شهرها</option>${CITIES.map((c) => `<option>${c}</option>`).join("")}</select></div>
+        <div class="sh-tw" style="margin-top:8px"><table class="sh-tb"><thead><tr><th>شماره</th><th>مشتری</th><th>کالا</th><th>تعداد</th><th>مبلغ</th><th>شهر</th><th>وضعیت</th><th>ساعت</th></tr></thead><tbody id="otb"></tbody></table></div>
+      </div></section>`,
+
+  products: () => `
+    <section class="rk-kpis sh-kpis" style="margin-bottom:12px">
+      ${kpiCard("کالای فعال", P(PRODUCTS.filter((p) => p.stock > 0).length), 0, "box")}
+      ${kpiCard("ناموجود", P(PRODUCTS.filter((p) => p.stock === 0).length), -1, "shield")}
+      ${kpiCard("کم‌موجود", P(PRODUCTS.filter((p) => p.stock > 0 && p.stock < 10).length), 0, "bell")}
+      ${kpiCard("حاشیهٔ سود میانگین", P(38) + "٪", 2, "chart")}
+    </section>
+    <section class="rk-card rk-cell"><header class="rk-cell-head"><div class="t"><b>محصولات</b><small>قیمت، هزینه، موجودی و سود</small></div></header>
+      <div class="body" style="justify-content:flex-start"><div class="sh-tw"><table class="sh-tb">
+        <thead><tr><th>کالا</th><th>دسته</th><th>قیمت</th><th>هزینه</th><th>سود</th><th>موجودی</th><th>فروش</th><th>وضعیت</th><th></th></tr></thead>
+        <tbody>${PRODUCTS.map((p, i) => { const m = ((p.price - p.cost) / p.price) * 100;
+          return `<tr><td>${p.n}</td><td>${p.c}</td><td class="m">${money(p.price)}</td><td class="m">${money(p.cost)}</td>
+          <td class="m">${P(Math.round(m))}٪</td><td class="m">${P(p.stock)}</td><td class="m">${P(p.sold)}</td>
+          <td>${p.stock === 0 ? chip("bad", "ناموجود") : p.stock < 10 ? chip("wait", "کم‌موجود") : chip("ok", "موجود")}</td>
+          <td><button class="rk-btn" data-add="${i}" ${p.stock === 0 ? "disabled" : ""} style="height:26px;font-size:11px;padding-inline:9px">افزودن</button></td></tr>`; }).join("")}</tbody>
+      </table></div></div></section>`,
+
+  finance: () => {
+    const rev = 412_000_000, cogs = 248_000_000, exp = 38_400_000, tax = rev * 0.09, net = rev - cogs - exp - tax;
+    return `
+    <section class="sh-kpis">
+      ${kpiCard("درآمد ماه", M(rev), 14, "wallet")}
+      ${kpiCard("بهای تمام‌شده", M(cogs), 9, "box")}
+      ${kpiCard("سود ناخالص", M(rev - cogs), 18, "chart")}
+      ${kpiCard("سود خالص", M(net), 11, "sparkle")}
+    </section>
+    <section class="rk-dash-bento" style="margin-top:12px">
+      <article class="rk-card rk-cell s7"><header class="rk-cell-head"><div class="t"><b>صورت سود و زیان</b><small>این ماه</small></div></header>
+        <div class="body" style="justify-content:flex-start"><div class="sh-tw"><table class="sh-tb">
+          <thead><tr><th>ردیف</th><th>شرح</th><th>مبلغ (تومان)</th><th>سهم از درآمد</th></tr></thead><tbody>
+          ${[["۱", "درآمد فروش", rev], ["۲", "بهای تمام‌شدهٔ کالا", -cogs], ["۳", "سود ناخالص", rev - cogs],
+             ["۴", "هزینهٔ عملیاتی", -exp], ["۵", "مالیات (۹٪)", -tax], ["۶", "سود خالص", net]].map(([r, n, v], i) =>
+            `<tr><td>${r}</td><td>${i === 2 || i === 5 ? `<b>${n}</b>` : n}</td><td class="m" style="color:${v < 0 ? "var(--bad)" : "var(--ink)"}">${money(Math.abs(v))}</td><td class="m">${P(Math.round((Math.abs(v) / rev) * 100))}٪</td></tr>`).join("")}
+        </tbody></table></div></div></article>
+      <article class="rk-card rk-cell s5"><header class="rk-cell-head"><div class="t"><b>هزینه‌ها</b><small>دسته‌بندی</small></div></header>
+        <div class="body" style="justify-content:flex-start"><div class="sh-funnel">
+          ${[["تبلیغات", 14_200_000], ["ارسال", 9_800_000], ["بسته‌بندی", 5_400_000], ["کارمزد درگاه", 6_100_000], ["حقوق", 2_900_000]].map(([n, v]) => `<div class="r"><span>${n}</span><div class="t"><i style="inline-size:${(v / 14_200_000) * 100}%"></i></div><b>${M(v)}</b></div>`).join("")}
+        </div>
+        <div class="sh-f" style="margin-top:12px"><button class="rk-btn" id="settle">تسویه با درگاه</button><button class="rk-btn" id="export">خروجی اکسل</button></div></div></article>
+    </section>`;
+  },
+
+  payments: () => `
+    <section class="sh-kpis">
+      ${kpiCard("تراکنش امروز", P(96), 6, "card")}
+      ${kpiCard("موفق", P(92), 4, "check")}
+      ${kpiCard("برگشتی", P(4), -1, "refresh")}
+      ${kpiCard("میانگین تسویه", P(2) + " روز", 0, "clock")}
+    </section>
+    <section class="rk-dash-bento" style="margin-top:12px">
+      <article class="rk-card rk-cell s5"><header class="rk-cell-head"><div class="t"><b>درگاه‌ها</b><small>وضعیت اتصال</small></div></header>
+        <div class="body" style="justify-content:flex-start"><div class="sh-set" id="gws"></div></div></article>
+      <article class="rk-card rk-cell s7"><header class="rk-cell-head"><div class="t"><b>تراکنش‌ها</b><small>امروز</small></div></header>
+        <div class="body" style="justify-content:flex-start"><div class="sh-tw"><table class="sh-tb">
+          <thead><tr><th>کد</th><th>سفارش</th><th>درگاه</th><th>مبلغ</th><th>وضعیت</th></tr></thead>
+          <tbody>${TX.map((t) => `<tr><td class="code">${t.id}</td><td class="code">#${P(t.order)}</td><td>${t.gw}</td><td class="m">${money(t.total)}</td>
+            <td>${chip(t.st, t.stn)}</td></tr>`).join("")}</tbody></table></div></div></article>
+    </section>`,
+
+  settings: () => `
+    <section class="rk-card rk-cell"><header class="rk-cell-head"><div class="t"><b>تنظیمات فروشگاه</b><small>هر قابلیت را روشن یا خاموش کن</small></div></header>
+      <div class="body" style="justify-content:flex-start"><div class="sh-set" id="sets"></div></div></section>`,
+};
+
+/* ================= tabs ================= */
+const TABS = [
+  ["overview", "نمای کلی", "grid"], ["orders", "سفارش‌ها", "list"], ["products", "محصولات", "box"],
+  ["finance", "مالی", "wallet"], ["payments", "پرداخت‌ها", "card"], ["settings", "تنظیمات", "sliders"],
+];
+$("#tabs").innerHTML = TABS.map(([id, n, ic], i) => `<button type="button" role="tab" data-v="${id}" aria-selected="${i === 0}">${icon(ic)}${n}</button>`).join("");
+let view = "overview";
+function render(v = view) {
+  view = v;
+  $("#view").innerHTML = VIEWS[v]();
+  $("#tabs").querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.v === v)));
+  $("#sub").textContent = TABS.find(([id]) => id === v)[1] + " · ۶ ابزار، یک فروشگاه";
+  wire(v);
 }
-stripEl.addEventListener("click", (e) => {
-  const add = e.target.closest("[data-add]");
-  if (add) {
-    if (add.disabled) return;
-    const i = +add.dataset.add;
-    CART += 1; syncCart();
-    toast(t("sh.addedMsg", { p: L(PRODUCTS[i][0]) }));
-    const label = add.querySelector("span");
-    add.classList.add("on"); if (label) label.textContent = t("sh.added");
-    setTimeout(() => { add.classList.remove("on"); if (label) label.textContent = t("sh.add"); }, 1400);
-    return;
+$("#tabs").addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (b) render(b.dataset.v); });
+
+/* ================= per-view wiring ================= */
+function wire(v) {
+  if (v === "overview") {
+    const live = $("#live");
+    const ev = () => { const o = ORDERS[Math.floor(Math.random() * ORDERS.length)];
+      return { t: `${o.name} · ${o.item}`, s: `${o.city} · #${P(o.id)}`, v: money(o.total) }; };
+    const draw = () => { live.innerHTML = Array.from({ length: 5 }, ev).map((x) => `<div class="it"><span class="av">${x.t.slice(0, 1)}</span>
+      <span class="tx"><b>${x.t}</b><small>${x.s}</small></span><span class="v">${x.v}</span></div>`).join(""); };
+    draw(); setInterval(() => { if (!document.hidden && view === "overview") draw(); }, 8000);
   }
-  const card = e.target.closest("[data-p]");
-  if (card) open(d.ctx, L(PRODUCTS[+card.dataset.p][0]), { product: +card.dataset.p });
+  if (v === "orders") {
+    const tb = $("#otb"), q = $("#oq"), s = $("#os"), c = $("#oc2");
+    const draw = () => {
+      const qq = q.value.trim().toLowerCase();
+      const list = ORDERS.filter((o) => (!qq || (String(o.id) + o.name + o.item).toLowerCase().includes(qq)) &&
+        (!s.value || o.stn === s.value) && (!c.value || o.city === c.value));
+      $("#oc").textContent = `${P(list.length)} از ${P(ORDERS.length)} سفارش`;
+      tb.innerHTML = list.map((o) => `<tr><td class="code">#${P(o.id)}</td><td>${o.name}</td><td>${o.item}</td><td class="m">${P(o.qty)}</td>
+        <td class="m">${money(o.total)}</td><td>${o.city}</td><td>${chip(o.st, o.stn)}</td><td class="code">${o.at}</td></tr>`).join("") ||
+        `<tr><td colspan="8" style="text-align:center;color:var(--mute);padding:18px">سفارشی پیدا نشد</td></tr>`;
+    };
+    [q, s, c].forEach((el) => el.addEventListener("input", draw)); draw();
+  }
+  if (v === "finance") {
+    $("#settle")?.addEventListener("click", () => toast("درخواست تسویه ثبت شد · تا ۲ روز کاری"));
+    $("#export")?.addEventListener("click", () => toast("خروجی اکسل آماده شد"));
+  }
+  if (v === "payments") {
+    const GW = [["زرین‌پال", "zarinpal.com", true, "۹۲٪ موفق"], ["زیبال", "zibal.ir", true, "۸۹٪ موفق"], ["کیف پول داخلی", "wallet", true, "موجودی ۱۲٫۴ م"], ["درگاه آزمایشی", "sandbox", false, "فقط توسعه"]];
+    $("#gws").innerHTML = GW.map(([n, s, on, m], i) => `<div class="it"><span class="ic">${icon("card")}</span>
+      <span class="tx"><b>${n}</b><small>${s} · ${m}</small></span><button type="button" class="sw" role="switch" aria-pressed="${on}" data-gw="${i}"></button></div>`).join("");
+    $("#gws").addEventListener("click", (e) => { const b = e.target.closest("[data-gw]"); if (!b) return;
+      const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(on)); toast(on ? "درگاه وصل شد" : "درگاه قطع شد"); });
+  }
+  if (v === "settings") {
+    const SET = [
+      ["پرداخت در محل", "فقط برای سفارش‌های زیر ۵ میلیون", true, "wallet"],
+      ["کیف پول", "شارژ و پرداخت با موجودی", true, "card"],
+      ["خرید اقساطی", "۴ قسط، بدون بهره", false, "clock"],
+      ["ارسال رایگان", "سفارش‌های بالای ۳ میلیون", true, "box"],
+      ["مالیات ارزش افزوده", "۹٪ روی همهٔ فاکتورها", true, "check"],
+      ["پیامک سفارش", "در هر تغییر وضعیت", true, "message"],
+      ["ربات تلگرام", "سفارش و پیگیری در چت", true, "send"],
+      ["باشگاه مشتریان", "امتیاز به ازای خرید", false, "star"],
+    ];
+    $("#sets").innerHTML = SET.map(([n, s, on, ic], i) => `<div class="it"><span class="ic">${icon(ic)}</span>
+      <span class="tx"><b>${n}</b><small>${s}</small></span><button type="button" class="sw" role="switch" aria-pressed="${on}" data-set="${i}"></button></div>`).join("");
+    $("#sets").addEventListener("click", (e) => { const b = e.target.closest("[data-set]"); if (!b) return;
+      const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(on));
+      toast(on ? `«${SET[+b.dataset.set][0]}» روشن شد` : `«${SET[+b.dataset.set][0]}» خاموش شد`); });
+  }
+}
+
+let tmr;
+function toast(m) { const el = $("#toast"); el.textContent = m; el.classList.add("on"); clearTimeout(tmr); tmr = setTimeout(() => el.classList.remove("on"), 2200); }
+
+render();
+
+/* ================= cart + checkout: real state, real rules, kept on this device ================= */
+const LS = { cart: "rkShopCart", orders: "rkShopOrders" };
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+let CART = load(LS.cart, {});          /* product name → qty */
+let COUPON = load("rkShopCoupon", "");
+const TAX = 0.09, SHIP = 45_000, FREE_OVER = 3_000_000;
+
+const cartN = $("#cartN"), cartT = $("#cartT");
+function totals() {
+  const lines = Object.entries(CART).map(([n, q]) => { const p = PRODUCTS.find((x) => x.n === n); return p ? { p, q, sum: p.price * q } : null; }).filter(Boolean);
+  const sub = lines.reduce((a, l) => a + l.sum, 0);
+  const disc = COUPON === "RASA30" ? Math.min(500_000, sub * 0.3) : 0;
+  const ship = sub === 0 ? 0 : sub >= FREE_OVER ? 0 : SHIP;
+  const tax = Math.round((sub - disc) * TAX);
+  return { lines, sub, disc, ship, tax, total: Math.max(0, sub - disc + ship + tax) };
+}
+function drawCart() {
+  const t = totals(), n = t.lines.reduce((a, l) => a + l.q, 0);
+  cartN.textContent = P(n); cartT.textContent = t.total ? M(t.total) : "";
+  $("#cartBody").innerHTML = t.lines.length ? t.lines.map(({ p, q, sum }) => `<div class="sh-line">
+      <span class="q"><button data-m="${p.n}">−</button><b>${P(q)}</b><button data-p="${p.n}">+</button></span>
+      <span class="n">${p.n}</span><span class="p">${money(sum)}</span></div>`).join("")
+    : `<div style="padding:24px;text-align:center;color:var(--mute);font-size:12.5px">سبد خالی است.<br>از تب «محصولات» کالا اضافه کن.</div>`;
+  $("#cartSum").innerHTML = `<div class="r"><span>جمع کالاها</span><b>${money(t.sub)}</b></div>
+    ${t.disc ? `<div class="r"><span>تخفیف RASA30</span><b>− ${money(t.disc)}</b></div>` : ""}
+    <div class="r"><span>ارسال</span><b>${t.ship ? money(t.ship) : "رایگان"}</b></div>
+    <div class="r"><span>مالیات ۹٪</span><b>${money(t.tax)}</b></div>
+    <div class="r total"><span>مبلغ قابل پرداخت</span><b>${money(t.total)}</b></div>`;
+  save(LS.cart, CART); save("rkShopCoupon", COUPON);
+}
+const openCart = (on = true) => $("#cart").classList.toggle("open", on);
+$("#cartBtn").addEventListener("click", () => openCart(!$("#cart").classList.contains("open")));
+$("#cartX").addEventListener("click", () => openCart(false));
+$("#cart").addEventListener("click", (e) => {
+  const p = e.target.closest("[data-p]"), m = e.target.closest("[data-m]");
+  if (p) { CART[p.dataset.p] = (CART[p.dataset.p] || 0) + 1; drawCart(); }
+  if (m) { const k = m.dataset.m; CART[k] = (CART[k] || 0) - 1; if (CART[k] <= 0) delete CART[k]; drawCart(); }
 });
-
-/* live order feed */
-const evFor = (g, at) => {
-  const p = g.pick(PRODUCTS), qty = g.int(1, 2);
-  return { at, icon: "cart", title: t("sh.newOrder", { c: g.code() }), sub: `${L(p[0])} · ${t("sh.units", { n: num(qty) })}`, value: moneyText(p[2] * qty) };
-};
-const fg = gen("shop-live");
-d.add(() => {
-  renderStrip(); syncCart();
-  feed($("#feed"), Array.from({ length: 8 }, (_, i) => evFor(gen("shop-ev" + i), new Date(Date.now() - (i * i * 29 + 4) * 60e3))), { max: 5 });
+$("#applyC").addEventListener("click", () => {
+  const v = $("#coupon").value.trim().toUpperCase();
+  if (v === "RASA30") { COUPON = v; toast("کد تخفیف اعمال شد · ۳۰٪ تا سقف ۵۰۰ هزار"); }
+  else { COUPON = ""; toast("کد معتبر نیست"); }
+  drawCart();
 });
-d.every(12000, () => feedPush($("#feed"), evFor(fg, new Date())));
-
-/* shipping today (front-end only, three clickable stats) */
-const SHIP = [["sh.shipPrep", "wait", "box"], ["sh.shipWay", "shipped", "cart"], ["sh.shipDone", "done", "check"]];
-const shipEl = $("#ship");
-shipEl.addEventListener("click", (e) => { const b = e.target.closest("[data-s]"); if (b) open(d.ctx, t("sh.st." + b.dataset.s), { status: b.dataset.s }); });
-d.add((c) => {
-  const g = c.gen("ship"), vals = [g.int(8, 24), g.int(20, 46), g.int(70, 150)];
-  shipEl.innerHTML = SHIP.map(([k, key, iconName], i) => `<button type="button" class="rk-stat sh-shipbtn" data-s="${key}">
-    <small>${ic(iconName)}<span>${esc(t(k))}</span></small><b class="num">${num(vals[i])}</b></button>`).join("");
+$("#pay").addEventListener("click", () => {
+  const t = totals();
+  if (!t.lines.length) return toast("سبد خالی است");
+  const id = 8422 + load(LS.orders, []).length;
+  const order = { id, at: new Date().toISOString(), lines: t.lines.map(({ p, q }) => ({ n: p.n, q, price: p.price })), total: t.total, st: "info", stn: "در حال آماده‌سازی", name: "خریدار نمونه", city: "تهران" };
+  const all = load(LS.orders, []); all.unshift(order); save(LS.orders, all);
+  t.lines.forEach(({ p, q }) => { p.stock = Math.max(0, p.stock - q); p.sold += q; });
+  CART = {}; COUPON = ""; $("#coupon").value = ""; drawCart();
+  $("#cartBody").innerHTML = `<div class="sh-receipt"><b>سفارش #${P(id)} ثبت شد</b>
+    <span>${t.lines.map((l) => `${l.p.n} × ${P(l.q)}`).join(" · ")}</span>
+    <span>مبلغ: ${money(t.total)} · مالیات: ${money(t.tax)} · ارسال: ${t.ship ? money(t.ship) : "رایگان"}</span>
+    <span style="color:var(--ok);font-weight:900">پرداخت موفق · درگاه زرین‌پال (نمایشی)</span>
+    <span style="color:var(--mute)">سفارش در تب «سفارش‌ها» ذخیره شد و روی همین دستگاه می‌ماند.</span></div>`;
+  ORDERS.unshift({ id, name: "خریدار نمونه", city: "تهران", item: t.lines[0].p.n, qty: t.lines[0].q, total: t.total, st: "info", stn: "در حال آماده‌سازی", at: "الان" });
+  toast(`سفارش #${P(id)} ثبت شد`);
 });
-d.cell($("[data-cell=live]"), { name: "shopfront", csv: () => ({ cols: [{ key: "p", label: t("sh.c.product") }, { key: "c", label: t("sh.c.cat") }, { key: "price", label: t("sh.c.amount") }, { key: "stock", label: t("sh.c.stock") }],
-  rows: PRODUCTS.map((p, i) => ({ p: L(p[0]), c: L(CATS[p[1]]), price: p[2], stock: STOCK[i] })) }) });
-
-/* ---------- funnel: visits → cart → checkout → purchase ---------- */
-const funnelData = (c) => {
-  const g = c.gen("funnel"), buys = Math.round(c.pair("orders", BASE.ord).value * 0.94);
-  const checkout = Math.round(buys * g.float(1.55, 1.8)), cart = Math.round(checkout * g.float(1.6, 1.9));
-  const visits = Math.round(cart * g.float(9, 12));
-  return [{ name: t("sh.f1"), value: visits }, { name: t("sh.f2"), value: cart }, { name: t("sh.f3"), value: checkout }, { name: t("sh.f4"), value: buys }];
-};
-const fnl = plot($("#cFunnel"), () => ({}), (p) => d.drill({ title: t("sh.sessions"), chip: [t(STAGES[p.dataIndex]), d.ctx.span], cols: SESS_COLS(), rows: sessions(d.ctx, p.dataIndex), name: "sessions" }));
-d.add((c) => fnl.set((tk) => funnelOpt(tk, funnelData(c))));
-d.cell($("[data-cell=funnel]"), { chart: fnl, name: "funnel", csv: () => ({ cols: [{ key: "s", label: t("sh.c.stage") }, { key: "v", label: t("sh.c.count") }],
-  rows: funnelData(d.ctx).map((x) => ({ s: x.name, v: x.value })) }) });
-
-/* ---------- purchase hours: hour × weekday, values are order counts ---------- */
-const HW = HRS.map((h) => Math.exp(-((h - 21) ** 2) / 7) * 0.9 + Math.exp(-((h - 12.5) ** 2) / 8) * 0.55 + Math.exp(-((h - 9.5) ** 2) / 10) * 0.22);
-const HWS = HW.reduce((a, b) => a + b, 0);
-const heat = (c) => {
-  const g = c.gen("heat"), occ = c.unit === "day" ? c.n / 7 : c.unit === "month" ? (c.n * 30.4) / 7 : 1;
-  return HRS.flatMap((h, x) => WDAY.map((w, wi) => [x, wi, Math.round(BASE.ord * DAYW[wi] * (HW[x] / HWS) * occ * g.float(0.85, 1.15))]));
-};
-const hc = plot($("#cHeat"), () => ({}), (p) => open(d.ctx, [t(DAYS[p.value[1]]), t("sh.hour", { h: num(HRS[p.value[0]]) })], { weekday: WDAY[p.value[1]], hour: HRS[p.value[0]] }));
-d.add((c) => hc.set((tk) => heatOpt(tk, DAYS.map((k) => t(k)), HRS.map((h) => num(h)), heat(c))));
-d.cell($("[data-cell=heat]"), { chart: hc, name: "purchase-hours", csv: () => ({ cols: [{ key: "w", label: t("sh.c.day") }, { key: "h", label: t("sh.c.hour") }, { key: "v", label: t("sh.c.count") }],
-  rows: heat(d.ctx).map(([x, w, v]) => ({ w: t(DAYS[w]), h: HRS[x], v })) }) });
-
-/* ---------- best sellers ---------- */
-const prodRows = (c) => {
-  const g = c.gen("bestsell"), scale = c.pair("orders", BASE.ord).value / BASE.ord;
-  return PRODUCTS.map((p, i) => {
-    const u = Math.round(scale * g.float(9, 26) * (8 - i * 0.7));
-    return { name: L(p[0]), cat: L(CATS[p[1]]), units: u, value: u * p[2], i };
-  }).sort((a, b) => b.value - a.value);
-};
-d.add((c) => ranked($("#best"), prodRows(c).map((x) => ({ ...x, sub: `${x.cat} · ${t("sh.units", { n: num(x.units) })}` })), { fmt: moneyText, onPick: (x) => open(d.ctx, x.name, { product: x.i }) }));
-d.cell($("[data-cell=best]"), { name: "best-sellers", csv: () => ({ cols: [{ key: "name", label: t("sh.c.product") }, { key: "cat", label: t("sh.c.cat") }, { key: "units", label: t("sh.c.units") }, { key: "value", label: t("sh.c.amount") }], rows: prodRows(d.ctx) }) });
-
-/* ---------- categories: share of revenue ---------- */
-const catShare = (c) => {
-  const g = c.gen("cats"), tot = c.pair("rev", BASE.ord * BASE.price).value;
-  return CATS.map((x, i) => ({ name: L(x), value: Math.round(tot * CATW[i] * g.float(0.9, 1.1)), i }));
-};
-const cat = plot($("#cCats"), () => ({}), (p) => open(d.ctx, p.name, { cat: p.data.i }));
-d.add((c) => cat.set((tk) => roseOpt(tk, catShare(c), { money: true })));
-d.cell($("[data-cell=cats]"), { chart: cat, name: "categories", csv: () => ({ cols: [{ key: "name", label: t("sh.c.cat") }, { key: "value", label: t("sh.rev") }], rows: catShare(d.ctx) }) });
-
-/* ---------- trend: revenue and orders, each with its previous period ---------- */
-const trRev = plot($("#cTre"), () => ({}), (p) => open(d.ctx, d.ctx.full(p.dataIndex), { bucket: p.dataIndex }));
-const trOrd = plot($("#cTro"), () => ({}), (p) => open(d.ctx, d.ctx.full(p.dataIndex), { bucket: p.dataIndex }));
-d.add((c) => {
-  trRev.set((tk) => trendOpt(tk, c, { money: true, lines: [{ name: t("sh.tRev"), data: c.series("rev", BASE.ord * BASE.price), kind: "bar" }], prev: c.series("rev", BASE.ord * BASE.price, { prev: true }) }));
-  trOrd.set((tk) => trendOpt(tk, c, { lines: [{ name: t("sh.tOrders"), data: c.series("orders", BASE.ord), kind: "bar" }], prev: c.series("orders", BASE.ord, { prev: true }) }));
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-add]"); if (!b) return;
+  const p = PRODUCTS[+b.dataset.add];
+  CART[p.n] = (CART[p.n] || 0) + 1; drawCart(); openCart(true); toast(`«${p.n}» به سبد رفت`);
 });
-d.cell($("[data-cell=trend]"), { chart: trRev, name: "revenue-trend", csv: () => ({ cols: [{ key: "l", label: t("sh.c.at") }, { key: "r", label: t("sh.tRev") }, { key: "o", label: t("sh.tOrders") }],
-  rows: d.ctx.labels.map((_, i) => ({ l: d.ctx.full(i), r: d.ctx.series("rev", BASE.ord * BASE.price)[i], o: d.ctx.series("orders", BASE.ord)[i] })) }) });
+drawCart();
 
-/* ---------- month target ---------- */
-const monthTarget = (c) => {
-  const now = new Date(), dim = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate(), day = now.getDate();
-  const g = gen("shop-target|" + now.getMonth()), per = BASE.ord * BASE.price;
-  return { value: per * day * g.float(0.9, 1.06), target: per * dim * 1.08, pace: day / dim, now };
-};
-d.add((c) => {
-  const m = monthTarget(c);
-  $("#monthName").textContent = dateFmt({ month: "long", year: "numeric" }).format(m.now);
-  goal($("#goal"), { value: m.value, target: m.target, pace: m.pace, label: t("sh.mtd"), fmt: moneyText });
-  $("#fc").textContent = moneyText(m.value / m.pace);
-  $("#left").textContent = moneyText(Math.max(0, m.target - m.value));
-});
-d.cell($("[data-cell=target]"), { name: "month-target", csv: () => { const m = monthTarget(d.ctx); return { cols: [{ key: "k", label: t("sh.goal") }, { key: "v", label: t("sh.c.amount") }],
-  rows: [{ k: t("sh.mtd"), v: m.value }, { k: t("sh.forecast"), v: m.value / m.pace }, { k: t("sh.goal"), v: m.target }, { k: t("sh.left"), v: Math.max(0, m.target - m.value) }] }; } });
-/* ------------------------------------------------------------------ branding
-   Each section owns its identity. brandScope keeps this page's saved brand apart
-   from the other dashboards on the same device. */
+
 brandScope("shop");
 if (!brand().name) setBrand({ name: "فروشگاه رسا", tagline: "ویترین زنده و سفارش", mark: "ف" });
 applyBrand();
 try { const m = JSON.parse(localStorage.getItem("rkThemeCfg") || "{}").mode; document.documentElement.dataset.theme = m === "light" || m === "dark" ? m : "light"; } catch { document.documentElement.dataset.theme = "light"; }
-superAdmin({ page: t("sh.t2") });
+superAdmin({ page: "فروشگاه" });
+
+botDock({
+  name: "فروشگاه رسا", tagline: "سفارش و پیگیری",
+  menu: [["سفارش‌های من", ""], ["پیگیری مرسوله", ""], ["پیشنهاد امروز", ""], ["پشتیبانی", ""], ["کد تخفیف", ""], ["بازگشت کالا", ""]],
+  replies: {
+    "سفارش‌های من": "۲ سفارش باز:\n• ۸۴۲۱ — کیف چرم — در حال بسته‌بندی\n• ۸۳۹۲ — شال ابریشم — ارسال‌شده",
+    "پیگیری مرسوله": "مرسولهٔ ۸۳۹۲ امروز به مرکز توزیع تهران رسید.\nتحویل تخمینی: فردا تا ۱۸:۰۰.",
+    "پیشنهاد امروز": "عطر گل سرخ ۳۰٪ تخفیف تا نیمه‌شب.\nکد: RASA30",
+    "پشتیبانی": "سؤالت را بنویس؛ کارشناس تا ۱۵ دقیقه جواب می‌دهد.",
+    "کد تخفیف": "کد فعال: RASA30 (۳۰٪ تا سقف ۵۰۰ هزار تومان).",
+    "بازگشت کالا": "تا ۷ روز پس از تحویل، بدون دلیل.\nبرای شروع، شمارهٔ سفارش را بفرست.",
+  },
+  fallback: "این را به تیم فروش دادم. برای دیدن سریع‌تر، یکی از دکمه‌های پایین را بزن.",
+});
 </script>
+</body>
+</html>

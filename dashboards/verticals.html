@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark" data-palette="rasa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>بستهٔ صنف‌ها · رسا</title>
+<meta name="description" content="شش صنف، یک موتور: خبرگزاری، گالری هنر، ورزش و مسابقات، بلیط تئاتر، رستوران و کافه، گلخانه.">
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/rasa.css">
+<link rel="stylesheet" href="../kit/dash.css">
+<style>
+.vt{--gap:12px}
+.vt-hero{position:relative;overflow:clip;isolation:isolate;border-radius:var(--r-hero);padding:16px 18px;color:#fff;
+  background:var(--grad-night);border:1px solid color-mix(in oklch,#fff 12%,transparent)}
+.vt-hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.55;pointer-events:none;
+  background:radial-gradient(60% 120% at 12% 0%,color-mix(in oklch,var(--pri) 44%,transparent),transparent 62%),
+             radial-gradient(50% 110% at 92% 100%,color-mix(in oklch,var(--accent) 30%,transparent),transparent 60%)}
+.vt-hero h2{margin:6px 0 0;font-size:clamp(19px,2.4vw,26px);font-weight:900}
+.vt-hero p{margin:5px 0 0;font-size:13px;color:color-mix(in oklch,#fff 76%,transparent);max-width:46em}
+.vt-pick{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.vt-pick button{display:inline-flex;align-items:center;gap:6px;height:32px;padding-inline:11px;border-radius:99px;border:1px solid var(--line);
+  background:var(--card);color:var(--mute);font:inherit;font-size:11.5px;font-weight:900;cursor:pointer;transition:.18s}
+.vt-pick button svg{width:14px;height:14px}
+.vt-pick button[aria-pressed=true]{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+.vt-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+@media (max-width:900px){.vt-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.vt-k{display:grid;gap:3px;padding:11px 12px;border-radius:13px;border:1px solid var(--line);background:var(--card);min-width:0}
+.vt-k .l{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:900;color:var(--mute)}
+.vt-k .l svg{width:13px;height:13px;color:var(--pri)}
+.vt-k b{font-size:clamp(17px,2vw,22px);font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vt-k .d{font-size:10.5px;font-weight:900;color:var(--ok)}
+.vt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:9px}
+.vt-card{display:grid;gap:6px;padding:11px;border-radius:13px;border:1px solid var(--line);background:var(--card);cursor:pointer;transition:.2s}
+.vt-card:hover{border-color:color-mix(in oklch,var(--pri) 44%,var(--line));transform:translateY(-2px)}
+.vt-card .top{display:flex;align-items:center;gap:7px}
+.vt-card .av{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;flex:none;
+  background:color-mix(in oklch,var(--pri) 14%,var(--card));color:var(--pri);font-size:12px;font-weight:900}
+.vt-card .id{display:grid;gap:0;min-width:0;line-height:1.35}
+.vt-card .id b{font-size:12.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vt-card .id small{font-size:10.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vt-card .meta{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11px;font-weight:900}
+.vt-card .meta b{font-variant-numeric:tabular-nums}
+.vt-card .chip{font-size:9.5px;padding:2px 6px;border-radius:5px;border:1px solid var(--line);color:var(--mute);font-weight:900}
+.vt-card .chip.ok{color:var(--ok);border-color:color-mix(in oklch,var(--ok) 40%,var(--line))}
+.vt-card .chip.w{color:var(--warn);border-color:color-mix(in oklch,var(--warn) 40%,var(--line))}
+.vt-auto{display:grid;gap:6px}
+.vt-auto .it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 9px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+.vt-auto .ic{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:color-mix(in oklch,var(--pri) 12%,transparent);color:var(--pri);font-size:11px}
+.vt-auto .tx{display:grid;gap:0;line-height:1.4;min-width:0}
+.vt-auto .tx b{font-size:11.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vt-auto .tx small{font-size:10.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vt-auto .on{font-size:9.5px;font-weight:900;color:var(--ok);border:1px solid color-mix(in oklch,var(--ok) 40%,var(--line));padding:1px 5px;border-radius:5px}
+.vt-feed{display:grid;gap:4px;max-height:220px;overflow:auto}
+.vt-feed .it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:7px;align-items:center;padding:6px 7px;border-radius:8px}
+.vt-feed .it:hover{background:var(--bg-2)}
+.vt-feed .d{width:6px;height:6px;border-radius:50%;background:var(--live-1)}
+.vt-feed .tx{font-size:11.5px;line-height:1.5;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vt-feed .t{font-size:10px;color:var(--mute);font-weight:800}
+.vt-toast{position:fixed;inset-block-end:20px;inset-inline-start:50%;translate:-50% 0;z-index:2000;padding:10px 14px;border-radius:99px;
+  background:var(--ink);color:var(--bg);font-size:12.5px;font-weight:900;box-shadow:0 18px 40px -18px #000;opacity:0;pointer-events:none;transition:.2s}
+.vt-toast.on{opacity:1;translate:-50% -6px}
+</style>
+</head>
+<body>
+<main class="rk-main rk-dash vt" data-dash>
+  <header class="rk-page-head">
+    <div class="rk-page-title"><span class="rk-title-mark"><i data-ic="layers"></i></span>
+      <div><h1><span data-brand>رسا</span> <span class="rk-grad">بستهٔ صنف‌ها</span></h1>
+        <div class="rk-dash-sub"><i class="rk-dot"></i><span id="sub">شش صنف، یک موتور خودکار</span></div></div></div>
+  </header>
+
+  <div class="vt-pick" id="pick"></div>
+
+  <section class="vt-hero">
+    <h2 id="h2">یک موتور، شش ویترین</h2>
+    <p id="p">صنف را انتخاب کن: برند، پالت، شاخص‌ها و ویترین همان لحظه عوض می‌شوند. همه چیز فرانت‌اند و قابل توسعه است.</p>
+  </section>
+
+  <section class="vt-kpis" id="kpis" style="margin-top:10px"></section>
+
+  <section class="rk-dash-bento" style="margin-top:10px">
+    <article class="rk-card rk-cell s8"><header class="rk-cell-head"><div class="t"><b id="shopT">ویترین</b><small id="shopS"></small></div></header>
+      <div class="body" style="justify-content:flex-start"><div class="vt-grid" id="grid"></div></div></article>
+
+    <article class="rk-card rk-cell s4"><header class="rk-cell-head"><div class="t"><b>خودکارسازی</b><small>قواعد فعال</small></div></header>
+      <div class="body" style="justify-content:flex-start"><div class="vt-auto" id="auto"></div></div></article>
+
+    <article class="rk-card rk-cell s12"><header class="rk-cell-head"><div class="t"><b>جریان زنده</b><small>همین حالا</small></div></header>
+      <div class="body" style="justify-content:flex-start"><div class="vt-feed" id="feed"></div></div></article>
+  </section>
+</main>
+<div class="vt-toast" id="toast"></div>
+
+<script type="module">
+import { register, num } from "../kit/i18n.js";
+import { shell, icon } from "../kit/layout.js";
+import { DASH_NAV, DASH_TABS } from "../kit/dash.js";
+import { brandScope, brand, setBrand, applyBrand, superAdmin } from "../kit/branding.js";
+import { botDock } from "../kit/bot.js";
+import { faNum } from "../kit/money.js";
+
+register({ fa: { "vt.brand": "رسا" }, ar: { "vt.brand": "رسا" }, en: { "vt.brand": "Rasa" } });
+shell({ active: "verticals", nav: DASH_NAV, tabs: DASH_TABS, home: "index.html" });
+const $ = (s) => document.querySelector(s);
+const P = (n) => faNum(n);
+
+/* ================= six verticals ================= */
+const V = [
+  {
+    id: "news", n: "خبرگزاری", ic: "globe", palette: "isfahan", brand: "رسا خبر", tag: "خبر، تحلیل، آرشیو",
+    kpis: [["خبر امروز", 184, "+۱۲٪"], ["بازدید", 482000, "+۸٪"], ["خبرنامه", 12400, "+۳٪"], ["درآمد تبلیغ", "۴۲ م", "+۱۴٪"]],
+    shop: ["تیترهای داغ", "آخرین انتشارها"], items: [
+      ["اقتصاد", "بازار امروز: طلا و دلار در چه مسیری‌اند؟", "۱۲ دقیقه پیش", "داغ"],
+      ["ورزش", "دربی پایتخت؛ ترکیب احتمالی دو تیم", "۳۴ دقیقه پیش", "تازه"],
+      ["فناوری", "هوش مصنوعی و آیندهٔ خبرنگاری", "۱ ساعت پیش", ""],
+      ["فرهنگ", "جشنوارهٔ تئاتر؛ برنامهٔ امروز", "۲ ساعت پیش", ""],
+      ["خودرو", "قیمت‌های جدید بازار خودرو", "۳ ساعت پیش", "پربازدید"],
+      ["سلامت", "خواب و تمرکز؛ آنچه باید بدانیم", "۴ ساعت پیش", ""],
+    ],
+    auto: [["انتشار خودکار", "از خبرگزاری‌ها، با ویرایش"], ["خلاصهٔ هوشمند", "۳ خط برای خبرنامه"], ["آرشیو و برچسب", "دسته‌بندی و جست‌وجو"]],
+    feed: ["خبر تازه از خبرگزاری فارس", "خبرنامهٔ صبحگاهی ارسال شد", "۳ خبر آرشیو و برچسب خورد", "تیتر داغ به روز شد"],
+  },
+  {
+    id: "art", n: "گالری هنر", ic: "palette", palette: "kerman", brand: "رسا هنر", tag: "فروش اثر، سفارش، نمایشگاه",
+    kpis: [["اثر فعال", 96, "+۶٪"], ["فروش ماه", "۳۸ م", "+۲۲٪"], ["سفارش سفارشی", 14, "+۳"], ["بازدید گالری", 8200, "+۱۱٪"]],
+    shop: ["ویترین آثار", "سفارش‌های سفارشی"], items: [
+      ["مینیاتور", "باغ ایرانی · آبرنگ روی تخت", "۴٫۸ م", "موجود"],
+      ["خطاطی", "نستعلیق · «دل من»", "۲٫۴ م", "موجود"],
+      ["نقاشی", "شب کویر · اکریلیک", "۶٫۲ م", "رزرو"],
+      ["سرامیک", "ست فنجان لعاب‌دار", "۱٫۹ م", "موجود"],
+      ["چاپ", "ترنج · چاپ محدود ۱/۵۰", "۳٫۱ م", "موجود"],
+      ["سفارشی", "پرترهٔ خانوادگی", "از ۵ م", "۴ هفته"],
+    ],
+    auto: [["فروش خودکار", "پرداخت، فاکتور، ارسال"], ["گواهی اصالت", "برای هر اثر"], ["نمایشگاه", "صفحهٔ اختصاصی و دعوت‌نامه"]],
+    feed: ["فروش «باغ ایرانی» ثبت شد", "سفارش سفارشی جدید", "گواهی اصالت صادر شد", "۳ بازدیدکنندهٔ نمایشگاه ثبت‌نام کردند"],
+  },
+  {
+    id: "sport", n: "ورزش و مسابقات", ic: "target", palette: "rasa", brand: "رسا ورزش", tag: "لیگ، مسابقه، ثبت‌نام",
+    kpis: [["مسابقهٔ فعال", 12, "+۲"], ["ثبت‌نام", 486, "+۱۸٪"], ["تماشاگر", 12400, "+۹٪"], ["درآمد", "۲۶ م", "+۱۶٪"]],
+    shop: ["مسابقات", "ثبت‌نام‌ها"], items: [
+      ["فوتبال", "لیگ محلات · هفتهٔ ۵", "شنبه ۱۶:۰۰", "ثبت‌نام"],
+      ["والیبال", "جام رسا · نیمه‌نهایی", "یکشنبه ۱۸:۰۰", "پر"],
+      ["دوچرخه", "تور کوهستان · ۴۰ کیلومتر", "جمعه ۰۷:۰۰", "ثبت‌نام"],
+      ["شطرنج", "مسابقهٔ سریع · ۹ دور", "پنجشنبه ۱۷:۰۰", "ثبت‌نام"],
+      ["بسکتبال", "لیگ نوجوانان", "دوشنبه ۱۷:۳۰", "پر"],
+      ["دویدن", "۱۰ کیلومتر شهری", "جمعه ۰۶:۳۰", "ثبت‌نام"],
+    ],
+    auto: [["ثبت‌نام و پرداخت", "ظرفیت و لیست انتظار"], ["جدول و نتیجه", "به‌روزرسانی زنده"], ["یادآوری", "پیامک روز مسابقه"]],
+    feed: ["ثبت‌نام جدید در لیگ محلات", "نتیجهٔ والیبال ثبت شد", "ظرفیت دوچرخه ۸۰٪ پر شد", "یادآوری مسابقه ارسال شد"],
+  },
+  {
+    id: "ticket", n: "بلیط تئاتر", ic: "tag", palette: "night", brand: "رسا بلیط", tag: "نمایش، صندلی، ورود",
+    kpis: [["نمایش فعال", 7, "+۱"], ["بلیط فروخته", 1240, "+۲۴٪"], ["درآمد", "۶۸ م", "+۱۹٪"], ["حضور", "۹۲٪", "+۳٪"]],
+    shop: ["نمایش‌ها", "صندلی‌ها"], items: [
+      ["تئاتر", "هملت · سالن اصلی", "امشب ۱۹:۳۰", "۲۴ صندلی"],
+      ["تئاتر", "مرگ فروشنده · سالن ۲", "فردا ۱۸:۰۰", "۱۱ صندلی"],
+      ["کنسرت", "گروه رسا · تالار وحدت", "پنجشنبه ۲۰:۰۰", "پر"],
+      ["تئاتر", "شب‌های سفید", "جمعه ۱۹:۰۰", "۳۸ صندلی"],
+      ["نمایش کودک", "قصه‌های خوب", "شنبه ۱۷:۰۰", "۵۲ صندلی"],
+      ["استندآپ", "شب خنده", "یکشنبه ۲۱:۰۰", "۱۶ صندلی"],
+    ],
+    auto: [["رزرو صندلی", "قفل ۱۰ دقیقه‌ای و پرداخت"], ["بلیط دیجیتال", "QR و کنترل ورود"], ["لغو و بازپرداخت", "خودکار تا ۲۴ ساعت"]],
+    feed: ["۲ بلیط برای هملت فروخته شد", "QR ورود اسکن شد", "یک صندلی آزاد شد", "بازپرداخت ثبت شد"],
+  },
+  {
+    id: "cafe", n: "رستوران و کافه", ic: "flower", palette: "shiraz", brand: "رسا کافه", tag: "منو، رزرو، سفارش",
+    kpis: [["سفارش امروز", 148, "+۱۲٪"], ["رزرو میز", 26, "+۵"], ["میانگین سبد", "۳۸۰ هـ", "+۴٪"], ["رضایت", "۴٫۷", "+۰٫۲"]],
+    shop: ["منوی امروز", "میزها"], items: [
+      ["صبحانه", "املت ترافل · نان تازه", "۴۸۰ هـ", "موجود"],
+      ["نوشیدنی", "لاته وانیل", "۱۸۰ هـ", "موجود"],
+      ["غذای اصلی", "ریزوتو قارچ", "۶۸۰ هـ", "موجود"],
+      ["دسر", "چیزکیک لیمو", "۲۴۰ هـ", "۳ عدد"],
+      ["قهوه", "اسپرسو دوبل", "۱۲۰ هـ", "موجود"],
+      ["میز", "میز کنار پنجره · ۴ نفره", "رزرو", "امشب"],
+    ],
+    auto: [["رزرو میز", "تقویم و یادآوری"], ["سفارش QR", "منو روی میز"], ["موجودی", "توقف خودکار آیتم تمام‌شده"]],
+    feed: ["رزرو میز برای ۴ نفر", "سفارش QR ثبت شد", "چیزکیک به ۲ عدد رسید", "یادآوری رزرو ارسال شد"],
+  },
+  {
+    id: "farm", n: "گلخانه و مساقات", ic: "flower", palette: "jahesh", brand: "رسا سبز", tag: "آبیاری، اقلیم، برداشت",
+    kpis: [["کرت فعال", 24, "+۲"], ["رطوبت خاک", "۴۲٪", "−۳٪"], ["آبیاری امروز", "۱۸۰۰ لیتر", "−۸٪"], ["برداشت", "۳۲۰ کیلو", "+۱۲٪"]],
+    shop: ["کرت‌ها", "زمان‌بندی"], items: [
+      ["گلخانه ۱", "گوجه · هفتهٔ ۶", "رطوبت ۴۵٪", "آبیاری"],
+      ["گلخانه ۲", "خیار · هفتهٔ ۴", "رطوبت ۳۸٪", "کم"],
+      ["کرت باز", "کاهو · برداشت", "رطوبت ۵۲٪", "آماده"],
+      ["گلخانه ۳", "فلفل دلمه", "رطوبت ۴۰٪", "آبیاری"],
+      ["باغ", "انار · آبیاری قطره‌ای", "رطوبت ۳۴٪", "کم"],
+      ["انبار", "بسته‌بندی و ارسال", "۳۲۰ کیلو", "آماده"],
+    ],
+    auto: [["آبیاری هوشمند", "بر اساس رطوبت و هوا"], ["هشدار اقلیم", "سرما، باد، گرما"], ["برداشت", "زمان‌بندی و بسته‌بندی"]],
+    feed: ["آبیاری گلخانه ۱ انجام شد", "هشدار رطوبت پایین کرت باغ", "برداشت کاهو ثبت شد", "سفارش عمده ثبت شد"],
+  },
+];
+
+/* ================= render ================= */
+let cur = V[0];
+const pick = $("#pick");
+pick.innerHTML = V.map((v, i) => `<button type="button" data-i="${i}" aria-pressed="${i === 0}">${icon(v.ic)}${v.n}</button>`).join("");
+
+function draw() {
+  const v = cur;
+  document.documentElement.dataset.palette = v.palette;
+  document.querySelector("[data-brand]").textContent = v.brand;
+  $("#sub").textContent = `${v.n} · ${v.tag}`;
+  $("#h2").textContent = v.brand;
+  $("#p").textContent = `${v.n}: ${v.tag}. همهٔ فرایندها — از ویترین تا پیگیری — خودکار و آمادهٔ اتصال.`;
+  $("#kpis").innerHTML = v.kpis.map(([l, val, d], i) => `<article class="vt-k"><span class="l">${icon(["chart", "users", "cart", "wallet"][i])}${l}</span>
+    <b>${typeof val === "number" ? P(val) : val}</b><span class="d">${d} نسبت به دورهٔ قبل</span></article>`).join("");
+  $("#shopT").textContent = v.shop[0];
+  $("#shopS").textContent = v.shop[1];
+  $("#grid").innerHTML = v.items.map(([cat, title, meta, badge]) => `<article class="vt-card">
+    <div class="top"><span class="av">${title.slice(0, 1)}</span><span class="id"><b>${title}</b><small>${cat}</small></span></div>
+    <div class="meta"><b>${meta}</b>${badge ? `<span class="chip ${badge === "پر" || badge === "کم" ? "w" : "ok"}">${badge}</span>` : ""}</div></article>`).join("");
+  $("#auto").innerHTML = v.auto.map(([n, s]) => `<div class="it"><span class="ic">${icon("zap")}</span>
+    <span class="tx"><b>${n}</b><small>${s}</small></span><span class="on">فعال</span></div>`).join("");
+  $("#feed").innerHTML = v.feed.map((f, i) => `<div class="it"><span class="d"></span><span class="tx">${f}</span><span class="t">${P(i + 1)} دقیقه پیش</span></div>`).join("");
+  pick.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(V[+b.dataset.i] === cur)));
+  try { setBrand({ name: v.brand, tagline: v.tag, mark: v.brand.slice(0, 1), palette: v.palette }); } catch {}
+}
+pick.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-i]"); if (!b) return;
+  cur = V[+b.dataset.i]; draw(); toast(`صنف «${cur.n}» بارگذاری شد`);
+});
+
+let tmr;
+function toast(m) { const el = $("#toast"); el.textContent = m; el.classList.add("on"); clearTimeout(tmr); tmr = setTimeout(() => el.classList.remove("on"), 2200); }
+
+/* ================= branding + bot ================= */
+brandScope("verticals");
+if (!brand().name) setBrand({ name: cur.brand, tagline: cur.tag, mark: cur.brand.slice(0, 1) });
+applyBrand();
+try { const m = JSON.parse(localStorage.getItem("rkThemeCfg") || "{}").mode; document.documentElement.dataset.theme = m === "light" || m === "dark" ? m : "dark"; } catch { document.documentElement.dataset.theme = "dark"; }
+superAdmin({ page: "صنف‌ها" });
+draw();
+
+botDock({
+  name: "رسا صنف", tagline: "شش ویترین",
+  menu: [["خبرگزاری", ""], ["گالری هنر", ""], ["ورزش و مسابقات", ""], ["بلیط تئاتر", ""], ["رستوران و کافه", ""], ["گلخانه"]],
+  replies: {
+    "خبرگزاری": "۱۸۴ خبر امروز · ۴۸۲ هزار بازدید.\nخبرنامهٔ صبحگاهی ارسال شد.",
+    "گالری هنر": "۹۶ اثر فعال · ۳۸ م فروش ماه.\n۲ سفارش سفارشی در انتظار تأیید.",
+    "ورزش و مسابقات": "۱۲ مسابقهٔ فعال · ۴۸۶ ثبت‌نام.\nوالیبال پر شده؛ لیست انتظار باز است.",
+    "بلیط تئاتر": "۷ نمایش · ۱٬۲۴۰ بلیط فروخته.\nهملت امشب ۲۴ صندلی دارد.",
+    "رستوران و کافه": "۱۴۸ سفارش امروز · ۲۶ رزرو میز.\nمیز کنار پنجره امشب آزاد است.",
+    "گلخانه": "۲۴ کرت · رطوبت میانگین ۴۲٪.\nکرت باغ نیاز به آبیاری دارد.",
+  },
+  fallback: "این را به تیم صنف دادم. برای کارهای سریع، یکی از دکمه‌ها را بزن.",
+});
+</script>
+</body>
+</html>

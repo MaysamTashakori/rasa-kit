@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark" data-palette="isfahan">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>رسا نقشه · نقشهٔ واقعی ایران</title>
+<meta name="description" content="نقشهٔ واقعی ایران روی OpenStreetMap با مرزهای واقعی استان‌ها، از کشور تا محله، و مسیریابی.">
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/rasa.css">
+<link rel="stylesheet" href="../kit/dash.css">
+<link rel="stylesheet" href="../vendor/leaflet/leaflet.css">
+<script src="../vendor/leaflet/leaflet.js" defer></script>
+<style>
+.mp{--gap:12px}
+.mp-crumb{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px;font-weight:900;color:var(--mute)}
+.mp-crumb button{border:0;background:none;color:var(--mute);font:inherit;font-size:12.5px;font-weight:900;cursor:pointer;padding:3px 6px;border-radius:7px}
+.mp-crumb button:hover{color:var(--ink);background:var(--bg-2)}
+.mp-crumb button[aria-current]{color:var(--ink);background:color-mix(in oklch,var(--pri) 12%,transparent)}
+.mp-crumb i{opacity:.45;font-style:normal}
+
+.mp-stage{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:12px;align-items:start}
+@media (max-width:980px){.mp-stage{grid-template-columns:1fr}}
+.mp-map-wrap{position:relative;border-radius:16px;border:1px solid var(--line);overflow:hidden;background:var(--bg-2);min-width:0}
+#map{height:clamp(360px,52vh,560px);width:100%;background:#0a1020}
+.mp-layers{position:absolute;top:8px;inset-inline-start:8px;z-index:600;display:flex;gap:4px;flex-wrap:wrap;max-width:calc(100% - 16px)}
+.mp-layers button{height:27px;padding-inline:9px;border-radius:99px;border:1px solid #ffffff33;background:#0b1220cc;color:#dfe7ff;
+  font:inherit;font-size:10.5px;font-weight:900;cursor:pointer;backdrop-filter:blur(6px)}
+.mp-layers button[aria-pressed=true]{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+.mp-badge{position:absolute;bottom:8px;inset-inline-end:8px;z-index:600;padding:4px 8px;border-radius:8px;
+  background:#0b1220cc;color:#cbd6ee;font-size:10px;font-weight:800;backdrop-filter:blur(6px)}
+.mp-anim{position:absolute;top:8px;inset-inline-end:8px;z-index:600;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.mp-anim button{height:27px;padding-inline:9px;border-radius:99px;border:1px solid #ffffff33;background:#0b1220cc;color:#dfe7ff;
+  font:inherit;font-size:10.5px;font-weight:900;cursor:pointer;backdrop-filter:blur(6px);display:inline-flex;align-items:center;gap:4px}
+.mp-anim button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.leaflet-overlay-pane svg path{transition:fill .55s cubic-bezier(.23,1,.32,1),fill-opacity .55s,stroke-width .2s}
+.mp-arc{stroke-dasharray:6 7;animation:mpFlow 1.3s linear infinite;stroke-linecap:round}
+@keyframes mpFlow{to{stroke-dashoffset:-26}}
+.mp-pin.pulse{animation:mpPulse 2.4s ease-out infinite}
+@keyframes mpPulse{0%{box-shadow:0 0 0 0 #e7a33e88}70%{box-shadow:0 0 0 13px #e7a33e00}100%{box-shadow:0 0 0 0 #e7a33e00}}
+@media (prefers-reduced-motion:reduce){.mp-arc,.mp-pin.pulse{animation:none!important}}
+.mp-legend{position:absolute;bottom:8px;inset-inline-start:8px;z-index:600;display:flex;gap:8px;align-items:center;
+  padding:4px 9px;border-radius:8px;background:#0b1220cc;color:#cbd6ee;font-size:10px;font-weight:800;backdrop-filter:blur(6px)}
+.mp-legend i{display:inline-block;width:10px;height:8px;border-radius:2px;margin-inline-end:4px;vertical-align:middle}
+
+/* leaflet skin: keep it real, just calm */
+.leaflet-container{font-family:var(--font)}
+.leaflet-control-attribution{font-size:9px;background:#ffffffcc}
+.leaflet-bar a{color:#111}
+.mp-pin{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--pri);color:#fff;
+  font-size:10px;font-weight:900;border:2px solid #fff;box-shadow:0 4px 12px -4px #0008}
+.mp-pin.hood{background:var(--accent);color:var(--accent-ink);width:18px;height:18px;font-size:8px}
+
+.mp-side{display:grid;gap:10px;min-width:0}
+.mp-stat{display:grid;gap:2px;padding:10px 11px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.mp-stat small{font-size:10.5px;font-weight:900;color:var(--mute)}
+.mp-stat b{font-size:18px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.mp-stat .d{font-size:10.5px;font-weight:900;color:var(--ok)}
+.mp-list{display:grid;gap:3px;max-height:210px;overflow:auto}
+.mp-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:7px;align-items:center;padding:6px 7px;border-radius:8px;cursor:pointer}
+.mp-row:hover{background:var(--bg-2)}
+.mp-row .n{width:18px;font-size:10px;font-weight:900;color:var(--mute);text-align:center}
+.mp-row .tx{display:grid;gap:0;min-width:0;line-height:1.35}
+.mp-row .tx b{font-size:11.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-row .tx small{font-size:10.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-row .v{font-size:11px;font-weight:900;font-variant-numeric:tabular-nums}
+
+.mp-route{display:grid;gap:8px}
+.mp-route .f{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mp-route label{display:grid;gap:3px;font-size:10.5px;font-weight:900;color:var(--mute)}
+.mp-route select{height:34px;padding-inline:8px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:12px;outline:none;min-width:0}
+.mp-route .res{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.mp-route .res div{padding:8px;border-radius:10px;background:var(--bg-2);border:1px solid var(--line);text-align:center}
+.mp-route .res small{display:block;font-size:10px;color:var(--mute);font-weight:800}
+.mp-route .res b{font-size:12.5px;font-weight:900;font-variant-numeric:tabular-nums}
+.mp-route .steps{display:grid;gap:3px;font-size:11px;color:var(--mute);line-height:1.7;max-height:110px;overflow:auto}
+.mp-route .steps b{color:var(--ink)}
+.mp-toast{position:fixed;inset-block-end:20px;inset-inline-start:50%;translate:-50% 0;z-index:2000;padding:10px 14px;border-radius:99px;
+  background:var(--ink);color:var(--bg);font-size:12.5px;font-weight:900;box-shadow:0 18px 40px -18px #000;opacity:0;pointer-events:none;transition:.2s}
+.mp-toast.on{opacity:1;translate:-50% -6px}
+</style>
+</head>
+<body>
+<main class="rk-main rk-dash mp" data-dash>
+  <header class="rk-page-head">
+    <div class="rk-page-title"><span class="rk-title-mark"><i data-ic="globe"></i></span>
+      <div><h1><span data-brand>رسا نقشه</span> <span class="rk-grad">ایران واقعی</span></h1>
+        <div class="rk-dash-sub"><i class="rk-dot"></i><span>مرزهای واقعی · OpenStreetMap · از کشور تا محله</span></div></div></div>
+  </header>
+
+  <nav class="mp-crumb" id="crumb"></nav>
+
+  <section class="mp-stage">
+    <div class="mp-map-wrap">
+      <div id="map"></div>
+      <div class="mp-anim" id="anim"></div>
+      <div class="mp-layers" id="layers"></div>
+      <div class="mp-legend" id="legend"></div>
+      <div class="mp-badge">© OpenStreetMap · ODbL</div>
+    </div>
+
+    <aside class="mp-side">
+      <div class="mp-stat" id="stat"></div>
+      <div class="mp-list" id="list"></div>
+      <div class="mp-stat" style="padding:10px">
+        <small style="margin-bottom:6px">مسیریابی</small>
+        <div class="mp-route">
+          <div class="f"><label>از<select id="from"></select></label><label>به<select id="to"></select></label></div>
+          <button class="rk-btn primary" id="go" style="height:34px;font-size:12.5px">مسیر را نشان بده</button>
+          <div class="res"><div><small>فاصله</small><b id="rKm">—</b></div><div><small>زمان</small><b id="rMin">—</b></div><div><small>سوخت</small><b id="rCost">—</b></div></div>
+          <div class="steps" id="steps"></div>
+        </div>
+      </div>
+    </aside>
+  </section>
+</main>
+<div class="mp-toast" id="toast"></div>
+
+<script type="module">
+import { register, num } from "../kit/i18n.js";
+import { shell } from "../kit/layout.js";
+import { DASH_NAV, DASH_TABS } from "../kit/dash.js";
+import { brandScope, brand, setBrand, applyBrand, superAdmin } from "../kit/branding.js";
+import { botDock } from "../kit/bot.js";
+import { faNum } from "../kit/money.js";
+
+register({ fa: { "mp.brand": "رسا نقشه" }, ar: { "mp.brand": "خريطة رسا" }, en: { "mp.brand": "Rasa Map" } });
+shell({ active: "map", nav: DASH_NAV, tabs: DASH_TABS, home: "index.html" });
+const $ = (s) => document.querySelector(s);
+const P = (n) => faNum(n);
+
+/* ================= real city coordinates ================= */
+const CITIES = {
+  "تهران": [35.6892, 51.389], "کرج": [35.8355, 50.9915], "اصفهان": [32.6546, 51.668], "مشهد": [36.2605, 59.6168],
+  "شیراز": [29.5918, 52.5837], "تبریز": [38.0962, 46.2738], "اهواز": [31.3183, 48.6706], "قم": [34.6416, 50.8746],
+  "کرمانشاه": [34.3142, 47.065], "رشت": [37.2808, 49.5832], "ساری": [36.5633, 53.06], "بندرعباس": [27.1865, 56.2808],
+  "یزد": [31.8974, 54.3569], "اردبیل": [38.2498, 48.2933], "زاهدان": [29.4963, 60.8629], "بوشهر": [28.9234, 50.8203],
+  "همدان": [34.7983, 48.5148], "کرمان": [30.2839, 57.0834], "اراک": [34.0917, 49.6892], "گرگان": [36.8427, 54.4436],
+  "قزوین": [36.2688, 50.0041], "سنندج": [35.3113, 46.996], "خرم‌آباد": [33.4878, 48.3558], "بجنورد": [37.4747, 57.329],
+  "بیرجند": [32.8663, 59.2211], "شهرکرد": [32.3256, 50.8644], "یاسوج": [30.6682, 51.588], "ایلام": [33.6374, 46.4227],
+  "سمنان": [35.5769, 53.392], "ارومیه": [37.5527, 45.0761], "زنجان": [36.6736, 48.4787],
+};
+const PROV_CITY = {
+  "آذربایجان غربی": "ارومیه", "آذربایجان شرقی": "تبریز", "اردبیل": "اردبیل", "گیلان": "رشت", "مازندران": "ساری",
+  "گلستان": "گرگان", "زنجان": "زنجان", "قزوین": "قزوین", "تهران": "تهران", "سمنان": "سمنان", "خراسان شمالی": "بجنورد",
+  "خراسان رضوی": "مشهد", "همدان": "همدان", "مرکزی": "اراک", "قم": "قم", "اصفهان": "اصفهان", "یزد": "یزد",
+  "خراسان جنوبی": "بیرجند", "کردستان": "سنندج", "کرمانشاه": "کرمانشاه", "ایلام": "ایلام", "لرستان": "خرم‌آباد",
+  "خوزستان": "اهواز", "چهارمحال و بختیاری": "شهرکرد", "کهگیلویه و بویراحمد": "یاسوج", "بوشهر": "بوشهر",
+  "فارس": "شیراز", "کرمان": "کرمان", "هرمزگان": "بندرعباس", "سیستان و بلوچستان": "زاهدان", "البرز": "کرج",
+};
+const HOODS = {
+  "تهران": [["زعفرانیه", 35.806, 51.415], ["پونک", 35.727, 51.332], ["سعادت‌آباد", 35.78, 51.375], ["نیاوران", 35.815, 51.47],
+    ["جنت‌آباد", 35.75, 51.3], ["اکباتان", 35.7, 51.31], ["ونک", 35.757, 51.41], ["تجریش", 35.8, 51.43]],
+  "کرج": [["گوهردشت", 35.83, 50.96], ["مهرشهر", 35.79, 50.9], ["عظیمیه", 35.85, 51.0], ["فردیس", 35.72, 50.98]],
+  "اصفهان": [["چهارباغ", 32.65, 51.67], ["سپاهان‌شهر", 32.6, 51.6], ["خانه اصفهان", 32.68, 51.7], ["جلفا", 32.63, 51.66]],
+  "مشهد": [["احمدآباد", 36.29, 59.6], ["وکیل‌آباد", 36.31, 59.53], ["قاسم‌آباد", 36.32, 59.55], ["طبرسی", 36.3, 59.65]],
+  "شیراز": [["معالی‌آباد", 29.63, 52.49], ["قصردشت", 29.62, 52.53], ["زندیه", 29.61, 52.54], ["صدرا", 29.72, 52.44]],
+  "تبریز": [["ولیعصر", 38.07, 46.29], ["ائل‌گلی", 38.06, 46.33], ["باغمیشه", 38.09, 46.31], ["منظریه", 38.07, 46.26]],
+};
+
+/* ================= state ================= */
+const S = { level: "country", prov: null, city: null, layer: "ads", route: null };
+const LAYERS = [["ads", "حجم آگهی"], ["price", "قیمت مسکن"], ["agents", "ایجنت‌ها"]];
+const VALUES = {};   /* province key → number per layer */
+
+/* ================= leaflet ================= */
+const L = await new Promise((ok) => {
+  if (window.L) return ok(window.L);
+  const t = setInterval(() => { if (window.L) { clearInterval(t); ok(window.L); } }, 60);
+  setTimeout(() => { clearInterval(t); ok(window.L || null); }, 8000);
+});
+if (!L) { document.getElementById("map").innerHTML = '<div style="padding:20px;color:#fff">Leaflet بارگذاری نشد؛ فایل vendor/leaflet را بررسی کن.</div>'; }
+
+const map = L && L.map("map", { zoomControl: true, attributionControl: true, scrollWheelZoom: true, minZoom: 4, maxZoom: 16 })
+  .setView([32.4, 53.7], 5);
+if (map) {
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19, attribution: "© OpenStreetMap · ODbL", crossOrigin: true,
+  }).addTo(map);
+}
+
+/* ================= real province geometry ================= */
+const DATA = await fetch(new URL("../data/iran-provinces.json", import.meta.url)).then((r) => r.json());
+const seed = (s) => { let a = 2166136261; for (const c of s) { a ^= c.codePointAt(0); a = Math.imul(a, 16777619); } return () => { a = (a + 0x6d2b79f5) | 0; let x = Math.imul(a ^ (a >>> 15), 1 | a); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }; };
+DATA.forEach((p) => {
+  const g = seed(p.k);
+  VALUES[p.k] = { ads: Math.round(2000 + g() * 180000), price: Math.round(20 + g() * 78), agents: Math.round(20 + g() * 1600) };
+});
+
+let layer, geo;
+const color = (k) => {
+  const v = VALUES[k]?.[S.layer] ?? 0;
+  const mx = S.layer === "ads" ? 182000 : S.layer === "price" ? 98 : 1620;
+  const t = Math.min(1, v / mx);
+  return `hsl(${212 - t * 22} 78% ${72 - t * 40}%)`;
+};
+const styleFor = (f) => ({ color: "#0b1220", weight: 1, fillColor: color(f.properties.k), fillOpacity: .78 });
+
+function drawGeo() {
+  if (!map) return;
+  if (geo) map.removeLayer(geo);
+  const feats = DATA.map((p) => ({
+    type: "Feature",
+    properties: { k: p.k, fa: p.fa },
+    geometry: { type: "MultiPolygon", coordinates: p.polys.map((ring) => [ring]) },
+  }));
+  geo = L.geoJSON({ type: "FeatureCollection", features: feats }, {
+    style: styleFor,
+    onEachFeature: (f, l) => {
+      l.bindTooltip(`${f.properties.fa}`, { direction: "top", sticky: true });
+      l.on("mouseover", () => l.setStyle({ weight: 2.5, color: "#fff", fillOpacity: .92 }));
+      l.on("mouseout", () => l.setStyle(styleFor(f)));
+      l.on("click", () => drillProvince(f.properties.k));
+    },
+  }).addTo(map);
+}
+
+/* ================= markers ================= */
+let pins = [];
+function clearPins() { pins.forEach((p) => map.removeLayer(p)); pins = []; }
+function pin(lat, lng, label, cls = "") {
+  if (!map) return null;
+  const icon = L.divIcon({ className: "", html: `<span class="mp-pin ${cls}">${label}</span>`, iconSize: [24, 24], iconAnchor: [12, 12] });
+  const m = L.marker([lat, lng], { icon }).addTo(map);
+  pins.push(m);
+  return m;
+}
+
+/* ================= levels ================= */
+function drillProvince(k) {
+  S.prov = DATA.find((p) => p.k === k) || null;
+  S.level = "province"; S.city = null;
+  drawCrumb(); drawSide();
+  if (!map) return;
+  const cityName = PROV_CITY[k] || k;
+  const c = CITIES[cityName];
+  if (c) map.setView(c, 7, { animate: true });
+  clearPins();
+  const p = DATA.find((x) => x.k === k);
+  if (p) {
+    const b = L.geoJSON({ type: "MultiPolygon", coordinates: p.polys.map((r) => [r]) }).getBounds();
+    map.fitBounds(b, { padding: [24, 24] });
+  }
+  Object.entries(CITIES).filter(([n]) => n === cityName).forEach(([, xy]) => pin(xy[0], xy[1], "★"));
+}
+
+function drillCity(name) {
+  S.city = name; S.level = "city";
+  const c = CITIES[name];
+  if (map && c) {
+    map.setView(c, 12, { animate: true });
+    clearPins();
+    (HOODS[name] || [[name, c[0], c[1]]]).forEach(([h, lat, lng]) => {
+      pin(lat, lng, h.slice(0, 1), "hood").bindTooltip(h, { direction: "top" });
+    });
+  }
+  drawCrumb(); drawSide();
+}
+
+/* ================= ui ================= */
+function drawCrumb() {
+  const parts = [["country", "ایران"]];
+  if (S.prov) parts.push(["province", S.prov.fa]);
+  if (S.city) parts.push(["city", S.city]);
+  $("#crumb").innerHTML = parts.map(([lv, n], i) => `<button type="button" data-lv="${lv}"${i === parts.length - 1 ? " aria-current" : ""}>${n}</button>`).join("<i>/</i>");
+}
+function drawLayers() {
+  $("#layers").innerHTML = LAYERS.map(([k, n]) => `<button type="button" data-l="${k}" aria-pressed="${S.layer === k}">${n}</button>`).join("");
+  $("#legend").innerHTML = `<span><i style="background:hsl(212 78% 72%)"></i>کم</span><span><i style="background:hsl(190 78% 32%)"></i>زیاد</span>`;
+}
+function drawSide() {
+  const st = $("#stat"), list = $("#list");
+  if (S.level === "country") {
+    const tot = DATA.reduce((a, p) => a + VALUES[p.k].ads, 0);
+    st.innerHTML = `<small>ایران · ${LAYERS.find((l) => l[0] === S.layer)[1]}</small><b>${P(tot)}</b><span class="d">۳۱ استان · مرزهای واقعی</span>`;
+    const top = [...DATA].sort((a, b) => VALUES[b.k][S.layer] - VALUES[a.k][S.layer]).slice(0, 7);
+    list.innerHTML = top.map((p, i) => `<div class="mp-row" data-k="${p.k}"><span class="n">${P(i + 1)}</span>
+      <span class="tx"><b>${p.fa}</b><small>${PROV_CITY[p.k] || ""}</small></span><span class="v">${P(VALUES[p.k][S.layer])}</span></div>`).join("");
+  } else if (S.level === "province") {
+    const p = S.prov, g = seed(p.k);
+    const cityName = PROV_CITY[p.k] || p.k;
+    st.innerHTML = `<small>${p.fa}</small><b>${P(VALUES[p.k].ads)}</b><span class="d">آگهی · ${P(VALUES[p.k].price)} م/متر</span>`;
+    const near = Object.keys(CITIES).map((n) => ({ n, xy: CITIES[n] })).sort((a, b) => {
+      const c = CITIES[cityName]; return Math.hypot(a.xy[0] - c[0], a.xy[1] - c[1]) - Math.hypot(b.xy[0] - c[0], b.xy[1] - c[1]);
+    }).slice(0, 7);
+    list.innerHTML = near.map((x, i) => `<div class="mp-row" data-c="${x.n}"><span class="n">${P(i + 1)}</span>
+      <span class="tx"><b>${x.n}</b><small>${P(Math.round(VALUES[p.k].ads * (0.05 + g() * 0.3)))} آگهی</small></span><span class="v">${P(Math.round(VALUES[p.k].price * (0.85 + g() * 0.3)))} م</span></div>`).join("");
+  } else {
+    const name = S.city, c = CITIES[name] || [32.4, 53.7], g = seed(name);
+    const p = S.prov || DATA[0];
+    st.innerHTML = `<small>${name} · ${p.fa}</small><b>${P(Math.round(VALUES[p.k].price * (0.9 + g() * 0.3)))} م</b><span class="d">میانگین هر متر</span>`;
+    const hoods = HOODS[name] || [["مرکز", c[0], c[1]]];
+    list.innerHTML = hoods.map(([h], i) => `<div class="mp-row" data-h="${h}"><span class="n">${P(i + 1)}</span>
+      <span class="tx"><b>${h}</b><small>${P(Math.round(g() * 2400 + 120))} آگهی</small></span><span class="v">${P(Math.round(VALUES[p.k].price * (0.8 + g() * 0.6)))} م</span></div>`).join("");
+  }
+}
+
+$("#layers").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-l]"); if (!b) return;
+  S.layer = b.dataset.l; drawLayers();
+  if (geo) { geo.setStyle(styleFor); }
+  drawSide();
+});
+$("#crumb").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-lv]"); if (!b) return;
+  const lv = b.dataset.lv;
+  if (lv === "country") { S.level = "country"; S.prov = null; S.city = null; clearPins(); map && map.setView([32.4, 53.7], 5); }
+  if (lv === "province") { S.level = "province"; S.city = null; if (S.prov) drillProvince(S.prov.k); }
+  drawCrumb(); drawSide();
+});
+$("#list").addEventListener("click", (e) => {
+  const r = e.target.closest("[data-k],[data-c],[data-h]"); if (!r) return;
+  if (r.dataset.k) drillProvince(r.dataset.k);
+  else if (r.dataset.c) drillCity(r.dataset.c);
+});
+
+/* ================= routing ================= */
+const cityNames = Object.keys(CITIES);
+const opt = (sel) => cityNames.map((c) => `<option${c === sel ? " selected" : ""}>${c}</option>`).join("");
+$("#from").innerHTML = opt("تهران"); $("#to").innerHTML = opt("اصفهان");
+
+const R = 6371;
+const hav = (a, b) => {
+  const dLat = (b[0] - a[0]) * Math.PI / 180, dLon = (b[1] - a[1]) * Math.PI / 180;
+  const s = Math.sin(dLat / 2) ** 2 + Math.cos(a[0] * Math.PI / 180) * Math.cos(b[0] * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(s));
+};
+let routeLine;
+$("#go").addEventListener("click", () => {
+  const a = $("#from").value, b = $("#to").value;
+  const pa = CITIES[a], pb = CITIES[b];
+  if (!pa || !pb || !map) return;
+  const km = Math.round(hav(pa, pb) * 1.18);
+  const min = Math.round((km / 82) * 60 + 10);
+  const cost = Math.round((km / 100) * 8.2 * 7.4);
+  $("#rKm").textContent = P(km) + " کیلومتر";
+  $("#rMin").textContent = P(Math.floor(min / 60)) + ":" + P(min % 60).padStart(2, "۰");
+  $("#rCost").textContent = P(cost) + " هزار";
+  if (routeLine) map.removeLayer(routeLine);
+  routeLine = L.polyline([pa, pb], { color: "#e7a33e", weight: 4, opacity: .95, dashArray: "10 8" }).addTo(map);
+  map.fitBounds(L.latLngBounds([pa, pb]), { padding: [40, 40] });
+  const mid = [(pa[0] + pb[0]) / 2, (pa[1] + pb[1]) / 2];
+  $("#steps").innerHTML = [`از <b>${a}</b> شروع کن`, `عبور از <b>${nearest(mid)}</b>`, `ورود به <b>${b}</b>`]
+    .map((s, i) => `<span>${P(i + 1)}. ${s}</span>`).join("");
+  toast(`مسیر ${a} → ${b} · ${P(km)} کیلومتر`);
+});
+function nearest(pt) {
+  return cityNames.reduce((best, n) => (hav(pt, CITIES[n]) < hav(pt, CITIES[best]) ? n : best), cityNames[0]);
+}
+
+let tmr;
+function toast(m) { const el = $("#toast"); el.textContent = m; el.classList.add("on"); clearTimeout(tmr); tmr = setTimeout(() => el.classList.remove("on"), 2200); }
+
+/* ================= boot ================= */
+drawLayers(); drawCrumb(); drawSide(); drawGeo();
+
+/* ================= motion (Power BI ideas: replay, flow arcs, spotlight, pulse) ================= */
+const ANIM = [["play", "▶ پخش زمان"], ["arcs", "جریان"], ["focus", "تمرکز"]];
+const A = { play: false, arcs: false, focus: false, timer: null, arc: null, frame: 0 };
+const FRAMES = [0.62, 0.78, 0.92, 1, 1.14, 1.28];
+
+function paintAnim() {
+  $("#anim").innerHTML = ANIM.map(([k, n]) => `<button type="button" data-a="${k}" aria-pressed="${A[k]}">${n}</button>`).join("");
+}
+paintAnim();
+
+function recolor(factor = 1) {
+  if (!geo) return;
+  geo.setStyle((f) => {
+    const v = VALUES[f.properties.k][S.layer] * factor;
+    const mx = S.layer === "ads" ? 182000 : S.layer === "price" ? 98 : 1620;
+    const t = Math.min(1, v / mx);
+    return { color: "#0b1220", weight: 1, fillColor: `hsl(${212 - t * 22} 78% ${72 - t * 40}%)`, fillOpacity: A.focus ? 0.55 : 0.78 };
+  });
+}
+
+function spotlight(key) {
+  if (!geo) return;
+  geo.eachLayer((l) => {
+    const on = key == null || l.feature.properties.k === key;
+    l.setStyle({ fillOpacity: on ? 0.9 : 0.1, opacity: on ? 1 : 0.22, weight: on ? 1.8 : 0.5 });
+    if (on) l.bringToFront?.();
+  });
+}
+
+/* curved flow arcs: Tehran → the six biggest cities */
+function curve(a, b, n = 28) {
+  const [y1, x1] = a, [y2, x2] = b;
+  const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+  const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1;
+  const cx = mx - (dy / len) * len * 0.18, cy = my + (dx / len) * len * 0.18;
+  return Array.from({ length: n }, (_, i) => {
+    const t = i / (n - 1), u = 1 - t;
+    return [u * u * y1 + 2 * u * t * cy + t * t * y2, u * u * x1 + 2 * u * t * cx + t * t * x2];
+  });
+}
+function toggleArcs(on) {
+  if (A.arc) { map.removeLayer(A.arc); A.arc = null; }
+  if (!on) return;
+  const from = CITIES["تهران"], g = L.layerGroup().addTo(map);
+  for (const t of ["مشهد", "شیراز", "تبریز", "اصفهان", "اهواز", "رشت"]) {
+    const b = CITIES[t]; if (!b) continue;
+    L.polyline(curve(from, b), { className: "mp-arc", color: "#e7a33e", weight: 2, opacity: 0.9 }).addTo(g);
+  }
+  A.arc = g;
+}
+
+$("#anim").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-a]"); if (!b) return;
+  const k = b.dataset.a;
+  if (k === "play") {
+    A.play = !A.play;
+    if (A.play) {
+      A.timer = setInterval(() => {
+        A.frame = (A.frame + 1) % FRAMES.length;
+        recolor(FRAMES[A.frame]);
+      }, 1100);
+      toast("پخش زمان: داده‌ها بازپخش می‌شوند");
+    } else { clearInterval(A.timer); A.timer = null; recolor(1); toast("پخش متوقف شد"); }
+  }
+  if (k === "arcs") { A.arcs = !A.arcs; toggleArcs(A.arcs); }
+  if (k === "focus") { A.focus = !A.focus; if (!A.focus) spotlight(null); else toast("روی یک استان برو تا بقیه محو شوند"); }
+  paintAnim();
+});
+
+/* hover spotlight + pulsing city pins */
+if (geo) {
+  geo.eachLayer((l) => {
+    l.on("mouseover", () => { if (A.focus) spotlight(l.feature.properties.k); });
+    l.on("mouseout", () => { if (A.focus) spotlight(null); });
+  });
+}
+setTimeout(() => {
+  document.querySelectorAll(".mp-pin").forEach((p, i) => { if (i % 2 === 0) p.classList.add("pulse"); });
+}, 800);
+
+/* ================= branding + bot ================= */
+brandScope("map");
+if (!brand().name) setBrand({ name: "رسا نقشه", tagline: "نقشهٔ واقعی ایران", mark: "ن" });
+applyBrand();
+try { const m = JSON.parse(localStorage.getItem("rkThemeCfg") || "{}").mode; document.documentElement.dataset.theme = m === "light" || m === "dark" ? m : "dark"; } catch { document.documentElement.dataset.theme = "dark"; }
+superAdmin({ page: "نقشه" });
+
+botDock({
+  name: "رسا نقشه", tagline: "نقشه و مسیریابی",
+  menu: [["استان‌ها", ""], ["مسیریابی", ""], ["قیمت محله", ""], ["لایه‌ها", ""], ["نزدیک‌ترین ایجنت", ""], ["گزارش منطقه", ""]],
+  replies: {
+    "استان‌ها": "۳۱ استان با مرزهای واقعی روی OpenStreetMap. بگو کدام: تهران، اصفهان، فارس…",
+    "مسیریابی": "مبدأ و مقصد را بگو؛ مثلاً «تهران به اصفهان».\nفاصله، زمان و سوخت را می‌گویم.",
+    "قیمت محله": "تهران: زعفرانیه ۱۵۵، پونک ۹۸، سعادت‌آباد ۱۳۸ م/متر.\nشهر را بگو تا دقیق بگویم.",
+    "لایه‌ها": "سه لایه: حجم آگهی، قیمت مسکن، ایجنت‌ها.",
+    "نزدیک‌ترین ایجنت": "۳ ایجنت در ۲ کیلومتری تو هستند؛ اولینش ۴ دقیقه فاصله دارد.",
+    "گزارش منطقه": "تهران: ۱۸۴ هزار آگهی، ۹۲ م/متر، ۱٬۴۱۰ ایجنت.",
+  },
+  fallback: "این را به تحلیل‌گر نقشه دادم. برای کارهای سریع، یکی از دکمه‌ها را بزن.",
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark" data-palette="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>دستیار خودرو · رسا</title>
+<meta name="description" content="جست‌وجوی آگهی خودرو در چند سایت، قیمت منصفانه، امتیاز معامله، چک‌لیست بازدید و دستیار مذاکره.">
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/rasa.css">
+<link rel="stylesheet" href="../kit/dash.css">
+<style>
+.cr{--gap:12px}
+.cr-hero{position:relative;overflow:clip;isolation:isolate;border-radius:var(--r-hero);padding:18px 20px;color:#fff;
+  background:var(--grad-night);border:1px solid color-mix(in oklch,#fff 12%,transparent)}
+.cr-hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.55;pointer-events:none;
+  background:radial-gradient(60% 120% at 86% 0%,color-mix(in oklch,var(--accent) 38%,transparent),transparent 62%),
+             radial-gradient(50% 110% at 8% 100%,color-mix(in oklch,var(--pri) 40%,transparent),transparent 60%)}
+.cr-hero h2{margin:8px 0 0;font-size:clamp(20px,2.6vw,28px);font-weight:900}
+.cr-hero p{margin:6px 0 0;font-size:13.5px;color:color-mix(in oklch,#fff 76%,transparent);max-width:46em}
+.cr-nums{display:flex;gap:20px;flex-wrap:wrap;margin-top:14px}
+.cr-nums div{display:grid;gap:1px}
+.cr-nums b{font-size:clamp(19px,2.3vw,25px);font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.cr-nums small{font-size:11.5px;color:color-mix(in oklch,#fff 66%,transparent);font-weight:700}
+.cr-pill{display:inline-flex;align-items:center;gap:7px;height:26px;padding-inline:10px;border-radius:99px;
+  border:1px solid color-mix(in oklch,#fff 20%,transparent);background:color-mix(in oklch,#fff 8%,transparent);font-size:11.5px;font-weight:900}
+.cr-pill i{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px color-mix(in oklch,var(--accent) 22%,transparent);animation:crB 1.8s infinite}
+@keyframes crB{50%{opacity:.35;transform:scale(.72)}}
+
+/* search bar */
+.cr-search{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,.8fr) auto;gap:8px;align-items:end}
+.cr-search label{display:grid;gap:4px;font-size:11px;font-weight:900;color:var(--mute)}
+.cr-search input,.cr-search select{height:38px;padding-inline:10px;border-radius:10px;border:1px solid var(--line);
+  background:var(--bg-2);color:var(--ink);font:inherit;font-size:13px;outline:none}
+.cr-search input:focus,.cr-search select:focus{border-color:color-mix(in oklch,var(--pri) 50%,var(--line))}
+.cr-search .rk-btn{height:38px;font-size:13px;padding-inline:16px}
+@media (max-width:760px){.cr-search{grid-template-columns:1fr 1fr}.cr-search .rk-btn{grid-column:1/-1}}
+
+/* ads */
+.cr-ads{display:grid;gap:8px}
+.cr-ad{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px;border-radius:13px;
+  border:1px solid var(--line);background:var(--card);cursor:pointer;transition:border-color .2s,transform .2s var(--ease),box-shadow .2s}
+.cr-ad:hover{border-color:color-mix(in oklch,var(--pri) 46%,var(--line));transform:translateY(-1px);box-shadow:0 16px 30px -26px #000}
+.cr-ad .pic{display:grid;place-items:center;width:52px;height:44px;border-radius:10px;flex:none;
+  background:linear-gradient(150deg,color-mix(in oklch,var(--pri) 26%,var(--card)),color-mix(in oklch,var(--bg-2) 80%,var(--card)));
+  color:var(--pri);font-size:10px;font-weight:900;border:1px solid var(--line)}
+.cr-ad .tx{display:grid;gap:2px;min-width:0;line-height:1.45}
+.cr-ad .tx b{font-size:13px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cr-ad .tx small{font-size:11.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cr-ad .mt{display:grid;gap:2px;justify-items:end;text-align:end;white-space:nowrap}
+.cr-ad .mt b{font-size:13.5px;font-weight:900;font-variant-numeric:tabular-nums}
+.cr-ad .mt small{font-size:10.5px;font-weight:900;padding:1px 6px;border-radius:6px}
+.cr-ad .mt small.good{background:color-mix(in oklch,var(--ok) 18%,transparent);color:var(--ok)}
+.cr-ad .mt small.bad{background:color-mix(in oklch,var(--bad) 16%,transparent);color:var(--bad)}
+.cr-ad .mt small.mid{background:color-mix(in oklch,var(--warn) 18%,transparent);color:var(--warn)}
+
+/* fair price band */
+.cr-band{position:relative;height:54px;border-radius:12px;background:var(--bg-2);border:1px solid var(--line);overflow:hidden}
+.cr-band .fair{position:absolute;inset-block:0;background:color-mix(in oklch,var(--ok) 18%,transparent);
+  border-inline:1px dashed color-mix(in oklch,var(--ok) 60%,transparent)}
+.cr-band .pin{position:absolute;top:6px;bottom:6px;width:3px;border-radius:3px;background:var(--accent);box-shadow:0 0 0 3px color-mix(in oklch,var(--accent) 20%,transparent)}
+.cr-band .pin::after{content:attr(data-l);position:absolute;top:-2px;inset-inline-start:6px;font-size:9.5px;font-weight:900;color:var(--accent-ink);background:var(--accent);padding:1px 5px;border-radius:5px;white-space:nowrap}
+.cr-band .tick{position:absolute;bottom:2px;font-size:9.5px;color:var(--mute);font-weight:800;translate:-50% 0}
+html[dir=rtl] .cr-band .tick{translate:50% 0}
+
+/* score */
+.cr-score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}
+.cr-ring{position:relative;width:88px;height:88px;flex:none;display:grid;place-items:center}
+.cr-ring svg{position:absolute;inset:0;width:100%;height:100%;rotate:-90deg}
+.cr-ring circle{fill:none;stroke-width:7}
+.cr-ring .bg{stroke:color-mix(in oklch,var(--ink) 10%,transparent)}
+.cr-ring .fg{stroke:var(--ok);stroke-linecap:round;stroke-dasharray:239;stroke-dashoffset:calc(239 * (1 - var(--v,.7)))}
+.cr-ring b{font-size:22px;font-weight:900;font-variant-numeric:tabular-nums}
+.cr-ring small{position:absolute;bottom:16px;font-size:9.5px;color:var(--mute);font-weight:800}
+.cr-why{display:grid;gap:4px;font-size:11.5px;color:var(--mute);line-height:1.6}
+.cr-why b{color:var(--ink)}
+
+/* checklist */
+.cr-check{display:grid;gap:4px}
+.cr-check label{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 8px;
+  border-radius:9px;font-size:12px;cursor:pointer;transition:background .15s}
+.cr-check label:hover{background:var(--bg-2)}
+.cr-check input{appearance:none;width:16px;height:16px;border-radius:5px;border:1px solid var(--line);background:var(--bg-2);cursor:pointer;position:relative}
+.cr-check input:checked{background:var(--ok);border-color:var(--ok)}
+.cr-check input:checked::after{content:"";position:absolute;inset:3px;border-radius:2px;background:var(--on-live)}
+.cr-check .w{font-size:10px;font-weight:900;color:var(--mute);padding:1px 5px;border-radius:5px;border:1px solid var(--line)}
+.cr-check input:checked ~ .w{color:var(--ok);border-color:color-mix(in oklch,var(--ok) 40%,var(--line))}
+
+/* negotiation */
+.cr-nego{display:grid;gap:8px}
+.cr-nego .kv{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cr-nego .kv div{padding:8px 10px;border-radius:10px;background:var(--bg-2);border:1px solid var(--line)}
+.cr-nego .kv small{display:block;font-size:10.5px;color:var(--mute);font-weight:800}
+.cr-nego .kv b{font-size:13.5px;font-weight:900;font-variant-numeric:tabular-nums}
+.cr-nego textarea{width:100%;min-height:96px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);
+  color:var(--ink);font:inherit;font-size:12.5px;line-height:1.9;resize:vertical;outline:none}
+.cr-nego .row{display:flex;gap:6px;flex-wrap:wrap}
+.cr-nego .row .rk-btn{height:34px;font-size:12.5px;padding-inline:12px}
+
+.cr-toast{position:fixed;inset-block-end:20px;inset-inline-start:50%;translate:-50% 0;z-index:200;display:flex;align-items:center;gap:8px;
+  padding:10px 14px;border-radius:99px;background:var(--ink);color:var(--bg);font-size:12.5px;font-weight:900;
+  box-shadow:0 18px 40px -18px #000;opacity:0;pointer-events:none;transition:opacity .2s,translate .2s}
+.cr-toast.on{opacity:1;translate:-50% -6px}
+</style>
+</head>
+<body>
+<main class="rk-main rk-dash cr" data-dash>
+  <header class="rk-page-head">
+    <div class="rk-page-title"><span class="rk-title-mark"><i data-ic="target"></i></span>
+      <div><h1><span data-brand>رسا خودرو</span> <span class="rk-grad">دستیار</span></h1>
+        <div class="rk-dash-sub"><i class="rk-dot"></i><span>آگهی‌ها را یک‌جا می‌بینم، قیمت منصفانه را حساب می‌کنم</span></div></div></div>
+  </header>
+
+  <section class="cr-hero">
+    <span class="cr-pill"><i></i> بازار امروز · ۳ منبع</span>
+    <h2>بهترین آگهی، گران‌ترین آگهی نیست</h2>
+    <p>دیوار، باما و ۴۰تکین را با هم می‌خوانم، قیمت هر مدل را با همسایه‌هایش مقایسه می‌کنم و می‌گویم کدام آگهی ارزش رفتن دارد — با سقف قیمت و متن مذاکره.</p>
+    <div class="cr-nums">
+      <div><b class="num" id="nAds">۰</b><small>آگهی بررسی‌شده</small></div>
+      <div><b class="num" id="nGood">۰</b><small>فرصت واقعی</small></div>
+      <div><b class="num" id="nGap">۰</b><small>اختلاف با قیمت منصفانه</small></div>
+      <div><b class="num" id="nSave">۰</b><small>میانگین صرفه‌جویی</small></div>
+    </div>
+  </section>
+
+  <section class="rk-card rk-cell">
+    <header class="rk-cell-head"><div class="t"><b>جست‌وجوی آگهی</b><small>همهٔ سایت‌ها، یک فهرست</small></div></header>
+    <div class="body" style="justify-content:flex-start">
+      <div class="cr-search">
+        <label>مدل<select id="model"></select></label>
+        <label>شهر<select id="city"></select></label>
+        <label>بودجه (میلیون)<input id="budget" type="number" min="0" step="50" value="900"></label>
+        <button class="rk-btn primary" id="go">جست‌وجو</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="rk-dash-bento">
+    <article class="rk-card rk-cell s7"><header class="rk-cell-head"><div class="t"><b>آگهی‌ها</b><small id="adsCount"></small></div></header>
+      <div class="body" style="justify-content:flex-start"><div class="cr-ads" id="ads"></div></div></article>
+
+    <article class="rk-card rk-cell s5"><header class="rk-cell-head"><div class="t"><b>قیمت منصفانه</b><small id="bandModel"></small></div></header>
+      <div class="body" style="justify-content:flex-start">
+        <div class="cr-band" id="band"></div>
+        <div class="cr-score" style="margin-top:12px">
+          <div class="cr-ring" id="ring" style="--v:.72"><svg viewBox="0 0 88 88"><circle class="bg" cx="44" cy="44" r="38"/><circle class="fg" cx="44" cy="44" r="38"/></svg><b class="num" id="ringN">۷۲</b><small>امتیاز معامله</small></div>
+          <div class="cr-why" id="why"></div>
+        </div>
+      </div></article>
+
+    <article class="rk-card rk-cell s5"><header class="rk-cell-head"><div class="t"><b>چک‌لیست بازدید</b><small id="checkN"></small></div></header>
+      <div class="body" style="justify-content:flex-start"><div class="cr-check" id="check"></div></div></article>
+
+    <article class="rk-card rk-cell s7"><header class="rk-cell-head"><div class="t"><b>دستیار مذاکره</b><small>قیمت شروع، سقف، متن</small></div></header>
+      <div class="body" style="justify-content:flex-start"><div class="cr-nego">
+        <div class="kv"><div><small>قیمت پیشنهادی شروع</small><b class="num" id="openAt">—</b></div><div><small>سقف خرید</small><b class="num" id="maxAt">—</b></div></div>
+        <textarea id="msg" readonly></textarea>
+        <div class="row"><button class="rk-btn primary" id="copy">کپی متن</button><button class="rk-btn" id="next">آگهی بعدی</button></div>
+      </div></div></article>
+  </section>
+</main>
+<div class="cr-toast" id="toast"></div>
+
+<script type="module">
+import { register, num } from "../kit/i18n.js";
+import { shell, icon } from "../kit/layout.js";
+import { DASH_NAV, DASH_TABS } from "../kit/dash.js";
+import { brandScope, brand, setBrand, applyBrand, superAdmin } from "../kit/branding.js";
+
+register({ fa: { "cr.brand": "رسا خودرو" }, ar: { "cr.brand": "رسا للسيارات" }, en: { "cr.brand": "Rasa Cars" } });
+shell({ active: "car", nav: DASH_NAV, tabs: DASH_TABS, home: "index.html" });
+const $ = (s) => document.querySelector(s);
+const P = (n) => num(n);
+const M = (n) => P(Math.round(n)) + " م";
+
+/* ---------------- market model: base price in million toman ---------------- */
+const MODELS = {
+  "پژو ۲۰۷": { base: 780, km: 60000, years: [1398, 1402] },
+  "پژو پارس": { base: 640, km: 80000, years: [1397, 1402] },
+  "سمند سورن": { base: 690, km: 75000, years: [1398, 1403] },
+  "کوییک": { base: 520, km: 45000, years: [1399, 1403] },
+  "تارا": { base: 980, km: 35000, years: [1400, 1403] },
+  "شاهین": { base: 860, km: 40000, years: [1400, 1403] },
+  "دنا پلاس": { base: 830, km: 50000, years: [1399, 1403] },
+  "هایما S7": { base: 1480, km: 55000, years: [1399, 1402] },
+};
+const CITIES = ["تهران", "کرج", "اصفهان", "مشهد", "شیراز", "تبریز", "اهواز"];
+const SOURCES = ["دیوار", "باما", "۴۰تکین"];
+const COLORS = ["سفید", "مشکی", "نقره‌ای", "خاکستری", "آبی", "قرمز"];
+
+const modelSel = $("#model"), citySel = $("#city");
+modelSel.innerHTML = Object.keys(MODELS).map((m) => `<option>${m}</option>`).join("");
+citySel.innerHTML = ["همه شهرها", ...CITIES].map((c) => `<option>${c}</option>`).join("");
+
+/* deterministic pseudo-random so the demo never jumps */
+const rng = (seed) => { let a = 2166136261; for (const c of seed) { a ^= c.codePointAt(0); a = Math.imul(a, 16777619); } return () => { a = (a + 0x6d2b79f5) | 0; let x = Math.imul(a ^ (a >>> 15), 1 | a); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }; };
+
+function makeAds(model, city) {
+  const g = rng(model + "|" + city), spec = MODELS[model];
+  return Array.from({ length: 12 }, (_, i) => {
+    const year = spec.years[0] + Math.floor(g() * (spec.years[1] - spec.years[0] + 1));
+    const km = Math.round((spec.km * (0.35 + g() * 1.5) * (1404 - year + 2) / 4) / 5000) * 5000;
+    const age = 1404 - year;
+    const fair = spec.base * (1 - age * 0.045) - km * 0.0009;
+    const drift = (g() - 0.5) * 0.34;
+    const price = Math.round((fair * (1 + drift)) / 5) * 5;
+    const gap = ((price - fair) / fair) * 100;
+    return {
+      id: i, model, city: city === "همه شهرها" ? CITIES[Math.floor(g() * CITIES.length)] : city,
+      year, km, price, fair, gap,
+      color: COLORS[Math.floor(g() * COLORS.length)],
+      src: SOURCES[Math.floor(g() * SOURCES.length)],
+      owner: g() > 0.55 ? "شخصی" : "نمایشگاه",
+      score: Math.max(18, Math.min(97, Math.round(72 - gap * 1.1 + (g() - 0.5) * 14))),
+    };
+  }).sort((a, b) => a.gap - b.gap);
+}
+
+let ADS = [], SEL = 0;
+const adsEl = $("#ads");
+
+function drawAds() {
+  const list = ADS;
+  $("#adsCount").textContent = `${P(list.length)} آگهی · مرتب بر اساس فاصله از قیمت منصفانه`;
+  adsEl.innerHTML = list.map((a, i) => `<article class="cr-ad" data-i="${i}" tabindex="0">
+    <span class="pic">${a.model.split(" ")[0]}</span>
+    <span class="tx"><b>${a.model} · ${P(a.year)}</b><small>${a.city} · ${P(a.km / 1000)} هزار کیلومتر · ${a.color} · ${a.owner}</small></span>
+    <span class="mt"><b>${M(a.price)}</b><small class="${a.gap < -6 ? "good" : a.gap > 6 ? "bad" : "mid"}">${a.gap > 0 ? "+" : ""}${P(Math.abs(Math.round(a.gap)))}٪ ${a.gap < 0 ? "زیر بازار" : "بالای بازار"}</small></span></article>`).join("");
+}
+
+function selectAd(i) {
+  SEL = i; const a = ADS[i]; if (!a) return;
+  const spec = MODELS[a.model];
+  const lo = a.fair * 0.92, hi = a.fair * 1.08;
+  const span = a.fair * 0.35, base = a.fair - span;
+  const pos = (v) => Math.max(2, Math.min(98, ((v - base) / (span * 2)) * 100));
+  $("#band").innerHTML = `<div class="fair" style="inset-inline-start:${pos(lo)}%;inline-size:${pos(hi) - pos(lo)}%"></div>
+    <div class="pin" data-l="${M(a.price)}" style="inset-inline-start:${pos(a.price)}%"></div>
+    <span class="tick" style="inset-inline-start:${pos(base)}%">${M(base)}</span>
+    <span class="tick" style="inset-inline-start:${pos(base + span * 2)}%">${M(base + span * 2)}</span>`;
+  $("#bandModel").textContent = `${a.model} · ${P(a.year)}`;
+  $("#ring").style.setProperty("--v", (a.score / 100).toFixed(2));
+  $("#ringN").textContent = P(a.score);
+  $("#why").innerHTML = [
+    `<div>قیمت منصفانهٔ این مدل: <b>${M(a.fair)}</b></div>`,
+    `<div>این آگهی <b>${P(Math.abs(Math.round(a.gap)))}٪</b> ${a.gap < 0 ? "زیر" : "بالای"} بازار است</div>`,
+    `<div>کارکرد ${P(a.km / 1000)} هزار کیلومتر برای ${P(1404 - a.year)} سال، ${a.km < spec.km ? "کم‌کارکرد" : "بالای میانگین"}</div>`,
+    `<div>فروشنده: <b>${a.owner}</b> · منبع: <b>${a.src}</b></div>`,
+  ].join("");
+  const openAt = Math.round((a.price * 0.93) / 5) * 5, maxAt = Math.round(Math.min(a.price * 1.01, a.fair * 1.02) / 5) * 5;
+  $("#openAt").textContent = M(openAt);
+  $("#maxAt").textContent = M(maxAt);
+  $("#msg").value = `سلام، آگهی ${a.model} ${P(a.year)} با ${P(a.km / 1000)} هزار کیلومتر را دیدم.\n` +
+    `قیمت بازار این مدل با همین کارکرد حدود ${M(a.fair)} است.\n` +
+    `اگر ${M(openAt)} حساب کنیم، همین امروز برای بازدید و تسویه می‌آیم.\n` +
+    `لطفاً بفرمایید بیمه و تخلف دارد یا نه.`;
+  document.querySelectorAll(".cr-ad").forEach((e) => e.style.borderColor = "");
+  adsEl.querySelector(`[data-i="${i}"]`)?.style.setProperty("border-color", "color-mix(in oklch,var(--pri) 60%,var(--line))");
+}
+
+function search() {
+  const model = modelSel.value, city = citySel.value, budget = +$("#budget").value || Infinity;
+  ADS = makeAds(model, city).filter((a) => a.price <= budget * 1.05);
+  if (!ADS.length) ADS = makeAds(model, city);
+  const good = ADS.filter((a) => a.gap < -6);
+  $("#nAds").textContent = P(ADS.length);
+  $("#nGood").textContent = P(good.length);
+  $("#nGap").textContent = P(Math.abs(Math.round(ADS.reduce((x, a) => x + a.gap, 0) / ADS.length))) + "٪";
+  $("#nSave").textContent = M(Math.abs(good.reduce((x, a) => x + (a.fair - a.price), 0) / Math.max(1, good.length)));
+  drawAds();
+  selectAd(0);
+}
+
+adsEl.addEventListener("click", (e) => { const el = e.target.closest("[data-i]"); if (el) selectAd(+el.dataset.i); });
+$("#go").addEventListener("click", () => { search(); toast("آگهی‌ها تازه شد"); });
+modelSel.addEventListener("change", search);
+citySel.addEventListener("change", search);
+
+/* ---------------- inspection checklist ---------------- */
+const CHECK = [
+  ["سند و تعویض پلاک", "الزامی"], ["شاسی و ستون‌ها", "الزامی"], ["رنگ و بتونه با دستگاه", "مهم"],
+  ["کارکرد واقعی و سرویس‌ها", "مهم"], ["گیربکس و کلاچ", "مهم"], ["بیمه و تخلف", "الزامی"],
+  ["لاستیک و رینگ", "عادی"], ["کولر و برق", "عادی"], ["تست در جاده", "الزامی"],
+];
+const checkEl = $("#check");
+checkEl.innerHTML = CHECK.map(([n, w], i) => `<label><input type="checkbox" data-i="${i}"><span>${n}</span><span class="w">${w}</span></label>`).join("");
+const syncCheck = () => {
+  const done = checkEl.querySelectorAll("input:checked").length;
+  $("#checkN").textContent = `${P(done)} از ${P(CHECK.length)} انجام شد`;
+};
+checkEl.addEventListener("change", syncCheck);
+syncCheck();
+
+/* ---------------- copy + next ---------------- */
+$("#copy").addEventListener("click", async () => {
+  const v = $("#msg").value;
+  try { await navigator.clipboard.writeText(v); toast("متن مذاکره کپی شد"); }
+  catch { $("#msg").select(); document.execCommand?.("copy"); toast("متن انتخاب شد؛ Ctrl+C بزن"); }
+});
+$("#next").addEventListener("click", () => { if (ADS.length) selectAd((SEL + 1) % ADS.length); });
+
+let tmr;
+function toast(msg) {
+  const el = $("#toast"); el.textContent = msg; el.classList.add("on");
+  clearTimeout(tmr); tmr = setTimeout(() => el.classList.remove("on"), 2200);
+}
+
+/* ---------------- branding ---------------- */
+brandScope("car");
+if (!brand().name) setBrand({ name: "رسا خودرو", tagline: "خرید و فروش با عدد", mark: "خ" });
+applyBrand();
+try { const m = JSON.parse(localStorage.getItem("rkThemeCfg") || "{}").mode; document.documentElement.dataset.theme = m === "light" || m === "dark" ? m : "dark"; } catch { document.documentElement.dataset.theme = "dark"; }
+superAdmin({ page: "خودرو" });
+
+/* ---------------- the same dashboard, as a Telegram / Bale bot ---------------- */
+import { botDock } from "../kit/bot.js";
+botDock({
+  name: "رسا خودرو", tagline: "آگهی و قیمت",
+  menu: [["جست‌وجوی آگهی", ""], ["قیمت منصفانه", ""], ["ذخیرهٔ جست‌وجو", ""], ["متن مذاکره", ""], ["چک‌لیست بازدید", ""], ["هشدار قیمت", ""]],
+  replies: {
+    "جست‌وجوی آگهی": "چه مدلی؟ پژو ۲۰۷ · پارس · تارا · شاهین · کوییک\nبودجه‌ات را هم بنویس تا فقط همین‌ها بیایند.",
+    "قیمت منصفانه": "پژو ۲۰۷ مدل ۱۴۰۰ با ۸۰ هزار کیلومتر:\nمنصفانه ۶۹۵ تا ۷۴۰ میلیون\nالان ۳ آگهی زیر این بازه است.",
+    "ذخیرهٔ جست‌وجو": "ذخیره شد. هر آگهی تازه زیر ۷۰۰ میلیون را برایت می‌فرستم.",
+    "متن مذاکره": "«سلام، آگهی ۲۰۷ ۱۴۰۰ را دیدم. با ۸۰ هزار کارکرد، قیمت بازار ۷۱۰ است. اگر ۶۹۰ حساب کنیم، امروز می‌آیم.»",
+    "چک‌لیست بازدید": "۹ مورد: سند، شاسی، رنگ با دستگاه، کارکرد، گیربکس، بیمه، لاستیک، برق، تست جاده.",
+    "هشدار قیمت": "آستانه‌ات ثبت شد: زیر ۷۰۰ میلیون برای ۲۰۷ ۱۴۰۰.",
+  },
+  fallback: "این را به تحلیل‌گر بازار دادم. برای کارهای سریع، یکی از دکمه‌ها را بزن.",
+});
+
+search();
+</script>
+</body>
+</html>

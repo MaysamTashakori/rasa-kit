@@ -140,6 +140,35 @@
 .ao-out{font-size:12.5px;line-height:1.9;color:var(--ink);padding:10px;border-radius:12px;border:1px dashed var(--line);background:var(--bg-2)}
 .ao-out b{color:var(--pri-2)}
 
+/* connections: keys, bots, sms, payments, credit */
+.ao-conn{display:grid;gap:6px}
+.ao-line{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 8px;border-radius:11px;
+  border:1px solid var(--line);background:var(--card)}
+.ao-line .ic{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;flex:none;
+  background:color-mix(in oklch,var(--pri) 12%,transparent);color:var(--pri);font-size:11px;font-weight:900}
+.ao-line .tx{display:grid;gap:0;min-width:0;line-height:1.35}
+.ao-line .tx b{font-size:12px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ao-line .tx small{font-family:var(--font-mono);direction:ltr;unicode-bidi:isolate;text-align:start;
+  font-size:10px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ao-sw{position:relative;width:36px;height:21px;border-radius:99px;border:1px solid var(--line);background:var(--bg-2);
+  cursor:pointer;flex:none;transition:background .2s,border-color .2s}
+.ao-sw::after{content:"";position:absolute;inset-block:2px;inset-inline-start:2px;width:15px;height:15px;border-radius:50%;
+  background:var(--mute);transition:translate .2s var(--ease),background .2s}
+.ao-sw[aria-pressed=true]{background:color-mix(in oklch,var(--live-1) 28%,transparent);border-color:color-mix(in oklch,var(--live-1) 50%,var(--line))}
+.ao-sw[aria-pressed=true]::after{translate:15px 0;background:var(--live-1)}
+.ao-mini{display:flex;gap:5px;flex-wrap:wrap;font-size:10.5px;font-weight:900;color:var(--mute);margin-top:2px}
+.ao-mini span{padding:2px 6px;border-radius:6px;border:1px solid var(--line)}
+.ao-mini span.on{color:var(--ok);border-color:color-mix(in oklch,var(--ok) 40%,var(--line))}
+.ao-act{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}
+.ao-act button{height:27px;padding-inline:9px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--mute);
+  font:inherit;font-size:11px;font-weight:900;cursor:pointer;transition:color .15s,border-color .15s}
+.ao-act button:hover{color:var(--ink);border-color:color-mix(in oklch,var(--pri) 44%,var(--line))}
+.ao-credit{display:grid;gap:6px}
+.ao-credit .bar{height:8px;border-radius:99px;background:color-mix(in oklch,var(--ink) 8%,transparent);overflow:hidden}
+.ao-credit .bar i{display:block;height:100%;border-radius:99px;background:var(--grad-live)}
+.ao-credit .kv{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mute);font-weight:800}
+.ao-credit .kv b{color:var(--ink);font-variant-numeric:tabular-nums}
+
 /* toast */
 .ao-toast{position:fixed;inset-block-end:20px;inset-inline-start:50%;translate:-50% 0;z-index:200;
   display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:99px;background:var(--ink);color:var(--bg);
@@ -382,6 +411,22 @@ if (!brand().name) setBrand({ name: "رسا ایجنت", tagline: "اتاق فر
 applyBrand();
 try { const m = JSON.parse(localStorage.getItem("rkThemeCfg") || "{}").mode; document.documentElement.dataset.theme = m === "light" || m === "dark" ? m : "dark"; } catch { document.documentElement.dataset.theme = "dark"; }
 superAdmin({ page: "ایجنت‌ها" });
+
+/* ---------------- the same dashboard, as a Telegram / Bale bot ---------------- */
+import { botDock } from "../kit/bot.js";
+botDock({
+  name: "رسا ایجنت", tagline: "وضعیت ناوگان",
+  menu: [["وضعیت ایجنت‌ها", ""], ["صف تأیید", ""], ["اجرای وظیفه", ""], ["گزارش امروز", ""], ["توقف همه", ""], ["هزینه", ""]],
+  replies: {
+    "وضعیت ایجنت‌ها": "۹ ایجنت در حال کار\n۲ در انتظار تأیید\n۱ خاموش (آرام)\nنیلا: ۱۴ گفتگو باز",
+    "صف تأیید": "۳ مورد:\n• ارسال پیش‌نویس به ۹ مشتری\n• انتشار پست کالکشن\n• بازپرداخت ۸۳۹۲\nبگو «تأیید» تا اولی برود.",
+    "اجرای وظیفه": "کدام تیم؟ فروش / پشتیبانی / محتوا / مالی / عملیات",
+    "گزارش امروز": "۶۸۵ کار انجام شد\n۷۸٪ خودکار · هزینه ۱۰۷ هزار\nمیانگین پاسخ ۳۸ ثانیه",
+    "توقف همه": "همهٔ ایجنت‌ها در صف توقف‌اند؛ تأیید کن تا متوقف شوند.",
+    "هزینه": "امروز ۱۰۷ هزار تومان\nاین ماه ۲٫۴ میلیون · ۱۲٪ زیر بودجه",
+  },
+  fallback: "این را به مسیریاب دادم؛ به تیم درست می‌رسد. برای کارهای سریع، یکی از دکمه‌ها را بزن.",
+});
 </script>
 </body>
 </html>

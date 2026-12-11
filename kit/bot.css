@@ -1,0 +1,71 @@
+/* Rasa Kit · bot.css — the Telegram / Bale simulator dock. MIT.
+   Mounted by kit/bot.js; the classes are .rk-cb-* so they never touch .rk-bot in cover.css. */
+.rk-cb-fab{position:fixed;inset-block-end:18px;inset-inline-start:18px;z-index:118;
+  display:inline-flex;align-items:center;gap:8px;height:46px;padding-inline:14px;
+  border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);
+  font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;
+  box-shadow:0 14px 34px -18px #0009;transition:transform var(--t-fast) var(--ease),border-color var(--t-fast)}
+.rk-cb-fab:hover{transform:translateY(-1px);border-color:var(--pri)}
+.rk-cb-fab .rk-ic{width:17px;height:17px;color:var(--pri)}
+.rk-cb-fab i{width:6px;height:6px;border-radius:50%;background:var(--live-1);animation:rk-cb-beat 2.4s infinite}
+@keyframes rk-cb-beat{50%{opacity:.3;transform:scale(.7)}}
+
+.rk-cb-sheet{position:fixed;inset-block-end:74px;inset-inline-start:18px;z-index:119;
+  width:min(370px,calc(100vw - 28px));height:min(560px,calc(100dvh - 120px));
+  display:flex;flex-direction:column;overflow:hidden;
+  border-radius:20px;border:1px solid var(--line);background:var(--card);
+  box-shadow:0 40px 90px -30px #000c;
+  opacity:0;pointer-events:none;translate:0 10px;transition:opacity var(--t),translate var(--t) var(--ease)}
+.rk-cb-sheet.open{opacity:1;pointer-events:auto;translate:0 0}
+@media (max-width:520px){
+  .rk-cb-sheet{inset-block-end:0;inset-inline:0;width:100%;height:min(86dvh,640px);border-radius:20px 20px 0 0}
+}
+
+.rk-cb-head{display:flex;align-items:center;gap:9px;padding:10px 12px;
+  background:var(--grad-night);color:#fff;border-block-end:1px solid color-mix(in oklch,#fff 12%,transparent)}
+.rk-cb-head .ava{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;flex:none;
+  background:color-mix(in oklch,#fff 16%,transparent);font-size:15px;font-weight:900}
+.rk-cb-head .id{display:grid;gap:0;min-width:0;line-height:1.3}
+.rk-cb-head .id b{font-size:13px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk-cb-head .id small{font-size:10.5px;color:color-mix(in oklch,#fff 70%,transparent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk-cb-head .sp{flex:1}
+.rk-cb-ch{display:flex;gap:3px;padding:3px;border-radius:99px;background:color-mix(in oklch,#fff 12%,transparent)}
+.rk-cb-ch button{height:24px;padding-inline:9px;border:0;border-radius:99px;background:none;color:color-mix(in oklch,#fff 72%,transparent);
+  font:inherit;font-size:10.5px;font-weight:900;cursor:pointer}
+.rk-cb-ch button[aria-pressed=true]{background:#fff;color:#12181a}
+.rk-cb-x{display:grid;place-items:center;width:28px;height:28px;border:0;border-radius:50%;background:color-mix(in oklch,#fff 12%,transparent);
+  color:#fff;cursor:pointer;flex:none}
+.rk-cb-x svg{width:14px;height:14px}
+
+.rk-cb-body{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px;
+  background:
+    radial-gradient(color-mix(in oklch,var(--mute) 22%,transparent) .5px,transparent .5px) 0 0/16px 16px,
+    var(--bg-2)}
+.rk-cb-day{align-self:center;font-size:10px;font-weight:900;color:var(--mute);background:color-mix(in oklch,var(--card) 80%,transparent);
+  padding:2px 9px;border-radius:99px;border:1px solid var(--line)}
+.rk-cb-msg{max-width:86%;display:grid;gap:2px}
+.rk-cb-msg p{margin:0;padding:8px 11px;border-radius:14px;background:var(--card);border:1px solid var(--line);
+  font-size:12.5px;line-height:1.75;white-space:pre-line}
+.rk-cb-msg.out{align-self:flex-end}
+.rk-cb-msg.out p{background:color-mix(in oklch,var(--pri) 16%,var(--card));border-color:color-mix(in oklch,var(--pri) 30%,var(--line))}
+.rk-cb-msg .who{font-size:9.5px;font-weight:900;color:var(--mute);padding-inline:4px}
+.rk-cb-msg.out .who{text-align:end}
+.rk-cb-typing{display:inline-flex;gap:3px;align-items:center;height:12px}
+.rk-cb-typing i{width:4px;height:4px;border-radius:50%;background:var(--mute);animation:rk-cb-type 1s infinite}
+.rk-cb-typing i:nth-child(2){animation-delay:.15s}.rk-cb-typing i:nth-child(3){animation-delay:.3s}
+@keyframes rk-cb-type{50%{opacity:.25;transform:translateY(-2px)}}
+
+.rk-cb-kb{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:8px 10px;border-block-start:1px solid var(--line);background:var(--card)}
+.rk-cb-kb button{height:32px;padding-inline:8px;border-radius:9px;border:1px solid var(--line);background:var(--bg-2);color:var(--ink);
+  font:inherit;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  transition:border-color .15s,background .15s}
+.rk-cb-kb button:hover{border-color:color-mix(in oklch,var(--pri) 44%,var(--line));background:color-mix(in oklch,var(--pri) 8%,var(--bg-2))}
+
+.rk-cb-in{display:flex;align-items:center;gap:6px;padding:8px 10px 10px;border-block-start:1px solid var(--line);background:var(--card)}
+.rk-cb-in input{flex:1;min-width:0;height:36px;padding-inline:11px;border-radius:99px;border:1px solid var(--line);
+  background:var(--bg-2);color:var(--ink);font:inherit;font-size:12.5px;outline:none}
+.rk-cb-in input:focus{border-color:color-mix(in oklch,var(--pri) 46%,var(--line))}
+.rk-cb-in button{display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:50%;flex:none;
+  background:var(--pri);color:var(--pri-ink);cursor:pointer}
+.rk-cb-in button svg{width:16px;height:16px}
+@media print{.rk-cb-fab,.rk-cb-sheet{display:none!important}}

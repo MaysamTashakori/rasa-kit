@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark" data-palette="isfahan">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>رسا سنج · رصد بازار</title>
+<meta name="description" content="رصد قیمت طلا، دلار، خودرو و مسکن؛ حجم آگهی، شاخص شهرها و هشدار قیمت.">
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/rasa.css">
+<link rel="stylesheet" href="../kit/dash.css">
+<style>
+.ms{--gap:12px}
+.ms-hero{position:relative;overflow:clip;isolation:isolate;border-radius:var(--r-hero);padding:18px 20px;color:#fff;
+  background:var(--grad-night);border:1px solid color-mix(in oklch,#fff 12%,transparent)}
+.ms-hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.6;pointer-events:none;
+  background:radial-gradient(60% 120% at 88% 0%,color-mix(in oklch,var(--live-1) 40%,transparent),transparent 62%),
+             radial-gradient(50% 110% at 6% 100%,color-mix(in oklch,var(--pri) 44%,transparent),transparent 60%)}
+.ms-hero h2{margin:8px 0 0;font-size:clamp(20px,2.6vw,28px);font-weight:900}
+.ms-hero p{margin:6px 0 0;font-size:13.5px;color:color-mix(in oklch,#fff 76%,transparent);max-width:46em}
+.ms-pill{display:inline-flex;align-items:center;gap:7px;height:26px;padding-inline:10px;border-radius:99px;
+  border:1px solid color-mix(in oklch,#fff 20%,transparent);background:color-mix(in oklch,#fff 8%,transparent);font-size:11.5px;font-weight:900}
+.ms-pill i{width:7px;height:7px;border-radius:50%;background:var(--live-1);box-shadow:0 0 0 4px color-mix(in oklch,var(--live-1) 22%,transparent);animation:msB 1.8s infinite}
+@keyframes msB{50%{opacity:.35;transform:scale(.72)}}
+
+/* asset cards */
+.ms-assets{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px}
+.ms-a{display:grid;gap:6px;padding:11px;border-radius:13px;border:1px solid var(--line);
+  background:linear-gradient(165deg,color-mix(in oklch,var(--card) 96%,transparent),color-mix(in oklch,var(--bg-2) 70%,transparent))}
+.ms-a .h{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11.5px;font-weight:900;color:var(--mute)}
+.ms-a .h .d{font-size:10.5px;font-weight:900;padding:1px 6px;border-radius:6px}
+.ms-a .h .d.up{background:color-mix(in oklch,var(--ok) 18%,transparent);color:var(--ok)}
+.ms-a .h .d.dn{background:color-mix(in oklch,var(--bad) 16%,transparent);color:var(--bad)}
+.ms-a b{font-size:17px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.ms-a svg{width:100%;height:30px;overflow:visible}
+.ms-a .sp{fill:none;stroke:var(--pri-2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ms-a .ar{fill:color-mix(in oklch,var(--pri) 14%,transparent)}
+.ms-a small{font-size:10.5px;color:var(--mute);font-weight:700}
+
+/* volume bars */
+.ms-vol{display:grid;gap:8px}
+.ms-vol .r{display:grid;grid-template-columns:74px minmax(0,1fr) 52px;gap:8px;align-items:center;font-size:12px}
+.ms-vol .r span{color:var(--mute);font-weight:800}
+.ms-vol .r .t{height:8px;border-radius:99px;background:color-mix(in oklch,var(--ink) 8%,transparent);overflow:hidden}
+.ms-vol .r .t i{display:block;height:100%;border-radius:99px;background:var(--grad-live);transition:inline-size .9s var(--ease)}
+.ms-vol .r b{text-align:end;font-variant-numeric:tabular-nums;font-weight:900}
+
+/* alerts */
+.ms-al{display:grid;gap:6px}
+.ms-al .it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:9px;align-items:center;padding:9px 10px;border-radius:11px;
+  border:1px solid var(--line);background:var(--card)}
+.ms-al .it .ic{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:color-mix(in oklch,var(--warn) 16%,transparent);color:var(--warn)}
+.ms-al .it .ic.ok{background:color-mix(in oklch,var(--ok) 14%,transparent);color:var(--ok)}
+.ms-al .it .tx{display:grid;gap:0;min-width:0;line-height:1.45}
+.ms-al .it .tx b{font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ms-al .it .tx small{font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ms-al .it .v{font-size:11px;font-weight:900;color:var(--mute);white-space:nowrap}
+
+/* heat */
+.ms-heat{display:grid;grid-template-columns:repeat(24,1fr);gap:2px}
+.ms-heat i{aspect-ratio:1;border-radius:3px;background:color-mix(in oklch,var(--pri) var(--a,10%),var(--bg-2))}
+.ms-heat-h{display:flex;justify-content:space-between;font-size:10px;color:var(--mute);font-weight:800;margin-top:4px}
+
+/* report */
+.ms-rep{display:grid;gap:8px}
+.ms-rep .line{display:grid;gap:2px;padding:8px 10px;border-radius:10px;background:var(--bg-2);border:1px solid var(--line)}
+.ms-rep .line b{font-size:12.5px}
+.ms-rep .line small{font-size:11.5px;color:var(--mute);line-height:1.7}
+.ms-toast{position:fixed;inset-block-end:20px;inset-inline-start:50%;translate:-50% 0;z-index:200;padding:10px 14px;border-radius:99px;
+  background:var(--ink);color:var(--bg);font-size:12.5px;font-weight:900;box-shadow:0 18px 40px -18px #000;opacity:0;pointer-events:none;transition:.2s}
+.ms-toast.on{opacity:1;translate:-50% -6px}
+</style>
+</head>
+<body>
+<main class="rk-main rk-dash ms" data-dash>
+  <header class="rk-page-head">
+    <div class="rk-page-title"><span class="rk-title-mark"><i data-ic="globe"></i></span>
+      <div><h1><span data-brand>رسا سنج</span> <span class="rk-grad">رصد بازار</span></h1>
+        <div class="rk-dash-sub"><i class="rk-dot"></i><span>قیمت، حجم آگهی و شاخص شهرها — یک نگاه</span></div></div></div>
+  </header>
+
+  <section class="ms-hero">
+    <span class="ms-pill"><i></i> به‌روزرسانی هر ۵ دقیقه</span>
+    <h2>بازار را با عدد بخوان، نه با شنیده</h2>
+    <p>طلا، دلار، خودرو و مسکن؛ حجم آگهی هر پلتفرم، شاخص شهرها و هشدارهایی که خودت می‌گذاری. عددها نمونه‌اند، ساختار همان چیزی است که برای تصمیم لازم داری.</p>
+  </section>
+
+  <section class="rk-card rk-cell"><header class="rk-cell-head"><div class="t"><b>سبد بازار</b><small id="upd"></small></div></header>
+    <div class="body" style="justify-content:flex-start"><div class="ms-assets" id="assets"></div></div></section>
+
+  <section class="rk-dash-bento">
+    <article class="rk-card rk-cell s7"><header class="rk-cell-head"><div class="t"><b>حجم آگهی</b><small>۲۴ ساعت اخیر</small></div></header>
+      <div class="body" style="justify-content:flex-start"><div class="ms-vol" id="vol"></div>
+        <div class="ms-heat" id="heat" style="margin-top:14px"></div>
+        <div class="ms-heat-h"><span>۰۰</span><span>۰۶</span><span>۱۲</span><span>۱۸</span><span>۲۳</span></div></div></article>
+
+    <article class="rk-card rk-cell s5"><header class="rk-cell-head"><div class="t"><b>هشدارها</b><small>۳ فعال</small></div></header>
+      <div class="body" style="justify-content:flex-start"><div class="ms-al" id="alerts"></div></div></article>
+
+    <article class="rk-card rk-cell s5"><header class="rk-cell-head"><div class="t"><b>شاخص شهرها</b><small>میانگین قیمت هر متر</small></div></header>
+      <div class="body" style="justify-content:flex-start"><ul class="rk-list" id="cities"></ul></div></article>
+
+    <article class="rk-card rk-cell s7"><header class="rk-cell-head"><div class="t"><b>گزارش هفته</b><small>خلاصهٔ خودکار</small></div></header>
+      <div class="body" style="justify-content:flex-start"><div class="ms-rep" id="rep"></div></div></article>
+
+    <article class="rk-card rk-cell s12"><header class="rk-cell-head"><div class="t"><b>تبدیل واحد و ارز</b><small>تومان · دلار · یورو · درهم · لیر · طلا</small></div></header>
+      <div class="body" style="justify-content:flex-start"><div id="conv" style="max-width:560px"></div></div></article>
+  </section>
+</main>
+<div class="ms-toast" id="toast"></div>
+
+<script type="module">
+import { register, num, dateFmt } from "../kit/i18n.js";
+import { shell } from "../kit/layout.js";
+import { DASH_NAV, DASH_TABS, listRows } from "../kit/dash.js";
+import { moneyWidget } from "../kit/money.js";
+import { brandScope, brand, setBrand, applyBrand, superAdmin } from "../kit/branding.js";
+
+register({ fa: { "ms.brand": "رسا سنج" }, ar: { "ms.brand": "رسا سنج" }, en: { "ms.brand": "Rasa Sanj" } });
+shell({ active: "market", nav: DASH_NAV, tabs: DASH_TABS, home: "index.html" });
+const $ = (s) => document.querySelector(s);
+const P = (n) => num(n);
+/* grouped number with Persian digits (for pre-formatted strings like 1,240,000) */
+const fa = (s) => String(s).replace(/[0-9]/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]);
+const grp = (n) => fa(Math.round(n).toLocaleString("en-US").replace(/,/g, "٬"));
+const T = (n) => grp(n) + " تومان";
+
+/* ---------------- assets ---------------- */
+const ASSETS = [
+  { n: "دلار", v: 98_400, d: 1.8, u: "تومان", spark: [92, 93, 95, 94, 96, 97, 96, 98] },
+  { n: "طلا ۱۸ عیار", v: 6_420_000, d: 2.4, u: "تومان/گرم", spark: [5.9, 6.0, 6.1, 6.05, 6.2, 6.25, 6.3, 6.42] },
+  { n: "سکه امامی", v: 74_800_000, d: -0.6, u: "تومان", spark: [76, 75.5, 75.2, 75.8, 75.1, 74.9, 75.0, 74.8] },
+  { n: "خودرو (شاخص)", v: 812, d: 3.1, u: "هزار واحد", spark: [770, 780, 775, 790, 800, 795, 805, 812] },
+  { n: "مسکن تهران", v: 92_500_000, d: 0.9, u: "تومان/متر", spark: [90, 90.5, 91, 91.2, 91.8, 92, 92.2, 92.5] },
+  { n: "تورم ماهانه", v: 2.7, d: -0.3, u: "درصد", spark: [3.2, 3.1, 3.0, 3.1, 2.9, 2.8, 2.8, 2.7] },
+];
+const sparkPath = (vals, w = 120, h = 30) => {
+  const min = Math.min(...vals), max = Math.max(...vals), span = max - min || 1;
+  const pts = vals.map((v, i) => [(i / (vals.length - 1)) * w, h - ((v - min) / span) * (h - 4) - 2]);
+  const line = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
+  return { line, area: `${line} L${w} ${h} L0 ${h} Z` };
+};
+$("#assets").innerHTML = ASSETS.map((a) => {
+  const s = sparkPath(a.spark);
+  return `<div class="ms-a"><div class="h"><span>${a.n}</span><span class="d ${a.d >= 0 ? "up" : "dn"}">${a.d >= 0 ? "▲" : "▼"} ${P(Math.abs(a.d))}٪</span></div>
+    <b class="num">${grp(a.v)}</b>
+    <svg viewBox="0 0 120 30" preserveAspectRatio="none"><path class="ar" d="${s.area}"/><path class="sp" d="${s.line}"/></svg>
+    <small>${a.u}</small></div>`;
+}).join("");
+$("#upd").textContent = "آخرین به‌روزرسانی: " + dateFmt({ hour: "2-digit", minute: "2-digit" }).format(new Date());
+
+/* ---------------- volume by platform ---------------- */
+const VOL = [["دیوار", 18420], ["شیپور", 6120], ["باما", 3480], ["۴۰تکین", 2210], ["دیلینگو", 1640]];
+const vmax = Math.max(...VOL.map((v) => v[1]));
+$("#vol").innerHTML = VOL.map(([n, v]) => `<div class="r"><span>${n}</span><div class="t"><i style="inline-size:${(v / vmax) * 100}%"></i></div><b class="num">${grp(v)}</b></div>`).join("");
+
+/* hour heat: 24 cells, peaks at 11 and 21 */
+$("#heat").innerHTML = Array.from({ length: 24 }, (_, h) => {
+  const a = Math.round(8 + 84 * (Math.exp(-((h - 11) ** 2) / 8) + Math.exp(-((h - 21) ** 2) / 6) * 0.9));
+  return `<i style="--a:${Math.min(92, a)}%" title="${P(h)}:۰۰"></i>`;
+}).join("");
+
+/* ---------------- alerts ---------------- */
+const ALERTS = [
+  { t: "دلار از ۹۸ هزار گذشت", s: "آستانهٔ تو: ۹۷٬۵۰۰", v: "۲ دقیقه پیش", ok: false },
+  { t: "طلا ۲٫۴٪ رشد کرد", s: "بیشترین رشد هفته", v: "۱۸ دقیقه پیش", ok: false },
+  { t: "سکه ۰٫۶٪ افت کرد", s: "زیر میانگین ۷ روز", v: "۱ ساعت پیش", ok: true },
+  { t: "حجم آگهی خودرو ۱۲٪ کم شد", s: "نشانهٔ نگه‌داشتن بازار", v: "۳ ساعت پیش", ok: true },
+];
+$("#alerts").innerHTML = ALERTS.map((a) => `<div class="it"><span class="ic${a.ok ? " ok" : ""}">${a.ok ? "✓" : "!"}</span>
+  <span class="tx"><b>${a.t}</b><small>${a.s}</small></span><span class="v">${a.v}</span></div>`).join("");
+
+/* ---------------- cities ---------------- */
+const CITIES = [["تهران", 92.5, "+۰٫۹"], ["کرج", 61.2, "+۱٫۴"], ["اصفهان", 58.4, "+۰٫۶"], ["مشهد", 52.1, "+۱٫۱"], ["شیراز", 49.8, "+۰٫۴"], ["تبریز", 47.3, "+۰٫۸"]];
+listRows($("#cities"), CITIES.map(([n, v, d]) => ({ title: n, sub: "میانگین هر متر", value: P(v) + " م", meta: d + "٪ این ماه", tone: "ok" })));
+
+/* ---------------- weekly report ---------------- */
+const REP = [
+  ["بازار در یک خط", "طلا و دلار رشد کردند، خودرو ثابت ماند و حجم آگهی ۱۲٪ کم شد؛ یعنی فروشنده‌ها منتظرند."],
+  ["چه چیزی را بپا", "اگر دلار بالای ۹۹ هزار تثبیت شود، قیمت خودروهای وارداتی در دو هفته ۳ تا ۵ درصد بالا می‌رود."],
+  ["فرصت این هفته", "آگهی‌های خودرو با اختلاف بیش از ۸٪ زیر قیمت منصفانه، ۲۳٪ بیشتر از هفتهٔ قبل شده‌اند."],
+];
+$("#rep").innerHTML = REP.map(([t, s]) => `<div class="line"><b>${t}</b><small>${s}</small></div>`).join("");
+
+/* ---------------- the converter ---------------- */
+moneyWidget($("#conv"), { from: "usd", to: "toman", amount: 100 });
+
+/* ---------------- branding ---------------- */
+brandScope("market");
+if (!brand().name) setBrand({ name: "رسا سنج", tagline: "رصد بازار و قیمت", mark: "س" });
+applyBrand();
+try { const m = JSON.parse(localStorage.getItem("rkThemeCfg") || "{}").mode; document.documentElement.dataset.theme = m === "light" || m === "dark" ? m : "dark"; } catch { document.documentElement.dataset.theme = "dark"; }
+superAdmin({ page: "رصد بازار" });
+
+/* ---------------- the same dashboard, as a Telegram / Bale bot ---------------- */
+import { botDock } from "../kit/bot.js";
+botDock({
+  name: "رسا سنج", tagline: "قیمت و شاخص",
+  menu: [["دلار", ""], ["طلا", ""], ["خودرو", ""], ["مسکن", ""], ["هشدار قیمت", ""], ["گزارش هفته", ""]],
+  replies: {
+    "دلار": "دلار: ۹۸٬۴۰۰ تومان\n▲ ۱٫۸٪ امروز · بیشترین هفته",
+    "طلا": "طلا ۱۸ عیار: ۶٬۴۲۰٬۰۰۰ تومان\n▲ ۲٫۴٪ · سکه ۷۴٫۸ م (−۰٫۶٪)",
+    "خودرو": "شاخص خودرو: ۸۱۲ (▲ ۳٫۱٪)\nحجم آگهی ۱۲٪ کم شد؛ فروشنده‌ها منتظرند.",
+    "مسکن": "تهران: ۹۲٫۵ م/متر (▲ ۰٫۹٪)\nکرج ۶۱٫۲ · اصفهان ۵۸٫۴ · مشهد ۵۲٫۱",
+    "هشدار قیمت": "آستانه‌ات ثبت شد: دلار بالای ۹۹ هزار.\nالان ۹۸٬۴۰۰ است؛ نزدیک.",
+    "گزارش هفته": "طلا و دلار رشد کردند، خودرو ثابت، حجم آگهی ۱۲٪ کمتر.\nفرصت: آگهی‌های ۸٪ زیر بازار ۲۳٪ بیشتر شدند.",
+  },
+  fallback: "این را به تحلیل‌گر بازار دادم. برای کارهای سریع، یکی از دکمه‌ها را بزن.",
+});
+</script>
+</body>
+</html>

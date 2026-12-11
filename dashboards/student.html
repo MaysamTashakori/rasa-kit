@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark" data-palette="rasa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>دستیار دانش‌آموز · رسا</title>
+<meta name="description" content="برنامهٔ مطالعه، مرور فاصله‌دار، شمارش آزمون، پیشرفت دروس و دستیار حل تمرین.">
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/rasa.css">
+<link rel="stylesheet" href="../kit/dash.css">
+<style>
+.st{--gap:12px}
+.st-hero{position:relative;overflow:clip;isolation:isolate;border-radius:var(--r-hero);padding:18px 20px;color:#fff;
+  background:var(--grad-night);border:1px solid color-mix(in oklch,#fff 12%,transparent)}
+.st-hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.55;pointer-events:none;
+  background:radial-gradient(60% 120% at 10% 0%,color-mix(in oklch,var(--live-1) 40%,transparent),transparent 62%),
+             radial-gradient(50% 110% at 92% 100%,color-mix(in oklch,var(--accent) 30%,transparent),transparent 60%)}
+.st-hero .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
+.st-hero h2{margin:8px 0 0;font-size:clamp(20px,2.6vw,28px);font-weight:900}
+.st-hero p{margin:6px 0 0;font-size:13.5px;color:color-mix(in oklch,#fff 76%,transparent);max-width:44em}
+.st-pill{display:inline-flex;align-items:center;gap:7px;height:26px;padding-inline:10px;border-radius:99px;
+  border:1px solid color-mix(in oklch,#fff 20%,transparent);background:color-mix(in oklch,#fff 8%,transparent);font-size:11.5px;font-weight:900}
+.st-pill i{width:7px;height:7px;border-radius:50%;background:var(--live-1);box-shadow:0 0 0 4px color-mix(in oklch,var(--live-1) 22%,transparent);animation:stB 1.8s infinite}
+@keyframes stB{50%{opacity:.35;transform:scale(.72)}}
+.st-count{display:grid;place-items:center;gap:2px;padding:14px 18px;border-radius:18px;
+  background:color-mix(in oklch,#fff 8%,transparent);border:1px solid color-mix(in oklch,#fff 18%,transparent);text-align:center}
+.st-count b{font-size:clamp(30px,4vw,44px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.st-count small{font-size:11px;color:color-mix(in oklch,#fff 70%,transparent);font-weight:800}
+
+/* today plan */
+.st-plan{display:grid;gap:6px}
+.st-slot{display:grid;grid-template-columns:56px auto minmax(0,1fr) auto;gap:9px;align-items:center;padding:8px 9px;border-radius:11px;
+  border:1px solid var(--line);background:var(--card);transition:border-color .2s}
+.st-slot.now{border-color:color-mix(in oklch,var(--live-1) 55%,var(--line));box-shadow:0 0 0 3px color-mix(in oklch,var(--live-1) 12%,transparent)}
+.st-slot .t{font-size:11.5px;font-weight:900;color:var(--mute);font-variant-numeric:tabular-nums}
+.st-slot .ic{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:color-mix(in oklch,var(--pri) 14%,transparent);color:var(--pri)}
+.st-slot .ic svg{width:15px;height:15px}
+.st-slot .tx{display:grid;gap:0;min-width:0;line-height:1.4}
+.st-slot .tx b{font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-slot .tx small{font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-slot .m{font-size:10.5px;font-weight:900;padding:2px 7px;border-radius:6px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.st-slot.now .m{color:var(--live-1);border-color:color-mix(in oklch,var(--live-1) 45%,var(--line))}
+
+/* review queue */
+.st-q{display:grid;gap:7px}
+.st-card{display:grid;gap:6px;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.st-card .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.st-card .sub{font-size:11px;font-weight:900;color:var(--mute)}
+.st-card .due{font-size:10.5px;font-weight:900;padding:2px 7px;border-radius:6px;background:color-mix(in oklch,var(--warn) 18%,transparent);color:var(--warn)}
+.st-card .due.ok{background:color-mix(in oklch,var(--ok) 16%,transparent);color:var(--ok)}
+.st-card q{font-size:12.5px;line-height:1.8;quotes:"«" "»"}
+.st-card .ans{font-size:12px;line-height:1.8;color:var(--mute);padding-top:6px;border-top:1px dashed var(--line);display:none}
+.st-card.open .ans{display:block}
+.st-card .row{display:flex;gap:5px;flex-wrap:wrap}
+.st-card .row button{height:26px;padding-inline:9px;border-radius:7px;border:1px solid var(--line);background:none;color:var(--mute);
+  font:inherit;font-size:11px;font-weight:900;cursor:pointer}
+.st-card .row button:hover{color:var(--ink);border-color:color-mix(in oklch,var(--pri) 44%,var(--line))}
+
+/* progress */
+.st-prog{display:grid;gap:9px}
+.st-prog .r{display:grid;gap:3px}
+.st-prog .l{display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:var(--mute)}
+.st-prog .l b{color:var(--ink);font-variant-numeric:tabular-nums}
+.st-prog .t{height:7px;border-radius:99px;background:color-mix(in oklch,var(--ink) 8%,transparent);overflow:hidden}
+.st-prog .t i{display:block;height:100%;border-radius:99px;background:var(--grad-live)}
+
+/* tutor */
+.st-tutor{display:grid;gap:8px}
+.st-tutor .box{display:grid;gap:8px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.st-tutor textarea{width:100%;min-height:56px;resize:vertical;border:0;background:transparent;color:var(--ink);font:inherit;font-size:13px;line-height:1.8;outline:none}
+.st-tutor .chips{display:flex;flex-wrap:wrap;gap:5px}
+.st-tutor .chips button{height:26px;padding-inline:9px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--mute);font:inherit;font-size:11px;font-weight:800;cursor:pointer}
+.st-tutor .chips button:hover{color:var(--ink)}
+.st-tutor .go{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.st-tutor .go small{font-size:11px;color:var(--mute)}
+.st-out{font-size:12.5px;line-height:1.95;padding:10px;border-radius:12px;border:1px dashed var(--line);background:var(--bg-2)}
+.st-out b{color:var(--pri-2)}
+.st-toast{position:fixed;inset-block-end:20px;inset-inline-start:50%;translate:-50% 0;z-index:200;padding:10px 14px;border-radius:99px;
+  background:var(--ink);color:var(--bg);font-size:12.5px;font-weight:900;box-shadow:0 18px 40px -18px #000;opacity:0;pointer-events:none;transition:.2s}
+.st-toast.on{opacity:1;translate:-50% -6px}
+</style>
+</head>
+<body>
+<main class="rk-main rk-dash st" data-dash>
+  <header class="rk-page-head">
+    <div class="rk-page-title"><span class="rk-title-mark"><i data-ic="book"></i></span>
+      <div><h1><span data-brand>رسا درس</span> <span class="rk-grad">دستیار دانش‌آموز</span></h1>
+        <div class="rk-dash-sub"><i class="rk-dot"></i><span>برنامه، مرور، آزمون — با هم</span></div></div></div>
+  </header>
+
+  <section class="st-hero">
+    <div class="in">
+      <div>
+        <span class="st-pill"><i></i> ۱۲ روز تا آزمون</span>
+        <h2>امروز فقط سه کار</h2>
+        <p>برنامهٔ امروز را کوچک می‌کنم، کارت‌های مرور را سر وقت می‌آورم و تمرین‌های سخت را قدم‌به‌قدم باز می‌کنم. کار بیشتر، همیشه بهتر نیست.</p>
+      </div>
+      <div class="st-count"><b class="num" id="streak">۰</b><small>روز پیوسته</small></div>
+    </div>
+  </section>
+
+  <section class="rk-dash-bento">
+    <article class="rk-card rk-cell s7"><header class="rk-cell-head"><div class="t"><b>برنامهٔ امروز</b><small id="todayLbl"></small></div></header>
+      <div class="body" style="justify-content:flex-start"><div class="st-plan" id="plan"></div></div></article>
+
+    <article class="rk-card rk-cell s5"><header class="rk-cell-head"><div class="t"><b>مرور فاصله‌دار</b><small id="dueN"></small></div></header>
+      <div class="body" style="justify-content:flex-start"><div class="st-q" id="queue"></div></div></article>
+
+    <article class="rk-card rk-cell s5"><header class="rk-cell-head"><div class="t"><b>پیشرفت دروس</b><small>این ماه</small></div></header>
+      <div class="body" style="justify-content:flex-start"><div class="st-prog" id="prog"></div></div></article>
+
+    <article class="rk-card rk-cell s7"><header class="rk-cell-head"><div class="t"><b>دستیار حل تمرین</b><small>قدم‌به‌قدم، نه جواب آماده</small></div></header>
+      <div class="body" style="justify-content:flex-start"><div class="st-tutor">
+        <div class="box"><textarea id="ask" placeholder="مثلاً: معادلهٔ ۲x + ۵ = ۱۷ را حل کن…"></textarea>
+          <div class="chips" id="chips"></div>
+          <div class="go"><small>نمونه است؛ در نسخهٔ متصل به مدل واقعی می‌رود.</small><button class="rk-btn primary" id="run">راهنمایی بگیر</button></div></div>
+        <div class="st-out" id="out">یک تمرین بنویس یا یکی از پیشنهادها را بزن؛ اینجا مسیر حل را قدم‌به‌قدم می‌بینی.</div>
+      </div></div></article>
+  </section>
+</main>
+<div class="st-toast" id="toast"></div>
+
+<script type="module">
+import { register, num, dateFmt } from "../kit/i18n.js";
+import { shell, icon } from "../kit/layout.js";
+import { DASH_NAV, DASH_TABS } from "../kit/dash.js";
+import { brandScope, brand, setBrand, applyBrand, superAdmin } from "../kit/branding.js";
+
+register({ fa: { "st.brand": "رسا درس" }, ar: { "st.brand": "رسا درس" }, en: { "st.brand": "Rasa Study" } });
+shell({ active: "student", nav: DASH_NAV, tabs: DASH_TABS, home: "index.html" });
+const $ = (s) => document.querySelector(s);
+const P = (n) => num(n);
+
+/* ---------------- today ---------------- */
+const PLAN = [
+  ["۰۸:۰۰", "ریاضی", "حل ۱۲ تمرین مشتق", "book", 50],
+  ["۰۹:۳۰", "فیزیک", "مرور فصل حرکت + ۵ تست", "chart", 45],
+  ["۱۱:۰۰", "فارسی", "قرابت معنایی، ۲۰ تست", "edit", 40],
+  ["۱۴:۰۰", "شیمی", "استوکیومتری، تمرین‌های ۱ تا ۸", "layers", 60],
+  ["۱۶:۳۰", "زیست", "فصل ۳، خواندن فعال", "book", 45],
+  ["۱۹:۰۰", "مرور", "کارت‌های امروز + خلاصه‌نویسی", "refresh", 30],
+];
+const nowH = new Date().getHours() + new Date().getMinutes() / 60;
+const hhmm = (s) => { const [h, m] = s.split(":").map(Number); return h + m / 60; };
+$("#todayLbl").textContent = dateFmt({ weekday: "long", day: "numeric", month: "long" }).format(new Date());
+$("#plan").innerHTML = PLAN.map(([t, sub, task, ic, min]) => {
+  const on = Math.abs(hhmm(t) - nowH) < 1;
+  return `<div class="st-slot${on ? " now" : ""}"><span class="t">${t}</span><span class="ic">${icon(ic)}</span>
+    <span class="tx"><b>${sub} · ${task}</b><small>${P(min)} دقیقه · تمرکز</small></span>
+    <span class="m">${on ? "همین حالا" : hhmm(t) < nowH ? "گذشت" : "بعداً"}</span></div>`;
+}).join("");
+
+/* ---------------- streak ---------------- */
+$("#streak").textContent = P(23);
+
+/* ---------------- review queue ---------------- */
+const CARDS = [
+  { s: "ریاضی · مشتق", q: "مشتق تابع f(x)=x³−۳x در نقطهٔ x=۲ چند است؟", a: "f′(x)=۳x²−۳ → f′(۲)=۱۲−۳=۹", due: "امروز" },
+  { s: "فیزیک · حرکت", q: "اگر سرعت ثابت ۵ m/s باشد، در ۱۲ ثانیه چند متر طی می‌شود؟", a: "x = v·t = ۵×۱۲ = ۶۰ متر", due: "امروز" },
+  { s: "شیمی · استوکیومتری", q: "۲ مول H₂ با اکسیژن کافی چند مول آب می‌دهد؟", a: "۲H₂+O₂→۲H₂O ⇒ ۲ مول آب", due: "فردا" },
+  { s: "فارسی · قرابت", q: "«دل که رفت از کفم، تدبیر چیست؟» با کدام بیت قرابت دارد؟", a: "مفهوم بی‌اختیاری و رها کردن تدبیر", due: "۳ روز" },
+];
+const qEl = $("#queue");
+function drawQueue() {
+  const n = CARDS.filter((c) => c.due === "امروز").length;
+  $("#dueN").textContent = n ? `${P(n)} کارت برای امروز` : "امروز تمام شد";
+  qEl.innerHTML = CARDS.map((c, i) => `<article class="st-card" data-i="${i}">
+    <div class="top"><span class="sub">${c.s}</span><span class="due${c.due !== "امروز" ? " ok" : ""}">${c.due}</span></div>
+    <q>${c.q}</q><div class="ans">${c.a}</div>
+    <div class="row"><button type="button" data-show="${i}">نمایش پاسخ</button><button type="button" data-ok="${i}">بلد بودم</button><button type="button" data-no="${i}">مرور کن</button></div></article>`).join("");
+}
+drawQueue();
+qEl.addEventListener("click", (e) => {
+  const show = e.target.closest("[data-show]"), ok = e.target.closest("[data-ok]"), no = e.target.closest("[data-no]");
+  if (show) qEl.querySelector(`[data-i="${show.dataset.show}"]`).classList.toggle("open");
+  if (ok) { const c = CARDS[+ok.dataset.ok]; c.due = "۳ روز"; drawQueue(); toast("کارت به سه روز بعد رفت"); }
+  if (no) { const c = CARDS[+no.dataset.no]; c.due = "امروز"; drawQueue(); toast("فردا دوباره می‌بینی"); }
+});
+
+/* ---------------- progress ---------------- */
+const PROG = [["ریاضی", 74], ["فیزیک", 62], ["شیمی", 58], ["زیست", 81], ["فارسی", 69], ["عربی", 44]];
+$("#prog").innerHTML = PROG.map(([n, v]) => `<div class="r"><div class="l"><span>${n}</span><b class="num">${P(v)}٪</b></div>
+  <div class="t"><i style="inline-size:${v}%"></i></div></div>`).join("");
+
+/* ---------------- tutor ---------------- */
+const SUG = ["۲x + ۵ = ۱۷", "مشتق x³", "قانون اهم", "قرابت معنایی"];
+$("#chips").innerHTML = SUG.map((s) => `<button type="button">${s}</button>`).join("");
+$("#chips").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { $("#ask").value = b.textContent; solve(); } });
+$("#run").addEventListener("click", solve);
+function solve() {
+  const q = ($("#ask").value || "۲x + ۵ = ۱۷").trim();
+  const steps = [
+    ["صورت مسئله", `«${q}» را می‌خوانیم و می‌نویسیم چه چیزی معلوم و چه چیزی خواسته شده.`],
+    ["قاعده", "هر دو طرف را با یک عمل یکسان تغییر می‌دهیم تا مجهول تنها بماند."],
+    ["قدم اول", "عدد ثابت را به طرف دیگر می‌بریم (با علامت مخالف)."],
+    ["قدم دوم", "ضریب متغیر را تقسیم می‌کنیم."],
+    ["بررسی", "جواب را در معادلهٔ اصلی می‌گذاریم؛ باید دو طرف برابر شوند."],
+  ];
+  $("#out").innerHTML = `<b>مسیر حل</b><br>` + steps.map((s, i) => `${P(i + 1)}. <b>${s[0]}</b> — ${s[1]}`).join("<br>") +
+    `<br><span style="color:var(--mute);font-size:11.5px">قدم‌ها را خودت انجام بده؛ اگر جایی گیر کردی، همان قدم را بپرس.</span>`;
+  toast("مسیر حل آماده شد");
+}
+
+let tmr;
+function toast(m) { const el = $("#toast"); el.textContent = m; el.classList.add("on"); clearTimeout(tmr); tmr = setTimeout(() => el.classList.remove("on"), 2200); }
+
+/* ---------------- branding ---------------- */
+brandScope("student");
+if (!brand().name) setBrand({ name: "رسا درس", tagline: "برنامه و مرور هوشمند", mark: "د" });
+applyBrand();
+try { const m = JSON.parse(localStorage.getItem("rkThemeCfg") || "{}").mode; document.documentElement.dataset.theme = m === "light" || m === "dark" ? m : "dark"; } catch { document.documentElement.dataset.theme = "dark"; }
+superAdmin({ page: "دانش‌آموز" });
+
+/* ---------------- the same dashboard, as a Telegram / Bale bot ---------------- */
+import { botDock } from "../kit/bot.js";
+botDock({
+  name: "رسا درس", tagline: "برنامه و مرور",
+  menu: [["برنامهٔ امروز", ""], ["کارت مرور", ""], ["تمرین بده", ""], ["پیشرفت من", ""], ["آزمون", ""], ["یادآوری", ""]],
+  replies: {
+    "برنامهٔ امروز": "۰۸:۰۰ ریاضی · ۰۹:۳۰ فیزیک\n۱۱:۰۰ فارسی · ۱۴:۰۰ شیمی\n۱۶:۳۰ زیست · ۱۹:۰۰ مرور",
+    "کارت مرور": "۴ کارت امروز. اولی: مشتق x³−۳x در x=۲؟\nبگو «جواب» تا ببینی.",
+    "تمرین بده": "سه تمرین مشتق می‌فرستم؛ بعد از هرکدام بگو «چک کن».",
+    "پیشرفت من": "ریاضی ۷۴٪ · فیزیک ۶۲٪ · شیمی ۵۸٪\nزیست ۸۱٪ · فارسی ۶۹٪ · عربی ۴۴٪",
+    "آزمون": "۱۲ روز تا آزمون.\nامروز ۳ کار کلیدی داری؛ بیشتر از این، بازدهی را کم می‌کند.",
+    "یادآوری": "هر روز ۱۹:۰۰ یادآوری مرور می‌فرستم. می‌خواهی ساعت را عوض کنم؟",
+  },
+  fallback: "این را به معلم راهنما دادم. برای کارهای سریع، یکی از دکمه‌ها را بزن.",
+});
+</script>
+</body>
+</html>
