@@ -14,34 +14,34 @@
 .cl-tabs{display:flex;gap:4px;overflow:auto;scrollbar-width:none;padding:4px;border-radius:14px;border:1px solid var(--line);background:var(--bg-2)}
 .cl-tabs::-webkit-scrollbar{display:none}
 .cl-tabs button{flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding-inline:13px;border:0;border-radius:10px;
-  background:none;color:var(--mute);font:inherit;font-size:12.5px;font-weight:900;cursor:pointer;white-space:nowrap}
+  background:none;color:var(--mute);font:inherit;font-size:14.5px;font-weight:900;cursor:pointer;white-space:nowrap}
 .cl-tabs button svg{width:15px;height:15px}
 .cl-tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 10px -6px #0006}
 .cl-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 @media (max-width:900px){.cl-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .cl-k{display:grid;gap:4px;padding:12px 13px;border-radius:14px;border:1px solid var(--line);background:var(--card);min-width:0}
-.cl-k .l{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:900;color:var(--mute)}
+.cl-k .l{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:900;color:var(--mute)}
 .cl-k .l svg{width:14px;height:14px;color:var(--pri)}
-.cl-k b{font-size:clamp(18px,2.2vw,24px);font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cl-k .d{font-size:10.5px;font-weight:800;color:var(--mute)}
+.cl-k b{font-size:clamp(18.0px,2.2vw,24px);font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cl-k .d{font-size:12.5px;font-weight:800;color:var(--mute)}
 .cl-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:12px;align-items:start}
 @media (max-width:1000px){.cl-grid{grid-template-columns:1fr}}
 .cl-card{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;min-width:0}
 .cl-ch{display:flex;align-items:center;gap:8px;padding:11px 13px;border-block-end:1px solid var(--line);background:color-mix(in oklch,var(--bg-2) 70%,transparent)}
-.cl-ch b{font-size:12.5px;font-weight:900}
-.cl-ch small{font-size:10.5px;color:var(--mute)}
+.cl-ch b{font-size:14.5px;font-weight:900}
+.cl-ch small{font-size:12.5px;color:var(--mute)}
 .cl-ch .sp{flex:1}
 .cl-body{padding:11px 12px}
-.cl-empty{padding:26px 8px;text-align:center;color:var(--mute);font-size:12px}
+.cl-empty{padding:26px 8px;text-align:center;color:var(--mute);font-size:14.0px}
 .cl-queue{display:grid;gap:6px}
 .cl-row{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:9px;align-items:center;padding:9px;border:1px solid var(--line);
   border-radius:12px;background:var(--bg-2);cursor:pointer;min-width:0;transition:border-color .15s,transform .15s}
 .cl-row:hover{border-color:color-mix(in oklch,var(--pri) 45%,var(--line));transform:translateY(-1px)}
-.cl-row .tm{font-variant-numeric:tabular-nums;font-weight:900;font-size:12px;color:var(--pri);white-space:nowrap}
+.cl-row .tm{font-variant-numeric:tabular-nums;font-weight:900;font-size:14.0px;color:var(--pri);white-space:nowrap}
 .cl-row .who{min-width:0;display:grid;gap:0;line-height:1.4}
-.cl-row .who b{font-size:12.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cl-row .who small{font-size:10.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.chip{display:inline-flex;align-items:center;gap:4px;height:21px;padding-inline:7px;border-radius:6px;font-size:10px;font-weight:900;white-space:nowrap}
+.cl-row .who b{font-size:14.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cl-row .who small{font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip{display:inline-flex;align-items:center;gap:4px;height:21px;padding-inline:7px;border-radius:6px;font-size:12.0px;font-weight:900;white-space:nowrap}
 .chip.ok{background:color-mix(in oklch,var(--ok) 16%,transparent);color:var(--ok)}
 .chip.wait{background:color-mix(in oklch,var(--warn) 18%,transparent);color:var(--warn)}
 .chip.bad{background:color-mix(in oklch,var(--bad) 15%,transparent);color:var(--bad)}
@@ -49,29 +49,29 @@
 .chip.mute{background:var(--bg-2);color:var(--mute);border:1px solid var(--line)}
 .cl-f{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
 .cl-f input,.cl-f select{height:33px;padding-inline:9px;border-radius:9px;border:1px solid var(--line);background:var(--bg-2);
-  color:var(--ink);font:inherit;font-size:12px;outline:none;min-width:0}
+  color:var(--ink);font:inherit;font-size:14.0px;outline:none;min-width:0}
 .cl-f input{flex:1;min-width:130px}
 .cl-f input:focus,.cl-f select:focus{border-color:color-mix(in oklch,var(--pri) 50%,var(--line))}
 .cl-side{display:grid;gap:12px}
 .cl-list{display:grid;gap:5px}
 .cl-list .it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 8px;border-radius:10px;border:1px solid var(--line);background:var(--bg-2)}
-.cl-list .av{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:color-mix(in oklch,var(--pri) 14%,transparent);color:var(--pri);font-size:11px;font-weight:900}
+.cl-list .av{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:color-mix(in oklch,var(--pri) 14%,transparent);color:var(--pri);font-size:13.0px;font-weight:900}
 .cl-list .tx{display:grid;gap:0;min-width:0;line-height:1.35}
-.cl-list .tx b{font-size:12px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cl-list .tx small{font-size:10.5px;color:var(--mute)}
-.cl-list .v{font-size:11px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cl-list .tx b{font-size:14.0px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cl-list .tx small{font-size:12.5px;color:var(--mute)}
+.cl-list .v{font-size:13.0px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cl-log{display:grid;gap:2px;max-height:230px;overflow:auto}
-.cl-log .it{display:grid;grid-template-columns:8px minmax(0,1fr) auto;gap:7px;align-items:center;font-size:11px;padding:4px 2px}
+.cl-log .it{display:grid;grid-template-columns:8px minmax(0,1fr) auto;gap:7px;align-items:center;font-size:13.0px;padding:4px 2px}
 .cl-log i{width:7px;height:7px;border-radius:50%;background:var(--pri)}
-.cl-log .t{color:var(--mute);font-size:10px;white-space:nowrap}
+.cl-log .t{color:var(--mute);font-size:12.0px;white-space:nowrap}
 .cl-team{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:7px}
 .cl-agent{display:grid;gap:5px;padding:9px 10px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);min-width:0}
 .cl-agent .top{display:flex;align-items:center;gap:7px}
-.cl-agent .av{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:color-mix(in oklch,var(--pri) 14%,transparent);color:var(--pri);font-size:11px;font-weight:900}
+.cl-agent .av{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:color-mix(in oklch,var(--pri) 14%,transparent);color:var(--pri);font-size:13.0px;font-weight:900}
 .cl-agent .id{display:grid;gap:0;min-width:0;line-height:1.3}
-.cl-agent .id b{font-size:12px;font-weight:900}
-.cl-agent .id small{font-size:10px;color:var(--mute)}
-.cl-agent dl{display:grid;grid-template-columns:48px minmax(0,1fr);gap:1px 6px;margin:0;font-size:10.5px;line-height:1.6}
+.cl-agent .id b{font-size:14.0px;font-weight:900}
+.cl-agent .id small{font-size:12.0px;color:var(--mute)}
+.cl-agent dl{display:grid;grid-template-columns:48px minmax(0,1fr);gap:1px 6px;margin:0;font-size:12.5px;line-height:1.6}
 .cl-agent dt{color:var(--mute);font-weight:900;white-space:nowrap}
 .cl-agent dd{margin:0;min-width:0}
 .sw{position:relative;width:36px;height:21px;border-radius:99px;border:1px solid var(--line);background:var(--bg-2);cursor:pointer;flex:none;margin-inline-start:auto}
@@ -83,38 +83,38 @@
   transition:translate .25s cubic-bezier(.23,1,.32,1);visibility:hidden}
 .cl-drawer.on{translate:0 0;visibility:visible}
 .cl-dh{display:flex;align-items:center;gap:8px;padding:12px 14px;border-block-end:1px solid var(--line);background:var(--bg-2)}
-.cl-dh b{font-size:13px}
+.cl-dh b{font-size:15.0px}
 .cl-dh .x{margin-inline-start:auto;width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}
 .cl-dh .x svg{width:15px;height:15px}
 .cl-db{flex:1;overflow:auto;padding:12px 14px;display:grid;gap:10px;align-content:start}
-.cl-kv{display:grid;grid-template-columns:76px minmax(0,1fr);gap:5px 8px;font-size:12px}
+.cl-kv{display:grid;grid-template-columns:76px minmax(0,1fr);gap:5px 8px;font-size:14.0px}
 .cl-kv dt{color:var(--mute);font-weight:900}
 .cl-kv dd{margin:0}
 .cl-actions{display:flex;gap:6px;flex-wrap:wrap}
 .cl-btn{height:34px;padding-inline:11px;border-radius:9px;border:1px solid var(--line);background:var(--bg-2);color:var(--ink);
-  font-size:11.5px;font-weight:900}
+  font-size:13.5px;font-weight:900}
 .cl-btn.pri{background:var(--grad-live);color:var(--pri-ink);border-color:transparent}
 .cl-btn.danger{color:var(--bad);border-color:color-mix(in oklch,var(--bad) 40%,var(--line))}
 .cl-hist{display:grid;gap:0;border-inline-start:1px dashed var(--line);padding-inline-start:10px;margin-inline-start:4px}
-.cl-hist .h{display:grid;gap:0;padding-block:4px;font-size:11px}
+.cl-hist .h{display:grid;gap:0;padding-block:4px;font-size:13.0px}
 .cl-hist .h b{font-weight:900}
-.cl-hist .h small{color:var(--mute);font-size:10px}
+.cl-hist .h small{color:var(--mute);font-size:12.0px}
 .cl-scrim{position:fixed;inset:0;z-index:140;background:#0007;opacity:0;pointer-events:none;transition:opacity .2s}
 .cl-scrim.on{opacity:1;pointer-events:auto}
 .cl-toast{position:fixed;inset-block-end:18px;inset-inline-end:18px;z-index:200;padding:9px 13px;border-radius:11px;
-  background:var(--ink);color:var(--bg);font-size:12px;font-weight:900;opacity:0;translate:0 8px;transition:.2s;pointer-events:none}
+  background:var(--ink);color:var(--bg);font-size:14.0px;font-weight:900;opacity:0;translate:0 8px;transition:.2s;pointer-events:none}
 .cl-toast.on{opacity:1;translate:0 0}
 .cl-form{display:grid;gap:8px}
-.cl-form label{display:grid;gap:3px;font-size:11px;font-weight:800;color:var(--mute)}
-.cl-form input,.cl-form select{height:36px;padding-inline:9px;border-radius:9px;border:1px solid var(--line);background:var(--bg-2);color:var(--ink);font-size:12px;outline:none}
+.cl-form label{display:grid;gap:3px;font-size:13.0px;font-weight:800;color:var(--mute)}
+.cl-form input,.cl-form select{height:36px;padding-inline:9px;border-radius:9px;border:1px solid var(--line);background:var(--bg-2);color:var(--ink);font-size:14.0px;outline:none}
 .cl-2{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 @media (max-width:520px){.cl-2{grid-template-columns:1fr}}
 .cl-slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
 @media (max-width:520px){.cl-slots{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.cl-slot{height:32px;border-radius:8px;border:1px solid var(--line);background:var(--bg-2);font-size:11px;font-weight:900;font-variant-numeric:tabular-nums}
+.cl-slot{height:32px;border-radius:8px;border:1px solid var(--line);background:var(--bg-2);font-size:13.0px;font-weight:900;font-variant-numeric:tabular-nums}
 .cl-slot[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .cl-slot:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
-.cl-note{font-size:10.5px;color:var(--mute);line-height:1.7}
+.cl-note{font-size:12.5px;color:var(--mute);line-height:1.7}
 </style>
 </head>
 <body>
@@ -303,7 +303,7 @@ function viewOwner() {
       <div class="cl-body"><div class="cl-team">${TEAM.map((a, i) => `<div class="cl-agent"><div class="top"><span class="av">${a.n.slice(0, 1)}</span><span class="id"><b>${a.n}</b><small>${a.r}</small></span>
         <button class="sw" role="switch" aria-pressed="${a.on}" data-team="${i}" aria-label="${a.n}"></button></div>
         <dl><dt>محرک</dt><dd>${a.trig}</dd><dt>محدودیت</dt><dd>${a.guard}</dd><dt>مهلت</dt><dd>${a.sla}</dd></dl>
-        <div style="font-size:9.5px;font-weight:900;color:${a.auto ? "var(--ok)" : "var(--mute)"}">${a.auto ? "خودکار" : "با تأیید انسان"}</div></div>`).join("")}</div></div></article>
+        <div style="font-size:11.5px;font-weight:900;color:${a.auto ? "var(--ok)" : "var(--mute)"}">${a.auto ? "خودکار" : "با تأیید انسان"}</div></div>`).join("")}</div></div></article>
     <article class="cl-card"><header class="cl-ch"><b>لاگ</b><small>چه کسی، چه زمانی</small></header>
       <div class="cl-body"><div class="cl-log">${DB.log.length ? DB.log.slice(0, 30).map((x) => `<div class="it"><i></i><span>${x.t}</span><span class="t">${x.who}</span></div>`).join("") : `<div class="cl-empty">هنوز رویدادی نیست</div>`}</div></div></article>
   </section>`;
@@ -426,14 +426,14 @@ function openDrawer(id) {
   const acts = (ACTIONS[a.state] || []).filter(([to]) => allowed(a, to, ROLE));
   $("#dTitle").textContent = `${a.name} · ${a.code}`;
   $("#dBody").innerHTML = `
-    <div>${stChip(a)} <span style="font-size:10.5px;color:var(--mute);margin-inline-start:6px">${fa(a.date)} · ${fa(a.at)}</span></div>
+    <div>${stChip(a)} <span style="font-size:12.5px;color:var(--mute);margin-inline-start:6px">${fa(a.date)} · ${fa(a.at)}</span></div>
     <dl class="cl-kv"><dt>خدمت</dt><dd>${serviceOf(a)?.n} · ${money(serviceOf(a)?.price)}</dd>
       <dt>پزشک</dt><dd>${doctorOf(a)?.n} · ${doctorOf(a)?.spec}</dd>
       <dt>موبایل</dt><dd><bdi>${a.phone}</bdi></dd>
       <dt>بیعانه</dt><dd>${serviceOf(a)?.deposit ? money(serviceOf(a).deposit) : "ندارد"}</dd>
       <dt>یادداشت</dt><dd>${a.note || "—"}</dd></dl>
     ${acts.length ? `<div class="cl-actions">${acts.map(([to, label, kind]) => `<button class="cl-btn ${kind || ""}" data-go="${to}">${label}</button>`).join("")}</div>` : `<div class="cl-note">این نوبت در وضعیت نهایی است یا نقش تو اجازهٔ گذار ندارد.</div>`}
-    <div><b style="font-size:11.5px">تاریخچه</b><div class="cl-hist">${a.history.map((h) => `<div class="h"><b>${h.from === "-" ? "ثبت" : STATES[h.from]?.t} ← ${STATES[h.to]?.t}</b><small>${h.by} · ${new Date(h.at).toLocaleString("fa-IR")}</small></div>`).join("")}</div></div>`;
+    <div><b style="font-size:13.5px">تاریخچه</b><div class="cl-hist">${a.history.map((h) => `<div class="h"><b>${h.from === "-" ? "ثبت" : STATES[h.from]?.t} ← ${STATES[h.to]?.t}</b><small>${h.by} · ${new Date(h.at).toLocaleString("fa-IR")}</small></div>`).join("")}</div></div>`;
   $("#drawer").classList.add("on"); $("#drawer").setAttribute("aria-hidden", "false"); $("#scrim").classList.add("on");
   paintIcons($("#dBody"));
   $("#dBody").querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => move(id, b.dataset.go)));

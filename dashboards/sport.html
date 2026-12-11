@@ -4,34 +4,34 @@
 <link rel="icon" href="../brand/rasa-symbol-light.svg"><link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="../kit/rasa.css"><link rel="stylesheet" href="../kit/dash.css">
 <style>
 .sp2{--gap:12px}.sp2-tabs{display:flex;gap:4px;overflow:auto;scrollbar-width:none;padding:4px;border-radius:14px;border:1px solid var(--line);background:var(--bg-2)}
-.sp2-tabs button{flex:none;height:36px;padding-inline:13px;border:0;border-radius:10px;background:none;color:var(--mute);font:inherit;font-size:12.5px;font-weight:900;cursor:pointer;white-space:nowrap}
+.sp2-tabs button{flex:none;height:36px;padding-inline:13px;border:0;border-radius:10px;background:none;color:var(--mute);font:inherit;font-size:14.5px;font-weight:900;cursor:pointer;white-space:nowrap}
 .sp2-tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 10px -6px #0006}
 .sp2-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}@media(max-width:900px){.sp2-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .sp2-k{display:grid;gap:3px;padding:12px 13px;border-radius:14px;border:1px solid var(--line);background:var(--card);min-width:0}
-.sp2-k .l{font-size:11.5px;font-weight:900;color:var(--mute);display:flex;gap:6px;align-items:center}.sp2-k .l svg{width:14px;height:14px;color:var(--pri)}
-.sp2-k b{font-size:21px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}.sp2-k .d{font-size:10.5px;color:var(--mute);font-weight:800}
+.sp2-k .l{font-size:13.5px;font-weight:900;color:var(--mute);display:flex;gap:6px;align-items:center}.sp2-k .l svg{width:14px;height:14px;color:var(--pri)}
+.sp2-k b{font-size:21px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}.sp2-k .d{font-size:12.5px;color:var(--mute);font-weight:800}
 .sp2-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;align-items:start}@media(max-width:1000px){.sp2-grid{grid-template-columns:1fr}}
 .sp2-card{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;min-width:0}
 .sp2-ch{display:flex;align-items:center;gap:8px;padding:11px 13px;border-block-end:1px solid var(--line);background:color-mix(in oklch,var(--bg-2) 70%,transparent)}
-.sp2-ch b{font-size:12.5px;font-weight:900}.sp2-ch small{font-size:10.5px;color:var(--mute)}.sp2-ch .sp{flex:1}
+.sp2-ch b{font-size:14.5px;font-weight:900}.sp2-ch small{font-size:12.5px;color:var(--mute)}.sp2-ch .sp{flex:1}
 .sp2-body{padding:12px}.sp2-list{display:grid;gap:6px}
 .sp2-it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 9px;border:1px solid var(--line);border-radius:10px;background:var(--bg-2);min-width:0}
-.sp2-it .tx{display:grid;gap:0;min-width:0;line-height:1.4}.sp2-it .tx b{font-size:11.5px;font-weight:900}.sp2-it .tx small{font-size:10px;color:var(--mute)}
-.chip{display:inline-flex;align-items:center;height:21px;padding-inline:7px;border-radius:6px;font-size:10px;font-weight:900;white-space:nowrap}
+.sp2-it .tx{display:grid;gap:0;min-width:0;line-height:1.4}.sp2-it .tx b{font-size:13.5px;font-weight:900}.sp2-it .tx small{font-size:12.0px;color:var(--mute)}
+.chip{display:inline-flex;align-items:center;height:21px;padding-inline:7px;border-radius:6px;font-size:12.0px;font-weight:900;white-space:nowrap}
 .chip.ok{background:color-mix(in oklch,var(--ok) 16%,transparent);color:var(--ok)}.chip.wait{background:color-mix(in oklch,var(--warn) 18%,transparent);color:var(--warn)}
 .chip.bad{background:color-mix(in oklch,var(--bad) 15%,transparent);color:var(--bad)}.chip.info{background:color-mix(in oklch,var(--pri) 14%,transparent);color:var(--pri)}
 .chip.mute{background:var(--bg-2);color:var(--mute);border:1px solid var(--line)}
-.sp2-btn{height:34px;padding-inline:11px;border-radius:9px;border:1px solid var(--line);background:var(--bg-2);font-size:11.5px;font-weight:900}
+.sp2-btn{height:34px;padding-inline:11px;border-radius:9px;border:1px solid var(--line);background:var(--bg-2);font-size:13.5px;font-weight:900}
 .sp2-btn.pri{background:var(--grad-live);color:var(--pri-ink);border-color:transparent}.sp2-btn:disabled{opacity:.4;cursor:not-allowed}
-.sp2-note{font-size:10.5px;color:var(--mute);line-height:1.8}.sp2-empty{padding:22px 8px;text-align:center;color:var(--mute);font-size:12px}
+.sp2-note{font-size:12.5px;color:var(--mute);line-height:1.8}.sp2-empty{padding:22px 8px;text-align:center;color:var(--mute);font-size:14.0px}
 .sp2-drawer{position:fixed;inset-block:0;inset-inline-start:0;z-index:150;width:min(420px,100vw);display:flex;flex-direction:column;background:var(--card);border-inline-end:1px solid var(--line);box-shadow:40px 0 90px -50px #000c;translate:-102% 0;transition:translate .25s cubic-bezier(.23,1,.32,1);visibility:hidden}
-.sp2-drawer.on{translate:0 0;visibility:visible}.sp2-dh{display:flex;align-items:center;gap:8px;padding:12px 14px;border-block-end:1px solid var(--line);background:var(--bg-2)}.sp2-dh b{font-size:13px}
+.sp2-drawer.on{translate:0 0;visibility:visible}.sp2-dh{display:flex;align-items:center;gap:8px;padding:12px 14px;border-block-end:1px solid var(--line);background:var(--bg-2)}.sp2-dh b{font-size:15.0px}
 .sp2-dh .x{margin-inline-start:auto;width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}.sp2-dh .x svg{width:15px;height:15px}
-.sp2-db{flex:1;overflow:auto;padding:12px 14px;display:grid;gap:10px;align-content:start}.sp2-kv{display:grid;grid-template-columns:80px minmax(0,1fr);gap:5px 8px;font-size:12px}.sp2-kv dt{color:var(--mute);font-weight:900}.sp2-kv dd{margin:0}
-.sp2-hist{display:grid;border-inline-start:1px dashed var(--line);padding-inline-start:10px;margin-inline-start:4px}.sp2-hist .h{padding-block:4px;font-size:11px}.sp2-hist .h small{display:block;color:var(--mute);font-size:10px}
+.sp2-db{flex:1;overflow:auto;padding:12px 14px;display:grid;gap:10px;align-content:start}.sp2-kv{display:grid;grid-template-columns:80px minmax(0,1fr);gap:5px 8px;font-size:14.0px}.sp2-kv dt{color:var(--mute);font-weight:900}.sp2-kv dd{margin:0}
+.sp2-hist{display:grid;border-inline-start:1px dashed var(--line);padding-inline-start:10px;margin-inline-start:4px}.sp2-hist .h{padding-block:4px;font-size:13.0px}.sp2-hist .h small{display:block;color:var(--mute);font-size:12.0px}
 .sp2-scrim{position:fixed;inset:0;z-index:140;background:#0007;opacity:0;pointer-events:none;transition:.2s}.sp2-scrim.on{opacity:1;pointer-events:auto}
-.sp2-toast{position:fixed;inset-block-end:18px;inset-inline-end:18px;z-index:200;padding:9px 13px;border-radius:11px;background:var(--ink);color:var(--bg);font-size:12px;font-weight:900;opacity:0;translate:0 8px;transition:.2s;pointer-events:none}.sp2-toast.on{opacity:1;translate:0 0}
-.sp2-form{display:grid;gap:8px}.sp2-form label{display:grid;gap:3px;font-size:11px;font-weight:800;color:var(--mute)}.sp2-form input,.sp2-form select{height:37px;padding-inline:9px;border-radius:9px;border:1px solid var(--line);background:var(--bg-2);font-size:12px;outline:none;color:var(--ink)}
+.sp2-toast{position:fixed;inset-block-end:18px;inset-inline-end:18px;z-index:200;padding:9px 13px;border-radius:11px;background:var(--ink);color:var(--bg);font-size:14.0px;font-weight:900;opacity:0;translate:0 8px;transition:.2s;pointer-events:none}.sp2-toast.on{opacity:1;translate:0 0}
+.sp2-form{display:grid;gap:8px}.sp2-form label{display:grid;gap:3px;font-size:13.0px;font-weight:800;color:var(--mute)}.sp2-form input,.sp2-form select{height:37px;padding-inline:9px;border-radius:9px;border:1px solid var(--line);background:var(--bg-2);font-size:14.0px;outline:none;color:var(--ink)}
 </style></head><body>
 <main class="rk-main rk-dash sp2" data-dash>
  <header class="rk-page-head"><div class="rk-page-title"><span class="rk-title-mark"><i data-ic="target"></i></span>
@@ -79,12 +79,12 @@ function draw(){sessionStorage.setItem("rkSportRole",ROLE);const V={owner:viewOw
   if(c.state!=="registration")return toast("ثبت‌نام بسته است");if(c.regs.length>=c.cap)return toast("ظرفیت پر است");
   c.regs.push({name:name.trim(),phone:""});save();toast("ثبت‌نام شد");draw();}));}
 function openComp(id,judge){const c=DB.comps.find((x)=>x.id===id);if(!c)return;$("#dTitle").textContent=c.name;
- $("#dBody").innerHTML=`<div>${chip(ST[c.state].c,ST[c.state].t)} <span style="font-size:10.5px;color:var(--mute)">${c.date}</span></div>
+ $("#dBody").innerHTML=`<div>${chip(ST[c.state].c,ST[c.state].t)} <span style="font-size:12.5px;color:var(--mute)">${c.date}</span></div>
  <dl class="sp2-kv"><dt>ظرفیت</dt><dd>${P(c.regs.length)} از ${P(c.cap)}</dd><dt>ورودی</dt><dd>${money(c.fee)}</dd><dt>درآمد</dt><dd>${money(c.regs.length*c.fee)}</dd></dl>
  ${judge?`<div class="sp2-form">${c.regs.map((r,i)=>`<label>${r.name}<select data-place="${i}">${[1,2,3].map((p)=>`<option value="${p}" ${r.place===p?"selected":""}>مقام ${P(p)}</option>`).join("")}</select></label>`).join("")}<button class="sp2-btn pri" id="saveRes">ثبت نتیجه</button></div>`
  :`<div style="display:flex;gap:6px;flex-wrap:wrap">${(NEXT[c.state]||[]).map((to)=>`<button class="sp2-btn ${to==="running"?"pri":""}" data-go="${to}">${ST[to].t}</button>`).join("")}</div>
- <div><b style="font-size:11.5px">ثبت‌نام‌ها</b><div class="sp2-list" style="margin-top:4px">${c.regs.length?c.regs.map((r)=>`<div class="sp2-it"><span class="tx"><b>${r.name}</b><small>${r.place?`مقام ${P(r.place)}`:"بدون نتیجه"}</small></span></div>`).join(""):`<div class="sp2-empty">هنوز کسی ثبت‌نام نکرده.</div>`}</div></div>`}
- <div><b style="font-size:11.5px">تاریخچه</b><div class="sp2-hist">${c.history.map((h)=>`<div class="h"><b>${h.from==="—"?"ثبت":ST[h.from]?.t} ← ${ST[h.to]?.t}</b><small>${h.by} · ${new Date(h.at).toLocaleString("fa-IR")}</small></div>`).join("")}</div></div>`;
+ <div><b style="font-size:13.5px">ثبت‌نام‌ها</b><div class="sp2-list" style="margin-top:4px">${c.regs.length?c.regs.map((r)=>`<div class="sp2-it"><span class="tx"><b>${r.name}</b><small>${r.place?`مقام ${P(r.place)}`:"بدون نتیجه"}</small></span></div>`).join(""):`<div class="sp2-empty">هنوز کسی ثبت‌نام نکرده.</div>`}</div></div>`}
+ <div><b style="font-size:13.5px">تاریخچه</b><div class="sp2-hist">${c.history.map((h)=>`<div class="h"><b>${h.from==="—"?"ثبت":ST[h.from]?.t} ← ${ST[h.to]?.t}</b><small>${h.by} · ${new Date(h.at).toLocaleString("fa-IR")}</small></div>`).join("")}</div></div>`;
  $("#drawer").classList.add("on");$("#scrim").classList.add("on");paintIcons($("#dBody"));
  $$("[data-go]",$("#dBody")).forEach((b)=>b.addEventListener("click",()=>move(id,b.dataset.go)));
  $("#saveRes")?.addEventListener("click",()=>{if(!["running","finished"].includes(c.state))return toast("نتیجه فقط پس از شروع");$$("[data-place]",$("#dBody")).forEach((s)=>{const i=+s.dataset.place;c.regs[i].place=+s.value;});save();toast("نتیجه ثبت شد");openComp(id,true);});}

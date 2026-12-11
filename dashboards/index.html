@@ -49,11 +49,13 @@ register({
 shell({ active: "gallery", nav: DASH_NAV, tabs: DASH_TABS, home: "index.html" });
 
 const PAGES = [["analytics", "chart", "isfahan"], ["sales", "tag", "rasa"], ["crm", "users", "firouzeh"], ["finance", "wallet", "nil"], ["salon", "scissors", "women"],
-  ["shop", "gift", "isfahan"], ["clinic", "plus", "lapis"], ["realestate", "home", "kerman"], ["school", "book", "rasa"], ["agentos", "sparkle", "night"], ["automation", "zap", "kerman"],
-  ["car", "target", "night"], ["market", "globe", "isfahan"], ["student", "book", "rasa"], ["map", "globe", "isfahan"], ["scraper", "download", "kish"], ["verticals", "layers", "shiraz"], ["observatory", "globe", "night"]];
+  ["shop", "gift", "isfahan"], ["storefront", "eye", "isfahan"], ["clinic", "plus", "lapis"], ["realestate", "home", "kerman"], ["school", "book", "rasa"], ["tickets", "tag", "shiraz"],
+  ["cafe", "grid", "isfahan"], ["gym", "target", "lapis"], ["art", "palette", "shiraz"], ["sport", "target", "night"], ["news", "book", "rasa"], ["farm", "home", "isfahan"],
+  ["agentos", "sparkle", "night"], ["automation", "zap", "kerman"], ["car", "target", "night"], ["market", "globe", "isfahan"], ["student", "book", "rasa"],
+  ["map", "globe", "isfahan"], ["scraper", "download", "kish"], ["verticals", "layers", "shiraz"], ["observatory", "globe", "night"]];
 const gal = document.querySelector("#gal");
 const draw = () => {
-  document.querySelector("#facts").innerHTML = [[18, "g.dash"], [3, "g.lang"], [2, "g.theme"]].map(([n, k]) => `<span><b class="num">${num(n)}</b>${esc(t(k))}</span>`).join("");
+  document.querySelector("#facts").innerHTML = [[26, "g.dash"], [3, "g.lang"], [2, "g.theme"]].map(([n, k]) => `<span><b class="num">${num(n)}</b>${esc(t(k))}</span>`).join("");
   if (!gal.children.length) {
     gal.innerHTML = PAGES.map(([id, icn, pal]) => `<a href="${id}.html" data-palette="${pal}">
       <div class="thumb"><iframe loading="lazy" src="${id}.html?thumb=1" tabindex="-1" aria-hidden="true" title=""></iframe></div>

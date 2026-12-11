@@ -69,6 +69,7 @@ register({
     "d.nav.finance": "مالی", "d.nav.salon": "سالن", "d.nav.observatory": "رصدخانه", "d.nav.kit": "صفحه اصلی کیت",
     "d.nav.shop": "فروشگاه", "d.nav.clinic": "مطب", "d.nav.realestate": "املاک", "d.nav.school": "آموزش", "d.nav.agentos": "ایجنت‌ها", "d.nav.automation": "خودکارسازی",
     "d.nav.car": "خودرو", "d.nav.market": "بازار", "d.nav.student": "دانش‌آموز", "d.nav.map": "نقشه", "d.nav.scraper": "اسکرپ", "d.nav.verticals": "صنف‌ها", "d.nav.process": "فرایندها",
+    "d.nav.storefront": "ویترین", "d.nav.tickets": "بلیط", "d.nav.cafe": "کافه", "d.nav.gym": "باشگاه", "d.nav.art": "گالری", "d.nav.sport": "مسابقات", "d.nav.news": "خبرگزاری", "d.nav.farm": "گلخانه",
     "d.st.ok": "سالم", "d.st.warn": "پیگیری", "d.st.bad": "هشدار", "d.st.info": "در جریان",
   },
   ar: {
@@ -83,6 +84,7 @@ register({
     "d.nav.finance": "المالية", "d.nav.salon": "الصالون", "d.nav.observatory": "المرصد", "d.nav.kit": "الصفحة الرئيسية",
     "d.nav.shop": "المتجر", "d.nav.clinic": "العيادة", "d.nav.realestate": "العقارات", "d.nav.school": "التعليم", "d.nav.agentos": "الإيجنت", "d.nav.automation": "الأتمتة",
     "d.nav.car": "السيارات", "d.nav.market": "السوق", "d.nav.student": "الطالب", "d.nav.map": "الخريطة", "d.nav.scraper": "الاستخراج", "d.nav.verticals": "القطاعات", "d.nav.process": "العمليات",
+    "d.nav.storefront": "الواجهة", "d.nav.tickets": "التذاكر", "d.nav.cafe": "المقهى", "d.nav.gym": "النادي", "d.nav.art": "المعرض", "d.nav.sport": "المسابقات", "d.nav.news": "الأخبار", "d.nav.farm": "الدفيئة",
     "d.st.ok": "سليم", "d.st.warn": "متابعة", "d.st.bad": "تنبيه", "d.st.info": "قيد التنفيذ",
   },
   en: {
@@ -97,6 +99,7 @@ register({
     "d.nav.finance": "Finance", "d.nav.salon": "Salon", "d.nav.observatory": "Observatory", "d.nav.kit": "Kit home",
     "d.nav.shop": "Shop", "d.nav.clinic": "Clinic", "d.nav.realestate": "Real estate", "d.nav.school": "School", "d.nav.agentos": "Agents", "d.nav.automation": "Automation",
     "d.nav.car": "Cars", "d.nav.market": "Market", "d.nav.student": "Student", "d.nav.map": "Map", "d.nav.scraper": "Scraper", "d.nav.verticals": "Verticals", "d.nav.process": "Processes",
+    "d.nav.storefront": "Storefront", "d.nav.tickets": "Tickets", "d.nav.cafe": "Cafe", "d.nav.gym": "Gym", "d.nav.art": "Gallery", "d.nav.sport": "Sports", "d.nav.news": "News", "d.nav.farm": "Greenhouse",
     "d.st.ok": "Healthy", "d.st.warn": "Follow up", "d.st.bad": "Alert", "d.st.info": "In progress",
   },
 });
@@ -111,6 +114,14 @@ export const DASH_NAV = [
     { id: "finance", key: "d.nav.finance", ic: "wallet", href: "finance.html" },
     { id: "salon", key: "d.nav.salon", ic: "scissors", href: "salon.html" },
     { id: "shop", key: "d.nav.shop", ic: "gift", href: "shop.html" },
+    { id: "storefront", key: "d.nav.storefront", ic: "eye", href: "storefront.html" },
+    { id: "tickets", key: "d.nav.tickets", ic: "tag", href: "tickets.html" },
+    { id: "cafe", key: "d.nav.cafe", ic: "grid", href: "cafe.html" },
+    { id: "gym", key: "d.nav.gym", ic: "target", href: "gym.html" },
+    { id: "art", key: "d.nav.art", ic: "palette", href: "art.html" },
+    { id: "sport", key: "d.nav.sport", ic: "target", href: "sport.html" },
+    { id: "news", key: "d.nav.news", ic: "book", href: "news.html" },
+    { id: "farm", key: "d.nav.farm", ic: "home", href: "farm.html" },
     { id: "clinic", key: "d.nav.clinic", ic: "plus", href: "clinic.html" },
     { id: "realestate", key: "d.nav.realestate", ic: "home", href: "realestate.html" },
     { id: "school", key: "d.nav.school", ic: "book", href: "school.html" },

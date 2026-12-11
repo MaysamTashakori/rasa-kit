@@ -12,31 +12,31 @@
 .sl{--gap:12px}
 .sl-tabs{display:flex;gap:4px;overflow:auto;scrollbar-width:none;padding:4px;border-radius:14px;border:1px solid var(--line);background:var(--bg-2)}
 .sl-tabs::-webkit-scrollbar{display:none}
-.sl-tabs button{flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding-inline:13px;border:0;border-radius:10px;background:none;color:var(--mute);font:inherit;font-size:12.5px;font-weight:900;cursor:pointer;white-space:nowrap}
+.sl-tabs button{flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding-inline:13px;border:0;border-radius:10px;background:none;color:var(--mute);font:inherit;font-size:14.5px;font-weight:900;cursor:pointer;white-space:nowrap}
 .sl-tabs button svg{width:15px;height:15px}
 .sl-tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 10px -6px #0006}
 .sl-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 @media (max-width:900px){.sl-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .sl-k{display:grid;gap:3px;padding:12px 13px;border-radius:14px;border:1px solid var(--line);background:var(--card);min-width:0}
-.sl-k .l{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:900;color:var(--mute)}
+.sl-k .l{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:900;color:var(--mute)}
 .sl-k .l svg{width:14px;height:14px;color:var(--pri)}
-.sl-k b{font-size:clamp(18px,2.2vw,24px);font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sl-k .d{font-size:10.5px;color:var(--mute);font-weight:800}
+.sl-k b{font-size:clamp(18.0px,2.2vw,24px);font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl-k .d{font-size:12.5px;color:var(--mute);font-weight:800}
 .sl-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;align-items:start}
 @media (max-width:1000px){.sl-grid{grid-template-columns:1fr}}
 .sl-card{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;min-width:0}
 .sl-ch{display:flex;align-items:center;gap:8px;padding:11px 13px;border-block-end:1px solid var(--line);background:color-mix(in oklch,var(--bg-2) 70%,transparent)}
-.sl-ch b{font-size:12.5px;font-weight:900}.sl-ch small{font-size:10.5px;color:var(--mute)}.sl-ch .sp{flex:1}
+.sl-ch b{font-size:14.5px;font-weight:900}.sl-ch small{font-size:12.5px;color:var(--mute)}.sl-ch .sp{flex:1}
 .sl-body{padding:12px}
 .sl-list{display:grid;gap:6px}
 .sl-it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 9px;border:1px solid var(--line);border-radius:10px;background:var(--bg-2);min-width:0}
 .sl-it .tx{display:grid;gap:0;min-width:0;line-height:1.4}
-.sl-it .tx b{font-size:11.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sl-it .tx small{font-size:10px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sl-it .v{font-size:10.5px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sl-it .tx b{font-size:13.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl-it .tx small{font-size:12.0px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl-it .v{font-size:12.5px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
 .sl-it[role=button]{cursor:pointer}
 .sl-it[role=button]:hover{border-color:color-mix(in oklch,var(--pri) 45%,var(--line))}
-.chip{display:inline-flex;align-items:center;height:21px;padding-inline:7px;border-radius:6px;font-size:10px;font-weight:900;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;height:21px;padding-inline:7px;border-radius:6px;font-size:12.0px;font-weight:900;white-space:nowrap}
 .chip.ok{background:color-mix(in oklch,var(--ok) 16%,transparent);color:var(--ok)}
 .chip.wait{background:color-mix(in oklch,var(--warn) 18%,transparent);color:var(--warn)}
 .chip.bad{background:color-mix(in oklch,var(--bad) 15%,transparent);color:var(--bad)}
@@ -44,42 +44,42 @@
 .chip.mute{background:var(--bg-2);color:var(--mute);border:1px solid var(--line)}
 .sl-chairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
 .sl-chair{border:1px solid var(--line);border-radius:12px;background:var(--bg-2);padding:8px;display:grid;gap:5px;min-width:0}
-.sl-chair h4{margin:0;font-size:11.5px;font-weight:900;display:flex;align-items:center;gap:6px}
+.sl-chair h4{margin:0;font-size:13.5px;font-weight:900;display:flex;align-items:center;gap:6px}
 .sl-chair h4 i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
-.sl-slot{display:grid;grid-template-columns:40px minmax(0,1fr);gap:6px;font-size:10px;color:var(--mute);align-items:center}
+.sl-slot{display:grid;grid-template-columns:40px minmax(0,1fr);gap:6px;font-size:12.0px;color:var(--mute);align-items:center}
 .sl-slot .bar{height:16px;border-radius:5px;background:var(--card);border:1px solid var(--line);position:relative;overflow:hidden}
 .sl-slot .bar i{position:absolute;inset-block:0;background:color-mix(in oklch,var(--pri) 45%,transparent);border-radius:4px}
 .sl-form{display:grid;gap:8px}
-.sl-form label{display:grid;gap:3px;font-size:11px;font-weight:800;color:var(--mute)}
-.sl-form input,.sl-form select{height:37px;padding-inline:9px;border-radius:9px;border:1px solid var(--line);background:var(--bg-2);font-size:12px;outline:none;color:var(--ink)}
+.sl-form label{display:grid;gap:3px;font-size:13.0px;font-weight:800;color:var(--mute)}
+.sl-form input,.sl-form select{height:37px;padding-inline:9px;border-radius:9px;border:1px solid var(--line);background:var(--bg-2);font-size:14.0px;outline:none;color:var(--ink)}
 .sl-2{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 @media (max-width:520px){.sl-2{grid-template-columns:1fr}}
 .sl-slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
 @media (max-width:520px){.sl-slots{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.sl-slotb{height:32px;border-radius:8px;border:1px solid var(--line);background:var(--bg-2);font-size:11px;font-weight:900;font-variant-numeric:tabular-nums}
+.sl-slotb{height:32px;border-radius:8px;border:1px solid var(--line);background:var(--bg-2);font-size:13.0px;font-weight:900;font-variant-numeric:tabular-nums}
 .sl-slotb[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .sl-slotb:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
-.sl-note{font-size:10.5px;color:var(--mute);line-height:1.8}
+.sl-note{font-size:12.5px;color:var(--mute);line-height:1.8}
 .sl-drawer{position:fixed;inset-block:0;inset-inline-start:0;z-index:150;width:min(420px,100vw);display:flex;flex-direction:column;background:var(--card);
   border-inline-end:1px solid var(--line);box-shadow:40px 0 90px -50px #000c;translate:-102% 0;transition:translate .25s cubic-bezier(.23,1,.32,1);visibility:hidden}
 .sl-drawer.on{translate:0 0;visibility:visible}
 .sl-dh{display:flex;align-items:center;gap:8px;padding:12px 14px;border-block-end:1px solid var(--line);background:var(--bg-2)}
-.sl-dh b{font-size:13px}.sl-dh .x{margin-inline-start:auto;width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}
+.sl-dh b{font-size:15.0px}.sl-dh .x{margin-inline-start:auto;width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}
 .sl-dh .x svg{width:15px;height:15px}
 .sl-db{flex:1;overflow:auto;padding:12px 14px;display:grid;gap:10px;align-content:start}
-.sl-kv{display:grid;grid-template-columns:76px minmax(0,1fr);gap:5px 8px;font-size:12px}
+.sl-kv{display:grid;grid-template-columns:76px minmax(0,1fr);gap:5px 8px;font-size:14.0px}
 .sl-kv dt{color:var(--mute);font-weight:900}.sl-kv dd{margin:0}
 .sl-actions{display:flex;gap:6px;flex-wrap:wrap}
-.sl-btn{height:34px;padding-inline:11px;border-radius:9px;border:1px solid var(--line);background:var(--bg-2);font-size:11.5px;font-weight:900}
+.sl-btn{height:34px;padding-inline:11px;border-radius:9px;border:1px solid var(--line);background:var(--bg-2);font-size:13.5px;font-weight:900}
 .sl-btn.pri{background:var(--grad-live);color:var(--pri-ink);border-color:transparent}
 .sl-btn.danger{color:var(--bad);border-color:color-mix(in oklch,var(--bad) 40%,var(--line))}
 .sl-hist{display:grid;border-inline-start:1px dashed var(--line);padding-inline-start:10px;margin-inline-start:4px}
-.sl-hist .h{padding-block:4px;font-size:11px}.sl-hist .h small{display:block;color:var(--mute);font-size:10px}
+.sl-hist .h{padding-block:4px;font-size:13.0px}.sl-hist .h small{display:block;color:var(--mute);font-size:12.0px}
 .sl-scrim{position:fixed;inset:0;z-index:140;background:#0007;opacity:0;pointer-events:none;transition:.2s}
 .sl-scrim.on{opacity:1;pointer-events:auto}
-.sl-toast{position:fixed;inset-block-end:18px;inset-inline-end:18px;z-index:200;padding:9px 13px;border-radius:11px;background:var(--ink);color:var(--bg);font-size:12px;font-weight:900;opacity:0;translate:0 8px;transition:.2s;pointer-events:none}
+.sl-toast{position:fixed;inset-block-end:18px;inset-inline-end:18px;z-index:200;padding:9px 13px;border-radius:11px;background:var(--ink);color:var(--bg);font-size:14.0px;font-weight:900;opacity:0;translate:0 8px;transition:.2s;pointer-events:none}
 .sl-toast.on{opacity:1;translate:0 0}
-.sl-empty{padding:22px 8px;text-align:center;color:var(--mute);font-size:12px}
+.sl-empty{padding:22px 8px;text-align:center;color:var(--mute);font-size:14.0px}
 </style>
 </head>
 <body>
@@ -202,7 +202,7 @@ function viewOwner() {
     <article class="sl-card"><header class="sl-ch"><b>صندلی‌های امروز</b><small>هر نوبت روی یک صندلی</small></header><div class="sl-body"><div class="sl-chairs">
       ${STAFF.map((st) => `<div class="sl-chair"><h4><i></i>${st.n}<small style="font-weight:400;color:var(--mute)">${st.role}</small></h4>
         ${DB.appts.filter((a) => a.staffId === st.id).sort((a, b) => a.at.localeCompare(b.at)).map((a) => `<div class="sl-slot"><span>${fa(a.at)}</span><div class="bar"><i style="inset-inline-start:${(toMin(a.at) - 600) / 540 * 100}%;inline-size:${(svcOf(a)?.min || 30) / 540 * 100}%"></i></div></div>`).join("") || `<div class="sl-empty">خالی</div>`}
-        <div style="font-size:10px;color:var(--mute)">${P(DB.appts.filter((a) => a.staffId === st.id && ["confirmed", "done", "closed"].includes(a.state)).length)} نوبت فعال</div></div>`).join("")}
+        <div style="font-size:12.0px;color:var(--mute)">${P(DB.appts.filter((a) => a.staffId === st.id && ["confirmed", "done", "closed"].includes(a.state)).length)} نوبت فعال</div></div>`).join("")}
     </div></div></article>
     <article class="sl-card"><header class="sl-ch"><b>کارهای امروز</b><small>شمارش واقعی</small></header><div class="sl-body"><div class="sl-list">
       ${acts.map(([k, t, h]) => `<div class="sl-it"><span class="tx"><b>${t}</b><small>${h}</small></span><span class="v">${P(val[k])}</span></div>`).join("")}</div></div></article>
@@ -218,8 +218,8 @@ function viewStaff() {
   list = [...list].sort((a, b) => a.at.localeCompare(b.at));
   return `<section class="sl-grid">
     <article class="sl-card"><header class="sl-ch"><b>صف امروز</b><small>${P(list.length)} نوبت</small><span class="sp"></span><span class="chip wait">${P(DB.appts.filter((a) => a.state === "deposit").length)} بیعانه</span></header>
-      <div class="sl-body"><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"><input id="q" placeholder="نام یا موبایل…" value="${Q}" style="flex:1;min-width:120px;height:33px;padding-inline:9px;border-radius:9px;border:1px solid var(--line);background:var(--bg-2);font-size:12px;outline:none">
-        <select id="flt" style="height:33px;padding-inline:9px;border-radius:9px;border:1px solid var(--line);background:var(--bg-2);font-size:12px"><option value="">همه</option>${Object.entries(ST).map(([k, v]) => `<option value="${k}" ${FILTER === k ? "selected" : ""}>${v.t}</option>`).join("")}</select></div>
+      <div class="sl-body"><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"><input id="q" placeholder="نام یا موبایل…" value="${Q}" style="flex:1;min-width:120px;height:33px;padding-inline:9px;border-radius:9px;border:1px solid var(--line);background:var(--bg-2);font-size:14.0px;outline:none">
+        <select id="flt" style="height:33px;padding-inline:9px;border-radius:9px;border:1px solid var(--line);background:var(--bg-2);font-size:14.0px"><option value="">همه</option>${Object.entries(ST).map(([k, v]) => `<option value="${k}" ${FILTER === k ? "selected" : ""}>${v.t}</option>`).join("")}</select></div>
         ${list.length ? `<div class="sl-list">${list.map((a) => `<div class="sl-it" data-a="${a.id}" role="button" tabindex="0"><span class="v">${fa(a.at)}</span><span class="tx"><b>${a.name}</b><small>${svcOf(a)?.n} · ${staffOf(a)?.n}</small></span>${stChip(a)}</div>`).join("")}</div>` : `<div class="sl-empty">نوبتی نیست.</div>`}
       </div></article>
     <div style="display:grid;gap:12px">
@@ -277,12 +277,12 @@ function openDrawer(id) {
   const a = byId(id); if (!a) return;
   const acts = (ACTIONS[a.state] || []).filter(([to]) => allowed(a, to, ROLE));
   $("#dTitle").textContent = `${a.name} · ${svcOf(a)?.n}`;
-  $("#dBody").innerHTML = `<div>${stChip(a)} <span style="font-size:10.5px;color:var(--mute);margin-inline-start:6px">${fa(a.at)}</span></div>
+  $("#dBody").innerHTML = `<div>${stChip(a)} <span style="font-size:12.5px;color:var(--mute);margin-inline-start:6px">${fa(a.at)}</span></div>
     <dl class="sl-kv"><dt>خدمت</dt><dd>${svcOf(a)?.n} · ${money(svcOf(a)?.price)}</dd><dt>مدت</dt><dd>${P(svcOf(a)?.min)} دقیقه</dd>
       <dt>آرایشگر</dt><dd>${staffOf(a)?.n}</dd><dt>موبایل</dt><dd><bdi>${a.phone}</bdi></dd>
       <dt>بیعانه</dt><dd>${money(Math.round((svcOf(a)?.price || 0) * DEP))}</dd><dt>کمیسیون</dt><dd>${a.state === "closed" ? money(Math.round((svcOf(a)?.price || 0) * COMM)) : "پس از بستن"}</dd></dl>
     ${acts.length ? `<div class="sl-actions">${acts.map(([to, label, kind]) => `<button class="sl-btn ${kind || ""}" data-go="${to}">${label}</button>`).join("")}</div>` : `<div class="sl-note">این نوبت بسته است یا نقش تو اجازه ندارد.</div>`}
-    <div><b style="font-size:11.5px">تاریخچه</b><div class="sl-hist">${a.history.map((h) => `<div class="h"><b>${h.from === "—" ? "ثبت" : ST[h.from]?.t} ← ${ST[h.to]?.t}</b><small>${h.by} · ${new Date(h.at).toLocaleString("fa-IR")}</small></div>`).join("")}</div></div>`;
+    <div><b style="font-size:13.5px">تاریخچه</b><div class="sl-hist">${a.history.map((h) => `<div class="h"><b>${h.from === "—" ? "ثبت" : ST[h.from]?.t} ← ${ST[h.to]?.t}</b><small>${h.by} · ${new Date(h.at).toLocaleString("fa-IR")}</small></div>`).join("")}</div></div>`;
   $("#drawer").classList.add("on"); $("#scrim").classList.add("on"); paintIcons($("#dBody"));
   $$("[data-go]", $("#dBody")).forEach((b) => b.addEventListener("click", () => move(id, b.dataset.go)));
 }

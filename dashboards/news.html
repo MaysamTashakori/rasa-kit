@@ -4,39 +4,39 @@
 <link rel="icon" href="../brand/rasa-symbol-light.svg"><link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="../kit/rasa.css"><link rel="stylesheet" href="../kit/dash.css">
 <style>
 .nw{--gap:12px}.nw-tabs{display:flex;gap:4px;overflow:auto;scrollbar-width:none;padding:4px;border-radius:14px;border:1px solid var(--line);background:var(--bg-2)}
-.nw-tabs button{flex:none;height:36px;padding-inline:13px;border:0;border-radius:10px;background:none;color:var(--mute);font:inherit;font-size:12.5px;font-weight:900;cursor:pointer;white-space:nowrap}
+.nw-tabs button{flex:none;height:36px;padding-inline:13px;border:0;border-radius:10px;background:none;color:var(--mute);font:inherit;font-size:14.5px;font-weight:900;cursor:pointer;white-space:nowrap}
 .nw-tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 10px -6px #0006}
 .nw-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}@media(max-width:900px){.nw-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .nw-k{display:grid;gap:3px;padding:12px 13px;border-radius:14px;border:1px solid var(--line);background:var(--card);min-width:0}
-.nw-k .l{font-size:11.5px;font-weight:900;color:var(--mute);display:flex;gap:6px;align-items:center}.nw-k .l svg{width:14px;height:14px;color:var(--pri)}
-.nw-k b{font-size:21px;font-weight:900;font-variant-numeric:tabular-nums}.nw-k .d{font-size:10.5px;color:var(--mute);font-weight:800}
+.nw-k .l{font-size:13.5px;font-weight:900;color:var(--mute);display:flex;gap:6px;align-items:center}.nw-k .l svg{width:14px;height:14px;color:var(--pri)}
+.nw-k b{font-size:21px;font-weight:900;font-variant-numeric:tabular-nums}.nw-k .d{font-size:12.5px;color:var(--mute);font-weight:800}
 .nw-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;align-items:start}@media(max-width:1000px){.nw-grid{grid-template-columns:1fr}}
 .nw-card{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;min-width:0}
 .nw-ch{display:flex;align-items:center;gap:8px;padding:11px 13px;border-block-end:1px solid var(--line);background:color-mix(in oklch,var(--bg-2) 70%,transparent)}
-.nw-ch b{font-size:12.5px;font-weight:900}.nw-ch small{font-size:10.5px;color:var(--mute)}.nw-ch .sp{flex:1}
+.nw-ch b{font-size:14.5px;font-weight:900}.nw-ch small{font-size:12.5px;color:var(--mute)}.nw-ch .sp{flex:1}
 .nw-body{padding:12px}.nw-list{display:grid;gap:6px}
 .nw-it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 9px;border:1px solid var(--line);border-radius:10px;background:var(--bg-2);min-width:0}
-.nw-it .tx{display:grid;gap:0;min-width:0;line-height:1.4}.nw-it .tx b{font-size:11.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nw-it .tx small{font-size:10px;color:var(--mute)}
-.chip{display:inline-flex;align-items:center;height:21px;padding-inline:7px;border-radius:6px;font-size:10px;font-weight:900;white-space:nowrap}
+.nw-it .tx{display:grid;gap:0;min-width:0;line-height:1.4}.nw-it .tx b{font-size:13.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nw-it .tx small{font-size:12.0px;color:var(--mute)}
+.chip{display:inline-flex;align-items:center;height:21px;padding-inline:7px;border-radius:6px;font-size:12.0px;font-weight:900;white-space:nowrap}
 .chip.ok{background:color-mix(in oklch,var(--ok) 16%,transparent);color:var(--ok)}.chip.wait{background:color-mix(in oklch,var(--warn) 18%,transparent);color:var(--warn)}
 .chip.bad{background:color-mix(in oklch,var(--bad) 15%,transparent);color:var(--bad)}.chip.info{background:color-mix(in oklch,var(--pri) 14%,transparent);color:var(--pri)}
 .chip.mute{background:var(--bg-2);color:var(--mute);border:1px solid var(--line)}
-.nw-btn{height:34px;padding-inline:11px;border-radius:9px;border:1px solid var(--line);background:var(--bg-2);font-size:11.5px;font-weight:900}
+.nw-btn{height:34px;padding-inline:11px;border-radius:9px;border:1px solid var(--line);background:var(--bg-2);font-size:13.5px;font-weight:900}
 .nw-btn.pri{background:var(--grad-live);color:var(--pri-ink);border-color:transparent}.nw-btn.danger{color:var(--bad);border-color:color-mix(in oklch,var(--bad) 40%,var(--line))}
-.nw-note{font-size:10.5px;color:var(--mute);line-height:1.8}.nw-empty{padding:22px 8px;text-align:center;color:var(--mute);font-size:12px}
+.nw-note{font-size:12.5px;color:var(--mute);line-height:1.8}.nw-empty{padding:22px 8px;text-align:center;color:var(--mute);font-size:14.0px}
 .nw-drawer{position:fixed;inset-block:0;inset-inline-start:0;z-index:150;width:min(460px,100vw);display:flex;flex-direction:column;background:var(--card);border-inline-end:1px solid var(--line);box-shadow:40px 0 90px -50px #000c;translate:-102% 0;transition:translate .25s cubic-bezier(.23,1,.32,1);visibility:hidden}
-.nw-drawer.on{translate:0 0;visibility:visible}.nw-dh{display:flex;align-items:center;gap:8px;padding:12px 14px;border-block-end:1px solid var(--line);background:var(--bg-2)}.nw-dh b{font-size:13px}
+.nw-drawer.on{translate:0 0;visibility:visible}.nw-dh{display:flex;align-items:center;gap:8px;padding:12px 14px;border-block-end:1px solid var(--line);background:var(--bg-2)}.nw-dh b{font-size:15.0px}
 .nw-dh .x{margin-inline-start:auto;width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}.nw-dh .x svg{width:15px;height:15px}
 .nw-db{flex:1;overflow:auto;padding:12px 14px;display:grid;gap:10px;align-content:start}
-.nw-kv{display:grid;grid-template-columns:80px minmax(0,1fr);gap:5px 8px;font-size:12px}.nw-kv dt{color:var(--mute);font-weight:900}.nw-kv dd{margin:0}
-.nw-hist{display:grid;border-inline-start:1px dashed var(--line);padding-inline-start:10px;margin-inline-start:4px}.nw-hist .h{padding-block:4px;font-size:11px}.nw-hist .h small{display:block;color:var(--mute);font-size:10px}
+.nw-kv{display:grid;grid-template-columns:80px minmax(0,1fr);gap:5px 8px;font-size:14.0px}.nw-kv dt{color:var(--mute);font-weight:900}.nw-kv dd{margin:0}
+.nw-hist{display:grid;border-inline-start:1px dashed var(--line);padding-inline-start:10px;margin-inline-start:4px}.nw-hist .h{padding-block:4px;font-size:13.0px}.nw-hist .h small{display:block;color:var(--mute);font-size:12.0px}
 .nw-scrim{position:fixed;inset:0;z-index:140;background:#0007;opacity:0;pointer-events:none;transition:.2s}.nw-scrim.on{opacity:1;pointer-events:auto}
-.nw-toast{position:fixed;inset-block-end:18px;inset-inline-end:18px;z-index:200;padding:9px 13px;border-radius:11px;background:var(--ink);color:var(--bg);font-size:12px;font-weight:900;opacity:0;translate:0 8px;transition:.2s;pointer-events:none}.nw-toast.on{opacity:1;translate:0 0}
-.nw-form{display:grid;gap:8px}.nw-form label{display:grid;gap:3px;font-size:11px;font-weight:800;color:var(--mute)}
-.nw-form input,.nw-form textarea{height:37px;padding-inline:9px;border-radius:9px;border:1px solid var(--line);background:var(--bg-2);font-size:12px;outline:none;color:var(--ink)}
+.nw-toast{position:fixed;inset-block-end:18px;inset-inline-end:18px;z-index:200;padding:9px 13px;border-radius:11px;background:var(--ink);color:var(--bg);font-size:14.0px;font-weight:900;opacity:0;translate:0 8px;transition:.2s;pointer-events:none}.nw-toast.on{opacity:1;translate:0 0}
+.nw-form{display:grid;gap:8px}.nw-form label{display:grid;gap:3px;font-size:13.0px;font-weight:800;color:var(--mute)}
+.nw-form input,.nw-form textarea{height:37px;padding-inline:9px;border-radius:9px;border:1px solid var(--line);background:var(--bg-2);font-size:14.0px;outline:none;color:var(--ink)}
 .nw-form textarea{height:90px;padding-block:8px;resize:vertical}
 .nw-read{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px}
-.nw-read h2{margin:0 0 4px;font-size:17px;font-weight:900}.nw-read p{margin:8px 0 0;font-size:12.5px;line-height:2;color:var(--ink)}
+.nw-read h2{margin:0 0 4px;font-size:17px;font-weight:900}.nw-read p{margin:8px 0 0;font-size:14.5px;line-height:2;color:var(--ink)}
 </style></head><body>
 <main class="rk-main rk-dash nw" data-dash>
  <header class="rk-page-head"><div class="rk-page-title"><span class="rk-title-mark"><i data-ic="book"></i></span>
@@ -75,7 +75,7 @@ function viewOwner(){const s=stats();return `<section class="nw-kpis">${[["خب�
  <article class="nw-card"><header class="nw-ch"><b>قاعده</b></header><div class="nw-body"><div class="nw-note">انتشار بدون تأیید سردبیر ممکن نیست. بازگشت از بازبینی به پیش‌نویس با سردبیر است. آرشیو فقط پس از انتشار.</div></div></article></section>`;}
 function viewWriter(){return `<section class="nw-grid"><article class="nw-card"><header class="nw-ch"><b>خبر تازه</b><small>پیش‌نویس</small></header><div class="nw-body"><form class="nw-form" id="nf"><label>عنوان<input name="title" required minlength="6"></label><label>دسته<input name="tag" required placeholder="شهر، فرهنگ…"></label><label>متن<textarea name="body" required minlength="20"></textarea></label><button class="nw-btn pri" type="submit" style="height:38px">ثبت پیش‌نویس</button></form></div></article>
  <article class="nw-card"><header class="nw-ch"><b>خبرهای من</b></header><div class="nw-body"><div class="nw-list">${DB.news.map((n)=>`<div class="nw-it" data-n="${n.id}" role="button" tabindex="0"><span class="tx"><b>${n.title}</b><small>${ST[n.state].t}</small></span>${chip(ST[n.state].c,ST[n.state].t)}</div>`).join("")}</div></div></article></section>`;}
-function viewReader(){const list=DB.news.filter((n)=>n.state==="published");return `<section class="nw-grid"><article class="nw-card"><header class="nw-ch"><b>آخرین خبرها</b><small>${P(list.length)}</small></header><div class="nw-body"><div class="nw-list">${list.length?list.map((n)=>`<div class="nw-read" style="margin-bottom:8px"><h2>${n.title}</h2><small style="color:var(--mute);font-size:10.5px">${n.tag} · ${n.author}</small><p>${n.body}</p></div>`).join(""):`<div class="nw-empty">هنوز خبری منتشر نشده.</div>`}</div></div></article></section>`;}
+function viewReader(){const list=DB.news.filter((n)=>n.state==="published");return `<section class="nw-grid"><article class="nw-card"><header class="nw-ch"><b>آخرین خبرها</b><small>${P(list.length)}</small></header><div class="nw-body"><div class="nw-list">${list.length?list.map((n)=>`<div class="nw-read" style="margin-bottom:8px"><h2>${n.title}</h2><small style="color:var(--mute);font-size:12.5px">${n.tag} · ${n.author}</small><p>${n.body}</p></div>`).join(""):`<div class="nw-empty">هنوز خبری منتشر نشده.</div>`}</div></div></article></section>`;}
 function draw(){sessionStorage.setItem("rkNewsRole",ROLE);const V={owner:viewOwner,writer:viewWriter,reader:viewReader};$("#view").innerHTML=V[ROLE]();
  $("#sub").textContent=ROLE==="owner"?"سردبیر · تأیید و انتشار":ROLE==="writer"?"خبرنگار · پیش‌نویس و ارسال":"پیش‌نمایش خواننده · فقط منتشرشده";paintIcons($("#view"));
  if(ROLE!=="reader")$$("[data-n]").forEach((r)=>{r.addEventListener("click",()=>openNews(r.dataset.n));r.addEventListener("keydown",(e)=>{if(e.key==="Enter")openNews(r.dataset.n);});});
@@ -84,9 +84,9 @@ function draw(){sessionStorage.setItem("rkNewsRole",ROLE);const V={owner:viewOwn
   save();toast("پیش‌نویس ثبت شد");draw();});}
 function openNews(id){const n=DB.news.find((x)=>x.id===id);if(!n)return;$("#dTitle").textContent=n.title;
  $("#dBody").innerHTML=`<div>${chip(ST[n.state].c,ST[n.state].t)}</div><dl class="nw-kv"><dt>نویسنده</dt><dd>${n.author}</dd><dt>دسته</dt><dd>${n.tag}</dd></dl>
- <p style="font-size:12.5px;line-height:2">${n.body}</p>
+ <p style="font-size:14.5px;line-height:2">${n.body}</p>
  ${ROLE!=="reader"?`<div style="display:flex;gap:6px;flex-wrap:wrap">${(NEXT[n.state]||[]).map((to)=>`<button class="nw-btn ${to==="published"?"pri":to==="draft"?"danger":""}" data-go="${to}">${ST[to].t}</button>`).join("")}</div>`:""}
- <div><b style="font-size:11.5px">تاریخچه</b><div class="nw-hist">${n.history.map((h)=>`<div class="h"><b>${h.from==="—"?"ثبت":ST[h.from]?.t} ← ${ST[h.to]?.t}</b><small>${h.by} · ${new Date(h.at).toLocaleString("fa-IR")}</small></div>`).join("")}</div></div>`;
+ <div><b style="font-size:13.5px">تاریخچه</b><div class="nw-hist">${n.history.map((h)=>`<div class="h"><b>${h.from==="—"?"ثبت":ST[h.from]?.t} ← ${ST[h.to]?.t}</b><small>${h.by} · ${new Date(h.at).toLocaleString("fa-IR")}</small></div>`).join("")}</div></div>`;
  $("#drawer").classList.add("on");$("#scrim").classList.add("on");paintIcons($("#dBody"));
  $$("[data-go]",$("#dBody")).forEach((b)=>b.addEventListener("click",()=>move(id,b.dataset.go)));}
 function closeDrawer(){$("#drawer").classList.remove("on");$("#scrim").classList.remove("on");}
