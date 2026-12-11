@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark" data-palette="kerman">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>رسا ملک · پرونده، بازدید، قرارداد</title>
+<meta name="description" content="خدمت املاک با سه نقش، ماشین حالت واقعی و تاریخچه: لید تا تسویه.">
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/rasa.css">
+<link rel="stylesheet" href="../kit/dash.css">
+<style>
+.es{--gap:12px}
+.es-roles{display:flex;gap:4px;padding:4px;border-radius:14px;border:1px solid var(--line);background:var(--bg-2);overflow:auto;scrollbar-width:none}
+.es-roles::-webkit-scrollbar{display:none}
+.es-roles button{flex:none;height:34px;padding-inline:13px;border:0;border-radius:10px;background:none;color:var(--mute);
+  font:inherit;font-size:12px;font-weight:900;cursor:pointer;white-space:nowrap}
+.es-roles button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 10px -6px #0006}
+.es-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+@media (max-width:900px){.es-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.es-k{display:grid;gap:3px;padding:11px 12px;border-radius:13px;border:1px solid var(--line);background:var(--card);min-width:0}
+.es-k .l{font-size:11px;font-weight:900;color:var(--mute)}
+.es-k b{font-size:clamp(17px,2vw,22px);font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.es-k .d{font-size:10.5px;font-weight:900;color:var(--ok)}
+.es-list{display:grid;gap:6px}
+.es-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:9px;align-items:center;padding:9px 10px;border-radius:12px;
+  border:1px solid var(--line);background:var(--card);min-width:0}
+.es-row .av{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;flex:none;
+  background:color-mix(in oklch,var(--pri) 14%,var(--card));color:var(--pri);font-size:12px;font-weight:900}
+.es-row .tx{display:grid;gap:1px;min-width:0;line-height:1.4}
+.es-row .tx b{font-size:12.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.es-row .tx small{font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.es-row .mt{display:flex;flex-direction:column;align-items:flex-end;gap:3px;white-space:nowrap}
+.es-row .mt b{font-size:12px;font-weight:900;font-variant-numeric:tabular-nums}
+.chip{display:inline-flex;align-items:center;height:20px;padding-inline:7px;border-radius:5px;font-size:9.5px;font-weight:900}
+.chip.s0{background:color-mix(in oklch,var(--pri) 14%,transparent);color:var(--pri)}
+.chip.s1{background:color-mix(in oklch,var(--warn) 18%,transparent);color:var(--warn)}
+.chip.s2{background:color-mix(in oklch,var(--live-1) 16%,transparent);color:var(--live-1)}
+.chip.s3{background:color-mix(in oklch,var(--ok) 16%,transparent);color:var(--ok)}
+.chip.s4{background:color-mix(in oklch,var(--bad) 15%,transparent);color:var(--bad)}
+.es-acts{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.es-acts button{height:26px;padding-inline:8px;border-radius:7px;border:1px solid var(--line);background:none;color:var(--mute);
+  font:inherit;font-size:10.5px;font-weight:900;cursor:pointer;transition:.15s}
+.es-acts button:hover{color:var(--ink);border-color:color-mix(in oklch,var(--pri) 44%,var(--line))}
+.es-acts button.go{color:var(--ok);border-color:color-mix(in oklch,var(--ok) 40%,var(--line))}
+.es-acts button.no{color:var(--bad);border-color:color-mix(in oklch,var(--bad) 36%,var(--line))}
+.es-log{display:grid;gap:3px;max-height:260px;overflow:auto;font-size:11.5px}
+.es-log .it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:7px;align-items:center;padding:5px 6px;border-radius:8px}
+.es-log .it:hover{background:var(--bg-2)}
+.es-log .d{width:6px;height:6px;border-radius:50%;background:var(--live-1)}
+.es-log .t{font-size:9.5px;color:var(--mute);font-weight:800;white-space:nowrap}
+.es-funnel{display:grid;gap:6px}
+.es-funnel .r{display:grid;grid-template-columns:80px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:11.5px}
+.es-funnel .r span{color:var(--mute);font-weight:800}
+.es-funnel .r .t{height:9px;border-radius:99px;background:color-mix(in oklch,var(--ink) 8%,transparent);overflow:hidden}
+.es-funnel .r .t i{display:block;height:100%;border-radius:99px;background:var(--grad-live)}
+.es-funnel .r b{text-align:end;font-variant-numeric:tabular-nums}
+.es-form{display:grid;gap:6px;grid-template-columns:1fr 1fr}
+.es-form label{display:grid;gap:3px;font-size:10.5px;font-weight:900;color:var(--mute)}
+.es-form input,.es-form select{height:34px;padding-inline:8px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:12px;outline:none;min-width:0}
+.es-form .full{grid-column:1/-1}
+.es-toast{position:fixed;inset-block-end:20px;inset-inline-start:50%;translate:-50% 0;z-index:2000;padding:10px 14px;border-radius:99px;
+  background:var(--ink);color:var(--bg);font-size:12.5px;font-weight:900;box-shadow:0 18px 40px -18px #000;opacity:0;pointer-events:none;transition:.2s}
+.es-toast.on{opacity:1;translate:-50% -6px}
+</style>
+</head>
+<body>
+<main class="rk-main rk-dash es" data-dash>
+  <header class="rk-page-head">
+    <div class="rk-page-title"><span class="rk-title-mark"><i data-ic="home"></i></span>
+      <div><h1><span data-brand>رسا ملک</span> <span class="rk-grad">پرونده تا قرارداد</span></h1>
+        <div class="rk-dash-sub"><i class="rk-dot"></i><span id="sub">مشاور · مدیر · مشتری</span></div></div></div>
+  </header>
+
+  <nav class="es-roles" id="roles" role="tablist"></nav>
+  <div id="view" style="margin-top:10px"></div>
+</main>
+<div class="es-toast" id="toast"></div>
+
+<script type="module">
+import { register, num } from "../kit/i18n.js";
+import { shell, icon } from "../kit/layout.js";
+import { DASH_NAV, DASH_TABS } from "../kit/dash.js";
+import { brandScope, brand, setBrand, applyBrand, superAdmin } from "../kit/branding.js";
+import { botDock } from "../kit/bot.js";
+import { faNum, money } from "../kit/money.js";
+
+register({ fa: { "es.brand": "رسا ملک" }, ar: { "es.brand": "رسا عقار" }, en: { "es.brand": "Rasa Estate" } });
+shell({ active: "estate", nav: DASH_NAV, tabs: DASH_TABS, home: "index.html" });
+const $ = (s) => document.querySelector(s);
+const P = (n) => faNum(n);
+const M = (n) => faNum(Number(n) / 1e6, 1) + " م";
+
+/* ================= the model: records carry history, states are guarded ================= */
+const LS = "rkEstate";
+const SEED = {
+  files: [
+    { code: "ZA-1401", kind: "آپارتمان", area: 140, rooms: 3, price: 21_500_000_000, hood: "زعفرانیه", city: "تهران", owner: "آقای رستمی", state: "فعال" },
+    { code: "PO-098", kind: "آپارتمان", area: 98, rooms: 2, price: 9_800_000_000, hood: "پونک", city: "تهران", owner: "خانم کاظمی", state: "فعال" },
+    { code: "SA-125", kind: "آپارتمان", area: 125, rooms: 3, price: 17_200_000_000, hood: "سعادت‌آباد", city: "تهران", owner: "آقای نادری", state: "فعال" },
+    { code: "NI-210", kind: "ویلا", area: 210, rooms: 4, price: 32_000_000_000, hood: "نیاوران", city: "تهران", owner: "شرکت آرین", state: "رزرو" },
+    { code: "KR-160", kind: "آپارتمان", area: 160, rooms: 3, price: 11_400_000_000, hood: "مهرشهر", city: "کرج", owner: "آقای صمدی", state: "فعال" },
+  ],
+  leads: [
+    { id: 1, name: "سارا موسوی", phone: "۰۹۱۲۱۱۱۲۲۳۳", need: "خرید", budget: 22_000_000_000, file: "ZA-1401", agent: "رضا امینی", state: "lead", history: [], at: Date.now() - 864e5 * 3 },
+    { id: 2, name: "علی رضایی", phone: "۰۹۳۵۴۴۴۵۵۶۶", need: "خرید", budget: 10_000_000_000, file: "PO-098", agent: "رضا امینی", state: "visit", history: [], at: Date.now() - 864e5 * 6 },
+    { id: 3, name: "نگار احمدی", phone: "۰۹۱۹۷۷۷۸۸۹۹", need: "فروش", budget: 0, file: "SA-125", agent: "مریم توکلی", state: "nego", history: [], at: Date.now() - 864e5 * 9 },
+    { id: 4, name: "حسین نوری", phone: "۰۹۳۰۱۲۳۴۵۶۷", need: "خرید", budget: 33_000_000_000, file: "NI-210", agent: "مریم توکلی", state: "draft", history: [], at: Date.now() - 864e5 * 14 },
+    { id: 5, name: "الهام صادقی", phone: "۰۹۱۲۹۸۷۶۵۴۳", need: "خرید", budget: 12_000_000_000, file: "KR-160", agent: "رضا امینی", state: "deal", history: [], at: Date.now() - 864e5 * 21 },
+  ],
+  visits: [
+    { id: 1, lead: 2, file: "PO-098", at: Date.now() + 864e5, result: "در انتظار" },
+    { id: 2, lead: 4, file: "NI-210", at: Date.now() - 864e5 * 2, result: "انجام شد" },
+  ],
+  log: [],
+};
+const DB = (() => { try { return JSON.parse(localStorage.getItem(LS)) || structuredClone(SEED); } catch { return structuredClone(SEED); } })();
+const save = () => { try { localStorage.setItem(LS, JSON.stringify(DB)); } catch {} };
+
+/* ================= the state machine (mirrors process.html) ================= */
+const ST = {
+  lead: { n: "لید", c: "s0" }, visit: { n: "بازدید", c: "s0" }, nego: { n: "مذاکره", c: "s1" },
+  draft: { n: "پیش‌نویس", c: "s1" }, deal: { n: "قرارداد", c: "s2" }, settle: { n: "تسویه", c: "s3" }, lost: { n: "از دست رفت", c: "s4" },
+};
+const TR = {
+  lead: [["visit", "ثبت بازدید", "agent", "هماهنگی بازدید انجام شد"]],
+  visit: [["nego", "شروع مذاکره", "agent", "بازدید انجام و علاقه ثبت شد"], ["lost", "انصراف", "agent", "خریدار منصرف شد"]],
+  nego: [["draft", "پیش‌نویس", "agent", "توافق روی قیمت"], ["lost", "انصراف", "agent", "طرفین به توافق نرسیدند"]],
+  draft: [["deal", "قرارداد", "manager", "سند و کمیسیون بررسی شد"], ["lost", "رد پیش‌نویس", "agent", "یکی از طرفین رد کرد"]],
+  deal: [["settle", "تسویه", "manager", "پرداخت و تعویض سند ثبت شد"]],
+  settle: [], lost: [],
+};
+const COMM = 0.005;   /* ۰٫۵٪ کمیسیون، نصف برای مشاور */
+
+/* ================= state ================= */
+const S = { role: "agent", who: "رضا امینی" };
+const ROLES = [["agent", "مشاور", "user"], ["manager", "مدیر", "shield"], ["client", "مشتری", "home"]];
+
+/* ================= helpers ================= */
+const fileOf = (c) => DB.files.find((f) => f.code === c);
+const log = (txt) => { DB.log.unshift({ t: txt, at: Date.now(), who: S.who, role: S.role }); DB.log = DB.log.slice(0, 60); save(); };
+function toast(m) { const el = $("#toast"); el.textContent = m; el.classList.add("on"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("on"), 2200); }
+const ago = (t) => { const d = Math.round((Date.now() - t) / 864e5); return d <= 0 ? "امروز" : d === 1 ? "دیروز" : `${P(d)} روز پیش`; };
+const myLeads = () => S.role === "manager" ? DB.leads : DB.leads.filter((l) => l.agent === S.who);
+
+/* ================= views ================= */
+function kpis() {
+  const mine = myLeads();
+  const open = mine.filter((l) => !["settle", "lost"].includes(l.state)).length;
+  const deals = DB.leads.filter((l) => l.state === "settle" || l.state === "deal");
+  const vol = deals.reduce((a, l) => a + (fileOf(l.file)?.price || 0), 0);
+  const comm = Math.round(vol * COMM);
+  return `<section class="es-kpis">
+    <article class="es-k"><span class="l">لید باز</span><b>${P(open)}</b><span class="d">${P(mine.length)} لید در دست</span></article>
+    <article class="es-k"><span class="l">بازدید این هفته</span><b>${P(DB.visits.filter((v) => v.result === "در انتظار").length)}</b><span class="d">در تقویم</span></article>
+    <article class="es-k"><span class="l">قرارداد</span><b>${P(deals.length)}</b><span class="d">${M(vol)} حجم</span></article>
+    <article class="es-k"><span class="l">کمیسیون</span><b>${M(comm)}</b><span class="d">۰٫۵٪ · سهم مشاور ${M(comm / 2)}</span></article>
+  </section>`;
+}
+
+function leadRow(l) {
+  const f = fileOf(l.file);
+  const acts = (TR[l.state] || []).filter(([, , role]) => S.role === "manager" || S.role === role);
+  return `<div class="es-row">
+    <span class="av">${l.name.slice(0, 1)}</span>
+    <span class="tx"><b>${l.name} · ${l.need} ${f ? f.hood : ""}</b>
+      <small>${f ? `${f.code} · ${P(f.area)} متر · ${M(f.price)}` : "بدون فایل"} · ${l.agent} · ${ago(l.at)}</small></span>
+    <span class="mt"><span class="chip ${ST[l.state].c}">${ST[l.state].n}</span>
+      <span class="es-acts">${acts.map(([to, label, , guard]) =>
+        `<button type="button" class="${to === "lost" ? "no" : "go"}" data-move="${l.id}" data-to="${to}" title="${guard}">${label}</button>`).join("")}
+        ${["settle", "lost"].includes(l.state) ? `<span style="font-size:10px;color:var(--mute)">بسته</span>` : ""}</span></span>
+  </div>`;
+}
+
+function agentView() {
+  return `${kpis()}
+  <section class="rk-dash-bento" style="margin-top:10px">
+    <article class="rk-card rk-cell s8"><header class="rk-cell-head"><div class="t"><b>صف کار من</b><small>${P(myLeads().length)} لید</small></div></header>
+      <div class="body" style="justify-content:flex-start"><div class="es-list">${myLeads().map(leadRow).join("")}</div></div></article>
+    <article class="rk-card rk-cell s4"><header class="rk-cell-head"><div class="t"><b>بازدیدهای پیش رو</b><small>تقویم</small></div></header>
+      <div class="body" style="justify-content:flex-start"><div class="es-list">${DB.visits.filter((v) => v.result === "در انتظار").map((v) => {
+        const l = DB.leads.find((x) => x.id === v.lead), f = fileOf(v.file);
+        return `<div class="es-row"><span class="av">${icon("calendar")}</span><span class="tx"><b>${l ? l.name : "—"} · ${f ? f.hood : ""}</b>
+          <small>${new Date(v.at).toLocaleDateString("fa-IR")} · ${f ? f.code : ""}</small></span>
+          <span class="mt"><button class="es-acts" style="border:0;background:none;color:var(--ok);font-size:10.5px;font-weight:900;cursor:pointer" data-visit="${v.id}">انجام شد</button></span></div>`;
+      }).join("") || `<div style="padding:16px;text-align:center;color:var(--mute);font-size:12px">بازدیدی در تقویم نیست</div>`}</div></div></article>
+    <article class="rk-card rk-cell s7"><header class="rk-cell-head"><div class="t"><b>فایل‌ها</b><small>${P(DB.files.length)} پرونده</small></div></header>
+      <div class="body" style="justify-content:flex-start"><div class="es-list">${DB.files.map((f) => `<div class="es-row">
+        <span class="av">${f.kind.slice(0, 1)}</span><span class="tx"><b>${f.hood} · ${P(f.area)} متر</b>
+        <small>${f.code} · ${P(f.rooms)} خواب · ${f.owner} · ${f.city}</small></span>
+        <span class="mt"><b>${M(f.price)}</b><span class="chip ${f.state === "فعال" ? "s3" : "s1"}">${f.state}</span></span></div>`).join("")}</div></div></article>
+    <article class="rk-card rk-cell s5"><header class="rk-cell-head"><div class="t"><b>ثبت لید تازه</b><small>فرم واقعی</small></div></header>
+      <div class="body" style="justify-content:flex-start"><div class="es-form">
+        <label>نام<input id="nName" placeholder="نام مشتری"></label>
+        <label>تلفن<input id="nPhone" placeholder="۰۹…"></label>
+        <label>نیاز<select id="nNeed"><option>خرید</option><option>فروش</option><option>اجاره</option></select></label>
+        <label>بودجه (میلیون)<input id="nBudget" type="number" value="12000"></label>
+        <label class="full">فایل<select id="nFile">${DB.files.map((f) => `<option value="${f.code}">${f.code} · ${f.hood} · ${M(f.price)}</option>`).join("")}</select></label>
+        <button class="rk-btn primary full" id="addLead" style="height:36px">افزودن به صف</button>
+      </div></div></article>
+  </section>`;
+}
+
+function managerView() {
+  const by = Object.fromEntries(Object.keys(ST).map((k) => [k, DB.leads.filter((l) => l.state === k).length]));
+  const max = Math.max(1, ...Object.values(by));
+  return `${kpis()}
+  <section class="rk-dash-bento" style="margin-top:10px">
+    <article class="rk-card rk-cell s5"><header class="rk-cell-head"><div class="t"><b>قیف</b><small>همهٔ لیدها</small></div></header>
+      <div class="body" style="justify-content:flex-start"><div class="es-funnel">
+        ${["lead", "visit", "nego", "draft", "deal", "settle"].map((k) => `<div class="r"><span>${ST[k].n}</span>
+          <div class="t"><i style="inline-size:${(by[k] / max) * 100}%"></i></div><b>${P(by[k])}</b></div>`).join("")}
+      </div></div></article>
+    <article class="rk-card rk-cell s7"><header class="rk-cell-head"><div class="t"><b>همهٔ لیدها</b><small>مدیر می‌تواند هر گذاری را بزند</small></div></header>
+      <div class="body" style="justify-content:flex-start"><div class="es-list">${DB.leads.map(leadRow).join("")}</div></div></article>
+    <article class="rk-card rk-cell s7"><header class="rk-cell-head"><div class="t"><b>عملکرد مشاوران</b><small>قرارداد و کمیسیون</small></div></header>
+      <div class="body" style="justify-content:flex-start"><div class="es-list">${[...new Set(DB.leads.map((l) => l.agent))].map((a) => {
+        const ls = DB.leads.filter((l) => l.agent === a), d = ls.filter((l) => ["deal", "settle"].includes(l.state));
+        const vol = d.reduce((x, l) => x + (fileOf(l.file)?.price || 0), 0);
+        return `<div class="es-row"><span class="av">${a.slice(0, 1)}</span><span class="tx"><b>${a}</b>
+          <small>${P(ls.length)} لید · ${P(d.length)} قرارداد</small></span>
+          <span class="mt"><b>${M(vol * COMM)}</b><small style="font-size:10px;color:var(--mute)">کمیسیون</small></span></div>`;
+      }).join("")}</div></div></article>
+    <article class="rk-card rk-cell s5"><header class="rk-cell-head"><div class="t"><b>لاگ فعالیت</b><small>چه کسی، چه زمانی</small></div></header>
+      <div class="body" style="justify-content:flex-start"><div class="es-log" id="log">${DB.log.length ? DB.log.map((x) => `<div class="it"><span class="d"></span>
+        <span>${x.t}</span><span class="t">${x.who} · ${new Date(x.at).toLocaleTimeString("fa-IR", { hour: "2-digit", minute: "2-digit" })}</span></div>`).join("")
+        : `<div style="padding:14px;text-align:center;color:var(--mute);font-size:12px">هنوز کاری ثبت نشده</div>`}</div></div></article>
+  </section>`;
+}
+
+function clientView() {
+  return `<section class="es-kpis">
+    <article class="es-k"><span class="l">فایل‌های مناسب</span><b>${P(DB.files.length)}</b><span class="d">در محدودهٔ بودجه</span></article>
+    <article class="es-k"><span class="l">بازدیدهای من</span><b>${P(DB.visits.filter((v) => v.result === "در انتظار").length)}</b><span class="d">در انتظار</span></article>
+    <article class="es-k"><span class="l">پیشنهادها</span><b>${P(DB.leads.filter((l) => l.need === "خرید").length)}</b><span class="d">در حال پیگیری</span></article>
+    <article class="es-k"><span class="l">میانگین متر</span><b>${M(DB.files.reduce((a, f) => a + f.price / f.area, 0) / DB.files.length)}</b><span class="d">هر متر</span></article>
+  </section>
+  <section class="rk-card rk-cell" style="margin-top:10px"><header class="rk-cell-head"><div class="t"><b>ویترین فایل‌ها</b><small>درخواست بازدید</small></div></header>
+    <div class="body" style="justify-content:flex-start"><div class="es-list">${DB.files.map((f) => `<div class="es-row">
+      <span class="av">${f.kind.slice(0, 1)}</span><span class="tx"><b>${f.hood} · ${P(f.area)} متر · ${P(f.rooms)} خواب</b>
+      <small>${f.city} · ${f.owner} · ${f.state}</small></span>
+      <span class="mt"><b>${M(f.price)}</b><span class="es-acts"><button type="button" class="go" data-visit-req="${f.code}">درخواست بازدید</button></span></span></div>`).join("")}</div></div></section>`;
+}
+
+/* ================= render ================= */
+$("#roles").innerHTML = ROLES.map(([k, n, ic], i) => `<button type="button" role="tab" data-r="${k}" aria-selected="${i === 0}">${icon(ic)}${n}</button>`).join("");
+function draw() {
+  $("#sub").textContent = S.role === "agent" ? "مشاور · صف کار و بازدید" : S.role === "manager" ? "مدیر · قیف، عملکرد و لاگ" : "مشتری · ویترین و درخواست بازدید";
+  $("#view").innerHTML = S.role === "agent" ? agentView() : S.role === "manager" ? managerView() : clientView();
+  $("#roles").querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.r === S.role)));
+}
+$("#roles").addEventListener("click", (e) => { const b = e.target.closest("[data-r]"); if (!b) return; S.role = b.dataset.r; draw(); });
+
+/* ================= actions: only the allowed transition fires ================= */
+$("#view").addEventListener("click", (e) => {
+  const mv = e.target.closest("[data-move]");
+  if (mv) {
+    const l = DB.leads.find((x) => x.id === +mv.dataset.move), to = mv.dataset.to;
+    const rule = (TR[l.state] || []).find(([t]) => t === to);
+    if (!rule) return toast("این گذار در این حالت مجاز نیست");
+    if (S.role !== "manager" && S.role !== rule[2]) return toast("نقش تو اجازهٔ این گذار را ندارد");
+    l.history.push({ from: l.state, to, at: Date.now(), by: S.who });
+    l.state = to; l.at = Date.now();
+    log(`${l.name}: ${ST[rule[0]].n} — ${rule[3]}`);
+    save(); draw(); toast(`${l.name} → ${ST[to].n}`); return;
+  }
+  const v = e.target.closest("[data-visit]");
+  if (v) { const it = DB.visits.find((x) => x.id === +v.dataset.visit); it.result = "انجام شد"; log(`بازدید ${it.file} انجام شد`); save(); draw(); toast("بازدید ثبت شد"); return; }
+  const rq = e.target.closest("[data-visit-req]");
+  if (rq) {
+    const id = DB.visits.length + 1;
+    DB.visits.push({ id, lead: 0, file: rq.dataset.visitReq, at: Date.now() + 864e5 * 2, result: "در انتظار" });
+    log(`درخواست بازدید مشتری برای ${rq.dataset.visitReq}`); save(); draw(); toast("درخواست بازدید ثبت شد · تا ۲۴ ساعت تماس"); return;
+  }
+  if (e.target.closest("#addLead")) {
+    const name = $("#nName").value.trim(), phone = $("#nPhone").value.trim();
+    if (!name) return toast("نام مشتری را بنویس");
+    const id = Math.max(...DB.leads.map((l) => l.id), 0) + 1;
+    DB.leads.push({ id, name, phone: phone || "—", need: $("#nNeed").value, budget: (+$("#nBudget").value || 0) * 1e6,
+      file: $("#nFile").value, agent: S.who, state: "lead", history: [], at: Date.now() });
+    log(`لید تازه: ${name}`); save(); draw(); toast("لید به صف اضافه شد");
+  }
+});
+
+/* ================= branding + bot ================= */
+brandScope("estate");
+if (!brand().name) setBrand({ name: "رسا ملک", tagline: "پرونده، بازدید، قرارداد", mark: "م" });
+applyBrand();
+try { const m = JSON.parse(localStorage.getItem("rkThemeCfg") || "{}").mode; document.documentElement.dataset.theme = m === "light" || m === "dark" ? m : "dark"; } catch { document.documentElement.dataset.theme = "dark"; }
+superAdmin({ page: "ملک" });
+draw();
+
+botDock({
+  name: "رسا ملک", tagline: "فایل و بازدید",
+  menu: [["فایل‌های من", ""], ["درخواست بازدید", ""], ["قیمت محله", ""], ["وضعیت لید", ""], ["کمیسیون", ""], ["تماس با مشاور", ""]],
+  replies: {
+    "فایل‌های من": `${P(DB.files.length)} پرونده فعال.\n${DB.files.slice(0, 3).map((f) => `${f.code} · ${f.hood} · ${M(f.price)}`).join("\n")}`,
+    "درخواست بازدید": "برای کدام فایل؟ بگو تا برای پنجشنبه ۱۷:۰۰ یا جمعه ۱۱:۰۰ هماهنگ کنم.",
+    "قیمت محله": DB.files.map((f) => `${f.hood}: ${M(f.price / f.area)}/متر`).join("\n"),
+    "وضعیت لید": DB.leads.map((l) => `${l.name}: ${ST[l.state].n}`).join("\n"),
+    "کمیسیون": "۰٫۵٪ قیمت قرارداد؛ نیمی برای مشاور.\nبرای هر قرارداد، مبلغ در پرونده ثبت می‌شود.",
+    "تماس با مشاور": "رضا امینی · ۰۹۱۲-۰۰۰-۰۰۰۰\nمریم توکلی · ۰۹۱۲-۱۱۱-۱۱۱۱",
+  },
+  fallback: "این را به مشاور سپردم. برای کارهای سریع، یکی از دکمه‌ها را بزن.",
+});
+</script>
+</body>
+</html>
