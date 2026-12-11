@@ -3,480 +3,507 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>سوییت فروشگاه · رسا</title>
-<meta name="description" content="داشبورد، سفارش‌ها، محصولات، مالی، پرداخت‌ها و تنظیمات یک فروشگاه آنلاین — همه در یک صفحه.">
+<title>فروشگاه · میز صاحب کسب‌وکار</title>
+<meta name="description" content="میز کامل فروشگاه: دستیار هوشمند، تیم ایجنت، سفارش، موجودی و ویترین مشتری.">
 <link rel="icon" href="../brand/rasa-symbol-light.svg">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="../kit/rasa.css">
 <link rel="stylesheet" href="../kit/dash.css">
 <style>
-.sh{--gap:12px}
-/* tabs */
-.sh-tabs{display:flex;gap:4px;overflow:auto;scrollbar-width:none;padding:4px;border-radius:14px;border:1px solid var(--line);background:var(--bg-2)}
-.sh-tabs::-webkit-scrollbar{display:none}
-.sh-tabs button{flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding-inline:14px;border:0;border-radius:10px;
+.sp{--gap:12px}
+.sp-tabs{display:flex;gap:4px;overflow:auto;scrollbar-width:none;padding:4px;border-radius:14px;border:1px solid var(--line);background:var(--bg-2)}
+.sp-tabs::-webkit-scrollbar{display:none}
+.sp-tabs button{flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding-inline:13px;border:0;border-radius:10px;
   background:none;color:var(--mute);font:inherit;font-size:12.5px;font-weight:900;cursor:pointer;white-space:nowrap}
-.sh-tabs button svg{width:15px;height:15px}
-.sh-tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 10px -6px #0006}
+.sp-tabs button svg{width:15px;height:15px}
+.sp-tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 10px -6px #0006}
+.sp-tabs .sp-go{margin-inline-start:auto;color:var(--pri)}
 
-/* kpis */
-.sh-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-@media (max-width:900px){.sh-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.sh-k{display:grid;gap:4px;padding:12px 13px;border-radius:14px;border:1px solid var(--line);background:var(--card);min-width:0}
-.sh-k .l{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:900;color:var(--mute)}
-.sh-k .l svg{width:14px;height:14px;color:var(--pri)}
-.sh-k b{font-size:clamp(19px,2.2vw,24px);font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sh-k .d{font-size:11px;font-weight:900}
-.sh-k .d.up{color:var(--ok)}.sh-k .d.dn{color:var(--bad)}
-.sh-k svg.sp{width:100%;height:26px;overflow:visible}
-.sh-k .sp path{fill:none;stroke:var(--pri-2);stroke-width:1.6;stroke-linecap:round}
+/* hero */
+.sp-hero{position:relative;overflow:clip;isolation:isolate;border-radius:18px;padding:18px 20px;color:#fff;background:var(--grad-night);
+  border:1px solid color-mix(in oklch,#fff 12%,transparent)}
+.sp-hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.7;
+  background:radial-gradient(70% 130% at 88% 0%,color-mix(in oklch,var(--pri) 40%,transparent),transparent 62%),
+             radial-gradient(50% 120% at 6% 100%,color-mix(in oklch,var(--accent) 26%,transparent),transparent 60%)}
+.sp-hero .top{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:900;color:color-mix(in oklch,#fff 76%,transparent)}
+.sp-hero .top i{width:6px;height:6px;border-radius:50%;background:var(--live-1);box-shadow:0 0 0 4px color-mix(in oklch,var(--live-1) 24%,transparent)}
+.sp-hero .row{display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-top:8px}
+.sp-hero .big{display:grid;gap:0}
+.sp-hero .big span{font-size:11px;font-weight:800;color:color-mix(in oklch,#fff 66%,transparent)}
+.sp-hero .big b{font-size:clamp(26px,3.6vw,40px);font-weight:900;font-variant-numeric:tabular-nums;line-height:1.15;letter-spacing:-.02em}
+.sp-hero .big b small{font-size:13px;font-weight:800;margin-inline-start:4px;color:color-mix(in oklch,#fff 70%,transparent)}
+.sp-hero .mini{display:grid;gap:2px;padding-inline-start:18px;border-inline-start:1px solid color-mix(in oklch,#fff 16%,transparent)}
+.sp-hero .mini span{font-size:10.5px;color:color-mix(in oklch,#fff 62%,transparent);font-weight:800}
+.sp-hero .mini b{font-size:15px;font-weight:900;font-variant-numeric:tabular-nums}
+.sp-hero .mini b em{font-style:normal;font-size:10px;color:color-mix(in oklch,#fff 60%,transparent);font-weight:800;margin-inline-start:3px}
+.sp-hero .sp{flex:1}
+.sp-hero .btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding-inline:12px;border-radius:10px;border:1px solid color-mix(in oklch,#fff 22%,transparent);
+  background:color-mix(in oklch,#fff 8%,transparent);color:#fff;font-size:11.5px;font-weight:900}
+.sp-hero .btn svg{width:15px;height:15px}
+
+.sp-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+@media (max-width:900px){.sp-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sp-k{display:grid;gap:3px;padding:12px 13px;border-radius:14px;border:1px solid var(--line);background:var(--card);min-width:0}
+.sp-k .l{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:900;color:var(--mute)}
+.sp-k .l svg{width:14px;height:14px;color:var(--pri)}
+.sp-k b{font-size:clamp(18px,2.2vw,23px);font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-k .d{font-size:10.5px;font-weight:800;color:var(--mute)}
+.sp-k .d.up{color:var(--ok)}.sp-k .d.dn{color:var(--bad)}
+
+.sp-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;align-items:start;margin-top:12px}
+@media (max-width:1020px){.sp-grid{grid-template-columns:1fr}}
+.sp-card{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;min-width:0}
+.sp-ch{display:flex;align-items:center;gap:8px;padding:11px 13px;border-block-end:1px solid var(--line);background:color-mix(in oklch,var(--bg-2) 70%,transparent)}
+.sp-ch b{font-size:12.5px;font-weight:900}
+.sp-ch small{font-size:10.5px;color:var(--mute)}
+.sp-ch .sp{flex:1}
+.sp-body{padding:11px 12px}
+
+/* action cards */
+.sp-acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:7px}
+.sp-act{display:grid;gap:2px;padding:10px 11px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);text-align:start;min-width:0;transition:.15s}
+.sp-act:hover{border-color:color-mix(in oklch,var(--pri) 45%,var(--line));transform:translateY(-1px)}
+.sp-act .n{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:900}
+.sp-act .n svg{width:15px;height:15px;color:var(--pri)}
+.sp-act .v{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums}
+.sp-act .h{font-size:10.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ai */
+.sp-ai{display:grid;gap:8px}
+.sp-chat{display:grid;gap:6px;max-height:270px;overflow:auto;padding:2px}
+.sp-msg{max-width:92%;padding:8px 10px;border-radius:12px;font-size:12px;line-height:1.75}
+.sp-msg.u{margin-inline-start:auto;background:var(--ink);color:var(--bg);border-end-end-radius:5px}
+.sp-msg.a{background:var(--bg-2);border:1px solid var(--line);border-end-start-radius:5px}
+.sp-msg.a b{color:var(--pri)}
+.sp-sugg{display:flex;gap:5px;flex-wrap:wrap}
+.sp-sugg button{height:28px;padding-inline:9px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:10.5px;font-weight:800;color:var(--mute)}
+.sp-sugg button:hover{color:var(--ink);border-color:var(--pri)}
+.sp-in{display:flex;gap:5px}
+.sp-in input{flex:1;height:36px;padding-inline:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg-2);font-size:12px;outline:none;min-width:0}
+.sp-in button{width:38px;height:36px;border-radius:10px;border:0;background:var(--grad-live);color:var(--pri-ink);display:grid;place-items:center}
+.sp-in button svg{width:16px;height:16px}
+
+/* agents */
+.sp-team{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:7px}
+.sp-agent{display:grid;gap:5px;padding:9px 10px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);min-width:0}
+.sp-agent .top{display:flex;align-items:center;gap:7px}
+.sp-agent .av{display:grid;place-items:center;width:29px;height:29px;border-radius:9px;background:color-mix(in oklch,var(--pri) 14%,transparent);color:var(--pri);font-size:11px;font-weight:900}
+.sp-agent .id{display:grid;gap:0;min-width:0;line-height:1.3}
+.sp-agent .id b{font-size:12px;font-weight:900}
+.sp-agent .id small{font-size:10px;color:var(--mute)}
+.sp-agent dl{display:grid;grid-template-columns:48px minmax(0,1fr);gap:1px 6px;margin:0;font-size:10.5px;line-height:1.6}
+.sp-agent dt{color:var(--mute);font-weight:900;white-space:nowrap}
+.sp-agent dd{margin:0;min-width:0}
+.sw{position:relative;width:36px;height:21px;border-radius:99px;border:1px solid var(--line);background:var(--card);cursor:pointer;flex:none;margin-inline-start:auto}
+.sw::after{content:"";position:absolute;inset-block:2px;inset-inline-start:2px;width:15px;height:15px;border-radius:50%;background:var(--mute)}
+.sw[aria-pressed=true]{background:color-mix(in oklch,var(--live-1) 28%,transparent);border-color:color-mix(in oklch,var(--live-1) 50%,var(--line))}
+.sw[aria-pressed=true]::after{inset-inline-start:auto;inset-inline-end:2px;background:var(--live-1)}
+
+/* pipeline */
+.sp-pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+@media (max-width:760px){.sp-pipe{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sp-col{border:1px solid var(--line);border-radius:12px;background:var(--bg-2);padding:7px;display:grid;gap:5px;min-width:0}
+.sp-col .h{display:flex;align-items:center;justify-content:space-between;font-size:10.5px;font-weight:900;color:var(--mute)}
+.sp-col .h b{color:var(--ink);font-size:12px;font-variant-numeric:tabular-nums}
+.sp-col .m{display:grid;gap:1px;padding:6px 7px;border-radius:8px;background:var(--card);border:1px solid var(--line);font-size:10.5px;min-width:0}
+.sp-col .m b{font-size:10.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-col .m small{color:var(--mute);font-size:9.5px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* table */
-.sh-tw{overflow-x:auto;border-radius:12px;border:1px solid var(--line);background:var(--card)}
-.sh-tb{width:100%;border-collapse:collapse;font-size:12px;min-width:620px}
-.sh-tb th{position:sticky;top:0;background:var(--bg-2);color:var(--mute);font-size:10.5px;font-weight:900;text-align:start;
-  padding:8px 10px;border-block-end:1px solid var(--line);white-space:nowrap}
-.sh-tb td{padding:8px 10px;border-block-end:1px solid color-mix(in oklch,var(--line) 60%,transparent);white-space:nowrap}
-.sh-tb tr:last-child td{border-block-end:0}
-.sh-tb tbody tr:hover{background:color-mix(in oklch,var(--pri) 5%,transparent)}
-.sh-tb .m{font-variant-numeric:tabular-nums;font-weight:900}
-.sh-tb .code{font-family:var(--font-mono);direction:ltr;unicode-bidi:isolate;font-size:11px;color:var(--mute)}
-.chip{display:inline-flex;align-items:center;gap:4px;height:21px;padding-inline:7px;border-radius:6px;font-size:10.5px;font-weight:900}
+.sp-tw{overflow-x:auto;border-radius:12px;border:1px solid var(--line)}
+.sp-tb{width:100%;border-collapse:collapse;font-size:11.5px;min-width:560px}
+.sp-tb th{background:var(--bg-2);color:var(--mute);font-size:10px;font-weight:900;text-align:start;padding:7px 9px;border-block-end:1px solid var(--line);white-space:nowrap}
+.sp-tb td{padding:7px 9px;border-block-end:1px solid color-mix(in oklch,var(--line) 60%,transparent);white-space:nowrap}
+.sp-tb tr:last-child td{border-block-end:0}
+.sp-tb .m{font-variant-numeric:tabular-nums;font-weight:900}
+.sp-tb .code{direction:ltr;font-size:10.5px;color:var(--mute)}
+.chip{display:inline-flex;align-items:center;gap:4px;height:21px;padding-inline:7px;border-radius:6px;font-size:10px;font-weight:900;white-space:nowrap}
 .chip.ok{background:color-mix(in oklch,var(--ok) 16%,transparent);color:var(--ok)}
 .chip.wait{background:color-mix(in oklch,var(--warn) 18%,transparent);color:var(--warn)}
 .chip.bad{background:color-mix(in oklch,var(--bad) 15%,transparent);color:var(--bad)}
 .chip.info{background:color-mix(in oklch,var(--pri) 14%,transparent);color:var(--pri)}
+.chip.mute{background:var(--bg-2);color:var(--mute);border:1px solid var(--line)}
 
-/* filters */
-.sh-f{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.sh-f input,.sh-f select{height:34px;padding-inline:9px;border-radius:9px;border:1px solid var(--line);background:var(--card);
-  color:var(--ink);font:inherit;font-size:12px;outline:none;min-width:0}
-.sh-f input{flex:1;min-width:140px}
-.sh-f input:focus,.sh-f select:focus{border-color:color-mix(in oklch,var(--pri) 50%,var(--line))}
+/* setup */
+.sp-set{display:grid;gap:6px}
+.sp-step{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:9px;align-items:center;padding:9px 10px;border:1px solid var(--line);border-radius:11px;background:var(--bg-2)}
+.sp-step .dot{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);font-size:10.5px;font-weight:900;color:var(--mute)}
+.sp-step.done .dot{background:var(--ok);border-color:transparent;color:#fff}
+.sp-step .tx b{display:block;font-size:12px;font-weight:900}
+.sp-step .tx small{display:block;font-size:10.5px;color:var(--mute)}
+.sp-step button{height:28px;padding-inline:9px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-size:10.5px;font-weight:900}
+.sp-prog{height:6px;border-radius:99px;background:var(--bg-2);overflow:hidden;margin-bottom:8px}
+.sp-prog i{display:block;height:100%;background:var(--grad-live)}
 
-/* funnel + bars */
-.sh-funnel{display:grid;gap:7px}
-.sh-funnel .r{display:grid;grid-template-columns:88px minmax(0,1fr) 62px;gap:8px;align-items:center;font-size:11.5px}
-.sh-funnel .r span{color:var(--mute);font-weight:800;white-space:nowrap}
-.sh-funnel .r .t{height:9px;border-radius:99px;background:color-mix(in oklch,var(--ink) 8%,transparent);overflow:hidden}
-.sh-funnel .r .t i{display:block;height:100%;border-radius:99px;background:var(--grad-live)}
-.sh-funnel .r b{text-align:end;font-variant-numeric:tabular-nums;font-weight:900}
-.sh-bars{display:flex;align-items:flex-end;gap:7px;height:132px}
-.sh-bars .b{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%}
-.sh-bars .b i{width:100%;border-radius:5px 5px 2px 2px;background:var(--grad-live);min-height:3px}
-.sh-bars .b small{font-size:10px;color:var(--mute);font-weight:800}
-.sh-bars .b b{font-size:10px;font-weight:900;font-variant-numeric:tabular-nums}
+/* staff queue */
+.sp-q{display:grid;gap:6px}
+.sp-o{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:9px;align-items:center;padding:9px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);cursor:pointer;min-width:0}
+.sp-o:hover{border-color:color-mix(in oklch,var(--pri) 45%,var(--line))}
+.sp-o .code{font-family:var(--font-mono,monospace);direction:ltr;font-size:11px;font-weight:900;color:var(--pri);white-space:nowrap}
+.sp-o .who{min-width:0;display:grid;gap:0;line-height:1.4}
+.sp-o .who b{font-size:12px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-o .who small{font-size:10.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-f{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.sp-f input,.sp-f select{height:33px;padding-inline:9px;border-radius:9px;border:1px solid var(--line);background:var(--bg-2);font-size:12px;outline:none;min-width:0}
+.sp-f input{flex:1;min-width:130px}
 
-/* donut */
-.sh-donut{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}
-.sh-donut .ring{width:104px;height:104px;border-radius:50%;position:relative;flex:none;
-  background:conic-gradient(var(--pri) 0 34%, var(--pri-2) 34% 58%, var(--accent) 58% 78%, var(--motif-2) 78% 92%, color-mix(in oklch,var(--mute) 40%,transparent) 92% 100%)}
-.sh-donut .ring::after{content:"";position:absolute;inset:26%;border-radius:50%;background:var(--card);border:1px solid var(--line)}
-.sh-donut ul{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:11.5px}
-.sh-donut li{display:flex;align-items:center;gap:6px;color:var(--mute);font-weight:800}
-.sh-donut li i{width:8px;height:8px;border-radius:3px;flex:none}
-.sh-donut li b{margin-inline-start:auto;color:var(--ink);font-variant-numeric:tabular-nums}
-
-/* toggles */
-.sh-set{display:grid;gap:6px}
-.sh-set .it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:9px;align-items:center;padding:9px 10px;border-radius:11px;
-  border:1px solid var(--line);background:var(--card)}
-.sh-set .ic{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:color-mix(in oklch,var(--pri) 12%,transparent);color:var(--pri)}
-.sh-set .ic svg{width:15px;height:15px}
-.sh-set .tx{display:grid;gap:0;min-width:0;line-height:1.4}
-.sh-set .tx b{font-size:12.5px;font-weight:900}
-.sh-set .tx small{font-size:11px;color:var(--mute)}
-.sw{position:relative;width:38px;height:22px;border-radius:99px;border:1px solid var(--line);background:var(--bg-2);cursor:pointer;flex:none;transition:.2s}
-.sw::after{content:"";position:absolute;inset-block:2px;inset-inline-start:2px;width:16px;height:16px;border-radius:50%;background:var(--mute);transition:translate .2s var(--ease),background .2s}
-.sw[aria-pressed=true]{background:color-mix(in oklch,var(--live-1) 28%,transparent);border-color:color-mix(in oklch,var(--live-1) 50%,var(--line))}
-.sw[aria-pressed=true]::after{inset-inline-start:auto;inset-inline-end:2px;translate:0;background:var(--live-1)}
-
-/* live list */
-.sh-live{display:grid;gap:3px;max-height:260px;overflow:auto}
-.sh-live .it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 7px;border-radius:9px}
-.sh-live .it:hover{background:var(--bg-2)}
-.sh-live .av{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:color-mix(in oklch,var(--pri) 12%,transparent);color:var(--pri);font-size:10.5px;font-weight:900}
-.sh-live .tx{display:grid;gap:0;min-width:0;line-height:1.35}
-.sh-live .tx b{font-size:11.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sh-live .tx small{font-size:10.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sh-live .v{font-size:11px;font-weight:900;font-variant-numeric:tabular-nums}
-/* cart + checkout */
-.sh-cart{position:fixed;inset-block-end:18px;inset-inline-start:18px;z-index:118;display:inline-flex;align-items:center;gap:8px;height:46px;
-  padding-inline:14px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink);font:inherit;font-size:12.5px;
-  font-weight:900;cursor:pointer;box-shadow:0 14px 34px -18px #0009}
-.sh-cart b{display:grid;place-items:center;min-width:20px;height:20px;padding-inline:5px;border-radius:99px;background:var(--pri);color:var(--pri-ink);font-size:11px}
-.sh-drawer{position:fixed;inset-block:0;inset-inline-start:0;z-index:130;width:min(400px,100vw);display:flex;flex-direction:column;
-  background:var(--card);border-inline-end:1px solid var(--line);box-shadow:30px 0 80px -40px #000c;
-  translate:-100% 0;transition:translate .28s var(--ease);visibility:hidden}
-.sh-drawer.open{translate:0 0;visibility:visible}
-.sh-drawer .h{display:flex;align-items:center;gap:8px;padding:12px 14px;border-block-end:1px solid var(--line);background:var(--bg-2)}
-.sh-drawer .h b{font-size:13px}.sh-drawer .h .sp{flex:1}
-.sh-drawer .body{flex:1;overflow:auto;padding:10px 12px;display:grid;gap:6px;align-content:start}
-.sh-line{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px;border-radius:10px;border:1px solid var(--line)}
-.sh-line .n{font-size:11.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sh-line .q{display:flex;align-items:center;gap:4px}
-.sh-line .q button{width:24px;height:24px;border-radius:7px;border:1px solid var(--line);background:none;color:var(--mute);cursor:pointer;font-weight:900}
-.sh-line .q b{min-width:18px;text-align:center;font-size:11.5px;font-variant-numeric:tabular-nums}
-.sh-line .p{font-size:11.5px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
-.sh-sum{display:grid;gap:4px;padding:10px 12px;border-block-start:1px solid var(--line);font-size:12px}
-.sh-sum .r{display:flex;justify-content:space-between;color:var(--mute);font-weight:800}
-.sh-sum .r b{color:var(--ink);font-variant-numeric:tabular-nums}
-.sh-sum .r.total{font-size:14px;color:var(--ink);font-weight:900;padding-top:4px;border-block-start:1px dashed var(--line);margin-top:4px}
-.sh-drawer .foot{display:grid;gap:6px;padding:10px 12px 14px;border-block-start:1px solid var(--line)}
-.sh-drawer .foot .rk-btn{height:42px;justify-content:center}
-.sh-coupon{display:flex;gap:5px}
-.sh-coupon input{flex:1;min-width:0;height:34px;padding-inline:9px;border-radius:9px;border:1px solid var(--line);background:var(--bg-2);color:var(--ink);font:inherit;font-size:12px;outline:none}
-.sh-coupon button{height:34px;padding-inline:10px;border-radius:9px;border:1px solid var(--line);background:none;color:var(--mute);font:inherit;font-size:11.5px;font-weight:900;cursor:pointer}
-.sh-receipt{display:grid;gap:6px;padding:12px;border-radius:12px;border:1px dashed var(--line);background:var(--bg-2);font-size:12px;line-height:1.8}
-.sh-receipt b{font-size:13px}
-.sh-toast{position:fixed;inset-block-end:20px;inset-inline-start:50%;translate:-50% 0;z-index:2000;padding:10px 14px;border-radius:99px;
-  background:var(--ink);color:var(--bg);font-size:12.5px;font-weight:900;box-shadow:0 18px 40px -18px #000;opacity:0;pointer-events:none;transition:.2s}
-.sh-toast.on{opacity:1;translate:-50% -6px}
-
+/* drawer */
+.sp-scrim{position:fixed;inset:0;z-index:140;background:#0007;opacity:0;pointer-events:none;transition:.2s}
+.sp-scrim.on{opacity:1;pointer-events:auto}
+.sp-drawer{position:fixed;inset-block:0;inset-inline-start:0;z-index:150;width:min(430px,100vw);display:flex;flex-direction:column;background:var(--card);
+  border-inline-end:1px solid var(--line);box-shadow:40px 0 90px -50px #000c;translate:-102% 0;transition:translate .25s cubic-bezier(.23,1,.32,1);visibility:hidden}
+.sp-drawer.on{translate:0 0;visibility:visible}
+.sp-dh{display:flex;align-items:center;gap:8px;padding:12px 14px;border-block-end:1px solid var(--line);background:var(--bg-2)}
+.sp-dh b{font-size:13px}
+.sp-dh .x{margin-inline-start:auto;width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}
+.sp-dh .x svg{width:15px;height:15px}
+.sp-db{flex:1;overflow:auto;padding:12px 14px;display:grid;gap:10px;align-content:start}
+.sp-kv{display:grid;grid-template-columns:80px minmax(0,1fr);gap:5px 8px;font-size:12px}
+.sp-kv dt{color:var(--mute);font-weight:900}
+.sp-kv dd{margin:0}
+.sp-actions{display:flex;gap:6px;flex-wrap:wrap}
+.sp-btn{height:34px;padding-inline:11px;border-radius:9px;border:1px solid var(--line);background:var(--bg-2);font-size:11.5px;font-weight:900}
+.sp-btn.pri{background:var(--grad-live);color:var(--pri-ink);border-color:transparent}
+.sp-btn.danger{color:var(--bad);border-color:color-mix(in oklch,var(--bad) 40%,var(--line))}
+.sp-hist{display:grid;border-inline-start:1px dashed var(--line);padding-inline-start:10px;margin-inline-start:4px}
+.sp-hist .h{padding-block:4px;font-size:11px}
+.sp-hist .h small{display:block;color:var(--mute);font-size:10px}
+.sp-modal{position:fixed;inset:0;z-index:160;display:grid;place-items:center;padding:14px;opacity:0;pointer-events:none;transition:.2s}
+.sp-modal.on{opacity:1;pointer-events:auto}
+.sp-sheet{width:min(620px,100%);max-height:88vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 40px 90px -40px #000d}
+.sp-sheet h3{margin:0;font-size:16px;font-weight:900}
+.sp-sheet .sub{font-size:11.5px;color:var(--mute);margin-top:2px}
+.sp-sheet .x{float:inline-end;width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:var(--bg-2);display:grid;place-items:center}
+.sp-form{display:grid;gap:8px;margin-top:12px}
+.sp-form label{display:grid;gap:3px;font-size:11px;font-weight:800;color:var(--mute)}
+.sp-form input,.sp-form textarea,.sp-form select{height:37px;padding-inline:9px;border-radius:9px;border:1px solid var(--line);background:var(--bg-2);font-size:12px;outline:none;color:var(--ink)}
+.sp-form textarea{height:64px;padding-block:8px;resize:vertical}
+.sp-2{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+@media (max-width:520px){.sp-2{grid-template-columns:1fr}}
+.sp-toast{position:fixed;inset-block-end:18px;inset-inline-end:18px;z-index:200;padding:9px 13px;border-radius:11px;background:var(--ink);color:var(--bg);font-size:12px;font-weight:900;opacity:0;translate:0 8px;transition:.2s;pointer-events:none}
+.sp-toast.on{opacity:1;translate:0 0}
+.sp-empty{padding:24px 8px;text-align:center;color:var(--mute);font-size:12px}
 </style>
 </head>
 <body>
-<main class="rk-main rk-dash sh" data-dash>
+<main class="rk-main rk-dash sp" data-dash>
   <header class="rk-page-head">
     <div class="rk-page-title"><span class="rk-title-mark"><i data-ic="tag"></i></span>
-      <div><h1><span data-brand>فروشگاه رسا</span> <span class="rk-grad">سوییت</span></h1>
-        <div class="rk-dash-sub"><i class="rk-dot"></i><span id="sub">۶ ابزار · یک فروشگاه</span></div></div></div>
+      <div><h1><span data-brand>فروشگاه رسا</span> <span class="rk-grad">میز کار</span></h1>
+        <div class="rk-dash-sub"><i class="rk-dot"></i><span id="sub">دستیار، سفارش، موجودی و ویترین — همه برای تو</span></div></div></div>
   </header>
 
-  <nav class="sh-tabs" role="tablist" id="tabs"></nav>
-  <div id="view"></div>
+  <nav class="sp-tabs" role="tablist" id="tabs"></nav>
+  <div id="view" style="margin-top:12px"></div>
 </main>
-<div class="sh-toast" id="toast"></div>
-<button type="button" class="sh-cart" id="cartBtn">🛒 سبد <b id="cartN">۰</b><span id="cartT"></span></button>
-<aside class="sh-drawer" id="cart" role="dialog" aria-label="سبد خرید">
-  <div class="h"><b>سبد خرید</b><span class="sp"></span><button class="rk-icon-btn" id="cartX" aria-label="بستن">✕</button></div>
-  <div class="body" id="cartBody"></div>
-  <div class="sh-sum" id="cartSum"></div>
-  <div class="foot">
-    <div class="sh-coupon"><input id="coupon" placeholder="کد تخفیف (RASA30)"><button id="applyC">اعمال</button></div>
-    <button class="rk-btn primary" id="pay">پرداخت و ثبت سفارش</button>
-  </div>
+
+<div class="sp-scrim" id="scrim"></div>
+<aside class="sp-drawer" id="drawer" aria-label="سفارش" aria-hidden="true">
+  <div class="sp-dh"><b id="dTitle">سفارش</b><button class="x" id="dX" aria-label="بستن"><span data-ic="x"></span></button></div>
+  <div class="sp-db" id="dBody"></div>
 </aside>
+<div class="sp-modal" id="modal" role="dialog" aria-modal="true"><div class="sp-sheet" id="sheet"></div></div>
+<div class="sp-toast" id="toast"></div>
 
 <script type="module">
-import { register, num, dateFmt } from "../kit/i18n.js";
+import { register, num } from "../kit/i18n.js";
 import { shell, icon } from "../kit/layout.js";
 import { DASH_NAV, DASH_TABS } from "../kit/dash.js";
 import { brandScope, brand, setBrand, applyBrand, superAdmin } from "../kit/branding.js";
 import { botDock } from "../kit/bot.js";
 
-register({ fa: { "sh.brand": "فروشگاه رسا" }, ar: { "sh.brand": "متجر رسا" }, en: { "sh.brand": "Rasa Shop" } });
+register({ fa: { "sp.brand": "فروشگاه رسا" }, ar: { "sp.brand": "متجر رسا" }, en: { "sp.brand": "Rasa Shop" } });
 shell({ active: "shop", nav: DASH_NAV, tabs: DASH_TABS, home: "index.html" });
-const $ = (s) => document.querySelector(s);
-const P = (n) => num(n);
-/* grouped money text: keep the thousands separator, then localise the digits */
-const fa = (s) => String(s).replace(/[0-9]/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]);
-const grp = (n, dec = 0) => {
-  const v = Number(n) || 0;
-  const [i, f] = v.toFixed(dec).split(".");
-  return fa(i.replace(/\B(?=(\d{3})+(?!\d))/g, "٬") + (f ? "٫" + f : ""));
-};
-const M = (n) => grp((Number(n) || 0) / 1e6, 1) + " م";
-const money = (n) => grp(n);
-
-/* ================= data ================= */
-const PRODUCTS = [
-  { n: "عطر گل سرخ ۵۰ml", c: "عطر", price: 2_400_000, cost: 1_380_000, stock: 42, sold: 186 },
-  { n: "کیف چرم دست‌دوز", c: "کیف", price: 4_800_000, cost: 2_900_000, stock: 8, sold: 94 },
-  { n: "شال ابریشم ترمه", c: "پوشاک", price: 1_950_000, cost: 1_050_000, stock: 26, sold: 141 },
-  { n: "ساعت مچی کلاسیک", c: "اکسسوری", price: 6_200_000, cost: 3_800_000, stock: 5, sold: 61 },
-  { n: "کفش چرم زنانه", c: "کفش", price: 3_400_000, cost: 2_100_000, stock: 0, sold: 78 },
-  { n: "دستبند نقره", c: "اکسسوری", price: 1_250_000, cost: 690_000, stock: 64, sold: 203 },
-  { n: "عطر مردانه وود", c: "عطر", price: 2_900_000, cost: 1_650_000, stock: 31, sold: 112 },
-  { n: "روسری ابریشم", c: "پوشاک", price: 980_000, cost: 520_000, stock: 12, sold: 167 },
-];
-const NAMES = ["سارا موسوی", "علی رضایی", "نگار احمدی", "رضا کریمی", "مریم توکلی", "حسین نوری", "الهام صادقی", "امیر قاسمی", "پریسا رحیمی", "کیان فرهادی"];
-const CITIES = ["تهران", "کرج", "اصفهان", "مشهد", "شیراز", "تبریز"];
-const ST = [["ok", "تحویل شد"], ["info", "در حال آماده‌سازی"], ["wait", "در انتظار پرداخت"], ["bad", "مرجوع شد"]];
-const g = (() => { let a = 20261211; return () => { a = (a + 0x6d2b79f5) | 0; let x = Math.imul(a ^ (a >>> 15), 1 | a); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }; })();
-const ORDERS = Array.from({ length: 16 }, (_, i) => {
-  const p = PRODUCTS[Math.floor(g() * PRODUCTS.length)], qty = 1 + Math.floor(g() * 3);
-  const s = ST[Math.floor(g() * (i < 3 ? 2 : 4))];
-  return { id: 8421 - i, name: NAMES[Math.floor(g() * NAMES.length)], city: CITIES[Math.floor(g() * CITIES.length)],
-    item: p.n, qty, total: p.price * qty, st: s[0], stn: s[1], at: `${P(9 + (i % 12))}:${P(10 + (i * 7) % 50)}` };
-});
-const TX = Array.from({ length: 10 }, (_, i) => {
-  const o = ORDERS[i];
-  return { id: "TRX-" + (9200 - i), order: o.id, gw: ["زرین‌پال", "زیبال", "کیف پول"][i % 3], total: o.total,
-    st: i % 7 === 3 ? "bad" : i % 5 === 0 ? "wait" : "ok", stn: i % 7 === 3 ? "برگشت" : i % 5 === 0 ? "در انتظار" : "موفق" };
-});
-const REV = [18.4, 22.1, 19.8, 26.3, 31.2, 28.7, 34.5, 41.2];
-const DAYS = ["شنبه", "یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه", "امروز"];
-
-/* ================= helpers ================= */
-const chip = (k, t) => `<span class="chip ${k}">${t}</span>`;
-const spark = (vals, w = 120, h = 26) => {
-  const mn = Math.min(...vals), mx = Math.max(...vals), sp = mx - mn || 1;
-  return vals.map((v, i) => `${i ? "L" : "M"}${((i / (vals.length - 1)) * w).toFixed(1)} ${(h - ((v - mn) / sp) * (h - 4) - 2).toFixed(1)}`).join(" ");
-};
-const kpiCard = (label, value, delta, iconName, vals) => `<article class="sh-k">
-  <span class="l">${icon(iconName)}${label}</span><b>${value}</b>
-  <span class="d ${delta >= 0 ? "up" : "dn"}">${delta >= 0 ? "▲" : "▼"} ${P(Math.abs(delta))}٪ نسبت به دورهٔ قبل</span>
-  ${vals ? `<svg class="sp" viewBox="0 0 120 26" preserveAspectRatio="none"><path d="${spark(vals)}"/></svg>` : ""}</article>`;
-
-/* ================= views ================= */
-const VIEWS = {
-  overview: () => `
-    <section class="sh-kpis">
-      ${kpiCard("درآمد امروز", M(41_200_000), 12, "wallet", REV)}
-      ${kpiCard("سفارش‌ها", P(317), 8, "tag", [180, 210, 190, 240, 280, 260, 300, 317])}
-      ${kpiCard("میانگین سبد", M(1_520_000), 3, "cart", [1.2, 1.35, 1.3, 1.42, 1.38, 1.47, 1.5, 1.52])}
-      ${kpiCard("نرخ تبدیل", P(4.1) + "٪", -1, "chart", [4.6, 4.4, 4.5, 4.2, 4.3, 4.1, 4.2, 4.1])}
-    </section>
-    <section class="rk-dash-bento" style="margin-top:12px">
-      <article class="rk-card rk-cell s7"><header class="rk-cell-head"><div class="t"><b>فروش هفته</b><small>میلیون تومان</small></div></header>
-        <div class="body" style="justify-content:flex-start"><div class="sh-bars">${REV.map((v, i) => `<div class="b"><b>${P(v)}</b><i style="block-size:${(v / Math.max(...REV)) * 100}%"></i><small>${DAYS[i]}</small></div>`).join("")}</div></div></article>
-      <article class="rk-card rk-cell s5"><header class="rk-cell-head"><div class="t"><b>قیف فروش</b><small>۳۰ روز</small></div></header>
-        <div class="body" style="justify-content:flex-start"><div class="sh-funnel">
-          ${[["بازدید", 48200, 100], ["افزودن به سبد", 8640, 18], ["شروع پرداخت", 3120, 6.5], ["خرید", 1980, 4.1]].map(([n, v, p]) => `<div class="r"><span>${n}</span><div class="t"><i style="inline-size:${p}%"></i></div><b>${P(v)}</b></div>`).join("")}
-        </div></div></article>
-      <article class="rk-card rk-cell s5"><header class="rk-cell-head"><div class="t"><b>دسته‌ها</b><small>سهم فروش</small></div></header>
-        <div class="body" style="justify-content:flex-start"><div class="sh-donut"><div class="ring"></div><ul>
-          <li><i style="background:var(--pri)"></i>عطر <b>۳۴٪</b></li><li><i style="background:var(--pri-2)"></i>پوشاک <b>۲۴٪</b></li>
-          <li><i style="background:var(--accent)"></i>اکسسوری <b>۲۰٪</b></li><li><i style="background:var(--motif-2)"></i>کیف <b>۱۴٪</b></li>
-          <li><i style="background:var(--mute)"></i>کفش <b>۸٪</b></li></ul></div></div></article>
-      <article class="rk-card rk-cell s7"><header class="rk-cell-head"><div class="t"><b>سفارش‌های زنده</b><small>همین حالا</small></div></header>
-        <div class="body" style="justify-content:flex-start"><div class="sh-live" id="live"></div></div></article>
-    </section>`,
-
-  orders: () => `
-    <section class="rk-card rk-cell"><header class="rk-cell-head"><div class="t"><b>سفارش‌ها</b><small id="oc"></small></div></header>
-      <div class="body" style="justify-content:flex-start">
-        <div class="sh-f"><input id="oq" placeholder="جست‌وجو در شماره، مشتری یا کالا…"><select id="os"><option value="">همهٔ وضعیت‌ها</option><option>تحویل شد</option><option>در حال آماده‌سازی</option><option>در انتظار پرداخت</option><option>مرجوع شد</option></select><select id="oc2"><option value="">همهٔ شهرها</option>${CITIES.map((c) => `<option>${c}</option>`).join("")}</select></div>
-        <div class="sh-tw" style="margin-top:8px"><table class="sh-tb"><thead><tr><th>شماره</th><th>مشتری</th><th>کالا</th><th>تعداد</th><th>مبلغ</th><th>شهر</th><th>وضعیت</th><th>ساعت</th></tr></thead><tbody id="otb"></tbody></table></div>
-      </div></section>`,
-
-  products: () => `
-    <section class="rk-kpis sh-kpis" style="margin-bottom:12px">
-      ${kpiCard("کالای فعال", P(PRODUCTS.filter((p) => p.stock > 0).length), 0, "box")}
-      ${kpiCard("ناموجود", P(PRODUCTS.filter((p) => p.stock === 0).length), -1, "shield")}
-      ${kpiCard("کم‌موجود", P(PRODUCTS.filter((p) => p.stock > 0 && p.stock < 10).length), 0, "bell")}
-      ${kpiCard("حاشیهٔ سود میانگین", P(38) + "٪", 2, "chart")}
-    </section>
-    <section class="rk-card rk-cell"><header class="rk-cell-head"><div class="t"><b>محصولات</b><small>قیمت، هزینه، موجودی و سود</small></div></header>
-      <div class="body" style="justify-content:flex-start"><div class="sh-tw"><table class="sh-tb">
-        <thead><tr><th>کالا</th><th>دسته</th><th>قیمت</th><th>هزینه</th><th>سود</th><th>موجودی</th><th>فروش</th><th>وضعیت</th><th></th></tr></thead>
-        <tbody>${PRODUCTS.map((p, i) => { const m = ((p.price - p.cost) / p.price) * 100;
-          return `<tr><td>${p.n}</td><td>${p.c}</td><td class="m">${money(p.price)}</td><td class="m">${money(p.cost)}</td>
-          <td class="m">${P(Math.round(m))}٪</td><td class="m">${P(p.stock)}</td><td class="m">${P(p.sold)}</td>
-          <td>${p.stock === 0 ? chip("bad", "ناموجود") : p.stock < 10 ? chip("wait", "کم‌موجود") : chip("ok", "موجود")}</td>
-          <td><button class="rk-btn" data-add="${i}" ${p.stock === 0 ? "disabled" : ""} style="height:26px;font-size:11px;padding-inline:9px">افزودن</button></td></tr>`; }).join("")}</tbody>
-      </table></div></div></section>`,
-
-  finance: () => {
-    const rev = 412_000_000, cogs = 248_000_000, exp = 38_400_000, tax = rev * 0.09, net = rev - cogs - exp - tax;
-    return `
-    <section class="sh-kpis">
-      ${kpiCard("درآمد ماه", M(rev), 14, "wallet")}
-      ${kpiCard("بهای تمام‌شده", M(cogs), 9, "box")}
-      ${kpiCard("سود ناخالص", M(rev - cogs), 18, "chart")}
-      ${kpiCard("سود خالص", M(net), 11, "sparkle")}
-    </section>
-    <section class="rk-dash-bento" style="margin-top:12px">
-      <article class="rk-card rk-cell s7"><header class="rk-cell-head"><div class="t"><b>صورت سود و زیان</b><small>این ماه</small></div></header>
-        <div class="body" style="justify-content:flex-start"><div class="sh-tw"><table class="sh-tb">
-          <thead><tr><th>ردیف</th><th>شرح</th><th>مبلغ (تومان)</th><th>سهم از درآمد</th></tr></thead><tbody>
-          ${[["۱", "درآمد فروش", rev], ["۲", "بهای تمام‌شدهٔ کالا", -cogs], ["۳", "سود ناخالص", rev - cogs],
-             ["۴", "هزینهٔ عملیاتی", -exp], ["۵", "مالیات (۹٪)", -tax], ["۶", "سود خالص", net]].map(([r, n, v], i) =>
-            `<tr><td>${r}</td><td>${i === 2 || i === 5 ? `<b>${n}</b>` : n}</td><td class="m" style="color:${v < 0 ? "var(--bad)" : "var(--ink)"}">${money(Math.abs(v))}</td><td class="m">${P(Math.round((Math.abs(v) / rev) * 100))}٪</td></tr>`).join("")}
-        </tbody></table></div></div></article>
-      <article class="rk-card rk-cell s5"><header class="rk-cell-head"><div class="t"><b>هزینه‌ها</b><small>دسته‌بندی</small></div></header>
-        <div class="body" style="justify-content:flex-start"><div class="sh-funnel">
-          ${[["تبلیغات", 14_200_000], ["ارسال", 9_800_000], ["بسته‌بندی", 5_400_000], ["کارمزد درگاه", 6_100_000], ["حقوق", 2_900_000]].map(([n, v]) => `<div class="r"><span>${n}</span><div class="t"><i style="inline-size:${(v / 14_200_000) * 100}%"></i></div><b>${M(v)}</b></div>`).join("")}
-        </div>
-        <div class="sh-f" style="margin-top:12px"><button class="rk-btn" id="settle">تسویه با درگاه</button><button class="rk-btn" id="export">خروجی اکسل</button></div></div></article>
-    </section>`;
-  },
-
-  payments: () => `
-    <section class="sh-kpis">
-      ${kpiCard("تراکنش امروز", P(96), 6, "card")}
-      ${kpiCard("موفق", P(92), 4, "check")}
-      ${kpiCard("برگشتی", P(4), -1, "refresh")}
-      ${kpiCard("میانگین تسویه", P(2) + " روز", 0, "clock")}
-    </section>
-    <section class="rk-dash-bento" style="margin-top:12px">
-      <article class="rk-card rk-cell s5"><header class="rk-cell-head"><div class="t"><b>درگاه‌ها</b><small>وضعیت اتصال</small></div></header>
-        <div class="body" style="justify-content:flex-start"><div class="sh-set" id="gws"></div></div></article>
-      <article class="rk-card rk-cell s7"><header class="rk-cell-head"><div class="t"><b>تراکنش‌ها</b><small>امروز</small></div></header>
-        <div class="body" style="justify-content:flex-start"><div class="sh-tw"><table class="sh-tb">
-          <thead><tr><th>کد</th><th>سفارش</th><th>درگاه</th><th>مبلغ</th><th>وضعیت</th></tr></thead>
-          <tbody>${TX.map((t) => `<tr><td class="code">${t.id}</td><td class="code">#${P(t.order)}</td><td>${t.gw}</td><td class="m">${money(t.total)}</td>
-            <td>${chip(t.st, t.stn)}</td></tr>`).join("")}</tbody></table></div></div></article>
-    </section>`,
-
-  settings: () => `
-    <section class="rk-card rk-cell"><header class="rk-cell-head"><div class="t"><b>تنظیمات فروشگاه</b><small>هر قابلیت را روشن یا خاموش کن</small></div></header>
-      <div class="body" style="justify-content:flex-start"><div class="sh-set" id="sets"></div></div></section>`,
-};
-
-/* ================= tabs ================= */
-const TABS = [
-  ["overview", "نمای کلی", "grid"], ["orders", "سفارش‌ها", "list"], ["products", "محصولات", "box"],
-  ["finance", "مالی", "wallet"], ["payments", "پرداخت‌ها", "card"], ["settings", "تنظیمات", "sliders"],
-];
-$("#tabs").innerHTML = TABS.map(([id, n, ic], i) => `<button type="button" role="tab" data-v="${id}" aria-selected="${i === 0}">${icon(ic)}${n}</button>`).join("");
-let view = "overview";
-function render(v = view) {
-  view = v;
-  $("#view").innerHTML = VIEWS[v]();
-  $("#tabs").querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.v === v)));
-  $("#sub").textContent = TABS.find(([id]) => id === v)[1] + " · ۶ ابزار، یک فروشگاه";
-  wire(v);
-}
-$("#tabs").addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (b) render(b.dataset.v); });
-
-/* ================= per-view wiring ================= */
-function wire(v) {
-  if (v === "overview") {
-    const live = $("#live");
-    const ev = () => { const o = ORDERS[Math.floor(Math.random() * ORDERS.length)];
-      return { t: `${o.name} · ${o.item}`, s: `${o.city} · #${P(o.id)}`, v: money(o.total) }; };
-    const draw = () => { live.innerHTML = Array.from({ length: 5 }, ev).map((x) => `<div class="it"><span class="av">${x.t.slice(0, 1)}</span>
-      <span class="tx"><b>${x.t}</b><small>${x.s}</small></span><span class="v">${x.v}</span></div>`).join(""); };
-    draw(); setInterval(() => { if (!document.hidden && view === "overview") draw(); }, 8000);
-  }
-  if (v === "orders") {
-    const tb = $("#otb"), q = $("#oq"), s = $("#os"), c = $("#oc2");
-    const draw = () => {
-      const qq = q.value.trim().toLowerCase();
-      const list = ORDERS.filter((o) => (!qq || (String(o.id) + o.name + o.item).toLowerCase().includes(qq)) &&
-        (!s.value || o.stn === s.value) && (!c.value || o.city === c.value));
-      $("#oc").textContent = `${P(list.length)} از ${P(ORDERS.length)} سفارش`;
-      tb.innerHTML = list.map((o) => `<tr><td class="code">#${P(o.id)}</td><td>${o.name}</td><td>${o.item}</td><td class="m">${P(o.qty)}</td>
-        <td class="m">${money(o.total)}</td><td>${o.city}</td><td>${chip(o.st, o.stn)}</td><td class="code">${o.at}</td></tr>`).join("") ||
-        `<tr><td colspan="8" style="text-align:center;color:var(--mute);padding:18px">سفارشی پیدا نشد</td></tr>`;
-    };
-    [q, s, c].forEach((el) => el.addEventListener("input", draw)); draw();
-  }
-  if (v === "finance") {
-    $("#settle")?.addEventListener("click", () => toast("درخواست تسویه ثبت شد · تا ۲ روز کاری"));
-    $("#export")?.addEventListener("click", () => toast("خروجی اکسل آماده شد"));
-  }
-  if (v === "payments") {
-    const GW = [["زرین‌پال", "zarinpal.com", true, "۹۲٪ موفق"], ["زیبال", "zibal.ir", true, "۸۹٪ موفق"], ["کیف پول داخلی", "wallet", true, "موجودی ۱۲٫۴ م"], ["درگاه آزمایشی", "sandbox", false, "فقط توسعه"]];
-    $("#gws").innerHTML = GW.map(([n, s, on, m], i) => `<div class="it"><span class="ic">${icon("card")}</span>
-      <span class="tx"><b>${n}</b><small>${s} · ${m}</small></span><button type="button" class="sw" role="switch" aria-pressed="${on}" data-gw="${i}"></button></div>`).join("");
-    $("#gws").addEventListener("click", (e) => { const b = e.target.closest("[data-gw]"); if (!b) return;
-      const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(on)); toast(on ? "درگاه وصل شد" : "درگاه قطع شد"); });
-  }
-  if (v === "settings") {
-    const SET = [
-      ["پرداخت در محل", "فقط برای سفارش‌های زیر ۵ میلیون", true, "wallet"],
-      ["کیف پول", "شارژ و پرداخت با موجودی", true, "card"],
-      ["خرید اقساطی", "۴ قسط، بدون بهره", false, "clock"],
-      ["ارسال رایگان", "سفارش‌های بالای ۳ میلیون", true, "box"],
-      ["مالیات ارزش افزوده", "۹٪ روی همهٔ فاکتورها", true, "check"],
-      ["پیامک سفارش", "در هر تغییر وضعیت", true, "message"],
-      ["ربات تلگرام", "سفارش و پیگیری در چت", true, "send"],
-      ["باشگاه مشتریان", "امتیاز به ازای خرید", false, "star"],
-    ];
-    $("#sets").innerHTML = SET.map(([n, s, on, ic], i) => `<div class="it"><span class="ic">${icon(ic)}</span>
-      <span class="tx"><b>${n}</b><small>${s}</small></span><button type="button" class="sw" role="switch" aria-pressed="${on}" data-set="${i}"></button></div>`).join("");
-    $("#sets").addEventListener("click", (e) => { const b = e.target.closest("[data-set]"); if (!b) return;
-      const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(on));
-      toast(on ? `«${SET[+b.dataset.set][0]}» روشن شد` : `«${SET[+b.dataset.set][0]}» خاموش شد`); });
-  }
-}
-
-let tmr;
-function toast(m) { const el = $("#toast"); el.textContent = m; el.classList.add("on"); clearTimeout(tmr); tmr = setTimeout(() => el.classList.remove("on"), 2200); }
-
-render();
-
-/* ================= cart + checkout: real state, real rules, kept on this device ================= */
-const LS = { cart: "rkShopCart", orders: "rkShopOrders" };
-const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
-const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
-let CART = load(LS.cart, {});          /* product name → qty */
-let COUPON = load("rkShopCoupon", "");
-const TAX = 0.09, SHIP = 45_000, FREE_OVER = 3_000_000;
-
-const cartN = $("#cartN"), cartT = $("#cartT");
-function totals() {
-  const lines = Object.entries(CART).map(([n, q]) => { const p = PRODUCTS.find((x) => x.n === n); return p ? { p, q, sum: p.price * q } : null; }).filter(Boolean);
-  const sub = lines.reduce((a, l) => a + l.sum, 0);
-  const disc = COUPON === "RASA30" ? Math.min(500_000, sub * 0.3) : 0;
-  const ship = sub === 0 ? 0 : sub >= FREE_OVER ? 0 : SHIP;
-  const tax = Math.round((sub - disc) * TAX);
-  return { lines, sub, disc, ship, tax, total: Math.max(0, sub - disc + ship + tax) };
-}
-function drawCart() {
-  const t = totals(), n = t.lines.reduce((a, l) => a + l.q, 0);
-  cartN.textContent = P(n); cartT.textContent = t.total ? M(t.total) : "";
-  $("#cartBody").innerHTML = t.lines.length ? t.lines.map(({ p, q, sum }) => `<div class="sh-line">
-      <span class="q"><button data-m="${p.n}">−</button><b>${P(q)}</b><button data-p="${p.n}">+</button></span>
-      <span class="n">${p.n}</span><span class="p">${money(sum)}</span></div>`).join("")
-    : `<div style="padding:24px;text-align:center;color:var(--mute);font-size:12.5px">سبد خالی است.<br>از تب «محصولات» کالا اضافه کن.</div>`;
-  $("#cartSum").innerHTML = `<div class="r"><span>جمع کالاها</span><b>${money(t.sub)}</b></div>
-    ${t.disc ? `<div class="r"><span>تخفیف RASA30</span><b>− ${money(t.disc)}</b></div>` : ""}
-    <div class="r"><span>ارسال</span><b>${t.ship ? money(t.ship) : "رایگان"}</b></div>
-    <div class="r"><span>مالیات ۹٪</span><b>${money(t.tax)}</b></div>
-    <div class="r total"><span>مبلغ قابل پرداخت</span><b>${money(t.total)}</b></div>`;
-  save(LS.cart, CART); save("rkShopCoupon", COUPON);
-}
-const openCart = (on = true) => $("#cart").classList.toggle("open", on);
-$("#cartBtn").addEventListener("click", () => openCart(!$("#cart").classList.contains("open")));
-$("#cartX").addEventListener("click", () => openCart(false));
-$("#cart").addEventListener("click", (e) => {
-  const p = e.target.closest("[data-p]"), m = e.target.closest("[data-m]");
-  if (p) { CART[p.dataset.p] = (CART[p.dataset.p] || 0) + 1; drawCart(); }
-  if (m) { const k = m.dataset.m; CART[k] = (CART[k] || 0) - 1; if (CART[k] <= 0) delete CART[k]; drawCart(); }
-});
-$("#applyC").addEventListener("click", () => {
-  const v = $("#coupon").value.trim().toUpperCase();
-  if (v === "RASA30") { COUPON = v; toast("کد تخفیف اعمال شد · ۳۰٪ تا سقف ۵۰۰ هزار"); }
-  else { COUPON = ""; toast("کد معتبر نیست"); }
-  drawCart();
-});
-$("#pay").addEventListener("click", () => {
-  const t = totals();
-  if (!t.lines.length) return toast("سبد خالی است");
-  const id = 8422 + load(LS.orders, []).length;
-  const order = { id, at: new Date().toISOString(), lines: t.lines.map(({ p, q }) => ({ n: p.n, q, price: p.price })), total: t.total, st: "info", stn: "در حال آماده‌سازی", name: "خریدار نمونه", city: "تهران" };
-  const all = load(LS.orders, []); all.unshift(order); save(LS.orders, all);
-  t.lines.forEach(({ p, q }) => { p.stock = Math.max(0, p.stock - q); p.sold += q; });
-  CART = {}; COUPON = ""; $("#coupon").value = ""; drawCart();
-  $("#cartBody").innerHTML = `<div class="sh-receipt"><b>سفارش #${P(id)} ثبت شد</b>
-    <span>${t.lines.map((l) => `${l.p.n} × ${P(l.q)}`).join(" · ")}</span>
-    <span>مبلغ: ${money(t.total)} · مالیات: ${money(t.tax)} · ارسال: ${t.ship ? money(t.ship) : "رایگان"}</span>
-    <span style="color:var(--ok);font-weight:900">پرداخت موفق · درگاه زرین‌پال (نمایشی)</span>
-    <span style="color:var(--mute)">سفارش در تب «سفارش‌ها» ذخیره شد و روی همین دستگاه می‌ماند.</span></div>`;
-  ORDERS.unshift({ id, name: "خریدار نمونه", city: "تهران", item: t.lines[0].p.n, qty: t.lines[0].q, total: t.total, st: "info", stn: "در حال آماده‌سازی", at: "الان" });
-  toast(`سفارش #${P(id)} ثبت شد`);
-});
-document.addEventListener("click", (e) => {
-  const b = e.target.closest("[data-add]"); if (!b) return;
-  const p = PRODUCTS[+b.dataset.add];
-  CART[p.n] = (CART[p.n] || 0) + 1; drawCart(); openCart(true); toast(`«${p.n}» به سبد رفت`);
-});
-drawCart();
-
-
 brandScope("shop");
-if (!brand().name) setBrand({ name: "فروشگاه رسا", tagline: "ویترین زنده و سفارش", mark: "ف" });
+if (!brand().name) setBrand({ name: "فروشگاه رسا", tagline: "فروش و ارسال", mark: "ف" });
 applyBrand();
-try { const m = JSON.parse(localStorage.getItem("rkThemeCfg") || "{}").mode; document.documentElement.dataset.theme = m === "light" || m === "dark" ? m : "light"; } catch { document.documentElement.dataset.theme = "light"; }
-superAdmin({ page: "فروشگاه" });
 
-botDock({
-  name: "فروشگاه رسا", tagline: "سفارش و پیگیری",
-  menu: [["سفارش‌های من", ""], ["پیگیری مرسوله", ""], ["پیشنهاد امروز", ""], ["پشتیبانی", ""], ["کد تخفیف", ""], ["بازگشت کالا", ""]],
-  replies: {
-    "سفارش‌های من": "۲ سفارش باز:\n• ۸۴۲۱ — کیف چرم — در حال بسته‌بندی\n• ۸۳۹۲ — شال ابریشم — ارسال‌شده",
-    "پیگیری مرسوله": "مرسولهٔ ۸۳۹۲ امروز به مرکز توزیع تهران رسید.\nتحویل تخمینی: فردا تا ۱۸:۰۰.",
-    "پیشنهاد امروز": "عطر گل سرخ ۳۰٪ تخفیف تا نیمه‌شب.\nکد: RASA30",
-    "پشتیبانی": "سؤالت را بنویس؛ کارشناس تا ۱۵ دقیقه جواب می‌دهد.",
-    "کد تخفیف": "کد فعال: RASA30 (۳۰٪ تا سقف ۵۰۰ هزار تومان).",
-    "بازگشت کالا": "تا ۷ روز پس از تحویل، بدون دلیل.\nبرای شروع، شمارهٔ سفارش را بفرست.",
-  },
-  fallback: "این را به تیم فروش دادم. برای دیدن سریع‌تر، یکی از دکمه‌های پایین را بزن.",
-});
+const $ = (s) => document.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const P = (n) => num(n);
+const fa = (s) => String(s).replace(/[0-9]/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]);
+const grp = (n) => fa((Number(n) || 0).toLocaleString("en-US").replace(/,/g, "٬"));
+const money = (n) => grp(n) + " تومان";
+const M = (n) => fa(((Number(n) || 0) / 1e6).toLocaleString("en-US", { maximumFractionDigits: 1 }).replace(/\./g, "٫")) + " م";
+
+/* ---------- data ---------- */
+const KEY = "rkShopOps";
+const PRODUCTS = [
+  { id: "p1", n: "عطر گل سرخ", c: "عطر", price: 2400000, stock: 42, sold: 186 },
+  { id: "p2", n: "کیف چرم دست‌دوز", c: "کیف", price: 4800000, stock: 8, sold: 94 },
+  { id: "p3", n: "شال ابریشم ترمه", c: "پوشاک", price: 1950000, stock: 26, sold: 141 },
+  { id: "p4", n: "ساعت مچی کلاسیک", c: "اکسسوری", price: 6200000, stock: 5, sold: 61 },
+  { id: "p5", n: "کفش چرم زنانه", c: "کفش", price: 3400000, stock: 0, sold: 78 },
+  { id: "p6", n: "دستبند نقره", c: "اکسسوری", price: 1250000, stock: 64, sold: 203 },
+  { id: "p7", n: "عطر مردانه وود", c: "عطر", price: 2900000, stock: 31, sold: 112 },
+  { id: "p8", n: "روسری ابریشم", c: "پوشاک", price: 980000, stock: 12, sold: 167 }
+];
+const NAMES = ["سارا موسوی", "علی رضایی", "نگار احمدی", "رضا کریمی", "مریم توکلی", "حسین نوری", "الهام صادقی", "امیر قاسمی"];
+const CITIES = ["تهران", "کرج", "اصفهان", "مشهد", "شیراز", "تبریز"];
+const FLOW = ["new", "preparing", "shipped", "delivered", "cancelled"];
+const ST = {
+  new: { t: "تازه", c: "wait" }, preparing: { t: "آماده‌سازی", c: "info" }, shipped: { t: "ارسال‌شده", c: "info" },
+  delivered: { t: "تحویل", c: "ok" }, cancelled: { t: "لغو", c: "mute" }, returned: { t: "مرجوع", c: "bad" }
+};
+const NEXT = { new: ["preparing", "cancelled"], preparing: ["shipped", "cancelled"], shipped: ["delivered"], delivered: [], cancelled: [], returned: [] };
+const TEAM = [
+  { n: "پاسخ‌گوی ۲۴ ساعته", r: "پرسش قیمت و موجودی", trig: "هر پیام", in: "متن مشتری + فهرست کالا", out: "جواب از دادهٔ خودت", guard: "عدد خارج از فهرست نمی‌سازد", sla: "لحظه‌ای", auto: true, on: true },
+  { n: "مشاور خرید", r: "پیشنهاد و مقایسه", trig: "قصد خرید", in: "سلیقه، بودجه، موجودی", out: "حداکثر ۳ کالا", guard: "بدون تخفیف خودسر", sla: "لحظه‌ای", auto: true, on: true },
+  { n: "ثبت سفارش", r: "سبد و تأیید", trig: "دکمهٔ خرید", in: "کالا، تعداد، نشانی", out: "سفارش با کد", guard: "موجودی و قیمت قفل‌شده", sla: "لحظه‌ای", auto: true, on: true },
+  { n: "پیگیر سفارش", r: "وضعیت و رهگیری", trig: "سفارش من", in: "شماره یا کد", out: "وضعیت واقعی", guard: "فقط سفارش همان شماره", sla: "لحظه‌ای", auto: true, on: true },
+  { n: "پیامک وضعیت", r: "خبر به مشتری", trig: "تغییر وضعیت", in: "کد و وضعیت تازه", out: "پیامک", guard: "فقط با تأیید تو", sla: "۵ دقیقه", auto: false, on: true },
+  { n: "گزارش صبح", r: "کارهای امروز", trig: "هر صبح", in: "سفارش معطل، موجودی کم", out: "۵ اقدام", guard: "عدد از شمارش واقعی", sla: "۸ صبح", auto: true, on: true }
+];
+const RULES = [
+  { n: "سفارش بی‌پرداخت", d: "۱۵ دقیقه بعد لغو شود", on: true },
+  { n: "موجودی کم", d: "زیر ۱۰ عدد هشدار", on: true },
+  { n: "یادآوری سبد", d: "۲۴ ساعت بعد از رها کردن سبد", on: true },
+  { n: "درخواست بی‌جواب", d: "بعد از ۲ ساعت به تو سپرده شود", on: true }
+];
+
+const seed = () => {
+  const g = (() => { let a = 20261211; return () => { a = (a + 0x6d2b79f5) | 0; let x = Math.imul(a ^ (a >>> 15), 1 | a); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }; })();
+  return Array.from({ length: 14 }, (_, i) => {
+    const p = PRODUCTS[Math.floor(g() * PRODUCTS.length)], qty = 1 + Math.floor(g() * 2);
+    const st = i < 3 ? "new" : i < 6 ? "preparing" : i < 9 ? "shipped" : i < 12 ? "delivered" : i === 12 ? "cancelled" : "returned";
+    return { id: "O" + (8400 + i), code: "RS-" + (8400 + i), name: NAMES[i % NAMES.length], city: CITIES[i % CITIES.length],
+      phone: "0912" + String(1000000 + i).slice(0, 7), productId: p.id, qty, total: p.price * qty, status: st, at: Date.now() - i * 3600e3,
+      tracking: st === "shipped" || st === "delivered" ? "POST-" + (700000 + i) : "", address: `${CITIES[i % CITIES.length]}، خیابان نمونه، پلاک ${10 + i}`,
+      history: [{ at: Date.now() - i * 3600e3, by: "دستیار", from: "—", to: "new" }] };
+  });
+};
+const load = () => { try { const v = JSON.parse(localStorage.getItem(KEY)); return v && v.orders ? v : { orders: seed(), setup: { connect: false, products: true, tone: false, test: false }, agents: TEAM.map((a) => a.on), rules: RULES.map((r) => r.on) }; } catch { return { orders: seed(), setup: { connect: false, products: true, tone: false, test: false }, agents: TEAM.map((a) => a.on), rules: RULES.map((r) => r.on) }; } };
+const DB = load();
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch {} };
+let ROLE = "owner", FILTER = "", Q = "";
+let CHAT = [];
+
+/* ---------- derived ---------- */
+const orderOf = (id) => DB.orders.find((o) => o.id === id);
+const productOf = (o) => PRODUCTS.find((p) => p.id === o.productId);
+const today = () => DB.orders.filter((o) => Date.now() - o.at < 86400e3);
+const stats = () => {
+  const t = today();
+  const rev = t.filter((o) => !["cancelled", "returned"].includes(o.status)).reduce((s, o) => s + o.total, 0);
+  return {
+    rev, count: t.length,
+    open: DB.orders.filter((o) => ["new", "preparing"].includes(o.status)).length,
+    low: PRODUCTS.filter((p) => p.stock < 10).length,
+    out: PRODUCTS.filter((p) => p.stock === 0).length,
+    unanswered: DB.orders.filter((o) => o.status === "new" && Date.now() - o.at > 2 * 3600e3).length,
+    delivered: DB.orders.filter((o) => o.status === "delivered").length
+  };
+};
+const setupPct = () => Math.round((Object.values(DB.setup).filter(Boolean).length / 4) * 100);
+
+/* ---------- helpers ---------- */
+const toast = (t) => { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("on"), 2300); };
+const chip = (k, t) => `<span class="chip ${k}">${t}</span>`;
+const stChip = (o) => chip(ST[o.status].c, ST[o.status].t);
+function paintIcons(root = document) { $$("[data-ic]", root).forEach((el) => { if (!el.dataset.done) { el.innerHTML = icon(el.dataset.ic); el.dataset.done = "1"; } }); }
+
+/* ---------- process ---------- */
+function move(id, to, by = ROLE) {
+  const o = orderOf(id); if (!o) return;
+  if (!NEXT[o.status].includes(to)) return toast("این گذار از وضعیت فعلی مجاز نیست");
+  if (to === "shipped" && !o.tracking.trim()) return toast("برای ارسال، کد رهگیری لازم است");
+  const from = o.status; o.status = to;
+  o.history.push({ at: Date.now(), by: by === "owner" ? "مدیر" : "انبار", from, to });
+  save(); draw(); if ($("#drawer").classList.contains("on")) openOrder(id);
+}
+
+/* ---------- owner ---------- */
+function viewOwner() {
+  const s = stats();
+  const acts = [
+    ["new", "سفارش تازه", "بررسی و آماده‌سازی", "cart"],
+    ["preparing", "در آماده‌سازی", "بسته‌بندی و ارسال", "box"],
+    ["low", "موجودی کم", "زیر ۱۰ عدد", "bell"],
+    ["unanswered", "بی‌جواب", "بیش از ۲ ساعت", "message"],
+    ["out", "ناموجود", "خرید را ببند", "shield"]
+  ];
+  const val = { new: s.count, preparing: DB.orders.filter((o) => o.status === "preparing").length, low: s.low, unanswered: s.unanswered, out: s.out };
+  const colMap = { new: "new", preparing: "preparing", shipped: "shipped", delivered: "delivered", cancelled: "cancelled" };
+  return `
+  <section class="sp-hero">
+    <div class="top"><i></i> ${P(s.count)} سفارش امروز · ${P(s.open)} سفارش باز</div>
+    <div class="row"><div class="big"><span>فروش امروز</span><b>${M(s.rev)} <small>تومان</small></b></div>
+      <div class="mini"><span>سفارش</span><b>${P(s.count)}</b></div>
+      <div class="mini"><span>تحویل‌شده</span><b>${P(s.delivered)}</b></div>
+      <div class="mini"><span>موجودی کم</span><b>${P(s.low)}</b></div>
+      <span class="sp"></span>
+      <a class="btn" href="storefront.html" target="_blank" rel="noopener">${icon("eye")} ویترین مشتری</a>
+    </div>
+  </section>
+
+  <section class="sp-kpis">
+    ${[["فروش امروز", M(s.rev) + " تومان", "از سفارش‌های لغوشده‌نشده", "wallet", "up"],
+       ["سفارش باز", P(s.open), "منتظر اقدام تو", "cart", ""],
+       ["موجودی کم", P(s.low), P(s.out) + " ناموجود", "box", s.low ? "dn" : ""],
+       ["بی‌جواب", P(s.unanswered), "بیش از ۲ ساعت", "message", s.unanswered ? "dn" : ""]]
+      .map(([l, v, d, ic, k]) => `<article class="sp-k"><span class="l">${icon(ic)}${l}</span><b>${v}</b><span class="d ${k}">${d}</span></article>`).join("")}
+  </section>
+
+  <section class="sp-grid">
+    <article class="sp-card"><header class="sp-ch"><b>کارهای امروز</b><small>فقط از شمارش واقعی</small><span class="sp"></span><span class="chip info">${P(s.open)} باز</span></header>
+      <div class="sp-body"><div class="sp-acts">${acts.map(([k, t, h, ic]) => `<button class="sp-act" data-act="${k}"><span class="n">${icon(ic)}${t}</span><span class="v">${P(val[k])}</span><span class="h">${h}</span></button>`).join("")}</div></div></article>
+
+    <article class="sp-card"><header class="sp-ch"><b>دستیار من</b><small>پاسخ از دادهٔ همین فروشگاه</small><span class="sp"></span><span class="chip ok">زنده</span></header>
+      <div class="sp-body"><div class="sp-ai">
+        <div class="sp-chat" id="chat">${CHAT.length ? CHAT.map((m) => `<div class="sp-msg ${m.r}">${m.t}</div>`).join("") : `<div class="sp-msg a">سلام. من دستیار فروشگاه تو هستم. می‌توانم فروش امروز، سفارش‌های معطل و موجودی کم را بگویم. <b>چه چیزی را ببینیم؟</b></div>`}</div>
+        <div class="sp-sugg"><button data-ask="فروش امروز چقدر بود؟">فروش امروز</button><button data-ask="چه سفارشی معطل است؟">سفارش معطل</button><button data-ask="موجودی کم داریم؟">موجودی کم</button><button data-ask="چند سفارش بی‌جواب است؟">بی‌جواب</button></div>
+        <form class="sp-in" id="ask"><input id="askT" placeholder="بپرس: امروز چه کار کنم؟" autocomplete="off"><button type="submit" aria-label="ارسال">${icon("send")}</button></form>
+      </div></div></article>
+
+    <article class="sp-card" style="grid-column:1/-1"><header class="sp-ch"><b>خط تولید سفارش</b><small>از ثبت تا تحویل</small></header>
+      <div class="sp-body"><div class="sp-pipe">${FLOW.map((k) => {
+        const list = DB.orders.filter((o) => o.status === k);
+        return `<div class="sp-col"><div class="h"><span>${ST[k].t}</span><b>${P(list.length)}</b></div>
+          ${list.slice(0, 3).map((o) => `<div class="m"><b>${o.name}</b><small>${o.code} · ${money(o.total)}</small></div>`).join("") || `<div class="m" style="color:var(--mute)">خالی</div>`}</div>`;
+      }).join("")}</div></div></article>
+
+    <article class="sp-card" style="grid-column:1/-1"><header class="sp-ch"><b>تیم ایجنت فروشگاه</b><small>هر کدام با شرح وظیفه</small><span class="sp"></span><span class="chip info">۶ ایجنت</span></header>
+      <div class="sp-body"><div class="sp-team">${TEAM.map((a, i) => `<div class="sp-agent"><div class="top"><span class="av">${a.n.slice(0, 1)}</span><span class="id"><b>${a.n}</b><small>${a.r}</small></span>
+        <button class="sw" role="switch" aria-pressed="${DB.agents[i]}" data-agent="${i}" aria-label="${a.n}"></button></div>
+        <dl><dt>محرک</dt><dd>${a.trig}</dd><dt>خروجی</dt><dd>${a.out}</dd><dt>محدودیت</dt><dd>${a.guard}</dd><dt>مهلت</dt><dd>${a.sla}</dd></dl>
+        <div style="font-size:9.5px;font-weight:900;color:${a.auto ? "var(--ok)" : "var(--mute)"}">${a.auto ? "خودکار" : "با تأیید تو"}</div></div>`).join("")}</div></div></article>
+
+    <article class="sp-card"><header class="sp-ch"><b>راه‌اندازی</b><small>${P(setupPct())}٪ کامل</small></header>
+      <div class="sp-body"><div class="sp-prog"><i style="inline-size:${setupPct()}%"></i></div>
+        <div class="sp-set">${[["connect", "اتصال کانال", "بله یا تلگرام"], ["products", "فهرست کالا", "۱۰ کالای اول"], ["tone", "لحن دستیار", "رسمی یا صمیمی"], ["test", "آزمون قیمت", "سه پرسش واقعی"]]
+          .map(([k, t, d]) => `<div class="sp-step ${DB.setup[k] ? "done" : ""}"><span class="dot">${DB.setup[k] ? "✓" : "•"}</span><span class="tx"><b>${t}</b><small>${d}</small></span>${DB.setup[k] ? "" : `<button data-setup="${k}">انجام</button>`}</div>`).join("")}</div></div></article>
+
+    <article class="sp-card"><header class="sp-ch"><b>قواعد خودکار</b><small>روشن یا خاموش</small></header>
+      <div class="sp-body"><div class="sp-set">${RULES.map((r, i) => `<div class="sp-step"><span class="tx"><b>${r.n}</b><small>${r.d}</small></span><button class="sw" role="switch" aria-pressed="${DB.rules[i]}" data-rule="${i}" aria-label="${r.n}"></button></div>`).join("")}</div></div></article>
+  </section>`;
+}
+
+/* ---------- staff ---------- */
+function viewStaff() {
+  let list = DB.orders.filter((o) => !FILTER || o.status === FILTER);
+  if (Q) list = list.filter((o) => (o.code + o.name + o.city).includes(Q));
+  list = [...list].sort((a, b) => b.at - a.at);
+  return `
+  <section class="sp-grid">
+    <article class="sp-card"><header class="sp-ch"><b>صف انبار</b><small>${P(list.length)} سفارش</small><span class="sp"></span><span class="chip wait">${P(DB.orders.filter((o) => o.status === "new").length)} تازه</span></header>
+      <div class="sp-body"><div class="sp-f"><input id="q" placeholder="کد، نام یا شهر…" value="${Q}">
+        <select id="flt"><option value="">همهٔ وضعیت‌ها</option>${Object.entries(ST).map(([k, v]) => `<option value="${k}" ${FILTER === k ? "selected" : ""}>${v.t}</option>`).join("")}</select></div>
+        ${list.length ? `<div class="sp-q">${list.map((o) => `<div class="sp-o" data-o="${o.id}" role="button" tabindex="0"><span class="code">${o.code}</span>
+          <span class="who"><b>${o.name} · ${productOf(o)?.n}</b><small>${o.city} · ${money(o.total)} · ${P(o.qty)} عدد</small></span><span>${stChip(o)}</span></div>`).join("")}</div>` : `<div class="sp-empty">سفارشی با این فیلتر نیست.</div>`}
+      </div></article>
+    <div style="display:grid;gap:12px">
+      <article class="sp-card"><header class="sp-ch"><b>قاعدهٔ گذار</b><small>همین حالا اعمال می‌شود</small></header>
+        <div class="sp-body" style="font-size:11.5px;color:var(--mute);line-height:1.9">تازه ← آماده‌سازی ← ارسال (کد رهگیری اجباری) ← تحویل. لغو فقط تا قبل از ارسال. دکمهٔ غیرمجاز ساخته نمی‌شود.</div></article>
+      <article class="sp-card"><header class="sp-ch"><b>موجودی بحرانی</b><small>زیر ۱۰ عدد</small></header>
+        <div class="sp-body"><div class="sp-set">${PRODUCTS.filter((p) => p.stock < 10).map((p) => `<div class="sp-step"><span class="dot">${p.stock === 0 ? "!" : "•"}</span><span class="tx"><b>${p.n}</b><small>${p.stock === 0 ? "ناموجود" : P(p.stock) + " عدد"}</small></span></div>`).join("") || `<div class="sp-empty">همه چیز کافی است.</div>`}</div></div></article>
+    </div>
+  </section>`;
+}
+
+/* ---------- preview ---------- */
+function viewPreview() {
+  return `<section class="sp-grid">
+    <article class="sp-card"><header class="sp-ch"><b>ویترین مشتری</b><small>همان صفحه‌ای که خریدار می‌بیند</small></header>
+      <div class="sp-body"><p style="font-size:12px;color:var(--mute);margin:0 0 10px">ویترین جدا باز می‌شود: محصول، سبد، پرداخت و پیگیری. این صفحه فقط پیش‌نمایش است.</p>
+        <a class="sp-btn pri" style="display:inline-flex;align-items:center;gap:6px" href="storefront.html" target="_blank" rel="noopener">${icon("eye")} باز کردن ویترین</a></div></article>
+    <article class="sp-card"><header class="sp-ch"><b>گفتگوی نمونه</b><small>دستیار در بله و تلگرام</small></header>
+      <div class="sp-body"><div class="sp-chat"><div class="sp-msg u">عطر گل سرخ موجوده؟</div><div class="sp-msg a">بله، ۴۲ عدد. ${money(2400000)}. برای تهران فردا ارسال می‌شود.</div><div class="sp-msg u">سفارش بدم.</div><div class="sp-msg a">سفارش ثبت شد. کد: <b>RS-۸۴۲۱</b></div></div></div></article>
+  </section>`;
+}
+
+/* ---------- chat ---------- */
+function answer(q) {
+  const s = stats();
+  const t = q.replace(/[؟?]/g, "").trim();
+  if (/فروش|درآمد|امروز چقدر/.test(t)) return `فروش امروز <b>${money(s.rev)}</b> از ${P(s.count)} سفارش است. ${P(s.open)} سفارش هنوز باز است.`;
+  if (/معطل|باز|آماده/.test(t)) return `${P(s.open)} سفارش باز داری: ${P(DB.orders.filter((o) => o.status === "new").length)} تازه و ${P(DB.orders.filter((o) => o.status === "preparing").length)} در آماده‌سازی.`;
+  if (/موجود|انبار|کم/.test(t)) return `${P(s.low)} کالا زیر ۱۰ عدد است و ${P(s.out)} کالا ناموجود. پیشنهاد: اول ناموجودها را ببند.`;
+  if (/بی.?جواب|پاسخ|پیام/.test(t)) return s.unanswered ? `${P(s.unanswered)} سفارش بیش از ۲ ساعت بی‌جواب مانده.` : "هیچ سفارش بی‌جوابی نیست.";
+  if (/کار|کنم|امروز/.test(t)) return `امروز: ${P(DB.orders.filter((o) => o.status === "new").length)} سفارش تازه، ${P(s.low)} کالای کم‌موجود، ${P(s.unanswered)} بی‌جواب.`;
+  return "این را از دادهٔ فروشگاه نمی‌دانم. می‌توانم فروش، سفارش باز، موجودی و بی‌جواب را بگویم.";
+}
+function ask(q) {
+  CHAT.push({ r: "u", t: q }); CHAT.push({ r: "a", t: answer(q) });
+  if (CHAT.length > 8) CHAT = CHAT.slice(-8);
+  const box = $("#chat"); if (box) { box.innerHTML = CHAT.map((m) => `<div class="sp-msg ${m.r}">${m.t}</div>`).join(""); box.scrollTop = box.scrollHeight; }
+}
+
+/* ---------- drawer ---------- */
+function openOrder(id) {
+  const o = orderOf(id); if (!o) return;
+  const acts = (NEXT[o.status] || []).map((to) => [to, ST[to].t, to === "cancelled" ? "danger" : to === "delivered" ? "pri" : ""]);
+  $("#dTitle").textContent = `${o.code} · ${o.name}`;
+  $("#dBody").innerHTML = `<div>${stChip(o)} <span style="font-size:10.5px;color:var(--mute);margin-inline-start:6px">${new Date(o.at).toLocaleString("fa-IR")}</span></div>
+    <dl class="sp-kv"><dt>کالا</dt><dd>${productOf(o)?.n} × ${P(o.qty)}</dd><dt>مبلغ</dt><dd>${money(o.total)}</dd>
+      <dt>مشتری</dt><dd>${o.name} · <bdi>${o.phone}</bdi></dd><dt>نشانی</dt><dd>${o.address}</dd><dt>رهگیری</dt><dd>${o.tracking || "—"}</dd></dl>
+    ${acts.length ? `<div class="sp-actions">${acts.map(([to, label, kind]) => `<button class="sp-btn ${kind || ""}" data-go="${to}">${label}</button>`).join("")}</div>` : `<div style="font-size:11px;color:var(--mute)">این سفارش بسته شده است.</div>`}
+    <div><b style="font-size:11.5px">تاریخچه</b><div class="sp-hist">${o.history.map((h) => `<div class="h"><b>${h.from === "—" ? "ثبت" : ST[h.from]?.t} ← ${ST[h.to]?.t}</b><small>${h.by} · ${new Date(h.at).toLocaleString("fa-IR")}</small></div>`).join("")}</div></div>`;
+  $("#drawer").classList.add("on"); $("#drawer").setAttribute("aria-hidden", "false"); $("#scrim").classList.add("on");
+  paintIcons($("#dBody"));
+  $$("[data-go]", $("#dBody")).forEach((b) => b.addEventListener("click", () => {
+    if (b.dataset.go === "shipped" && !o.tracking) return openShip(o);
+    move(id, b.dataset.go);
+  }));
+}
+function openShip(o) {
+  $("#dTitle").textContent = "کد رهگیری";
+  $("#dBody").innerHTML = `<form class="sp-form" id="sf"><label>کد رهگیری پست یا پیک<input name="tr" required placeholder="POST-123456"></label>
+    <p style="font-size:11px;color:var(--mute);margin:0">تا این کد نباشد، وضعیت به «ارسال‌شده» نمی‌رود.</p>
+    <button class="sp-btn pri" type="submit" style="height:36px">ثبت و ارسال</button></form>`;
+  $("#sf").addEventListener("submit", (e) => { e.preventDefault(); o.tracking = String(new FormData(e.target).get("tr")).trim(); save(); move(o.id, "shipped"); });
+}
+function closeDrawer() { $("#drawer").classList.remove("on"); $("#drawer").setAttribute("aria-hidden", "true"); $("#scrim").classList.remove("on"); }
+$("#dX").addEventListener("click", closeDrawer); $("#scrim").addEventListener("click", closeDrawer);
+
+/* ---------- setup ---------- */
+function openSetup() {
+  $("#sheet").innerHTML = `<button class="x" data-close aria-label="بستن">${icon("x")}</button><h3>راه‌اندازی فروشگاه</h3><div class="sub">چهار گام، بدون کد.</div>
+    <div class="sp-form" style="margin-top:12px">
+      ${[["connect", "کانال", "بله یا تلگرام"], ["products", "کالا", "۱۰ کالای اول"], ["tone", "لحن", "رسمی، صمیمی، کوتاه"], ["test", "آزمون", "سه پرسش قیمت"]]
+        .map(([k, t, d]) => `<label style="grid-template-columns:1fr auto;align-items:center">${t} <span style="font-weight:400">${d}</span> <button class="sp-btn ${DB.setup[k] ? "" : "pri"}" data-setup="${k}">${DB.setup[k] ? "انجام شد ✓" : "انجام"}</button></label>`).join("")}
+    </div>`;
+  $("#modal").classList.add("on"); paintIcons($("#sheet"));
+  $$("[data-setup]", $("#sheet")).forEach((b) => b.addEventListener("click", () => { DB.setup[b.dataset.setup] = true; save(); toast("ثبت شد"); openSetup(); draw(); }));
+}
+
+/* ---------- draw ---------- */
+function draw() {
+  sessionStorage.setItem("rkShopRole", ROLE);
+  const V = { owner: viewOwner, staff: viewStaff, preview: viewPreview };
+  $("#view").innerHTML = V[ROLE]();
+  $("#sub").textContent = ROLE === "owner" ? "دستیار، تیم ایجنت، سفارش و عدد — همه برای تو" : ROLE === "staff" ? "انبار · فقط صف خودت و گذار مجاز" : "پیش‌نمایش مشتری · همان ویترینی که خریدار می‌بیند";
+  paintIcons($("#view"));
+  if (ROLE === "owner") {
+    $$("[data-act]").forEach((b) => b.addEventListener("click", () => {
+      const k = b.dataset.act;
+      if (k === "low" || k === "out") return $("#modal").classList.add("on"), ($("#sheet").innerHTML = `<button class="x" data-close>${icon("x")}</button><h3>موجودی</h3><div class="sp-form">${PRODUCTS.filter((p) => p.stock < 10).map((p) => `<div class="sp-step"><span class="dot">${p.stock === 0 ? "!" : "•"}</span><span class="tx"><b>${p.n}</b><small>${p.stock === 0 ? "ناموجود" : P(p.stock) + " عدد"}</small></span></div>`).join("")}</div>`);
+      if (k === "unanswered") { ROLE = "staff"; FILTER = "new"; draw(); }
+      else { ROLE = "staff"; FILTER = k; draw(); }
+    }));
+    $$("[data-agent]").forEach((b) => b.addEventListener("click", () => { const i = +b.dataset.agent; DB.agents[i] = !DB.agents[i]; save(); b.setAttribute("aria-pressed", String(DB.agents[i])); toast(DB.agents[i] ? "ایجنت روشن شد" : "ایجنت خاموش شد"); }));
+    $$("[data-rule]").forEach((b) => b.addEventListener("click", () => { const i = +b.dataset.rule; DB.rules[i] = !DB.rules[i]; save(); b.setAttribute("aria-pressed", String(DB.rules[i])); }));
+    $$("[data-setup]").forEach((b) => b.addEventListener("click", () => { DB.setup[b.dataset.setup] = true; save(); toast("انجام شد"); draw(); }));
+    $$("[data-ask]").forEach((b) => b.addEventListener("click", () => ask(b.dataset.ask)));
+    $("#ask")?.addEventListener("submit", (e) => { e.preventDefault(); const v = $("#askT").value.trim(); if (v) { $("#askT").value = ""; ask(v); } });
+  }
+  if (ROLE === "staff") {
+    $("#q")?.addEventListener("input", (e) => { Q = e.target.value; draw(); });
+    $("#flt")?.addEventListener("change", (e) => { FILTER = e.target.value; draw(); });
+    $$("[data-o]").forEach((r) => { r.addEventListener("click", () => openOrder(r.dataset.o)); r.addEventListener("keydown", (e) => { if (e.key === "Enter") openOrder(r.dataset.o); }); });
+  }
+}
+
+/* ---------- boot ---------- */
+const saved = sessionStorage.getItem("rkShopRole");
+if (["owner", "staff", "preview"].includes(saved)) ROLE = saved;
+$("#tabs").innerHTML = [["owner", "صاحب کسب‌وکار", "star"], ["staff", "انبار و ارسال", "box"], ["preview", "پیش‌نمایش مشتری", "eye"]]
+  .map(([id, n, ic]) => `<button type="button" role="tab" data-v="${id}">${icon(ic)}${n}</button>`).join("") + `<a class="sp-go" href="storefront.html" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:5px;padding-inline:10px;font-size:11.5px;font-weight:900;text-decoration:none">${icon("eye")} ویترین مشتری ↗</a>`;
+$("#tabs").addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (b) { ROLE = b.dataset.v; FILTER = ""; Q = ""; closeDrawer(); draw(); } });
+$$("[data-close]").forEach((b) => b.addEventListener("click", () => $("#modal").classList.remove("on")));
+document.addEventListener("click", (e) => { if (e.target.closest("[data-close]")) $("#modal").classList.remove("on"); });
+$("#modal").addEventListener("click", (e) => { if (e.target.id === "modal") $("#modal").classList.remove("on"); });
+superAdmin({ page: "فروشگاه" });
+draw();
 </script>
 </body>
 </html>

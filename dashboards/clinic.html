@@ -1,321 +1,478 @@
 <!doctype html>
 <html lang="fa" dir="rtl" data-theme="dark" data-palette="lapis">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>مطب · رسا کیت</title>
-<meta name="description" content="داشبورد مطب پزشکان · رسا کیت">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مطب · میز پذیرش و ویزیت</title>
+<meta name="description" content="میز کامل مطب: نوبت، بیعانه، حضور، ویزیت و پیگیری، با فرایند و نقش.">
 <link rel="icon" href="../brand/rasa-symbol-light.svg">
-<link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="../kit/rasa.css">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/rasa.css">
 <link rel="stylesheet" href="../kit/dash.css">
-<script src="../vendor/echarts.min.js" defer></script>
 <style>
-  .rk-page-head .cl-right{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:10px;min-width:0}
-  .cl-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;font-size:13px;color:var(--mute)}
-  .cl-legend i{display:inline-block;width:12px;height:8px;border-radius:3px;margin-inline-end:6px;vertical-align:middle;background:var(--grad-live)}
-  .cl-legend i.done{background:color-mix(in oklch,var(--pri) 30%,var(--bg-2))}
-  .cl-legend i.ns{background:var(--bg-2);box-shadow:inset 0 0 0 1px var(--line)}
-  .cl-wait{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;width:100%}
-  .cl-wait li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:8px;padding:6px;border-radius:var(--r-tile);cursor:pointer;transition:background var(--t-fast) var(--ease)}
-  .cl-wait li:hover{background:var(--bg-2)}
-  .cl-wait .av{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:color-mix(in oklch,var(--pri) 12%,transparent);color:var(--pri);font-size:12px;font-weight:800}
-  .cl-wait .nm{display:flex;flex-direction:column;min-width:0;line-height:1.35}
-  .cl-wait .nm b{font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .cl-wait .nm small{font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .cl-wait .mi{font-size:12px;font-weight:800;color:var(--pri);white-space:nowrap}
+.cl{--gap:12px}
+.cl-tabs{display:flex;gap:4px;overflow:auto;scrollbar-width:none;padding:4px;border-radius:14px;border:1px solid var(--line);background:var(--bg-2)}
+.cl-tabs::-webkit-scrollbar{display:none}
+.cl-tabs button{flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding-inline:13px;border:0;border-radius:10px;
+  background:none;color:var(--mute);font:inherit;font-size:12.5px;font-weight:900;cursor:pointer;white-space:nowrap}
+.cl-tabs button svg{width:15px;height:15px}
+.cl-tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 10px -6px #0006}
+.cl-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:900px){.cl-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cl-k{display:grid;gap:4px;padding:12px 13px;border-radius:14px;border:1px solid var(--line);background:var(--card);min-width:0}
+.cl-k .l{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:900;color:var(--mute)}
+.cl-k .l svg{width:14px;height:14px;color:var(--pri)}
+.cl-k b{font-size:clamp(18px,2.2vw,24px);font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cl-k .d{font-size:10.5px;font-weight:800;color:var(--mute)}
+.cl-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:12px;align-items:start}
+@media (max-width:1000px){.cl-grid{grid-template-columns:1fr}}
+.cl-card{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;min-width:0}
+.cl-ch{display:flex;align-items:center;gap:8px;padding:11px 13px;border-block-end:1px solid var(--line);background:color-mix(in oklch,var(--bg-2) 70%,transparent)}
+.cl-ch b{font-size:12.5px;font-weight:900}
+.cl-ch small{font-size:10.5px;color:var(--mute)}
+.cl-ch .sp{flex:1}
+.cl-body{padding:11px 12px}
+.cl-empty{padding:26px 8px;text-align:center;color:var(--mute);font-size:12px}
+.cl-queue{display:grid;gap:6px}
+.cl-row{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:9px;align-items:center;padding:9px;border:1px solid var(--line);
+  border-radius:12px;background:var(--bg-2);cursor:pointer;min-width:0;transition:border-color .15s,transform .15s}
+.cl-row:hover{border-color:color-mix(in oklch,var(--pri) 45%,var(--line));transform:translateY(-1px)}
+.cl-row .tm{font-variant-numeric:tabular-nums;font-weight:900;font-size:12px;color:var(--pri);white-space:nowrap}
+.cl-row .who{min-width:0;display:grid;gap:0;line-height:1.4}
+.cl-row .who b{font-size:12.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cl-row .who small{font-size:10.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip{display:inline-flex;align-items:center;gap:4px;height:21px;padding-inline:7px;border-radius:6px;font-size:10px;font-weight:900;white-space:nowrap}
+.chip.ok{background:color-mix(in oklch,var(--ok) 16%,transparent);color:var(--ok)}
+.chip.wait{background:color-mix(in oklch,var(--warn) 18%,transparent);color:var(--warn)}
+.chip.bad{background:color-mix(in oklch,var(--bad) 15%,transparent);color:var(--bad)}
+.chip.info{background:color-mix(in oklch,var(--pri) 14%,transparent);color:var(--pri)}
+.chip.mute{background:var(--bg-2);color:var(--mute);border:1px solid var(--line)}
+.cl-f{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.cl-f input,.cl-f select{height:33px;padding-inline:9px;border-radius:9px;border:1px solid var(--line);background:var(--bg-2);
+  color:var(--ink);font:inherit;font-size:12px;outline:none;min-width:0}
+.cl-f input{flex:1;min-width:130px}
+.cl-f input:focus,.cl-f select:focus{border-color:color-mix(in oklch,var(--pri) 50%,var(--line))}
+.cl-side{display:grid;gap:12px}
+.cl-list{display:grid;gap:5px}
+.cl-list .it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 8px;border-radius:10px;border:1px solid var(--line);background:var(--bg-2)}
+.cl-list .av{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:color-mix(in oklch,var(--pri) 14%,transparent);color:var(--pri);font-size:11px;font-weight:900}
+.cl-list .tx{display:grid;gap:0;min-width:0;line-height:1.35}
+.cl-list .tx b{font-size:12px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cl-list .tx small{font-size:10.5px;color:var(--mute)}
+.cl-list .v{font-size:11px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cl-log{display:grid;gap:2px;max-height:230px;overflow:auto}
+.cl-log .it{display:grid;grid-template-columns:8px minmax(0,1fr) auto;gap:7px;align-items:center;font-size:11px;padding:4px 2px}
+.cl-log i{width:7px;height:7px;border-radius:50%;background:var(--pri)}
+.cl-log .t{color:var(--mute);font-size:10px;white-space:nowrap}
+.cl-team{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:7px}
+.cl-agent{display:grid;gap:5px;padding:9px 10px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);min-width:0}
+.cl-agent .top{display:flex;align-items:center;gap:7px}
+.cl-agent .av{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:color-mix(in oklch,var(--pri) 14%,transparent);color:var(--pri);font-size:11px;font-weight:900}
+.cl-agent .id{display:grid;gap:0;min-width:0;line-height:1.3}
+.cl-agent .id b{font-size:12px;font-weight:900}
+.cl-agent .id small{font-size:10px;color:var(--mute)}
+.cl-agent dl{display:grid;grid-template-columns:48px minmax(0,1fr);gap:1px 6px;margin:0;font-size:10.5px;line-height:1.6}
+.cl-agent dt{color:var(--mute);font-weight:900;white-space:nowrap}
+.cl-agent dd{margin:0;min-width:0}
+.sw{position:relative;width:36px;height:21px;border-radius:99px;border:1px solid var(--line);background:var(--bg-2);cursor:pointer;flex:none;margin-inline-start:auto}
+.sw::after{content:"";position:absolute;inset-block:2px;inset-inline-start:2px;width:15px;height:15px;border-radius:50%;background:var(--mute)}
+.sw[aria-pressed=true]{background:color-mix(in oklch,var(--live-1) 28%,transparent);border-color:color-mix(in oklch,var(--live-1) 50%,var(--line))}
+.sw[aria-pressed=true]::after{inset-inline-start:auto;inset-inline-end:2px;background:var(--live-1)}
+.cl-drawer{position:fixed;inset-block:0;inset-inline-start:0;z-index:150;width:min(430px,100vw);display:flex;flex-direction:column;
+  background:var(--card);border-inline-end:1px solid var(--line);box-shadow:40px 0 90px -50px #000c;translate:-102% 0;
+  transition:translate .25s cubic-bezier(.23,1,.32,1);visibility:hidden}
+.cl-drawer.on{translate:0 0;visibility:visible}
+.cl-dh{display:flex;align-items:center;gap:8px;padding:12px 14px;border-block-end:1px solid var(--line);background:var(--bg-2)}
+.cl-dh b{font-size:13px}
+.cl-dh .x{margin-inline-start:auto;width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}
+.cl-dh .x svg{width:15px;height:15px}
+.cl-db{flex:1;overflow:auto;padding:12px 14px;display:grid;gap:10px;align-content:start}
+.cl-kv{display:grid;grid-template-columns:76px minmax(0,1fr);gap:5px 8px;font-size:12px}
+.cl-kv dt{color:var(--mute);font-weight:900}
+.cl-kv dd{margin:0}
+.cl-actions{display:flex;gap:6px;flex-wrap:wrap}
+.cl-btn{height:34px;padding-inline:11px;border-radius:9px;border:1px solid var(--line);background:var(--bg-2);color:var(--ink);
+  font-size:11.5px;font-weight:900}
+.cl-btn.pri{background:var(--grad-live);color:var(--pri-ink);border-color:transparent}
+.cl-btn.danger{color:var(--bad);border-color:color-mix(in oklch,var(--bad) 40%,var(--line))}
+.cl-hist{display:grid;gap:0;border-inline-start:1px dashed var(--line);padding-inline-start:10px;margin-inline-start:4px}
+.cl-hist .h{display:grid;gap:0;padding-block:4px;font-size:11px}
+.cl-hist .h b{font-weight:900}
+.cl-hist .h small{color:var(--mute);font-size:10px}
+.cl-scrim{position:fixed;inset:0;z-index:140;background:#0007;opacity:0;pointer-events:none;transition:opacity .2s}
+.cl-scrim.on{opacity:1;pointer-events:auto}
+.cl-toast{position:fixed;inset-block-end:18px;inset-inline-end:18px;z-index:200;padding:9px 13px;border-radius:11px;
+  background:var(--ink);color:var(--bg);font-size:12px;font-weight:900;opacity:0;translate:0 8px;transition:.2s;pointer-events:none}
+.cl-toast.on{opacity:1;translate:0 0}
+.cl-form{display:grid;gap:8px}
+.cl-form label{display:grid;gap:3px;font-size:11px;font-weight:800;color:var(--mute)}
+.cl-form input,.cl-form select{height:36px;padding-inline:9px;border-radius:9px;border:1px solid var(--line);background:var(--bg-2);color:var(--ink);font-size:12px;outline:none}
+.cl-2{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+@media (max-width:520px){.cl-2{grid-template-columns:1fr}}
+.cl-slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+@media (max-width:520px){.cl-slots{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cl-slot{height:32px;border-radius:8px;border:1px solid var(--line);background:var(--bg-2);font-size:11px;font-weight:900;font-variant-numeric:tabular-nums}
+.cl-slot[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cl-slot:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.cl-note{font-size:10.5px;color:var(--mute);line-height:1.7}
 </style>
 </head>
 <body>
-<main class="rk-main rk-dash" data-dash>
+<main class="rk-main rk-dash cl" data-dash>
   <header class="rk-page-head">
     <div class="rk-page-title"><span class="rk-title-mark"><i data-ic="heart"></i></span>
-      <div><h1><span data-brand>کلینیک مهر</span> <span class="rk-grad" data-i18n="cl.t2"></span></h1><div class="rk-dash-sub"><i class="rk-dot"></i><span data-today></span></div></div></div>
-    <div class="cl-right"><div data-dash-tools></div></div>
+      <div><h1><span data-brand>مطب رسا</span> <span class="rk-grad">میز کار</span></h1>
+        <div class="rk-dash-sub"><i class="rk-dot"></i><span id="sub">نوبت، بیعانه، حضور، ویزیت، پیگیری</span></div></div></div>
   </header>
 
-  <section class="rk-dash-kpis"><article id="kApr"></article><article id="kRev"></article><article id="kOcc"></article><article id="kNew"></article></section>
-
-  <section class="rk-card rk-cell" data-cell="plan"><header class="rk-cell-head"><div class="t"><b data-i18n="cl.today"></b><small><i class="rk-dot"></i> <span id="nowTxt"></span></small></div></header>
-    <div class="body" style="justify-content:flex-start"><div id="plan"></div>
-      <div class="cl-legend"><span><i></i><span data-i18n="cl.lgNext"></span></span><span><i class="done"></i><span data-i18n="cl.lgDone"></span></span><span><i class="ns"></i><span data-i18n="cl.lgNs"></span></span></div></div></section>
-
-  <section class="rk-dash-bento">
-    <article class="rk-card rk-cell s4" data-cell="queue"><header class="rk-cell-head"><div class="t"><b data-i18n="cl.queue"></b><small><i class="rk-dot"></i> <span data-i18n="d.live"></span></small></div></header>
-      <div class="body" style="justify-content:flex-start"><div id="ring"></div><ul class="cl-wait" id="waitList"></ul></div></article>
-
-    <article class="rk-card rk-cell s8" data-cell="heat"><header class="rk-cell-head"><div class="t"><b data-i18n="cl.heat"></b><small data-span></small></div></header>
-      <div class="body"><div class="ch" id="cHeat" style="--h:300px"></div></div></article>
-    <article class="rk-card rk-cell s5" data-cell="services"><header class="rk-cell-head"><div class="t"><b data-i18n="cl.mix"></b><small data-span></small></div></header>
-      <div class="body"><div class="ch" id="cMix" style="--h:300px"></div></div></article>
-
-    <article class="rk-card rk-cell s7" data-cell="follow"><header class="rk-cell-head"><div class="t"><b data-i18n="cl.follow"></b><small data-span></small></div></header>
-      <div class="body" style="justify-content:flex-start"><div id="follow"></div></div></article>
-    <article class="rk-card rk-cell s5" data-cell="feed"><header class="rk-cell-head"><div class="t"><b data-i18n="cl.feed"></b><small><i class="rk-dot"></i> <span data-i18n="d.live"></span></small></div></header>
-      <div class="body" style="justify-content:flex-start"><div id="feed"></div></div></article>
-
-    <article class="rk-card rk-cell s7" data-cell="trend"><header class="rk-cell-head"><div class="t"><b data-i18n="cl.trend"></b><small data-span></small></div></header>
-      <div class="body"><div class="ch" id="cTrend" style="--h:260px"></div></div></article>
-  </section>
+  <nav class="cl-tabs" role="tablist" id="tabs"></nav>
+  <div id="view" style="margin-top:12px"></div>
 </main>
 
+<div class="cl-scrim" id="scrim"></div>
+<aside class="cl-drawer" id="drawer" aria-label="پروندهٔ نوبت" aria-hidden="true">
+  <div class="cl-dh"><b id="dTitle">نوبت</b><button class="x" id="dX" aria-label="بستن"><span data-ic="x"></span></button></div>
+  <div class="cl-db" id="dBody"></div>
+</aside>
+<div class="cl-toast" id="toast"></div>
+
 <script type="module">
-import { register, t, num, lang, dateFmt } from "../kit/i18n.js";
-import { shell } from "../kit/layout.js";
-import { dashboard, DASH_NAV, DASH_TABS, kpi, plot, trendOpt, heatOpt, roseOpt, healthRing, alarms, feed, feedPush, dayRail,
-  moneyText, pctText, person, L, gen, esc } from "../kit/dash.js";
+import { register, num } from "../kit/i18n.js";
+import { shell, icon } from "../kit/layout.js";
+import { DASH_NAV, DASH_TABS } from "../kit/dash.js";
 import { brandScope, brand, setBrand, applyBrand, superAdmin } from "../kit/branding.js";
 
-register({
-  fa: { "cl.t1": "مطب", "cl.t2": "پزشکان", "cl.dr": "دکتر",
-    "cl.kApr": "نوبت‌های امروز", "cl.kRev": "درآمد ویزیت", "cl.kOcc": "اشغال اتاق‌ها", "cl.kNew": "بیماران جدید", "cl.vsAvg": "در برابر میانگین دوره",
-    "cl.today": "نوبت‌های امروز", "cl.now": "ساعت {t}", "cl.lgDone": "ویزیت شده", "cl.lgNext": "در انتظار", "cl.lgNs": "نیامده",
-    "cl.queue": "صف انتظار", "cl.waiting": "در انتظار", "cl.avgWait": "میانگین انتظار", "cl.freeRoom": "اتاق آزاد", "cl.visited": "ویزیت‌شده", "cl.leftToday": "باقی‌مانده امروز",
-    "cl.min": "{n} دقیقه", "cl.heat": "ساعت‌های شلوغ", "cl.mix": "ترکیب خدمات", "cl.follow": "پیگیری‌ها", "cl.feed": "جریان امروز", "cl.trend": "روند نوبت‌ها",
-    "cl.visits": "ویزیت", "cl.booked": "نوبت", "cl.apptsTitle": "نوبت‌های بیماران", "cl.followTitle": "پیگیری بیماران", "cl.roomN": "اتاق {n}", "cl.roomC": "اتاق",
-    "cl.labReady": "آزمایش آماده", "cl.nsFollow": "غیبت بدون تماس", "cl.rxReady": "نسخهٔ آماده", "cl.callBack": "تماس پیگیری", "cl.recheck": "ویزیت مجدد",
-    "cl.noFollow": "بدون پیگیری", "cl.allOk": "همه پیگیری‌ها انجام شد", "cl.inDays": "تا {n} روز", "cl.dueToday": "امروز", "cl.dueTomorrow": "فردا",
-    "cl.arrive": "ورود بیمار {c}", "cl.paid": "پرداخت {c}", "cl.lab": "نتیجه آزمایش {c}", "cl.called": "تماس با {c}", "cl.ready": "آماده",
-    "cl.code": "کد", "cl.patient": "بیمار", "cl.doctor": "پزشک", "cl.svc": "خدمت", "cl.at": "زمان", "cl.price": "مبلغ", "cl.state": "وضعیت", "cl.start": "شروع", "cl.len": "مدت",
-    "cl.s.ok": "ویزیت شد", "cl.s.wait": "در انتظار", "cl.s.ns": "نیامده",
-    "cl.w.0": "شنبه", "cl.w.1": "یکشنبه", "cl.w.2": "دوشنبه", "cl.w.3": "سه‌شنبه", "cl.w.4": "چهارشنبه", "cl.w.5": "پنجشنبه", "cl.w.6": "جمعه" },
-  ar: { "cl.t1": "عيادة", "cl.t2": "الأطباء", "cl.dr": "د.",
-    "cl.kApr": "مواعيد اليوم", "cl.kRev": "إيراد الزيارات", "cl.kOcc": "إشغال الغرف", "cl.kNew": "مرضى جدد", "cl.vsAvg": "مقابل متوسط الفترة",
-    "cl.today": "مواعيد اليوم", "cl.now": "الساعة {t}", "cl.lgDone": "تمت الزيارة", "cl.lgNext": "في الانتظار", "cl.lgNs": "لم يحضر",
-    "cl.queue": "قائمة الانتظار", "cl.waiting": "في الانتظار", "cl.avgWait": "متوسط الانتظار", "cl.freeRoom": "غرفة فارغة", "cl.visited": "زيارات مكتملة", "cl.leftToday": "المتبقي اليوم",
-    "cl.min": "{n} دقيقة", "cl.heat": "ساعات الذروة", "cl.mix": "توزيع الخدمات", "cl.follow": "المتابعات", "cl.feed": "حركة اليوم", "cl.trend": "اتجاه المواعيد",
-    "cl.visits": "زيارة", "cl.booked": "موعد", "cl.apptsTitle": "مواعيد المرضى", "cl.followTitle": "متابعة المرضى", "cl.roomN": "غرفة {n}", "cl.roomC": "الغرفة",
-    "cl.labReady": "تحليل جاهز", "cl.nsFollow": "غياب دون اتصال", "cl.rxReady": "وصفة جاهزة", "cl.callBack": "اتصال للمتابعة", "cl.recheck": "زيارة مراجعة",
-    "cl.noFollow": "دون متابعة", "cl.allOk": "كل المتابعات منجزة", "cl.inDays": "خلال {n} أيام", "cl.dueToday": "اليوم", "cl.dueTomorrow": "غدًا",
-    "cl.arrive": "دخول المريض {c}", "cl.paid": "دفعة {c}", "cl.lab": "نتيجة تحليل {c}", "cl.called": "اتصال مع {c}", "cl.ready": "جاهز",
-    "cl.code": "الرمز", "cl.patient": "المريض", "cl.doctor": "الطبيب", "cl.svc": "الخدمة", "cl.at": "الوقت", "cl.price": "المبلغ", "cl.state": "الحالة", "cl.start": "البداية", "cl.len": "المدة",
-    "cl.s.ok": "تمت الزيارة", "cl.s.wait": "في الانتظار", "cl.s.ns": "لم يحضر",
-    "cl.w.0": "السبت", "cl.w.1": "الأحد", "cl.w.2": "الاثنين", "cl.w.3": "الثلاثاء", "cl.w.4": "الأربعاء", "cl.w.5": "الخميس", "cl.w.6": "الجمعة" },
-  en: { "cl.t1": "Doctors’", "cl.t2": "clinic", "cl.dr": "Dr.",
-    "cl.kApr": "Appointments today", "cl.kRev": "Visit revenue", "cl.kOcc": "Room occupancy", "cl.kNew": "New patients", "cl.vsAvg": "vs period average",
-    "cl.today": "Today’s schedule", "cl.now": "{t}", "cl.lgDone": "Seen", "cl.lgNext": "Waiting", "cl.lgNs": "No-show",
-    "cl.queue": "Waiting room", "cl.waiting": "Waiting", "cl.avgWait": "Average wait", "cl.freeRoom": "Free rooms", "cl.visited": "Completed", "cl.leftToday": "Left today",
-    "cl.min": "{n} min", "cl.heat": "Busy hours", "cl.mix": "Service mix", "cl.follow": "Follow-ups", "cl.feed": "Today’s activity", "cl.trend": "Appointment trend",
-    "cl.visits": "Visits", "cl.booked": "Booked", "cl.apptsTitle": "Patient appointments", "cl.followTitle": "Patient follow-ups", "cl.roomN": "Room {n}", "cl.roomC": "Room",
-    "cl.labReady": "Lab result ready", "cl.nsFollow": "No-show, no call", "cl.rxReady": "Prescription ready", "cl.callBack": "Follow-up call", "cl.recheck": "Re-check visit",
-    "cl.noFollow": "No follow-up", "cl.allOk": "All follow-ups done", "cl.inDays": "in {n} days", "cl.dueToday": "Today", "cl.dueTomorrow": "Tomorrow",
-    "cl.arrive": "{c} checked in", "cl.paid": "Payment from {c}", "cl.lab": "Lab result for {c}", "cl.called": "Called {c}", "cl.ready": "Ready",
-    "cl.code": "Code", "cl.patient": "Patient", "cl.doctor": "Doctor", "cl.svc": "Service", "cl.at": "Time", "cl.price": "Price", "cl.state": "Status", "cl.start": "Start", "cl.len": "Length",
-    "cl.s.ok": "Seen", "cl.s.wait": "Waiting", "cl.s.ns": "No-show",
-    "cl.w.0": "Sat", "cl.w.1": "Sun", "cl.w.2": "Mon", "cl.w.3": "Tue", "cl.w.4": "Wed", "cl.w.5": "Thu", "cl.w.6": "Fri" },
-});
+register({ fa: { "cl.brand": "مطب رسا" }, ar: { "cl.brand": "عيادة رسا" }, en: { "cl.brand": "Rasa Clinic" } });
 shell({ active: "clinic", nav: DASH_NAV, tabs: DASH_TABS, home: "index.html" });
-const $ = (s) => document.querySelector(s);
-
-/* clinic: five doctors, their rooms, and the visit menu (price in toman, minutes) */
-const MENU = [
-  [["ویزیت عمومی", "زيارة عامة", "General visit"], 180e3, 15],
-  [["ویزیت تخصصی", "زيارة تخصصية", "Specialist visit"], 420e3, 25],
-  [["تزریقات", "حقن", "Injection"], 120e3, 10],
-  [["پانسمان", "تضميد", "Dressing"], 160e3, 15],
-  [["آزمایش", "تحليل", "Lab test"], 320e3, 10],
-  [["مشاوره", "استشارة", "Consultation"], 260e3, 20],
-];
-const DOCS = [0, 4, 12, 17, 9];
-const PATIENTS = [1, 2, 3, 5, 6, 8, 10, 11, 13, 14, 16, 18, 19];
-const H0 = 9, H1 = 19;
-const AP = 84, AVG = 255e3;
-const d = dashboard({ seed: "clinic", period: "30d", palette: "lapis" });
-
-const doctor = (i) => `${t("cl.dr")} ${person(i)}`;
-const patient = (g) => person(g.pick(PATIENTS));
-const svc = (i) => L(MENU[i][0]);
-const room = (n) => t("cl.roomN", { n: num(n) });
-const STATE = {
-  ok: () => ({ tone: "ok", label: t("cl.s.ok") }),
-  wait: () => ({ tone: "info", label: t("cl.s.wait") }),
-  ns: () => ({ tone: "bad", label: t("cl.s.ns") }),
-};
-const COLS = () => [{ key: "code", label: t("cl.code"), type: "code" }, { key: "patient", label: t("cl.patient") }, { key: "doctor", label: t("cl.doctor") },
-  { key: "svc", label: t("cl.svc") }, { key: "room", label: t("cl.roomC") }, { key: "at", label: t("cl.at"), type: "date" },
-  { key: "price", label: t("cl.price"), type: "money" }, { key: "state", label: t("cl.state"), type: "status" }];
-
-/* one patient visit, on a bucket, a weekday-hour or today */
-function appts(c, f = {}, n = 30) {
-  return c.rows("ap|" + JSON.stringify(f), n, (g) => {
-    const s = f.svc ?? g.pick([0, 0, 1, 1, 2, 3, 4, 5]);
-    let at;
-    if (f.bucket != null) at = c.at(g, f.bucket);
-    else if (f.day != null) {
-      const x = new Date(); x.setDate(x.getDate() - ((x.getDay() + 1) % 7) + f.day - g.int(0, 4) * 7);
-      x.setHours(f.hour ?? g.int(H0, H1 - 1), g.pick([0, 15, 30, 45]), 0, 0); at = x;
-    } else if (f.today) { const x = new Date(); x.setHours(g.int(H0, H1 - 1), g.pick([0, 15, 30, 45]), 0, 0); at = x; }
-    else at = c.at(g, g.int(0, c.n - 1));
-    const st = f.state ?? (at > Date.now() ? "wait" : g.chance(0.07) ? "ns" : "ok");
-    const di = f.doctor ?? g.pick(DOCS), ri = Math.max(0, DOCS.indexOf(di));
-    return { code: g.code(), patient: f.patient ?? patient(g), doctor: doctor(di), svc: svc(s), room: room(ri + 1), at, price: MENU[s][1], state: STATE[st](), s, di };
-  }).sort((a, b) => b.at - a.at);
-}
-const open = (chip, f, n = 30) => d.drill({ title: t("cl.apptsTitle"), chip: [].concat(chip, f.today ? t("cl.today") : d.ctx.span), cols: COLS(), rows: appts(d.ctx, f, n), name: "appointments" });
-
-/* KPIs: today's number, yesterday's for the arrow, the period for the sparkline */
-d.add((c) => {
-  const plan = docPlan(), apN = plan.reduce((a, r) => a + r.bks.length, 0), apRev = plan.reduce((a, r) => a + r.bks.reduce((x, b) => x + MENU[b.s][1], 0), 0);
-  const ap = c.series("ap", AP), rev = c.series("rev", AP * AVG), nw = c.series("nw", 12, { noise: 0.3 }), occ = c.ratio("occ", 76, 4);
-  const prevOf = (s, v) => (c.unit === "day" ? Math.round(s.reduce((a, x) => a + x, 0) / s.length) : Math.round(v * 0.96));
-  const last = (s) => s.at(-1) ?? 0;
-  kpi($("#kApr"), { label: t("cl.kApr"), icon: "calendar", value: apN, prev: prevOf(ap, apN), spark: ap, ends: c.ends, cmp: t("cl.vsAvg") });
-  kpi($("#kRev"), { label: t("cl.kRev"), icon: "wallet", money: true, value: apRev, prev: prevOf(rev, apRev), spark: rev, ends: c.ends, cmp: t("cl.vsAvg") });
-  kpi($("#kOcc"), { label: t("cl.kOcc"), icon: "activity", value: last(occ.spark), prev: prevOf(occ.spark, last(occ.spark)), spark: occ.spark, dec: 0, unit: lang() === "en" ? "%" : "٪", ends: c.ends, cmp: t("cl.vsAvg") });
-  kpi($("#kNew"), { label: t("cl.kNew"), icon: "users", value: Math.round(apN * 0.14), prev: Math.round(prevOf(ap, apN) * 0.14), spark: nw, ends: c.ends, cmp: t("cl.vsAvg") });
-});
-
-/* today's schedule: one row per doctor, 09:00 → 19:00, a live now line */
-const docPlan = () => {
-  const g = gen("clinic-plan" + new Date().toDateString()), span = (H1 - H0) * 60;
-  return DOCS.map((p, i) => {
-    const bks = []; let m = 15 + i * 12;
-    while (m < span - 30) {
-      const s = g.pick([0, 0, 1, 1, 2, 4, 5, 3]), len = Math.max(15, Math.round(MENU[s][2] / 15) * 15);
-      if (m + len > span) break;
-      if (g.chance(0.58)) bks.push({ s, start: m, len, ns: g.chance(0.06) });
-      m += len + g.pick([10, 15, 20, 25, 30, 45]);
-    }
-    return { p, room: i + 1, bks };
-  });
-};
-const planEl = $("#plan");
-function drawPlan() {
-  const rows = docPlan(), now = new Date(), nm = (now.getHours() - H0) * 60 + now.getMinutes();
-  $("#nowTxt").textContent = t("cl.now", { t: dateFmt({ hour: "2-digit", minute: "2-digit" }).format(now) });
-  const span = (H1 - H0) * 60;
-  dayRail(planEl, rows.map((r) => {
-    const busy = r.bks.reduce((a, b) => a + b.len, 0);
-    return {
-      key: r.p, name: doctor(r.p), sub: `${room(r.room)} · ${pctText((busy / span) * 100, 0)}`,
-      blocks: r.bks.map((b) => ({ s: b.s, start: b.start, len: b.len, label: svc(b.s), sub: t("cl.min", { n: num(MENU[b.s][2]) }),
-        tone: b.start + b.len < nm ? (b.ns ? "ns" : "done") : "" })),
-    };
-  }), { from: H0, to: H1, step: 2, onPick: (row, b) => open([row.name, b.label], { doctor: row.key, svc: b.s, today: true }) });
-  fitCard();
-}
-
-/* the rail is a scroll box, so the card is sized from its own parts instead of
-   letting the flex body stretch it (a stretched body left a tall empty band) */
-function fitCard() {
-  const card = $("[data-cell=plan]");
-  if (!card) return;
-  card.classList.remove("is-loading");
-  const head = card.querySelector(".rk-cell-head"), legend = card.querySelector(".cl-legend");
-  const h = head.offsetHeight + 8 + planEl.offsetHeight + 10 + legend.offsetHeight + 14;
-  card.style.height = h + "px";
-}
-d.add(drawPlan);
-d.every(60e3, drawPlan);
-d.cell($("[data-cell=plan]"), { name: "schedule-today", csv: () => ({ cols: [{ key: "doctor", label: t("cl.doctor") }, { key: "svc", label: t("cl.svc") }, { key: "start", label: t("cl.start") }, { key: "len", label: t("cl.len") }, { key: "room", label: t("cl.roomC") }],
-  rows: docPlan().flatMap((r) => r.bks.map((b) => ({ doctor: doctor(r.p), svc: svc(b.s), start: b.start, len: b.len, room: room(r.room) }))) }) });
-
-/* waiting room: live count, average wait and the next three patients */
-const qEl = $("#waitList");
-qEl.addEventListener("click", (e) => { const li = e.target.closest("[data-i]"); if (li && qEl._items) open(qEl._items[+li.dataset.i].name, { patient: qEl._items[+li.dataset.i].name }, 6); });
-function queueData() {
-  const g = gen("clinic-queue-" + Math.floor(Date.now() / 60000)), n = g.int(3, 7), now = new Date();
-  const list = Array.from({ length: n }, () => ({ name: person(g.pick(PATIENTS)), wait: g.int(4, 28), doctor: doctor(g.pick(DOCS)) })).sort((a, b) => b.wait - a.wait);
-  const total = docPlan().reduce((a, r) => a + r.bks.length, 0);
-  const part = Math.max(0, Math.min(1, (now.getHours() + now.getMinutes() / 60 - H0) / (H1 - H0))), done = Math.min(total, Math.round(total * part * g.float(0.92, 1.04)));
-  return { list, avg: Math.round(list.reduce((a, x) => a + x.wait, 0) / list.length), free: g.int(0, 2), done, left: Math.max(0, total - done) };
-}
-function drawQueue() {
-  const q = queueData();
-  healthRing($("#ring"), { value: q.list.length, max: 12, label: t("cl.waiting"), parts: [
-    { label: t("cl.avgWait"), value: q.avg, fmt: (v) => t("cl.min", { n: num(v) }), pct: (q.avg / 40) * 100 },
-    { label: t("cl.freeRoom"), value: q.free, pct: (q.free / 5) * 100 },
-    { label: t("cl.visited"), value: q.done, pct: (q.done / 40) * 100 },
-    { label: t("cl.leftToday"), value: q.left, pct: (q.left / 40) * 100 }] });
-  qEl._items = q.list;
-  qEl.innerHTML = q.list.slice(0, 3).map((x, i) => `<li data-i="${i}" title="${esc(x.doctor)}"><span class="av">${esc(x.name.slice(0, 1))}</span>
-    <span class="nm"><b>${esc(x.name)}</b><small>${esc(x.doctor)}</small></span><span class="mi">${t("cl.min", { n: num(x.wait) })}</span></li>`).join("");
-}
-d.add(drawQueue);
-d.every(60e3, drawQueue);
-d.cell($("[data-cell=queue]"), { name: "waiting-room", csv: () => ({ cols: [{ key: "patient", label: t("cl.patient") }, { key: "wait", label: t("cl.avgWait") }, { key: "doctor", label: t("cl.doctor") }],
-  rows: queueData().list.map((x) => ({ patient: x.name, wait: x.wait, doctor: x.doctor })) }) });
-
-/* busy hours: hour × weekday, Friday closed */
-const HRS = Array.from({ length: H1 - H0 }, (_, i) => H0 + i);
-const heat = (c) => { const g = c.gen("heat"); return HRS.flatMap((h, x) => [0, 1, 2, 3, 4, 5, 6].map((w) => {
-  const peak = Math.exp(-((h - 10.5) ** 2) / 5) * 0.78 + Math.exp(-((h - 17) ** 2) / 4) * 1;
-  const day = [1.05, 0.95, 0.9, 0.95, 1.0, 0.78, 0.12][w];
-  return [x, w, Math.max(0, Math.min(100, Math.round(peak * day * 78 + g.float(-5, 5))))]; })); };
-const hc = plot($("#cHeat"), () => ({}), (p) => open([t("cl.w." + p.value[1]), t("d.hour", { h: num(HRS[p.value[0]]) })], { day: p.value[1], hour: HRS[p.value[0]] }));
-d.add((c) => hc.set((tk) => heatOpt(tk, [0, 1, 2, 3, 4, 5, 6].map((w) => t("cl.w." + w)), HRS.map((h) => num(h)), heat(c), { fmt: (v) => pctText(v, 0), max: 100 })));
-d.cell($("[data-cell=heat]"), { chart: hc, name: "busy-hours", csv: () => ({ cols: [{ key: "w", label: "day" }, { key: "h", label: "hour" }, { key: "v", label: "%" }],
-  rows: heat(d.ctx).map(([x, w, v]) => ({ w: t("cl.w." + w), h: HRS[x], v })) }) });
-
-/* service mix by revenue */
-const mix = (c) => { const g = c.gen("mix"), tot = c.pair("rev", AP * AVG).value, share = [0.34, 0.24, 0.1, 0.08, 0.14, 0.1];
-  return MENU.map((m, i) => ({ name: L(m[0]), value: Math.round((tot * share[i] * g.float(0.9, 1.1)) / 1000) * 1000, i })).sort((a, b) => b.value - a.value); };
-const mx = plot($("#cMix"), () => ({}), (p) => open(p.name, { svc: p.data.i }));
-d.add((c) => mx.set((tk) => roseOpt(tk, mix(c), { money: true })));
-d.cell($("[data-cell=services]"), { chart: mx, name: "service-mix", csv: () => ({ cols: [{ key: "name", label: t("cl.svc") }, { key: "value", label: t("cl.price") }], rows: mix(d.ctx) }) });
-
-/* follow-ups: lab results, prescriptions and calls the desk still owes patients */
-d.add((c) => {
-  const g = c.gen("fu"), who = g.shuffle([...PATIENTS]), kinds = ["labReady", "nsFollow", "rxReady", "callBack", "recheck", "labReady"];
-  const items = Array.from({ length: 6 }, (_, i) => {
-    const sev = i === 0 || i === 1 ? "bad" : i < 4 ? "warn" : "info", p = person(who[i % who.length]);
-    const due = i === 0 ? t("cl.dueToday") : i === 1 ? t("cl.dueTomorrow") : t("cl.inDays", { n: num(i) });
-    return { sev, title: p, sub: t("cl." + kinds[i]) + " · " + doctor(g.pick(DOCS)), value: due, weight: (6 - i) * 10 + g.int(0, 9), cl: p };
-  });
-  items.push({ sev: "ok", title: t("cl.noFollow") }, { sev: "ok", title: t("cl.allOk") });
-  alarms($("#follow"), items, { onPick: (x) => open(x.cl, { patient: x.cl }, 6) });
-});
-
-/* live feed: check-ins, payments, lab results */
-const evFor = (g, at) => {
-  const k = g.weighted([{ w: 5, k: "arrive" }, { w: 3, k: "paid" }, { w: 2, k: "lab" }, { w: 1, k: "call" }]).k;
-  const p = person(g.pick(PATIENTS)), s = g.pick([0, 0, 1, 2, 4, 5]);
-  if (k === "paid") return { at, icon: "card", title: t("cl.paid", { c: p }), sub: svc(s), value: moneyText(MENU[s][1]) };
-  if (k === "lab") return { at, icon: "activity", title: t("cl.lab", { c: p }), sub: svc(4), value: t("cl.ready") };
-  if (k === "call") return { at, icon: "phone", title: t("cl.called", { c: p }), sub: doctor(g.pick(DOCS)) };
-  return { at, icon: "user", title: t("cl.arrive", { c: p }), sub: doctor(g.pick(DOCS)) + " · " + room(g.int(1, 5)) };
-};
-const startEvents = () => Array.from({ length: 6 }, (_, i) => evFor(gen("cl-ev" + i), new Date(Date.now() - (i * i * 41 + 5) * 60e3)));
-d.add(() => feed($("#feed"), startEvents(), { max: 4 }));
-const fg = gen("cl-live");
-d.every(12000, () => feedPush($("#feed"), evFor(fg, new Date())));
-d.cell($("[data-cell=feed]"), { name: "activity", csv: () => ({ cols: [{ key: "at", label: t("cl.at") }, { key: "title", label: t("cl.feed") }, { key: "sub", label: t("cl.svc") }, { key: "value", label: t("cl.price") }],
-  rows: startEvents().map((x) => ({ at: x.at, title: x.title, sub: x.sub, value: x.value ?? "" })) }) });
-
-/* visits vs appointments */
-const tr = plot($("#cTrend"), () => ({}), (p) => open(d.ctx.full(p.dataIndex), { bucket: p.dataIndex }));
-d.add((c) => { const ap = c.series("ap", AP);
-  tr.set((tk) => trendOpt(tk, c, { lines: [{ name: t("cl.booked"), data: ap, kind: "bar" }, { name: t("cl.visits"), data: ap.map((v) => Math.round(v * 0.92)), kind: "line" }], prev: c.series("ap", AP, { prev: true }) })); });
-d.cell($("[data-cell=trend]"), { chart: tr, name: "appointments-trend", csv: () => ({ cols: [{ key: "l", label: t("cl.at") }, { key: "v", label: t("cl.booked") }],
-  rows: d.ctx.labels.map((_, i) => ({ l: d.ctx.full(i), v: d.ctx.series("ap", AP)[i] })) }) });
-
-/* ------------------------------------------------------------------ branding
-   Every section keeps its own identity: name, tagline, mark, palette, theme, font,
-   corners and density. The dock writes to localStorage under this page's scope only,
-   so a clinic and a salon on the same device never overwrite each other. */
 brandScope("clinic");
-if (!brand().name) setBrand({ name: "کلینیک مهر", tagline: "نوبت، ویزیت و پیگیری", mark: "م" });
+if (!brand().name) setBrand({ name: "مطب رسا", tagline: "پذیرش و ویزیت", mark: "م" });
 applyBrand();
-/* the dock may store a theme; otherwise this page keeps its own night look */
-try {
-  const m = JSON.parse(localStorage.getItem("rkThemeCfg") || "{}").mode;
-  document.documentElement.dataset.theme = m === "light" || m === "dark" ? m : "dark";
-} catch { document.documentElement.dataset.theme = "dark"; }
-superAdmin({ page: t("cl.t2") });
 
-/* ---------------- the same dashboard, as a Telegram / Bale bot ---------------- */
-import { botDock } from "../kit/bot.js";
-botDock({
-  name: "کلینیک مهر", tagline: "نوبت و پیگیری",
-  menu: [["نوبت جدید", ""], ["نوبت‌های من", ""], ["نتیجهٔ آزمایش", ""], ["لغو نوبت", ""], ["ساعت کاری", ""], ["تماس با پذیرش", ""]],
-  replies: {
-    "نوبت جدید": "برای کدام خدمت؟\n۱) ویزیت عمومی — ۱۸۰ هزار\n۲) ویزیت تخصصی — ۴۲۰ هزار\n۳) تزریقات — ۱۲۰ هزار\n۴) آزمایش — ۳۲۰ هزار\nفردا ۱۰:۳۰ و ۱۶:۰۰ خالی است.",
-    "نوبت‌های من": "نوبت بعدی: شنبه ۱۰:۳۰\nدکتر نگار احمدی · اتاق ۱\nبرای تغییر، «لغو نوبت» را بزن.",
-    "نتیجهٔ آزمایش": "نتیجهٔ آزمایش سینا قاسمی آماده است.\nلینک امن تا ۴۸ ساعت فعال می‌ماند.",
-    "لغو نوبت": "نوبت شنبه لغو شد.\nبیعانه تا ۷۲ ساعت کاری برمی‌گردد.",
-    "ساعت کاری": "شنبه تا پنجشنبه ۹ تا ۱۹\nجمعه تعطیل · اورژانس تلفنی.",
-    "تماس با پذیرش": "۰۲۱-۸۸۷۷۶۶۵۵\nپاسخ‌گویی ۹ تا ۱۷.",
-  },
-  fallback: "این را به پذیرش سپردم؛ تا ۱۰ دقیقه تماس می‌گیرند. برای کارهای سریع، یکی از دکمه‌ها را بزن.",
-});
+const $ = (s) => document.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const P = (n) => num(n);
+const fa = (s) => String(s).replace(/[0-9]/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]);
+const grp = (n) => fa((Number(n) || 0).toLocaleString("en-US").replace(/,/g, "٬"));
+const money = (n) => grp(n) + " تومان";
+const pad = (n) => String(n).padStart(2, "0");
+const hm = (d) => `${pad(d.getHours())}:${pad(d.getMinutes())}`.replace(/[0-9]/g, (x) => "۰۱۲۳۴۵۶۷۸۹"[+x]);
+const todayISO = () => new Date().toISOString().slice(0, 10);
+
+/* ---------- catalog ---------- */
+const SERVICES = [
+  { id: "s1", n: "ویزیت عمومی", min: 20, price: 450000, deposit: 0 },
+  { id: "s2", n: "مشاوره تخصصی", min: 30, price: 780000, deposit: 200000 },
+  { id: "s3", n: "کنترل فشار و قند", min: 15, price: 320000, deposit: 0 }
+];
+const DOCTORS = [
+  { id: "d1", n: "دکتر سپهری", spec: "داخلی" },
+  { id: "d2", n: "دکتر رضایی", spec: "اطفال" }
+];
+const STATES = {
+  requested: { t: "درخواست", c: "wait" },
+  confirmed: { t: "تأییدشده", c: "info" },
+  deposit: { t: "منتظر بیعانه", c: "wait" },
+  arrived: { t: "حاضر", c: "info" },
+  visiting: { t: "در ویزیت", c: "info" },
+  followup: { t: "پیگیری", c: "ok" },
+  closed: { t: "بسته", c: "mute" },
+  no_show: { t: "غایب", c: "bad" },
+  cancelled: { t: "لغو", c: "mute" }
+};
+const TEAM = [
+  { n: "پذیرش", r: "ثبت و تأیید نوبت", trig: "نوبت تازه", guard: "بدون تأیید، ویزیت نمی‌شود", sla: "فوری", auto: true, on: true },
+  { n: "یادآور", r: "پیام ۲۴ و ۲ ساعته", trig: "نوبت فردا", guard: "فقط برای نوبت تأییدشده", sla: "۲ ساعت", auto: true, on: true },
+  { n: "پرونده‌دار", r: "جمع‌آوری شرح حال", trig: "ورود به ویزیت", guard: "فقط برای پزشک", sla: "۵ دقیقه", auto: false, on: true },
+  { n: "پیگیر", r: "تماس پس از ویزیت", trig: "بستن ویزیت", guard: "با تأیید پزشک", sla: "۴۸ ساعت", auto: true, on: true }
+];
+
+/* ---------- seed + store ---------- */
+const KEY = "rkClinicDesk";
+const seed = () => {
+  const base = [
+    ["۰۹:۰۰", "s1", "d1", "مریم احمدی", "09121000001", "closed"],
+    ["۰۹:۳۰", "s2", "d1", "علی رضایی", "09121000002", "visiting"],
+    ["۱۰:۰۰", "s1", "d2", "سارا موسوی", "09121000003", "arrived"],
+    ["۱۰:۳۰", "s3", "d1", "حسین نوری", "09121000004", "deposit"],
+    ["۱۱:۰۰", "s1", "d2", "نگار کریمی", "09121000005", "confirmed"],
+    ["۱۱:۳۰", "s2", "d1", "رضا قاسمی", "09121000006", "requested"],
+    ["۱۲:۰۰", "s1", "d1", "الهام صادقی", "09121000007", "no_show"],
+    ["۱۲:۳۰", "s1", "d2", "امیر توکلی", "09121000008", "confirmed"]
+  ];
+  return base.map(([t, sid, did, name, phone, st], i) => {
+    const s = SERVICES.find((x) => x.id === sid);
+    return {
+      id: "A" + (1001 + i), code: "CL-" + (4201 + i), at: t, date: todayISO(), serviceId: sid, doctorId: did,
+      name, phone, state: st, note: st === "closed" ? "فشار ۱۲ روی ۸، نسخهٔ تکرار" : "",
+      history: [{ at: Date.now() - (9 - i) * 3600e3, by: "پذیرش", from: "-", to: "requested" }]
+    };
+  });
+};
+const load = () => { try { const v = JSON.parse(localStorage.getItem(KEY)); return v && v.appts ? v : { appts: seed(), log: [] }; } catch { return { appts: seed(), log: [] }; } };
+const DB = load();
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch {} };
+let ROLE = "owner", FILTER = "", Q = "", SESSION = { phone: "" };
+
+/* ---------- process ---------- */
+const byId = (id) => DB.appts.find((a) => a.id === id);
+const serviceOf = (a) => SERVICES.find((s) => s.id === a.serviceId);
+const doctorOf = (a) => DOCTORS.find((d) => d.id === a.doctorId);
+
+function allowed(a, to, role) {
+  if (role === "patient") return (a.state === "requested" || a.state === "confirmed" || a.state === "deposit") && to === "cancelled";
+  if (role === "staff" || role === "owner") {
+    switch (`${a.state}->${to}`) {
+      case "requested->confirmed": return true;
+      case "requested->cancelled": return true;
+      case "confirmed->deposit": return serviceOf(a)?.deposit > 0;
+      case "confirmed->arrived": return !(serviceOf(a)?.deposit > 0);
+      case "deposit->arrived": return true;
+      case "deposit->cancelled": return true;
+      case "arrived->visiting": return true;
+      case "visiting->followup": return true;
+      case "followup->closed": return true;
+      case "confirmed->no_show": return true;
+      case "deposit->no_show": return true;
+      case "arrived->no_show": return false;
+      default: return false;
+    }
+  }
+  return false;
+}
+const ACTIONS = {
+  requested: [["confirmed", "تأیید نوبت", "pri"], ["cancelled", "لغو", "danger"]],
+  confirmed: [["deposit", "درخواست بیعانه"], ["arrived", "ثبت حضور"], ["no_show", "غیبت"], ["cancelled", "لغو", "danger"]],
+  deposit: [["arrived", "بیعانه رسید"], ["no_show", "غیبت"], ["cancelled", "لغو", "danger"]],
+  arrived: [["visiting", "شروع ویزیت", "pri"]],
+  visiting: [["followup", "ثبت پیگیری", "pri"]],
+  followup: [["closed", "بستن پرونده", "pri"]],
+  closed: [], no_show: [["followup", "پیگیری غیبت"]], cancelled: []
+};
+function move(id, to, role = ROLE, note = "") {
+  const a = byId(id); if (!a) return;
+  if (!allowed(a, to, role)) return toast("این گذار برای این نقش مجاز نیست");
+  if (to === "followup" && !note && a.state === "visiting") note = a.note || "شرح ویزیت ثبت شد";
+  const from = a.state; a.state = to;
+  if (note) a.note = note;
+  a.history.push({ at: Date.now(), by: role === "patient" ? "بیمار" : role === "owner" ? "مدیر" : "پذیرش", from, to });
+  DB.log.unshift({ at: Date.now(), t: `${a.name} · ${STATES[from].t} ← ${STATES[to].t}`, who: role });
+  save(); draw();
+  if ($("#drawer").classList.contains("on")) openDrawer(id);
+}
+
+/* ---------- helpers ---------- */
+function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("on"), 2300); }
+const chip = (k, t) => `<span class="chip ${k}">${t}</span>`;
+const stChip = (a) => chip(STATES[a.state].c, STATES[a.state].t);
+function stats() {
+  const list = DB.appts;
+  const today = list.filter((a) => a.date === todayISO());
+  const closed = today.filter((a) => a.state === "closed");
+  const noshow = today.filter((a) => a.state === "no_show");
+  const rev = closed.reduce((s, a) => s + (serviceOf(a)?.price || 0), 0);
+  const capacity = 16;
+  return { today, closed, noshow, rev, occ: Math.round((today.filter((a) => !["cancelled", "no_show", "requested"].includes(a.state)).length / capacity) * 100) };
+}
+
+/* ---------- views ---------- */
+function viewOwner() {
+  const s = stats();
+  const acts = [
+    ["requested", "تأیید نوبت‌های تازه", "قفل ورود به ویزیت"],
+    ["deposit", "گرفتن بیعانه", "بدون بیعانه، حضور ثبت نمی‌شود"],
+    ["arrived", "شروع ویزیت", "پزشک آماده است"],
+    ["visiting", "بستن ویزیت", "شرح ویزیت لازم است"],
+    ["no_show", "پیگیری غیبت", "۴۸ ساعت"]
+  ];
+  const counts = Object.fromEntries(acts.map(([k]) => [k, s.today.filter((a) => a.state === k).length]));
+  return `
+  <section class="cl-kpis">
+    ${[["نوبت امروز", P(s.today.length), "از ۱۶ ظرفیت", "calendar"], ["غیبت", P(s.noshow.length), "نیاز به پیگیری", "user"],
+       ["درآمد بسته‌شده", grp(s.rev), "تومان", "wallet"], ["اشغال", P(s.occ) + "٪", "تا این لحظه", "chart"]]
+      .map(([l, v, d, ic]) => `<article class="cl-k"><span class="l">${icon(ic)}${l}</span><b>${v}</b><span class="d">${d}</span></article>`).join("")}
+  </section>
+  <section class="cl-grid" style="margin-top:12px">
+    <article class="cl-card"><header class="cl-ch"><b>کارهای امروز</b><small>فقط گذارهای مجاز</small><span class="sp"></span><span class="chip info">${P(s.today.length)} نوبت</span></header>
+      <div class="cl-body"><div class="cl-list">${acts.map(([k, title, hint]) => `<div class="it"><span class="av">${icon("clock")}</span><span class="tx"><b>${title}</b><small>${hint}</small></span><span class="v">${P(counts[k])} مورد</span></div>`).join("")}</div></div></article>
+    <article class="cl-card"><header class="cl-ch"><b>بار پزشکان</b><small>امروز</small></header>
+      <div class="cl-body"><div class="cl-list">${DOCTORS.map((d) => {
+        const list = s.today.filter((a) => a.doctorId === d.id); const done = list.filter((a) => ["closed", "followup"].includes(a.state)).length;
+        return `<div class="it"><span class="av">${d.n.slice(0, 1)}</span><span class="tx"><b>${d.n}</b><small>${d.spec} · ${P(done)} از ${P(list.length)} انجام‌شده</small></span><span class="v">${P(Math.round((done / Math.max(list.length, 1)) * 100))}٪</span></div>`;
+      }).join("")}</div></div></article>
+    <article class="cl-card"><header class="cl-ch"><b>تیم ایجنت مطب</b><small>با شرح وظیفه</small></header>
+      <div class="cl-body"><div class="cl-team">${TEAM.map((a, i) => `<div class="cl-agent"><div class="top"><span class="av">${a.n.slice(0, 1)}</span><span class="id"><b>${a.n}</b><small>${a.r}</small></span>
+        <button class="sw" role="switch" aria-pressed="${a.on}" data-team="${i}" aria-label="${a.n}"></button></div>
+        <dl><dt>محرک</dt><dd>${a.trig}</dd><dt>محدودیت</dt><dd>${a.guard}</dd><dt>مهلت</dt><dd>${a.sla}</dd></dl>
+        <div style="font-size:9.5px;font-weight:900;color:${a.auto ? "var(--ok)" : "var(--mute)"}">${a.auto ? "خودکار" : "با تأیید انسان"}</div></div>`).join("")}</div></div></article>
+    <article class="cl-card"><header class="cl-ch"><b>لاگ</b><small>چه کسی، چه زمانی</small></header>
+      <div class="cl-body"><div class="cl-log">${DB.log.length ? DB.log.slice(0, 30).map((x) => `<div class="it"><i></i><span>${x.t}</span><span class="t">${x.who}</span></div>`).join("") : `<div class="cl-empty">هنوز رویدادی نیست</div>`}</div></div></article>
+  </section>`;
+}
+
+function viewStaff() {
+  const today = DB.appts.filter((a) => a.date === todayISO());
+  let list = today.filter((a) => !FILTER || a.state === FILTER);
+  if (Q) list = list.filter((a) => (a.name + a.phone + a.code).includes(Q));
+  list = [...list].sort((a, b) => a.at.localeCompare(b.at));
+  return `
+  <section class="cl-grid">
+    <article class="cl-card"><header class="cl-ch"><b>صف امروز</b><small>${P(list.length)} نوبت</small><span class="sp"></span>
+      <button class="cl-btn pri" id="newAppt">${icon("plus")} نوبت تازه</button></header>
+      <div class="cl-body">
+        <div class="cl-f"><input id="q" placeholder="نام، موبایل یا کد…" value="${Q}">
+          <select id="flt"><option value="">همهٔ وضعیت‌ها</option>${Object.entries(STATES).map(([k, v]) => `<option value="${k}" ${FILTER === k ? "selected" : ""}>${v.t}</option>`).join("")}</select></div>
+        ${list.length ? `<div class="cl-queue">${list.map((a) => `<div class="cl-row" data-a="${a.id}" role="button" tabindex="0">
+          <span class="tm">${fa(a.at)}</span>
+          <span class="who"><b>${a.name}</b><small>${serviceOf(a)?.n} · ${doctorOf(a)?.n}</small></span>
+          <span>${stChip(a)}</span></div>`).join("")}</div>` : `<div class="cl-empty">نوبتی با این فیلتر نیست.</div>`}
+      </div></article>
+    <div class="cl-side">
+      <article class="cl-card"><header class="cl-ch"><b>راهنمای گذار</b><small>فقط دکمهٔ مجاز</small></header>
+        <div class="cl-body"><div class="cl-note">درخواست ← تأیید ← بیعانه (اگر خدمت بیعانه دارد) ← حضور ← ویزیت ← پیگیری ← بسته.
+        «حضور» تا بیعانه نرسیده ممکن نیست؛ «ویزیت» تا حضور ثبت نشده ممکن نیست. دکمهٔ غیرمجاز ساخته نمی‌شود.</div></div></article>
+      <article class="cl-card"><header class="cl-ch"><b>امروز</b><small>خلاصه</small></header>
+        <div class="cl-body"><div class="cl-list">${[["درخواست", "requested"], ["تأییدشده", "confirmed"], ["بیعانه", "deposit"], ["حاضر", "arrived"], ["در ویزیت", "visiting"]].map(([t, k]) => {
+          const n = today.filter((a) => a.state === k).length;
+          return `<div class="it"><span class="tx"><b>${t}</b></span><span class="v">${P(n)}</span></div>`;
+        }).join("")}</div></div></article>
+    </div>
+  </section>`;
+}
+
+function slotsFor(doctorId, date) {
+  const taken = new Set(DB.appts.filter((a) => a.doctorId === doctorId && a.date === date && a.state !== "cancelled").map((a) => a.at));
+  const out = [];
+  for (let h = 9; h <= 16; h++) for (const m of [0, 30]) { const t = `${pad(h)}:${pad(m)}`; if (!taken.has(t)) out.push(t); }
+  return out;
+}
+function viewPatient() {
+  const s = { serviceId: "s1", doctorId: "d1", date: todayISO(), at: "", name: "", phone: "" };
+  const mine = SESSION.phone ? DB.appts.filter((a) => a.phone === SESSION.phone) : [];
+  return `
+  <section class="cl-grid">
+    <article class="cl-card"><header class="cl-ch"><b>نوبت بگیر</b><small>سه گام، بدون تماس تلفنی</small></header>
+      <div class="cl-body"><form class="cl-form" id="book">
+        <label>خدمت<select name="serviceId">${SERVICES.map((x) => `<option value="${x.id}">${x.n} · ${money(x.price)}${x.deposit ? ` · بیعانه ${money(x.deposit)}` : ""}</option>`).join("")}</select></label>
+        <div class="cl-2"><label>پزشک<select name="doctorId">${DOCTORS.map((d) => `<option value="${d.id}">${d.n} · ${d.spec}</option>`).join("")}</select></label>
+        <label>تاریخ<input type="date" name="date" value="${todayISO()}" min="${todayISO()}"></label></div>
+        <label>ساعت آزاد<div class="cl-slots" id="slots"></div></label>
+        <div class="cl-2"><label>نام و نام خانوادگی<input name="name" required minlength="3" placeholder="مثلاً سارا موسوی"></label>
+        <label>موبایل<input name="phone" required dir="ltr" inputmode="tel" placeholder="09xxxxxxxxx"></label></div>
+        <button class="cl-btn pri" type="submit" style="height:38px">ثبت درخواست نوبت</button>
+        <p class="cl-note">درخواست ثبت می‌شود؛ پذیرش تأیید می‌کند. اگر خدمت بیعانه دارد، جای شما تا پرداخت نگه داشته می‌شود.</p>
+      </form></div></article>
+    <div class="cl-side">
+      <article class="cl-card"><header class="cl-ch"><b>نوبت‌های من</b><small>${mine.length ? P(mine.length) + " نوبت" : "با همان موبایل"}</small></header>
+        <div class="cl-body">${mine.length ? `<div class="cl-list">${mine.map((a) => `<div class="it" data-a="${a.id}" role="button" tabindex="0"><span class="tx"><b>${serviceOf(a)?.n}</b><small>${fa(a.date)} · ${fa(a.at)} · ${doctorOf(a)?.n}</small></span>${stChip(a)}</div>`).join("")}</div>` : `<div class="cl-empty">هنوز نوبتی با این شماره ثبت نشده.</div>`}</div></article>
+      <article class="cl-card"><header class="cl-ch"><b>چه چیزی همراه بیاور</b></header><div class="cl-body"><div class="cl-note">کارت بیمه، مدارک قبلی و فهرست داروها. برای کنترل فشار و قند، ناشتا بودن لازم نیست مگر پزشک گفته باشد.</div></div></article>
+    </div>
+  </section>`;
+}
+
+function wire() {
+  const tabs = $("#tabs");
+  tabs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.v === ROLE)));
+  if (ROLE === "owner") {
+    $$("[data-team]").forEach((b) => b.addEventListener("click", () => { const i = +b.dataset.team; TEAM[i].on = !TEAM[i].on; b.setAttribute("aria-pressed", String(TEAM[i].on)); toast(TEAM[i].on ? "ایجنت روشن شد" : "ایجنت خاموش شد"); }));
+  }
+  if (ROLE === "staff") {
+    $("#newAppt")?.addEventListener("click", () => openNew());
+    $("#q")?.addEventListener("input", (e) => { Q = e.target.value; draw(); });
+    $("#flt")?.addEventListener("change", (e) => { FILTER = e.target.value; draw(); });
+    $$("[data-a]").forEach((r) => { r.addEventListener("click", () => openDrawer(r.dataset.a)); r.addEventListener("keydown", (e) => { if (e.key === "Enter") openDrawer(r.dataset.a); }); });
+  }
+  if (ROLE === "patient") {
+    const paintSlots = () => {
+      const f = $("#book"); if (!f) return;
+      const d = f.doctorId.value, date = f.date.value;
+      const free = slotsFor(d, date);
+      $("#slots").innerHTML = free.map((t) => `<button class="cl-slot" type="button" data-slot="${t}" aria-pressed="false">${fa(t)}</button>`).join("");
+    };
+    const f = $("#book");
+    f.doctorId.addEventListener("change", paintSlots);
+    f.date.addEventListener("change", paintSlots);
+    paintSlots();
+    $("#slots").addEventListener("click", (e) => { const b = e.target.closest("[data-slot]"); if (!b) return; $$("#slots .cl-slot").forEach((x) => x.setAttribute("aria-pressed", "false")); b.setAttribute("aria-pressed", "true"); });
+    f.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const slot = $("#slots [aria-pressed=true]");
+      if (!slot) return toast("یک ساعت آزاد انتخاب کن");
+      if (!/^09\d{9}$/.test(f.phone.value.trim())) return toast("موبایل باید ۱۱ رقم و با ۰۹ شروع شود");
+      const id = "A" + Date.now().toString().slice(-6);
+      DB.appts.push({ id, code: "CL-" + id.slice(-4), at: slot.dataset.slot, date: f.date.value, serviceId: f.serviceId.value,
+        doctorId: f.doctorId.value, name: f.name.value.trim(), phone: f.phone.value.trim(), state: "requested", note: "",
+        history: [{ at: Date.now(), by: "بیمار", from: "-", to: "requested" }] });
+      SESSION.phone = f.phone.value.trim();
+      DB.log.unshift({ at: Date.now(), t: `${f.name.value.trim()} · درخواست نوبت`, who: "بیمار" });
+      save(); toast("درخواست ثبت شد؛ پذیرش تأیید می‌کند"); draw();
+    });
+    $$("[data-a]").forEach((r) => r.addEventListener("click", () => openDrawer(r.dataset.a)));
+  }
+}
+
+function draw() {
+  sessionStorage.setItem("rkClinicRole", ROLE);
+  const V = { owner: viewOwner, staff: viewStaff, patient: viewPatient };
+  $("#view").innerHTML = V[ROLE]();
+  $("#sub").textContent = ROLE === "owner" ? "صاحب مطب · عدد، صف و تیم" : ROLE === "staff" ? "پذیرش · صف امروز و گذارهای مجاز" : "پیش‌نمایش بیمار · همان چیزی که مشتری می‌بیند";
+  paintIcons($("#view"));
+  wire();
+}
+function paintIcons(root) { root.querySelectorAll("[data-ic]").forEach((el) => { if (!el.dataset.done) { el.innerHTML = icon(el.dataset.ic); el.dataset.done = "1"; } }); }
+
+/* ---------- drawer ---------- */
+function openDrawer(id) {
+  const a = byId(id); if (!a) return;
+  const acts = (ACTIONS[a.state] || []).filter(([to]) => allowed(a, to, ROLE));
+  $("#dTitle").textContent = `${a.name} · ${a.code}`;
+  $("#dBody").innerHTML = `
+    <div>${stChip(a)} <span style="font-size:10.5px;color:var(--mute);margin-inline-start:6px">${fa(a.date)} · ${fa(a.at)}</span></div>
+    <dl class="cl-kv"><dt>خدمت</dt><dd>${serviceOf(a)?.n} · ${money(serviceOf(a)?.price)}</dd>
+      <dt>پزشک</dt><dd>${doctorOf(a)?.n} · ${doctorOf(a)?.spec}</dd>
+      <dt>موبایل</dt><dd><bdi>${a.phone}</bdi></dd>
+      <dt>بیعانه</dt><dd>${serviceOf(a)?.deposit ? money(serviceOf(a).deposit) : "ندارد"}</dd>
+      <dt>یادداشت</dt><dd>${a.note || "—"}</dd></dl>
+    ${acts.length ? `<div class="cl-actions">${acts.map(([to, label, kind]) => `<button class="cl-btn ${kind || ""}" data-go="${to}">${label}</button>`).join("")}</div>` : `<div class="cl-note">این نوبت در وضعیت نهایی است یا نقش تو اجازهٔ گذار ندارد.</div>`}
+    <div><b style="font-size:11.5px">تاریخچه</b><div class="cl-hist">${a.history.map((h) => `<div class="h"><b>${h.from === "-" ? "ثبت" : STATES[h.from]?.t} ← ${STATES[h.to]?.t}</b><small>${h.by} · ${new Date(h.at).toLocaleString("fa-IR")}</small></div>`).join("")}</div></div>`;
+  $("#drawer").classList.add("on"); $("#drawer").setAttribute("aria-hidden", "false"); $("#scrim").classList.add("on");
+  paintIcons($("#dBody"));
+  $("#dBody").querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => move(id, b.dataset.go)));
+}
+function closeDrawer() { $("#drawer").classList.remove("on"); $("#drawer").setAttribute("aria-hidden", "true"); $("#scrim").classList.remove("on"); }
+$("#dX").addEventListener("click", closeDrawer);
+$("#scrim").addEventListener("click", closeDrawer);
+
+function openNew() {
+  $("#dTitle").textContent = "نوبت تازه";
+  $("#dBody").innerHTML = `<form class="cl-form" id="nf">
+    <label>نام بیمار<input name="name" required minlength="3"></label>
+    <label>موبایل<input name="phone" required dir="ltr" placeholder="09xxxxxxxxx"></label>
+    <label>خدمت<select name="serviceId">${SERVICES.map((x) => `<option value="${x.id}">${x.n}</option>`).join("")}</select></label>
+    <label>پزشک<select name="doctorId">${DOCTORS.map((d) => `<option value="${d.id}">${d.n}</option>`).join("")}</select></label>
+    <div class="cl-2"><label>ساعت<input name="at" required placeholder="۱۰:۳۰"></label><label>تاریخ<input name="date" type="date" value="${todayISO()}"></label></div>
+    <button class="cl-btn pri" type="submit" style="height:36px">ثبت نوبت</button></form>`;
+  $("#drawer").classList.add("on"); $("#scrim").classList.add("on");
+  $("#nf").addEventListener("submit", (e) => {
+    e.preventDefault(); const f = new FormData(e.target);
+    const at = String(f.get("at")).replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+    if (!/^\d{2}:\d{2}$/.test(at)) return toast("ساعت را مثل ۱۰:۳۰ بنویس");
+    const id = "A" + Date.now().toString().slice(-6);
+    DB.appts.push({ id, code: "CL-" + id.slice(-4), at, date: String(f.get("date")), serviceId: String(f.get("serviceId")),
+      doctorId: String(f.get("doctorId")), name: String(f.get("name")).trim(), phone: String(f.get("phone")).trim(),
+      state: "requested", note: "", history: [{ at: Date.now(), by: "پذیرش", from: "-", to: "requested" }] });
+    save(); DB.log.unshift({ at: Date.now(), t: `${f.get("name")} · نوبت تازه`, who: "پذیرش" }); save();
+    closeDrawer(); toast("نوبت ثبت شد"); draw();
+  });
+}
+
+/* ---------- boot ---------- */
+const saved = sessionStorage.getItem("rkClinicRole");
+if (["owner", "staff", "patient"].includes(saved)) ROLE = saved;
+$("#tabs").innerHTML = [["owner", "صاحب مطب", "star"], ["staff", "پذیرش", "user"], ["patient", "پیش‌نمایش بیمار", "eye"]]
+  .map(([id, n, ic]) => `<button type="button" role="tab" data-v="${id}">${icon(ic)}${n}</button>`).join("");
+$("#tabs").addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (b) { ROLE = b.dataset.v; closeDrawer(); draw(); } });
+superAdmin({ page: "مطب" });
+draw();
 </script>
 </body>
 </html>
