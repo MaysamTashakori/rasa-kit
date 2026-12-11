@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark" data-palette="lapis"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مسابقه · ثبت‌نام، ظرفیت، نتیجه</title>
+<link rel="icon" href="../brand/rasa-symbol-light.svg"><link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="../kit/rasa.css"><link rel="stylesheet" href="../kit/dash.css">
+<style>
+.sp2{--gap:12px}.sp2-tabs{display:flex;gap:4px;overflow:auto;scrollbar-width:none;padding:4px;border-radius:14px;border:1px solid var(--line);background:var(--bg-2)}
+.sp2-tabs button{flex:none;height:36px;padding-inline:13px;border:0;border-radius:10px;background:none;color:var(--mute);font:inherit;font-size:12.5px;font-weight:900;cursor:pointer;white-space:nowrap}
+.sp2-tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 10px -6px #0006}
+.sp2-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}@media(max-width:900px){.sp2-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sp2-k{display:grid;gap:3px;padding:12px 13px;border-radius:14px;border:1px solid var(--line);background:var(--card);min-width:0}
+.sp2-k .l{font-size:11.5px;font-weight:900;color:var(--mute);display:flex;gap:6px;align-items:center}.sp2-k .l svg{width:14px;height:14px;color:var(--pri)}
+.sp2-k b{font-size:21px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}.sp2-k .d{font-size:10.5px;color:var(--mute);font-weight:800}
+.sp2-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;align-items:start}@media(max-width:1000px){.sp2-grid{grid-template-columns:1fr}}
+.sp2-card{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;min-width:0}
+.sp2-ch{display:flex;align-items:center;gap:8px;padding:11px 13px;border-block-end:1px solid var(--line);background:color-mix(in oklch,var(--bg-2) 70%,transparent)}
+.sp2-ch b{font-size:12.5px;font-weight:900}.sp2-ch small{font-size:10.5px;color:var(--mute)}.sp2-ch .sp{flex:1}
+.sp2-body{padding:12px}.sp2-list{display:grid;gap:6px}
+.sp2-it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 9px;border:1px solid var(--line);border-radius:10px;background:var(--bg-2);min-width:0}
+.sp2-it .tx{display:grid;gap:0;min-width:0;line-height:1.4}.sp2-it .tx b{font-size:11.5px;font-weight:900}.sp2-it .tx small{font-size:10px;color:var(--mute)}
+.chip{display:inline-flex;align-items:center;height:21px;padding-inline:7px;border-radius:6px;font-size:10px;font-weight:900;white-space:nowrap}
+.chip.ok{background:color-mix(in oklch,var(--ok) 16%,transparent);color:var(--ok)}.chip.wait{background:color-mix(in oklch,var(--warn) 18%,transparent);color:var(--warn)}
+.chip.bad{background:color-mix(in oklch,var(--bad) 15%,transparent);color:var(--bad)}.chip.info{background:color-mix(in oklch,var(--pri) 14%,transparent);color:var(--pri)}
+.chip.mute{background:var(--bg-2);color:var(--mute);border:1px solid var(--line)}
+.sp2-btn{height:34px;padding-inline:11px;border-radius:9px;border:1px solid var(--line);background:var(--bg-2);font-size:11.5px;font-weight:900}
+.sp2-btn.pri{background:var(--grad-live);color:var(--pri-ink);border-color:transparent}.sp2-btn:disabled{opacity:.4;cursor:not-allowed}
+.sp2-note{font-size:10.5px;color:var(--mute);line-height:1.8}.sp2-empty{padding:22px 8px;text-align:center;color:var(--mute);font-size:12px}
+.sp2-drawer{position:fixed;inset-block:0;inset-inline-start:0;z-index:150;width:min(420px,100vw);display:flex;flex-direction:column;background:var(--card);border-inline-end:1px solid var(--line);box-shadow:40px 0 90px -50px #000c;translate:-102% 0;transition:translate .25s cubic-bezier(.23,1,.32,1);visibility:hidden}
+.sp2-drawer.on{translate:0 0;visibility:visible}.sp2-dh{display:flex;align-items:center;gap:8px;padding:12px 14px;border-block-end:1px solid var(--line);background:var(--bg-2)}.sp2-dh b{font-size:13px}
+.sp2-dh .x{margin-inline-start:auto;width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}.sp2-dh .x svg{width:15px;height:15px}
+.sp2-db{flex:1;overflow:auto;padding:12px 14px;display:grid;gap:10px;align-content:start}.sp2-kv{display:grid;grid-template-columns:80px minmax(0,1fr);gap:5px 8px;font-size:12px}.sp2-kv dt{color:var(--mute);font-weight:900}.sp2-kv dd{margin:0}
+.sp2-hist{display:grid;border-inline-start:1px dashed var(--line);padding-inline-start:10px;margin-inline-start:4px}.sp2-hist .h{padding-block:4px;font-size:11px}.sp2-hist .h small{display:block;color:var(--mute);font-size:10px}
+.sp2-scrim{position:fixed;inset:0;z-index:140;background:#0007;opacity:0;pointer-events:none;transition:.2s}.sp2-scrim.on{opacity:1;pointer-events:auto}
+.sp2-toast{position:fixed;inset-block-end:18px;inset-inline-end:18px;z-index:200;padding:9px 13px;border-radius:11px;background:var(--ink);color:var(--bg);font-size:12px;font-weight:900;opacity:0;translate:0 8px;transition:.2s;pointer-events:none}.sp2-toast.on{opacity:1;translate:0 0}
+.sp2-form{display:grid;gap:8px}.sp2-form label{display:grid;gap:3px;font-size:11px;font-weight:800;color:var(--mute)}.sp2-form input,.sp2-form select{height:37px;padding-inline:9px;border-radius:9px;border:1px solid var(--line);background:var(--bg-2);font-size:12px;outline:none;color:var(--ink)}
+</style></head><body>
+<main class="rk-main rk-dash sp2" data-dash>
+ <header class="rk-page-head"><div class="rk-page-title"><span class="rk-title-mark"><i data-ic="target"></i></span>
+  <div><h1><span data-brand>مسابقات رسا</span> <span class="rk-grad">ثبت‌نام</span></h1><div class="rk-dash-sub"><i class="rk-dot"></i><span id="sub">ظرفیت، ثبت‌نام، نتیجه</span></div></div></div></header>
+ <nav class="sp2-tabs" role="tablist" id="tabs"></nav><div id="view" style="margin-top:12px"></div>
+</main>
+<div class="sp2-scrim" id="scrim"></div><aside class="sp2-drawer" id="drawer" aria-hidden="true"><div class="sp2-dh"><b id="dTitle">مسابقه</b><button class="x" id="dX"><span data-ic="x"></span></button></div><div class="sp2-db" id="dBody"></div></aside>
+<div class="sp2-toast" id="toast"></div>
+<script type="module">
+import { register, num } from "../kit/i18n.js";import { shell, icon } from "../kit/layout.js";
+import { DASH_NAV, DASH_TABS } from "../kit/dash.js";import { brandScope, brand, setBrand, applyBrand, superAdmin } from "../kit/branding.js";
+register({ fa:{ "sp2.brand":"مسابقات رسا" }, ar:{ "sp2.brand":"منافسات رسا" }, en:{ "sp2.brand":"Rasa Sport" } });
+shell({ active:"sport", nav:DASH_NAV, tabs:DASH_TABS, home:"index.html" });
+brandScope("sport"); if(!brand().name)setBrand({name:"مسابقات رسا",tagline:"ثبت‌نام و نتیجه",mark:"م"}); applyBrand();
+const $=(s)=>document.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const P=(n)=>num(n), fa=(s)=>String(s).replace(/[0-9]/g,(d)=>"۰۱۲۳۴۵۶۷۸۹"[+d]);
+const grp=(n)=>fa((Number(n)||0).toLocaleString("en-US").replace(/,/g,"٬")); const money=(n)=>grp(n)+" تومان";
+const ST={announced:{t:"اعلام",c:"mute"},registration:{t:"ثبت‌نام",c:"info"},closed:{t:"بسته",c:"wait"},running:{t:"در جریان",c:"ok"},finished:{t:"پایان",c:"mute"}};
+const NEXT={announced:["registration"],registration:["closed"],closed:["running"],running:["finished"],finished:[]};
+const KEY="rkSportDesk";
+const seed=()=>[{id:"R1",name:"دوی ۱۰ کیلومتر",date:"۲۲ آذر",cap:20,fee:350000,state:"registration",
+ regs:[{name:"سارا موسوی",phone:"09121000001"},{name:"علی رضایی",phone:"09121000002"},{name:"نگار احمدی",phone:"09121000003"}],history:[{at:Date.now()-3*864e5,by:"برگزارکننده",from:"—",to:"announced"},{at:Date.now()-2*864e5,by:"برگزارکننده",from:"announced",to:"registration"}]},
+ {id:"R2",name:"شنا ۱۰۰ متر",date:"۲۵ آذر",cap:12,fee:280000,state:"running",
+ regs:[{name:"رضا کریمی",phone:"09121000004",place:1},{name:"مریم توکلی",phone:"09121000005",place:2}],history:[{at:Date.now()-4*864e5,by:"برگزارکننده",from:"—",to:"announced"},{at:Date.now()-3*864e5,by:"برگزارکننده",from:"announced",to:"registration"},{at:Date.now()-1*864e5,by:"برگزارکننده",from:"registration",to:"closed"},{at:Date.now()-3*36e5,by:"برگزارکننده",from:"closed",to:"running"}]}];
+const load=()=>{try{const v=JSON.parse(localStorage.getItem(KEY));return v&&v.comps?v:{comps:seed(),log:[]};}catch{return {comps:seed(),log:[]};}};
+const DB=load();const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB));}catch{}};
+let ROLE="owner";
+const toast=(t)=>{const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove("on"),2300);};
+const chip=(k,t)=>`<span class="chip ${k}">${t}</span>`;
+function paintIcons(root=document){$$("[data-ic]",root).forEach((el)=>{if(!el.dataset.done){el.innerHTML=icon(el.dataset.ic);el.dataset.done="1";}});}
+function move(id,to){const c=DB.comps.find((x)=>x.id===id);if(!c)return;if(!NEXT[c.state].includes(to))return toast("این گذار مجاز نیست");
+ if(to==="running"&&!c.regs.length)return toast("بدون ثبت‌نام، مسابقه شروع نمی‌شود");
+ const from=c.state;c.state=to;c.history.push({at:Date.now(),by:"برگزارکننده",from,to});save();draw();if($("#drawer").classList.contains("on"))openComp(id);}
+const stats=()=>{const regs=DB.comps.reduce((s,c)=>s+c.regs.length,0);return {comps:DB.comps.length,regs,rev:DB.comps.reduce((s,c)=>s+c.regs.length*c.fee,0),fill:Math.round((regs/(DB.comps.reduce((s,c)=>s+c.cap,0)||1))*100)};};
+function viewOwner(){const s=stats();return `<section class="sp2-kpis">${[["مسابقه",P(s.comps),"امروز","target"],["ثبت‌نام",P(s.regs),"نفر","users"],["ظرفیت",P(s.fill)+"٪","پرشدگی","chart"],["درآمد",money(s.rev).replace(" تومان",""),"تومان","wallet"]].map(([l,v,d,ic])=>`<article class="sp2-k"><span class="l">${icon(ic)}${l}</span><b>${v}</b><span class="d">${d}</span></article>`).join("")}</section>
+ <section class="sp2-grid" style="margin-top:12px"><article class="sp2-card"><header class="sp2-ch"><b>مسابقه‌ها</b><small>ظرفیت و وضعیت</small></header><div class="sp2-body"><div class="sp2-list">${DB.comps.map((c)=>`<div class="sp2-it" data-c="${c.id}" role="button" tabindex="0"><span class="tx"><b>${c.name}</b><small>${c.date} · ${P(c.regs.length)} از ${P(c.cap)} نفر</small></span>${chip(ST[c.state].c,ST[c.state].t)}</div>`).join("")}</div></div></article>
+ <article class="sp2-card"><header class="sp2-ch"><b>قاعده</b></header><div class="sp2-body"><div class="sp2-note">ثبت‌نام فقط تا ظرفیت و تا وقتی در وضعیت ثبت‌نام است. شروع مسابقه بدون ثبت‌نام ممکن نیست. نتیجه فقط پس از شروع ثبت می‌شود.</div></div></article></section>`;}
+function viewJudge(){return `<section class="sp2-grid"><article class="sp2-card"><header class="sp2-ch"><b>داوری</b><small>ثبت نتیجه</small></header><div class="sp2-body"><div class="sp2-list">${DB.comps.filter((c)=>["running","finished"].includes(c.state)).map((c)=>`<div class="sp2-it"><span class="tx"><b>${c.name}</b><small>${ST[c.state].t}</small></span><button class="sp2-btn" data-j="${c.id}">نتیجه</button></div>`).join("")||`<div class="sp2-empty">مسابقهٔ در جریانی نیست.</div>`}</div></div></article></section>`;}
+function viewAthlete(){return `<section class="sp2-grid"><article class="sp2-card"><header class="sp2-ch"><b>ثبت‌نام</b><small>فقط تا ظرفیت</small></header><div class="sp2-body"><div class="sp2-list">${DB.comps.map((c)=>{const full=c.regs.length>=c.cap;const open=c.state==="registration"&&!full;return `<div class="sp2-it"><span class="tx"><b>${c.name}</b><small>${c.date} · ${money(c.fee)} · ${P(c.regs.length)}/${P(c.cap)}</small></span>${open?`<button class="sp2-btn pri" data-reg="${c.id}">ثبت‌نام</button>`:chip(full?"bad":"mute",full?"ظرفیت پر":ST[c.state].t)}</div>`;}).join("")}</div></div></article></section>`;}
+function draw(){sessionStorage.setItem("rkSportRole",ROLE);const V={owner:viewOwner,judge:viewJudge,athlete:viewAthlete};$("#view").innerHTML=V[ROLE]();
+ $("#sub").textContent=ROLE==="owner"?"برگزارکننده · ظرفیت و درآمد":ROLE==="judge"?"داور · ثبت نتیجه":"پیش‌نمایش ورزشکار · ثبت‌نام";paintIcons($("#view"));
+ if(ROLE==="owner")$$("[data-c]").forEach((r)=>{r.addEventListener("click",()=>openComp(r.dataset.c));r.addEventListener("keydown",(e)=>{if(e.key==="Enter")openComp(r.dataset.c);});});
+ if(ROLE==="judge")$$("[data-j]").forEach((b)=>b.addEventListener("click",()=>openComp(b.dataset.j,true)));
+ if(ROLE==="athlete")$$("[data-reg]").forEach((b)=>b.addEventListener("click",()=>{const c=DB.comps.find((x)=>x.id===b.dataset.reg);const name=prompt("نام و نام خانوادگی");if(!name||name.trim().length<3)return toast("نام لازم است");
+  if(c.state!=="registration")return toast("ثبت‌نام بسته است");if(c.regs.length>=c.cap)return toast("ظرفیت پر است");
+  c.regs.push({name:name.trim(),phone:""});save();toast("ثبت‌نام شد");draw();}));}
+function openComp(id,judge){const c=DB.comps.find((x)=>x.id===id);if(!c)return;$("#dTitle").textContent=c.name;
+ $("#dBody").innerHTML=`<div>${chip(ST[c.state].c,ST[c.state].t)} <span style="font-size:10.5px;color:var(--mute)">${c.date}</span></div>
+ <dl class="sp2-kv"><dt>ظرفیت</dt><dd>${P(c.regs.length)} از ${P(c.cap)}</dd><dt>ورودی</dt><dd>${money(c.fee)}</dd><dt>درآمد</dt><dd>${money(c.regs.length*c.fee)}</dd></dl>
+ ${judge?`<div class="sp2-form">${c.regs.map((r,i)=>`<label>${r.name}<select data-place="${i}">${[1,2,3].map((p)=>`<option value="${p}" ${r.place===p?"selected":""}>مقام ${P(p)}</option>`).join("")}</select></label>`).join("")}<button class="sp2-btn pri" id="saveRes">ثبت نتیجه</button></div>`
+ :`<div style="display:flex;gap:6px;flex-wrap:wrap">${(NEXT[c.state]||[]).map((to)=>`<button class="sp2-btn ${to==="running"?"pri":""}" data-go="${to}">${ST[to].t}</button>`).join("")}</div>
+ <div><b style="font-size:11.5px">ثبت‌نام‌ها</b><div class="sp2-list" style="margin-top:4px">${c.regs.length?c.regs.map((r)=>`<div class="sp2-it"><span class="tx"><b>${r.name}</b><small>${r.place?`مقام ${P(r.place)}`:"بدون نتیجه"}</small></span></div>`).join(""):`<div class="sp2-empty">هنوز کسی ثبت‌نام نکرده.</div>`}</div></div>`}
+ <div><b style="font-size:11.5px">تاریخچه</b><div class="sp2-hist">${c.history.map((h)=>`<div class="h"><b>${h.from==="—"?"ثبت":ST[h.from]?.t} ← ${ST[h.to]?.t}</b><small>${h.by} · ${new Date(h.at).toLocaleString("fa-IR")}</small></div>`).join("")}</div></div>`;
+ $("#drawer").classList.add("on");$("#scrim").classList.add("on");paintIcons($("#dBody"));
+ $$("[data-go]",$("#dBody")).forEach((b)=>b.addEventListener("click",()=>move(id,b.dataset.go)));
+ $("#saveRes")?.addEventListener("click",()=>{if(!["running","finished"].includes(c.state))return toast("نتیجه فقط پس از شروع");$$("[data-place]",$("#dBody")).forEach((s)=>{const i=+s.dataset.place;c.regs[i].place=+s.value;});save();toast("نتیجه ثبت شد");openComp(id,true);});}
+function closeDrawer(){$("#drawer").classList.remove("on");$("#scrim").classList.remove("on");}
+$("#dX").addEventListener("click",closeDrawer);$("#scrim").addEventListener("click",closeDrawer);
+const saved=sessionStorage.getItem("rkSportRole");if(["owner","judge","athlete"].includes(saved))ROLE=saved;
+$("#tabs").innerHTML=[["owner","برگزارکننده","star"],["judge","داور","user"],["athlete","پیش‌نمایش ورزشکار","eye"]].map(([id,n,ic])=>`<button type="button" role="tab" data-v="${id}">${icon(ic)}${n}</button>`).join("");
+$("#tabs").addEventListener("click",(e)=>{const b=e.target.closest("[data-v]");if(b){ROLE=b.dataset.v;closeDrawer();draw();}});
+superAdmin({page:"مسابقات"});draw();
+</script></body></html>

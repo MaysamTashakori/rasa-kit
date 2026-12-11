@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark" data-palette="lapis">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>باشگاه · عضویت و ورود</title>
+<link rel="icon" href="../brand/rasa-symbol-light.svg"><link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/rasa.css"><link rel="stylesheet" href="../kit/dash.css">
+<style>
+.gy{--gap:12px}
+.gy-tabs{display:flex;gap:4px;overflow:auto;scrollbar-width:none;padding:4px;border-radius:14px;border:1px solid var(--line);background:var(--bg-2)}
+.gy-tabs button{flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding-inline:13px;border:0;border-radius:10px;background:none;color:var(--mute);font:inherit;font-size:12.5px;font-weight:900;cursor:pointer;white-space:nowrap}
+.gy-tabs button svg{width:15px;height:15px}.gy-tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 10px -6px #0006}
+.gy-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}@media(max-width:900px){.gy-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gy-k{display:grid;gap:3px;padding:12px 13px;border-radius:14px;border:1px solid var(--line);background:var(--card);min-width:0}
+.gy-k .l{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:900;color:var(--mute)}.gy-k .l svg{width:14px;height:14px;color:var(--pri)}
+.gy-k b{font-size:22px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}.gy-k .d{font-size:10.5px;color:var(--mute);font-weight:800}
+.gy-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;align-items:start}@media(max-width:1000px){.gy-grid{grid-template-columns:1fr}}
+.gy-card{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;min-width:0}
+.gy-ch{display:flex;align-items:center;gap:8px;padding:11px 13px;border-block-end:1px solid var(--line);background:color-mix(in oklch,var(--bg-2) 70%,transparent)}
+.gy-ch b{font-size:12.5px;font-weight:900}.gy-ch small{font-size:10.5px;color:var(--mute)}.gy-ch .sp{flex:1}
+.gy-body{padding:12px}.gy-list{display:grid;gap:6px}
+.gy-it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 9px;border:1px solid var(--line);border-radius:10px;background:var(--bg-2);min-width:0}
+.gy-it .tx{display:grid;gap:0;min-width:0;line-height:1.4}.gy-it .tx b{font-size:11.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gy-it .tx small{font-size:10px;color:var(--mute)}
+.gy-it .v{font-size:10.5px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;height:21px;padding-inline:7px;border-radius:6px;font-size:10px;font-weight:900;white-space:nowrap}
+.chip.ok{background:color-mix(in oklch,var(--ok) 16%,transparent);color:var(--ok)}.chip.wait{background:color-mix(in oklch,var(--warn) 18%,transparent);color:var(--warn)}
+.chip.bad{background:color-mix(in oklch,var(--bad) 15%,transparent);color:var(--bad)}.chip.info{background:color-mix(in oklch,var(--pri) 14%,transparent);color:var(--pri)}
+.chip.mute{background:var(--bg-2);color:var(--mute);border:1px solid var(--line)}
+.gy-actions{display:flex;gap:6px;flex-wrap:wrap}.gy-btn{height:34px;padding-inline:11px;border-radius:9px;border:1px solid var(--line);background:var(--bg-2);font-size:11.5px;font-weight:900}
+.gy-btn.pri{background:var(--grad-live);color:var(--pri-ink);border-color:transparent}.gy-btn.danger{color:var(--bad);border-color:color-mix(in oklch,var(--bad) 40%,var(--line))}
+.gy-note{font-size:10.5px;color:var(--mute);line-height:1.8}.gy-empty{padding:22px 8px;text-align:center;color:var(--mute);font-size:12px}
+.gy-drawer{position:fixed;inset-block:0;inset-inline-start:0;z-index:150;width:min(420px,100vw);display:flex;flex-direction:column;background:var(--card);border-inline-end:1px solid var(--line);box-shadow:40px 0 90px -50px #000c;translate:-102% 0;transition:translate .25s cubic-bezier(.23,1,.32,1);visibility:hidden}
+.gy-drawer.on{translate:0 0;visibility:visible}.gy-dh{display:flex;align-items:center;gap:8px;padding:12px 14px;border-block-end:1px solid var(--line);background:var(--bg-2)}.gy-dh b{font-size:13px}
+.gy-dh .x{margin-inline-start:auto;width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}.gy-dh .x svg{width:15px;height:15px}
+.gy-db{flex:1;overflow:auto;padding:12px 14px;display:grid;gap:10px;align-content:start}
+.gy-kv{display:grid;grid-template-columns:76px minmax(0,1fr);gap:5px 8px;font-size:12px}.gy-kv dt{color:var(--mute);font-weight:900}.gy-kv dd{margin:0}
+.gy-hist{display:grid;border-inline-start:1px dashed var(--line);padding-inline-start:10px;margin-inline-start:4px}.gy-hist .h{padding-block:4px;font-size:11px}.gy-hist .h small{display:block;color:var(--mute);font-size:10px}
+.gy-scrim{position:fixed;inset:0;z-index:140;background:#0007;opacity:0;pointer-events:none;transition:.2s}.gy-scrim.on{opacity:1;pointer-events:auto}
+.gy-toast{position:fixed;inset-block-end:18px;inset-inline-end:18px;z-index:200;padding:9px 13px;border-radius:11px;background:var(--ink);color:var(--bg);font-size:12px;font-weight:900;opacity:0;translate:0 8px;transition:.2s;pointer-events:none}.gy-toast.on{opacity:1;translate:0 0}
+.gy-form{display:grid;gap:8px}.gy-form label{display:grid;gap:3px;font-size:11px;font-weight:800;color:var(--mute)}
+.gy-form input,.gy-form select{height:37px;padding-inline:9px;border-radius:9px;border:1px solid var(--line);background:var(--bg-2);font-size:12px;outline:none;color:var(--ink)}
+.gy-2{display:grid;grid-template-columns:1fr 1fr;gap:7px}@media(max-width:520px){.gy-2{grid-template-columns:1fr}}
+</style></head>
+<body>
+<main class="rk-main rk-dash gy" data-dash>
+ <header class="rk-page-head"><div class="rk-page-title"><span class="rk-title-mark"><i data-ic="target"></i></span>
+  <div><h1><span data-brand>باشگاه رسا</span> <span class="rk-grad">ورود</span></h1><div class="rk-dash-sub"><i class="rk-dot"></i><span id="sub">عضویت، ورود، تمدید</span></div></div></div></header>
+ <nav class="gy-tabs" role="tablist" id="tabs"></nav><div id="view" style="margin-top:12px"></div>
+</main>
+<div class="gy-scrim" id="scrim"></div>
+<aside class="gy-drawer" id="drawer" aria-hidden="true"><div class="gy-dh"><b id="dTitle">عضو</b><button class="x" id="dX"><span data-ic="x"></span></button></div><div class="gy-db" id="dBody"></div></aside>
+<div class="gy-toast" id="toast"></div>
+<script type="module">
+import { register, num } from "../kit/i18n.js";import { shell, icon } from "../kit/layout.js";
+import { DASH_NAV, DASH_TABS } from "../kit/dash.js";import { brandScope, brand, setBrand, applyBrand, superAdmin } from "../kit/branding.js";
+register({ fa:{ "gy.brand":"باشگاه رسا" }, ar:{ "gy.brand":"نادي رسا" }, en:{ "gy.brand":"Rasa Gym" } });
+shell({ active:"gym", nav:DASH_NAV, tabs:DASH_TABS, home:"index.html" });
+brandScope("gym"); if(!brand().name)setBrand({name:"باشگاه رسا",tagline:"عضویت و ورود",mark:"ب"}); applyBrand();
+const $=(s)=>document.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const P=(n)=>num(n), fa=(s)=>String(s).replace(/[0-9]/g,(d)=>"۰۱۲۳۴۵۶۷۸۹"[+d]);
+const grp=(n)=>fa((Number(n)||0).toLocaleString("en-US").replace(/,/g,"٬")); const money=(n)=>grp(n)+" تومان";
+const PLANS=[{id:"p1",n:"ماهانه",price:1200000,sessions:12},{id:"p2",n:"سه‌ماهه",price:3200000,sessions:36},{id:"p3",n:"روزانه",price:150000,sessions:1}];
+const ST={active:{t:"فعال",c:"ok"},trial:{t:"آزمایشی",c:"info"},frozen:{t:"منجمد",c:"wait"},expired:{t:"منقضی",c:"bad"}};
+const KEY="rkGymDesk";
+const seed=()=>[
+ {id:"G1",name:"سارا موسوی",phone:"09121000001",planId:"p1",left:8,state:"active",exp:"۱۴ دی",history:[{at:Date.now()-9*864e5,by:"پذیرش",from:"—",to:"active"}]},
+ {id:"G2",name:"علی رضایی",phone:"09121000002",planId:"p2",left:30,state:"active",exp:"۱۰ اسفند",history:[{at:Date.now()-20*864e5,by:"پذیرش",from:"—",to:"active"}]},
+ {id:"G3",name:"نگار احمدی",phone:"09121000003",planId:"p1",left:0,state:"expired",exp:"۲ آذر",history:[{at:Date.now()-40*864e5,by:"پذیرش",from:"—",to:"active"}]},
+ {id:"G4",name:"رضا کریمی",phone:"09121000004",planId:"p3",left:0,state:"trial",exp:"امروز",history:[{at:Date.now()-1*864e5,by:"مربی",from:"—",to:"trial"}]},
+ {id:"G5",name:"مریم توکلی",phone:"09121000005",planId:"p2",left:12,state:"frozen",exp:"۲۰ بهمن",history:[{at:Date.now()-15*864e5,by:"پذیرش",from:"—",to:"active"}]}
+];
+const load=()=>{try{const v=JSON.parse(localStorage.getItem(KEY));return v&&v.members?v:{members:seed(),log:[],checks:[]};}catch{return {members:seed(),log:[],checks:[]};}};
+const DB=load();const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB));}catch{}};
+let ROLE="owner";
+const toast=(t)=>{const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove("on"),2300);};
+const chip=(k,t)=>`<span class="chip ${k}">${t}</span>`;const planOf=(m)=>PLANS.find((p)=>p.id===m.planId);
+const stats=()=>{const act=DB.members.filter((m)=>m.state==="active");return {active:act.length,checks:DB.checks.filter((c)=>Date.now()-c.at<864e5).length,exp:DB.members.filter((m)=>m.state==="expired").length,rev:act.reduce((s,m)=>s+(planOf(m)?.price||0),0)};};
+function paintIcons(root=document){$$("[data-ic]",root).forEach((el)=>{if(!el.dataset.done){el.innerHTML=icon(el.dataset.ic);el.dataset.done="1";}});}
+function checkIn(id){const m=DB.members.find((x)=>x.id===id);if(!m)return;if(m.state!=="active")return toast("عضویت فعال نیست؛ تمدید لازم است");
+ if(m.left<=0)return toast("سهمیهٔ جلسات تمام شده");m.left--;if(m.left===0)m.state="expired";
+ DB.checks.unshift({at:Date.now(),id});DB.log.unshift({at:Date.now(),t:`${m.name} · ورود (${P(m.left)} جلسه مانده)`,who:"پذیرش"});save();draw();if($("#drawer").classList.contains("on"))openMember(id);}
+function renew(id){const m=DB.members.find((x)=>x.id===id);if(!m)return;const p=planOf(m);m.left+=p.sessions;m.state="active";m.exp="۳۰ روز بعد";m.history.push({at:Date.now(),by:"پذیرش",from:"expired",to:"active"});save();draw();toast("تمدید شد");}
+function viewOwner(){const s=stats();return `<section class="gy-kpis">
+ ${[["عضو فعال",P(s.active),"از "+P(DB.members.length),"users"],["ورود امروز",P(s.checks),"چک‌این","check"],["منقضی",P(s.exp),"نیاز به تمدید","clock"],["درآمد فعال",money(s.rev).replace(" تومان",""),"تومان","wallet"]].map(([l,v,d,ic])=>`<article class="gy-k"><span class="l">${icon(ic)}${l}</span><b>${v}</b><span class="d">${d}</span></article>`).join("")}</section>
+ <section class="gy-grid" style="margin-top:12px"><article class="gy-card"><header class="gy-ch"><b>اعضا</b><small>وضعیت و سهمیه</small></header><div class="gy-body"><div class="gy-list">${DB.members.map((m)=>`<div class="gy-it" data-m="${m.id}" role="button" tabindex="0"><span class="tx"><b>${m.n||m.name}</b><small>${planOf(m)?.n} · ${P(m.left)} جلسه مانده</small></span>${chip(ST[m.state].c,ST[m.state].t)}</div>`).join("")}</div></div></article>
+ <article class="gy-card"><header class="gy-ch"><b>لاگ</b><small>ورود و تمدید</small></header><div class="gy-body"><div class="gy-list">${DB.log.length?DB.log.slice(0,8).map((x)=>`<div class="gy-it"><span class="tx"><b>${x.t}</b><small>${new Date(x.at).toLocaleString("fa-IR")}</small></span><span class="v">${x.who}</span></div>`).join(""):`<div class="gy-empty">هنوز ورودی نیست</div>`}</div></div></article></section>`;}
+function viewStaff(){return `<section class="gy-grid"><article class="gy-card"><header class="gy-ch"><b>پذیرش</b><small>ورود با سهمیه</small></header><div class="gy-body"><div class="gy-list">${DB.members.map((m)=>`<div class="gy-it"><span class="tx"><b>${m.name}</b><small>${planOf(m)?.n} · ${ST[m.state].t}</small></span><span class="gy-actions"><button class="gy-btn ${m.state==="active"?"pri":""}" data-in="${m.id}" ${m.state!=="active"?"disabled":""}>ورود</button></span></div>`).join("")}</div></div></article>
+ <div style="display:grid;gap:12px"><article class="gy-card"><header class="gy-ch"><b>قاعده</b></header><div class="gy-body"><div class="gy-note">ورود فقط با عضویت فعال و سهمیهٔ باقی‌مانده. منقضی و منجمد باید اول تمدید شوند. هر ورود یک جلسه کم می‌کند.</div></div></article>
+ <article class="gy-card"><header class="gy-ch"><b>امروز</b></header><div class="gy-body"><div class="gy-list">${["active","trial","frozen","expired"].map((k)=>`<div class="gy-it"><span class="tx"><b>${ST[k].t}</b></span><span class="v">${P(DB.members.filter((m)=>m.state===k).length)}</span></div>`).join("")}</div></div></article></div></section>`;}
+function viewMember(){return `<section class="gy-grid"><article class="gy-card"><header class="gy-ch"><b>عضویت تازه</b><small>بدون کاغذ</small></header><div class="gy-body"><form class="gy-form" id="join"><div class="gy-2"><label>نام<input name="name" required minlength="3"></label><label>موبایل<input name="phone" required dir="ltr" placeholder="09xxxxxxxxx"></label></div>
+ <label>طرح<select name="planId">${PLANS.map((p)=>`<option value="${p.id}">${p.n} · ${money(p.price)} · ${P(p.sessions)} جلسه</option>`).join("")}</select></label>
+ <button class="gy-btn pri" type="submit" style="height:38px">فعال‌سازی عضویت</button><div class="gy-note">پرداخت نمایشی است؛ عضویت روی همین دستگاه ثبت می‌شود.</div></form></div></article>
+ <article class="gy-card"><header class="gy-ch"><b>اعضای نمونه</b></header><div class="gy-body"><div class="gy-list">${DB.members.slice(0,4).map((m)=>`<div class="gy-it"><span class="tx"><b>${m.name}</b><small>${ST[m.state].t} · ${P(m.left)} جلسه</small></span>${chip(ST[m.state].c,ST[m.state].t)}</div>`).join("")}</div></div></article></section>`;}
+function draw(){sessionStorage.setItem("rkGymRole",ROLE);const V={owner:viewOwner,staff:viewStaff,member:viewMember};$("#view").innerHTML=V[ROLE]();
+ $("#sub").textContent=ROLE==="owner"?"صاحب باشگاه · عدد و عضو":ROLE==="staff"?"پذیرش · ورود و تمدید":"پیش‌نمایش عضو · عضویت";paintIcons($("#view"));
+ if(ROLE==="owner")$$("[data-m]").forEach((r)=>{r.addEventListener("click",()=>openMember(r.dataset.m));r.addEventListener("keydown",(e)=>{if(e.key==="Enter")openMember(r.dataset.m);});});
+ if(ROLE==="staff"){$$("[data-in]").forEach((b)=>b.addEventListener("click",()=>checkIn(b.dataset.in)));}
+ if(ROLE==="member"){$("#join").addEventListener("submit",(e)=>{e.preventDefault();const f=new FormData(e.target);const p=PLANS.find((x)=>x.id===f.get("planId"));
+  if(!/^09\d{9}$/.test(String(f.get("phone"))))return toast("موبایل ۱۱ رقمی لازم است");
+  DB.members.push({id:"G"+Date.now().toString().slice(-5),name:String(f.get("name")).trim(),phone:String(f.get("phone")).trim(),planId:p.id,left:p.sessions,state:"active",exp:"۳۰ روز بعد",history:[{at:Date.now(),by:"عضو",from:"—",to:"active"}]});
+  save();toast("عضویت فعال شد");draw();});}}
+function openMember(id){const m=DB.members.find((x)=>x.id===id);if(!m)return;$("#dTitle").textContent=m.name;
+ $("#dBody").innerHTML=`<div>${chip(ST[m.state].c,ST[m.state].t)}</div><dl class="gy-kv"><dt>طرح</dt><dd>${planOf(m)?.n} · ${money(planOf(m)?.price)}</dd><dt>جلسه</dt><dd>${P(m.left)} باقی‌مانده</dd><dt>انقضا</dt><dd>${m.exp}</dd><dt>موبایل</dt><dd><bdi>${m.phone}</bdi></dd></dl>
+ <div class="gy-actions"><button class="gy-btn ${m.state==="active"?"pri":""}" data-in2 ${m.state!=="active"?"disabled":""}>ثبت ورود</button><button class="gy-btn" data-renew>تمدید</button></div>
+ <div><b style="font-size:11.5px">تاریخچه</b><div class="gy-hist">${m.history.map((h)=>`<div class="h"><b>${h.from==="—"?"ثبت":ST[h.from]?.t} ← ${ST[h.to]?.t}</b><small>${h.by} · ${new Date(h.at).toLocaleString("fa-IR")}</small></div>`).join("")}</div></div>`;
+ $("#drawer").classList.add("on");$("#scrim").classList.add("on");paintIcons($("#dBody"));
+ $("#dBody").querySelector("[data-in2]")?.addEventListener("click",()=>checkIn(id));
+ $("#dBody").querySelector("[data-renew]")?.addEventListener("click",()=>renew(id));}
+function closeDrawer(){$("#drawer").classList.remove("on");$("#scrim").classList.remove("on");}
+$("#dX").addEventListener("click",closeDrawer);$("#scrim").addEventListener("click",closeDrawer);
+const saved=sessionStorage.getItem("rkGymRole");if(["owner","staff","member"].includes(saved))ROLE=saved;
+$("#tabs").innerHTML=[["owner","صاحب باشگاه","star"],["staff","پذیرش","user"],["member","پیش‌نمایش عضو","eye"]].map(([id,n,ic])=>`<button type="button" role="tab" data-v="${id}">${icon(ic)}${n}</button>`).join("");
+$("#tabs").addEventListener("click",(e)=>{const b=e.target.closest("[data-v]");if(b){ROLE=b.dataset.v;closeDrawer();draw();}});
+superAdmin({page:"باشگاه"});draw();
+</script></body></html>

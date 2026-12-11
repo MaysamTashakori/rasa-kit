@@ -1,232 +1,301 @@
 <!doctype html>
-<html lang="fa" dir="rtl" data-palette="lapis">
+<html lang="fa" dir="rtl" data-theme="dark" data-palette="rasa">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>سالن · رسا کیت</title>
-<meta name="description" content="سالن · رسا کیت">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>سالن · صندلی، بیعانه، کمیسیون</title>
 <link rel="icon" href="../brand/rasa-symbol-light.svg">
-<link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="../kit/rasa.css">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/rasa.css">
 <link rel="stylesheet" href="../kit/dash.css">
-<script src="../vendor/echarts.min.js" defer></script>
 <style>
-  .sl-kind{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:var(--r-tile);background:var(--card)}
-  .sl-kind button{display:inline-flex;align-items:center;gap:6px;height:34px;padding-inline:12px;border:0;border-radius:calc(var(--r-tile) - 4px);background:none;color:var(--mute);font:inherit;font-size:13px;font-weight:800;cursor:pointer}
-  .sl-kind button[aria-pressed=true]{background:var(--grad-live);color:var(--on-live)}
-  .sl-kind .rk-ic{width:16px;height:16px}
-  .sl-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;font-size:13px;color:var(--mute)}
-  .sl-legend i{display:inline-block;width:12px;height:8px;border-radius:3px;margin-inline-end:6px;vertical-align:middle;background:var(--grad-live)}
-  .sl-legend i.done{background:color-mix(in oklch,var(--pri) 30%,var(--bg-2))}
-  .sl-legend i.ns{background:var(--bg-2);box-shadow:inset 0 0 0 1px var(--line)}
-  .rk-page-head .sl-right{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:10px}
+.sl{--gap:12px}
+.sl-tabs{display:flex;gap:4px;overflow:auto;scrollbar-width:none;padding:4px;border-radius:14px;border:1px solid var(--line);background:var(--bg-2)}
+.sl-tabs::-webkit-scrollbar{display:none}
+.sl-tabs button{flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding-inline:13px;border:0;border-radius:10px;background:none;color:var(--mute);font:inherit;font-size:12.5px;font-weight:900;cursor:pointer;white-space:nowrap}
+.sl-tabs button svg{width:15px;height:15px}
+.sl-tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 10px -6px #0006}
+.sl-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:900px){.sl-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sl-k{display:grid;gap:3px;padding:12px 13px;border-radius:14px;border:1px solid var(--line);background:var(--card);min-width:0}
+.sl-k .l{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:900;color:var(--mute)}
+.sl-k .l svg{width:14px;height:14px;color:var(--pri)}
+.sl-k b{font-size:clamp(18px,2.2vw,24px);font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl-k .d{font-size:10.5px;color:var(--mute);font-weight:800}
+.sl-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;align-items:start}
+@media (max-width:1000px){.sl-grid{grid-template-columns:1fr}}
+.sl-card{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;min-width:0}
+.sl-ch{display:flex;align-items:center;gap:8px;padding:11px 13px;border-block-end:1px solid var(--line);background:color-mix(in oklch,var(--bg-2) 70%,transparent)}
+.sl-ch b{font-size:12.5px;font-weight:900}.sl-ch small{font-size:10.5px;color:var(--mute)}.sl-ch .sp{flex:1}
+.sl-body{padding:12px}
+.sl-list{display:grid;gap:6px}
+.sl-it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 9px;border:1px solid var(--line);border-radius:10px;background:var(--bg-2);min-width:0}
+.sl-it .tx{display:grid;gap:0;min-width:0;line-height:1.4}
+.sl-it .tx b{font-size:11.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl-it .tx small{font-size:10px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl-it .v{font-size:10.5px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sl-it[role=button]{cursor:pointer}
+.sl-it[role=button]:hover{border-color:color-mix(in oklch,var(--pri) 45%,var(--line))}
+.chip{display:inline-flex;align-items:center;height:21px;padding-inline:7px;border-radius:6px;font-size:10px;font-weight:900;white-space:nowrap}
+.chip.ok{background:color-mix(in oklch,var(--ok) 16%,transparent);color:var(--ok)}
+.chip.wait{background:color-mix(in oklch,var(--warn) 18%,transparent);color:var(--warn)}
+.chip.bad{background:color-mix(in oklch,var(--bad) 15%,transparent);color:var(--bad)}
+.chip.info{background:color-mix(in oklch,var(--pri) 14%,transparent);color:var(--pri)}
+.chip.mute{background:var(--bg-2);color:var(--mute);border:1px solid var(--line)}
+.sl-chairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.sl-chair{border:1px solid var(--line);border-radius:12px;background:var(--bg-2);padding:8px;display:grid;gap:5px;min-width:0}
+.sl-chair h4{margin:0;font-size:11.5px;font-weight:900;display:flex;align-items:center;gap:6px}
+.sl-chair h4 i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.sl-slot{display:grid;grid-template-columns:40px minmax(0,1fr);gap:6px;font-size:10px;color:var(--mute);align-items:center}
+.sl-slot .bar{height:16px;border-radius:5px;background:var(--card);border:1px solid var(--line);position:relative;overflow:hidden}
+.sl-slot .bar i{position:absolute;inset-block:0;background:color-mix(in oklch,var(--pri) 45%,transparent);border-radius:4px}
+.sl-form{display:grid;gap:8px}
+.sl-form label{display:grid;gap:3px;font-size:11px;font-weight:800;color:var(--mute)}
+.sl-form input,.sl-form select{height:37px;padding-inline:9px;border-radius:9px;border:1px solid var(--line);background:var(--bg-2);font-size:12px;outline:none;color:var(--ink)}
+.sl-2{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+@media (max-width:520px){.sl-2{grid-template-columns:1fr}}
+.sl-slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+@media (max-width:520px){.sl-slots{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sl-slotb{height:32px;border-radius:8px;border:1px solid var(--line);background:var(--bg-2);font-size:11px;font-weight:900;font-variant-numeric:tabular-nums}
+.sl-slotb[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sl-slotb:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.sl-note{font-size:10.5px;color:var(--mute);line-height:1.8}
+.sl-drawer{position:fixed;inset-block:0;inset-inline-start:0;z-index:150;width:min(420px,100vw);display:flex;flex-direction:column;background:var(--card);
+  border-inline-end:1px solid var(--line);box-shadow:40px 0 90px -50px #000c;translate:-102% 0;transition:translate .25s cubic-bezier(.23,1,.32,1);visibility:hidden}
+.sl-drawer.on{translate:0 0;visibility:visible}
+.sl-dh{display:flex;align-items:center;gap:8px;padding:12px 14px;border-block-end:1px solid var(--line);background:var(--bg-2)}
+.sl-dh b{font-size:13px}.sl-dh .x{margin-inline-start:auto;width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}
+.sl-dh .x svg{width:15px;height:15px}
+.sl-db{flex:1;overflow:auto;padding:12px 14px;display:grid;gap:10px;align-content:start}
+.sl-kv{display:grid;grid-template-columns:76px minmax(0,1fr);gap:5px 8px;font-size:12px}
+.sl-kv dt{color:var(--mute);font-weight:900}.sl-kv dd{margin:0}
+.sl-actions{display:flex;gap:6px;flex-wrap:wrap}
+.sl-btn{height:34px;padding-inline:11px;border-radius:9px;border:1px solid var(--line);background:var(--bg-2);font-size:11.5px;font-weight:900}
+.sl-btn.pri{background:var(--grad-live);color:var(--pri-ink);border-color:transparent}
+.sl-btn.danger{color:var(--bad);border-color:color-mix(in oklch,var(--bad) 40%,var(--line))}
+.sl-hist{display:grid;border-inline-start:1px dashed var(--line);padding-inline-start:10px;margin-inline-start:4px}
+.sl-hist .h{padding-block:4px;font-size:11px}.sl-hist .h small{display:block;color:var(--mute);font-size:10px}
+.sl-scrim{position:fixed;inset:0;z-index:140;background:#0007;opacity:0;pointer-events:none;transition:.2s}
+.sl-scrim.on{opacity:1;pointer-events:auto}
+.sl-toast{position:fixed;inset-block-end:18px;inset-inline-end:18px;z-index:200;padding:9px 13px;border-radius:11px;background:var(--ink);color:var(--bg);font-size:12px;font-weight:900;opacity:0;translate:0 8px;transition:.2s;pointer-events:none}
+.sl-toast.on{opacity:1;translate:0 0}
+.sl-empty{padding:22px 8px;text-align:center;color:var(--mute);font-size:12px}
 </style>
 </head>
 <body>
-<main class="rk-main rk-dash" data-dash>
+<main class="rk-main rk-dash sl" data-dash>
   <header class="rk-page-head">
     <div class="rk-page-title"><span class="rk-title-mark"><i data-ic="scissors"></i></span>
-      <div><h1><span data-brand>سالن ماهرخ</span> <span class="rk-grad" data-i18n="sl.t2"></span></h1><div class="rk-dash-sub"><i class="rk-dot"></i><span data-today></span></div></div></div>
-    <div class="sl-right">
-      <div class="sl-kind" role="group" id="kind">
-        <button type="button" data-k="women" aria-pressed="true"><i data-ic="flower"></i><span data-i18n="sl.women"></span></button>
-        <button type="button" data-k="men" aria-pressed="false"><i data-ic="scissors"></i><span data-i18n="sl.men"></span></button>
-      </div>
-      <div data-dash-tools></div>
-    </div>
+      <div><h1><span data-brand>سالن رز</span> <span class="rk-grad">صندلی‌ها</span></h1><div class="rk-dash-sub"><i class="rk-dot"></i><span id="sub">نوبت، بیعانه ۳۰٪، کمیسیون آرایشگر</span></div></div></div>
   </header>
-
-  <section class="rk-dash-kpis"><article id="kBook"></article><article id="kRev"></article><article id="kOcc"></article><article id="kDep"></article></section>
-
-  <section class="rk-dash-bento">
-    <article class="rk-card rk-cell s8" data-cell="chairs"><header class="rk-cell-head"><div class="t"><b data-i18n="sl.today"></b><small><i class="rk-dot"></i> <span id="nowTxt"></span></small></div></header>
-      <div class="body"><div class="rk-chairs" id="chairs"></div>
-        <div class="sl-legend"><span><i></i><span data-i18n="sl.lgNext"></span></span><span><i class="done"></i><span data-i18n="sl.lgDone"></span></span><span><i class="ns"></i><span data-i18n="sl.lgNs"></span></span></div></div></article>
-    <article class="rk-card rk-cell s4" data-cell="occ"><header class="rk-cell-head"><div class="t"><b data-i18n="sl.occ"></b><small data-i18n="sl.todayS"></small></div></header>
-      <div class="body"><div id="ring"></div></div></article>
-
-    <article class="rk-card rk-cell s7" data-cell="heat"><header class="rk-cell-head"><div class="t"><b data-i18n="sl.heat"></b><small data-span></small></div></header>
-      <div class="body"><div class="ch" id="cHeat" style="--h:300px"></div></div></article>
-    <article class="rk-card rk-cell s5" data-cell="services"><header class="rk-cell-head"><div class="t"><b data-i18n="sl.mix"></b><small data-span></small></div></header>
-      <div class="body"><div class="ch" id="cMix" style="--h:300px"></div></div></article>
-
-    <article class="rk-card rk-cell s6" data-cell="noshow"><header class="rk-cell-head"><div class="t"><b data-i18n="sl.ns"></b><small data-span></small></div></header>
-      <div class="body" style="justify-content:flex-start"><div id="ns"></div></div></article>
-    <article class="rk-card rk-cell s6" data-cell="deposits"><header class="rk-cell-head"><div class="t"><b data-i18n="sl.dep"></b><small><i class="rk-dot"></i> <span data-i18n="d.live"></span></small></div></header>
-      <div class="body" style="justify-content:flex-start"><div id="depGoal"></div><div id="feed"></div></div></article>
-
-    <article class="rk-card rk-cell s12" data-cell="trend"><header class="rk-cell-head"><div class="t"><b data-i18n="sl.trend"></b><small data-span></small></div></header>
-      <div class="body"><div class="ch" id="cTrend" style="--h:260px"></div></div></article>
-  </section>
+  <nav class="sl-tabs" role="tablist" id="tabs"></nav>
+  <div id="view" style="margin-top:12px"></div>
 </main>
-
+<div class="sl-scrim" id="scrim"></div>
+<aside class="sl-drawer" id="drawer" aria-hidden="true"><div class="sl-dh"><b id="dTitle">نوبت</b><button class="x" id="dX"><span data-ic="x"></span></button></div><div class="sl-db" id="dBody"></div></aside>
+<div class="sl-toast" id="toast"></div>
 <script type="module">
-import { register, t, num, lang, dateFmt } from "../kit/i18n.js";
+import { register, num } from "../kit/i18n.js";
 import { shell, icon } from "../kit/layout.js";
-import { dashboard, DASH_NAV, DASH_TABS, kpi, plot, trendOpt, heatOpt, roseOpt, healthRing, alarms, feed, feedPush, goal,
-  moneyText, pctText, person, L, gen, esc, ic } from "../kit/dash.js";
+import { DASH_NAV, DASH_TABS } from "../kit/dash.js";
 import { brandScope, brand, setBrand, applyBrand, superAdmin } from "../kit/branding.js";
 
-register({
-  fa: { "sl.t1": "سالن", "sl.t2": "ماهرخ", "sl.women": "بانوان", "sl.men": "آقایان", "sl.book": "نوبت‌ها", "sl.rev": "درآمد", "sl.occ": "اشغال صندلی", "sl.depK": "بیعانه",
-    "sl.today": "صندلی‌های امروز", "sl.todayS": "امروز", "sl.now": "ساعت {t}", "sl.lgNext": "پیش رو", "sl.lgDone": "انجام شد", "sl.lgNs": "نیامد",
-    "sl.busy": "پر", "sl.free": "خالی", "sl.left": "باقی‌مانده", "sl.walk": "حضوری", "sl.heat": "ساعت‌های شلوغ", "sl.mix": "خدمات", "sl.ns": "غیبت‌ها", "sl.dep": "بیعانه‌ها",
-    "sl.depGoal": "بیعانه این ماه", "sl.trend": "روند نوبت‌ها", "sl.booked": "نوبت", "sl.done": "انجام‌شده", "sl.times": "{n} غیبت", "sl.never": "بدون غیبت",
-    "sl.paid": "بیعانه {c}", "sl.refund": "برگشت بیعانه {c}", "sl.nsTitle": "نوبت‌ها", "w.0": "شنبه", "w.1": "یکشنبه", "w.2": "دوشنبه", "w.3": "سه‌شنبه", "w.4": "چهارشنبه", "w.5": "پنجشنبه", "w.6": "جمعه",
-    "col.code": "کد", "col.client": "مشتری", "col.svc": "خدمت", "col.staff": "آرایشگر", "col.at": "زمان", "col.price": "مبلغ", "col.state": "وضعیت",
-    "s.ok": "انجام شد", "s.next": "پیش رو", "s.ns": "نیامد" },
-  ar: { "sl.t1": "صالون", "sl.t2": "ماهرخ", "sl.women": "سيدات", "sl.men": "رجال", "sl.book": "الحجوزات", "sl.rev": "الإيراد", "sl.occ": "إشغال الكراسي", "sl.depK": "العربون",
-    "sl.today": "كراسي اليوم", "sl.todayS": "اليوم", "sl.now": "الساعة {t}", "sl.lgNext": "قادم", "sl.lgDone": "تم", "sl.lgNs": "لم يحضر",
-    "sl.busy": "مشغول", "sl.free": "فارغ", "sl.left": "المتبقي", "sl.walk": "حضوري", "sl.heat": "ساعات الذروة", "sl.mix": "الخدمات", "sl.ns": "الغياب", "sl.dep": "العربون",
-    "sl.depGoal": "عربون هذا الشهر", "sl.trend": "اتجاه الحجوزات", "sl.booked": "حجز", "sl.done": "منجز", "sl.times": "{n} غياب", "sl.never": "دون غياب",
-    "sl.paid": "عربون {c}", "sl.refund": "استرداد عربون {c}", "sl.nsTitle": "الحجوزات", "w.0": "السبت", "w.1": "الأحد", "w.2": "الاثنين", "w.3": "الثلاثاء", "w.4": "الأربعاء", "w.5": "الخميس", "w.6": "الجمعة",
-    "col.code": "الرمز", "col.client": "العميل", "col.svc": "الخدمة", "col.staff": "المصفف", "col.at": "الوقت", "col.price": "المبلغ", "col.state": "الحالة",
-    "s.ok": "تم", "s.next": "قادم", "s.ns": "لم يحضر" },
-  en: { "sl.t1": "Mahrokh", "sl.t2": "salon", "sl.women": "Women", "sl.men": "Men", "sl.book": "Bookings", "sl.rev": "Revenue", "sl.occ": "Chair occupancy", "sl.depK": "Deposits",
-    "sl.today": "Chairs today", "sl.todayS": "Today", "sl.now": "{t}", "sl.lgNext": "Upcoming", "sl.lgDone": "Done", "sl.lgNs": "No-show",
-    "sl.busy": "Booked", "sl.free": "Free", "sl.left": "Left today", "sl.walk": "Walk-ins", "sl.heat": "Busy hours", "sl.mix": "Services", "sl.ns": "No-shows", "sl.dep": "Deposits",
-    "sl.depGoal": "Deposits this month", "sl.trend": "Booking trend", "sl.booked": "Booked", "sl.done": "Done", "sl.times": "{n} no-shows", "sl.never": "No no-shows",
-    "sl.paid": "Deposit from {c}", "sl.refund": "Deposit refund {c}", "sl.nsTitle": "Bookings", "w.0": "Sat", "w.1": "Sun", "w.2": "Mon", "w.3": "Tue", "w.4": "Wed", "w.5": "Thu", "w.6": "Fri",
-    "col.code": "Code", "col.client": "Client", "col.svc": "Service", "col.staff": "Stylist", "col.at": "Time", "col.price": "Price", "col.state": "Status",
-    "s.ok": "Done", "s.next": "Upcoming", "s.ns": "No-show" },
-});
+register({ fa: { "sl.brand": "سالن رز" }, ar: { "sl.brand": "صالون رسا" }, en: { "sl.brand": "Rasa Salon" } });
 shell({ active: "salon", nav: DASH_NAV, tabs: DASH_TABS, home: "index.html" });
-const $ = (s) => document.querySelector(s);
-let KIND = localStorage.getItem("rkSalonKind") === "men" ? "men" : "women";
-const d = dashboard({ seed: "salon-" + KIND, period: "30d", palette: KIND });
-
-/* each kind has its own team and menu (price in toman, minutes) */
-const MENU = {
-  women: [[["کوتاهی", "قص الشعر", "Haircut"], 450e3, 45], [["رنگ مو", "صبغة", "Colour"], 2.4e6, 120], [["براشینگ", "تجفيف", "Blow-dry"], 380e3, 40], [["کراتین", "كيراتين", "Keratin"], 3.8e6, 150],
-    [["ناخن", "أظافر", "Nails"], 650e3, 60], [["میکاپ", "مكياج", "Make-up"], 1.6e6, 90], [["اصلاح ابرو", "حواجب", "Brows"], 220e3, 20]],
-  men: [[["کوتاهی", "قص الشعر", "Haircut"], 320e3, 30], [["اصلاح ریش", "تهذيب اللحية", "Beard"], 180e3, 20], [["فید", "تدرج", "Fade"], 380e3, 40], [["رنگ مو", "صبغة", "Colour"], 900e3, 60],
-    [["فیشیال", "عناية بالوجه", "Facial"], 650e3, 45], [["شست‌وشو", "غسيل", "Wash"], 120e3, 15], [["داماد", "عريس", "Groom"], 2.8e6, 150]],
-};
-const TEAM = { women: [0, 3, 5, 7, 9], men: [1, 4, 8, 12, 14] };
-const CLIENTS = { women: [2, 6, 10, 11, 13, 15, 17, 19], men: [16, 18, 12, 14, 8, 4, 1] };
-const client = (g) => person(g.pick(CLIENTS[KIND]));
-const H0 = 9, H1 = 21;
-const svc = (i) => L(MENU[KIND][i][0]);
-const STATE = { ok: () => ({ tone: "ok", label: t("s.ok") }), next: () => ({ tone: "info", label: t("s.next") }), ns: () => ({ tone: "bad", label: t("s.ns") }) };
-const COLS = () => [{ key: "code", label: t("col.code"), type: "code" }, { key: "client", label: t("col.client") }, { key: "svc", label: t("col.svc") }, { key: "staff", label: t("col.staff") },
-  { key: "at", label: t("col.at"), type: "date" }, { key: "price", label: t("col.price"), type: "money" }, { key: "state", label: t("col.state"), type: "status" }];
-function bookings(c, f = {}, n = 30) {
-  return c.rows(`bk|${KIND}|` + JSON.stringify(f), n, (g) => {
-    const s = f.svc ?? g.int(0, 6), at = f.bucket != null ? c.at(g, f.bucket) : f.day != null ? (() => { const x = new Date(); x.setDate(x.getDate() - ((x.getDay() + 1) % 7) + f.day - (g.int(0, 4) * 7)); x.setHours(f.hour ?? g.int(H0, H1 - 1), g.pick([0, 15, 30, 45]), 0, 0); return x; })() : c.at(g, g.int(0, c.n - 1));
-    const st = f.ns ? "ns" : at > Date.now() ? "next" : g.chance(0.06) ? "ns" : "ok";
-    return { code: g.code(), client: client(g), svc: svc(s), staff: person(f.staff ?? g.pick(TEAM[KIND])), at, price: MENU[KIND][s][1], state: STATE[st]() };
-  }).sort((a, b) => b.at - a.at);
-}
-const open = (chip, f) => d.drill({ title: t("sl.nsTitle"), chip: [].concat(chip, f.today ? t("sl.todayS") : d.ctx.span), cols: COLS(), rows: bookings(d.ctx, f), name: "bookings" });
-
-/* women / men: palette, team and menu switch together */
-const kindEl = $("#kind");
-kindEl.querySelectorAll("[data-ic]").forEach((e) => (e.outerHTML = ic(e.dataset.ic)));
-const syncKind = () => kindEl.querySelectorAll("[data-k]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === KIND)));
-kindEl.addEventListener("click", (e) => { const b = e.target.closest("[data-k]"); if (!b || b.dataset.k === KIND) return;
-  KIND = b.dataset.k; localStorage.setItem("rkSalonKind", KIND); d.seed = "salon-" + KIND; d.palette(KIND); syncKind(); d.render(); });
-syncKind();
-
-/* KPIs */
-d.add((c) => {
-  const b = c.pair("bk", 46), avg = KIND === "women" ? 1.05e6 : 0.42e6, rv = c.pair("rev", 46 * avg);
-  kpi($("#kBook"), { label: t("sl.book"), icon: "calendar", ...b, cmp: c.cmp });
-  kpi($("#kRev"), { label: t("sl.rev"), icon: "wallet", money: true, ...rv, cmp: c.cmp });
-  kpi($("#kOcc"), { label: t("sl.occ"), icon: "chair", ...c.ratio("occ", 74, 4), dec: 0, unit: lang() === "en" ? "%" : "٪", cmp: c.cmp });
-  kpi($("#kDep"), { label: t("sl.depK"), icon: "card", money: true, value: rv.value * 0.22, prev: rv.prev * 0.2, spark: rv.spark.map((v) => v * 0.22), ends: rv.ends, cmp: c.cmp });
-});
-
-/* today's chairs timeline: one row per stylist, hours 9 → 21, a now line */
-const today = () => {
-  const g = gen("chairs-" + KIND + new Date().toDateString());
-  return TEAM[KIND].map((p) => { const bks = []; let m = g.int(0, 2) * 30;
-    while (m < (H1 - H0) * 60 - 30) { const s = g.int(0, 6), len = Math.max(30, Math.round(MENU[KIND][s][2] / 15) * 15); if (m + len > (H1 - H0) * 60) break;
-      if (g.chance(0.8)) bks.push({ s, start: m, len, ns: g.chance(0.07) }); m += len + g.pick([0, 0, 15, 30, 45, 60]); }
-    return { p, bks }; });
-};
-const chairsEl = $("#chairs");
-chairsEl.addEventListener("click", (e) => { const b = e.target.closest("[data-p]"); if (b) open([person(+b.dataset.p), svc(+b.dataset.s)], { staff: +b.dataset.p, svc: +b.dataset.s, today: true }); });
-function drawChairs() {
-  const rows = today(), span = (H1 - H0) * 60, now = new Date(), nm = (now.getHours() - H0) * 60 + now.getMinutes(), pos = (m) => ((m / span) * 100).toFixed(2) + "%";
-  const hm = (m) => dateFmt({ hour: "2-digit", minute: "2-digit" }).format(new Date(2026, 0, 1, H0 + Math.floor(m / 60), m % 60));
-  $("#nowTxt").textContent = t("sl.now", { t: dateFmt({ hour: "2-digit", minute: "2-digit" }).format(now) });
-  chairsEl.style.setProperty("--cols", H1 - H0);
-  chairsEl.innerHTML = `<div class="hrs"><span></span><div class="tk">${Array.from({ length: (H1 - H0) / 2 + 1 }, (_, i) => `<span style="inset-inline-start:${pos(i * 120)}">${num(H0 + i * 2)}</span>`).join("")}</div></div>` +
-    rows.map((r) => `<div class="row"><div class="who"><i>${esc(person(r.p).slice(0, 1))}</i><span>${esc(person(r.p))}</span></div><div class="track">
-      ${r.bks.map((b) => `<button type="button" class="bk${b.start + b.len < nm ? (b.ns ? " ns" : " done") : ""}" data-p="${r.p}" data-s="${b.s}" style="inset-inline-start:${pos(b.start)};inline-size:calc(${pos(b.len)} - 2px)" title="${esc(svc(b.s))} · ${hm(b.start)}">${b.len * 0.78 > svc(b.s).length * 4.8 + 4 ? esc(svc(b.s)) : ""}</button>`).join("")}
-      ${nm > 0 && nm < span ? `<i class="now" style="inset-inline-start:${pos(nm)}"></i>` : ""}</div></div>`).join("");
-  return rows;
-}
-
-/* occupancy ring for today */
-const occRing = (rows) => {
-  const span = (H1 - H0) * 60, busy = rows.reduce((a, r) => a + r.bks.reduce((x, b) => x + b.len, 0), 0), all = rows.length * span;
-  const nm = Math.max(0, Math.min(span, (new Date().getHours() - H0) * 60 + new Date().getMinutes()));
-  const left = rows.reduce((a, r) => a + r.bks.filter((b) => b.start >= nm).length, 0), cnt = rows.reduce((a, r) => a + r.bks.length, 0), ns = rows.reduce((a, r) => a + r.bks.filter((b) => b.ns && b.start + b.len < nm).length, 0);
-  healthRing($("#ring"), { value: (busy / all) * 100, label: t("sl.occ"), parts: [
-    { label: t("sl.booked"), value: cnt, pct: 100 }, { label: t("sl.left"), value: left, pct: (left / cnt) * 100 },
-    { label: t("sl.free"), value: (all - busy) / 60, fmt: (v) => num(v, 1) + (lang() === "en" ? " h" : " ساعت"), pct: ((all - busy) / all) * 100 }, { label: t("sl.lgNs"), value: ns, pct: (ns / cnt) * 100 }] });
-};
-d.add(() => occRing(drawChairs()));
-d.every(60e3, () => occRing(drawChairs()));
-d.cell($("[data-cell=chairs]"), { name: "chairs-today", csv: () => ({ cols: [{ key: "p", label: t("col.staff") }, { key: "s", label: t("col.svc") }, { key: "start", label: "min" }, { key: "len", label: "len" }],
-  rows: today().flatMap((r) => r.bks.map((b) => ({ p: person(r.p), s: svc(b.s), start: b.start, len: b.len }))) }) });
-
-/* busy hours heat: hour × weekday (Saturday first) */
-const HRS = Array.from({ length: H1 - H0 }, (_, i) => H0 + i);
-const heat = (c) => { const g = c.gen("heat" + KIND); return HRS.flatMap((h, x) => [0, 1, 2, 3, 4, 5, 6].map((w) => {
-  const peak = Math.exp(-((h - 17.5) ** 2) / 10) * 0.75 + Math.exp(-((h - 11.5) ** 2) / 6) * 0.35, day = [1.05, 0.9, 0.85, 0.9, 1.1, 1.25, 0.35][w];
-  return [x, w, Math.round(Math.min(100, (peak * day * 100 + g.float(-6, 6)) * (KIND === "men" && w === 6 ? 1.6 : 1)))]; })); };
-const hc = plot($("#cHeat"), () => ({}), (p) => open([t("w." + p.value[1]), num(HRS[p.value[0]]) + ":۰۰".replace(/۰۰/, lang() === "en" ? "00" : lang() === "ar" ? "٠٠" : "۰۰")], { day: p.value[1], hour: HRS[p.value[0]] }));
-d.add((c) => hc.set((tk) => heatOpt(tk, [0, 1, 2, 3, 4, 5, 6].map((w) => t("w." + w)), HRS.map((h) => num(h)), heat(c), { fmt: (v) => pctText(v, 0), max: 100 })));
-d.cell($("[data-cell=heat]"), { chart: hc, name: "busy-hours", csv: () => ({ cols: [{ key: "w", label: "day" }, { key: "h", label: "hour" }, { key: "v", label: "%" }], rows: heat(d.ctx).map(([x, w, v]) => ({ w: t("w." + w), h: HRS[x], v })) }) });
-
-/* services rose (revenue) */
-const mix = (c) => { const g = c.gen("mix" + KIND), b = c.pair("bk", 46).value; return MENU[KIND].map((m, i) => ({ name: L(m[0]), value: Math.round(b * g.float(0.05, 0.3)) * m[1], i })).sort((a, b) => b.value - a.value); };
-const mx = plot($("#cMix"), () => ({}), (p) => open(p.name, { svc: p.data.i }));
-d.add((c) => mx.set((tk) => roseOpt(tk, mix(c), { money: true })));
-d.cell($("[data-cell=services]"), { chart: mx, name: "services", csv: () => ({ cols: [{ key: "name", label: t("col.svc") }, { key: "value", label: t("col.price") }], rows: mix(d.ctx) }) });
-
-/* no-show alarms: clients with repeated no-shows (dots only) */
-d.add((c) => {
-  const g = c.gen("ns" + KIND), who = g.shuffle([...CLIENTS[KIND]]), items = Array.from({ length: 6 }, (_, i) => { const n = [4, 3, 2, 2, 1, 1][i], cl = person(who[i % who.length]);
-    return { sev: n >= 3 ? "bad" : n === 2 ? "warn" : "info", title: cl, sub: svc(g.int(0, 6)), value: t("sl.times", { n: num(n) }), weight: n, cl }; });
-  items.push({ sev: "ok", title: t("sl.never") }, { sev: "ok", title: t("sl.walk") });
-  alarms($("#ns"), items, { onPick: (x) => open(x.title, { ns: true }) });
-});
-
-/* deposits: month goal + live feed */
-const evFor = (g, at) => { const r = g.chance(0.12), s = g.int(0, 6); return { at, icon: r ? "refresh" : "card", title: t(r ? "sl.refund" : "sl.paid", { c: client(g) }), sub: svc(s), value: (r ? "− " : "+ ") + moneyText(MENU[KIND][s][1] * 0.3) }; };
-d.add((c) => {
-  const now = new Date(), dim = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate(), target = (KIND === "women" ? 46 * 1.05e6 : 46 * 0.42e6) * 0.22 * dim;
-  goal($("#depGoal"), { value: target * (now.getDate() / dim) * gen("dg" + KIND).float(0.86, 1.1), target, label: t("sl.depGoal"), fmt: moneyText, pace: now.getDate() / dim });
-  feed($("#feed"), Array.from({ length: 6 }, (_, i) => evFor(gen("sl-ev" + KIND + i), new Date(Date.now() - (i * i * 41 + 5) * 60e3))), { max: 4 });
-});
-const fg = gen("sl-live");
-d.every(11000, () => feedPush($("#feed"), evFor(fg, new Date())));
-
-/* booking trend: booked vs done */
-const tr = plot($("#cTrend"), () => ({}), (p) => open(d.ctx.full(p.dataIndex), { bucket: p.dataIndex }));
-d.add((c) => tr.set((tk) => trendOpt(tk, c, { lines: [{ name: t("sl.booked"), data: c.series("bk", 46), kind: "bar" }, { name: t("sl.done"), data: c.series("bk", 46).map((v) => Math.round(v * 0.93)), kind: "line" }], prev: c.series("bk", 46, { prev: true }) })));
-d.cell($("[data-cell=trend]"), { chart: tr, name: "bookings-trend", csv: () => ({ cols: [{ key: "l", label: t("col.at") }, { key: "v", label: t("sl.booked") }], rows: d.ctx.labels.map((_, i) => ({ l: d.ctx.full(i), v: d.ctx.series("bk", 46)[i] })) }) });
-/* ------------------------------------------------------------------ branding */
 brandScope("salon");
-if (!brand().name) setBrand({ name: "سالن ماهرخ", tagline: "نوبت، بیعانه و صندلی", mark: "م" });
+if (!brand().name) setBrand({ name: "سالن رز", tagline: "نوبت و صندلی", mark: "س" });
 applyBrand();
-try { const m = JSON.parse(localStorage.getItem("rkThemeCfg") || "{}").mode; document.documentElement.dataset.theme = m === "light" || m === "dark" ? m : "dark"; } catch { document.documentElement.dataset.theme = "dark"; }
-superAdmin({ page: t("sl.t2") });
 
-/* ---------------- the same dashboard, as a Telegram / Bale bot ---------------- */
-import { botDock } from "../kit/bot.js";
-botDock({
-  name: "سالن ماهرخ", tagline: "نوبت و خدمات",
-  menu: [["نوبت بگیر", ""], ["نوبت‌های من", ""], ["قیمت خدمات", ""], ["بیعانه", ""], ["لغو نوبت", ""], ["آدرس", ""]],
-  replies: {
-    "نوبت بگیر": "چه خدمتی؟\nکوتاهی ۴۵۰ · رنگ ۲٫۴ م\nبراشینگ ۳۸۰ · کراتین ۳٫۸ م\nفردا ۱۰:۳۰ و ۱۶:۰۰ خالی است.",
-    "نوبت‌های من": "شنبه ۱۰:۳۰ — رنگ مو\nآرایشگر: نگار · صندلی ۲",
-    "قیمت خدمات": "کوتاهی ۴۵۰ هزار\nرنگ ۲٫۴ میلیون\nکراتین ۳٫۸ میلیون\nمیکاپ ۱٫۶ میلیون",
-    "بیعانه": "بیعانه ۳۰۰ هزار تومان؛ با لینک پرداخت نوبت قفل می‌شود.",
-    "لغو نوبت": "نوبت شنبه لغو شد. بیعانه تا ۷۲ ساعت برمی‌گردد.",
-    "آدرس": "تهران، خیابان ولیعصر، پلاک ۱۲۴\nپارکینگ رایگان · ۹ تا ۲۱",
-  },
-  fallback: "این را به پذیرش سالن دادم. برای کارهای سریع، یکی از دکمه‌ها را بزن.",
-});
+const $ = (s) => document.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const P = (n) => num(n);
+const fa = (s) => String(s).replace(/[0-9]/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]);
+const grp = (n) => fa((Number(n) || 0).toLocaleString("en-US").replace(/,/g, "٬"));
+const money = (n) => grp(n) + " تومان";
+const pad = (n) => String(n).padStart(2, "0");
+const svc = [
+  { id: "v1", n: "کوتاهی مو", min: 30, price: 450000 },
+  { id: "v2", n: "رنگ و لایت", min: 90, price: 3500000 },
+  { id: "v3", n: "کاشت ناخن", min: 60, price: 1800000 },
+  { id: "v4", n: "میکاپ عروس", min: 120, price: 6500000 }
+];
+const STAFF = [
+  { id: "st1", n: "خانم رضایی", role: "آرایشگر" },
+  { id: "st2", n: "خانم کریمی", role: "ناخن‌کار" },
+  { id: "st3", n: "آقای مرادی", role: "آرایشگر" }
+];
+const ST = {
+  requested: { t: "درخواست", c: "wait" }, deposit: { t: "منتظر بیعانه", c: "wait" }, confirmed: { t: "تأییدشده", c: "info" },
+  done: { t: "انجام‌شده", c: "ok" }, closed: { t: "بسته", c: "mute" }, cancelled: { t: "لغو", c: "mute" }, no_show: { t: "غایب", c: "bad" }
+};
+const COMM = 0.3, DEP = 0.3;
+const KEY = "rkSalonDesk";
+const t0 = (h, m) => h * 60 + m;
+const seed = () => {
+  const rows = [["۱۰:۰۰", "v1", "st1", "مریم احمدی", "confirmed"], ["۱۰:۳۰", "v1", "st3", "سارا موسوی", "deposit"],
+    ["۱۱:۰۰", "v2", "st1", "نگار کریمی", "requested"], ["۱۲:۰۰", "v3", "st2", "الهام صادقی", "confirmed"],
+    ["۱۳:۳۰", "v2", "st1", "پریسا رحیمی", "done"], ["۱۴:۰۰", "v1", "st3", "حسین نوری", "no_show"],
+    ["۱۵:۰۰", "v3", "st2", "امیر قاسمی", "confirmed"], ["۱۶:۰۰", "v4", "st1", "کیان فرهادی", "closed"]];
+  return rows.map(([at, sid, st, name, state], i) => ({ id: "S" + (2001 + i), at, serviceId: sid, staffId: st, name, phone: "0912" + (1000000 + i), state,
+    note: "", history: [{ at: Date.now() - (9 - i) * 3600e3, by: "پذیرش", from: "—", to: "requested" }] }));
+};
+const load = () => { try { const v = JSON.parse(localStorage.getItem(KEY)); return v && v.appts ? v : { appts: seed(), log: [] }; } catch { return { appts: seed(), log: [] }; } };
+const DB = load();
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch {} };
+let ROLE = "owner", FILTER = "", Q = "", MINE = "";
+
+const byId = (id) => DB.appts.find((a) => a.id === id);
+const svcOf = (a) => svc.find((s) => s.id === a.serviceId);
+const staffOf = (a) => STAFF.find((s) => s.id === a.staffId);
+const toMin = (t) => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+const overlap = (a, at, min, staffId, skip) => DB.appts.some((x) => x.id !== skip && x.staffId === staffId && !["cancelled", "no_show"].includes(x.state) &&
+  toMin(at) < toMin(x.at) + (svcOf(x)?.min || 0) && toMin(x.at) < toMin(at) + min);
+
+function allowed(a, to, role) {
+  if (role === "client") return ["requested", "deposit"].includes(a.state) && to === "cancelled";
+  if (role === "staff" || role === "owner") {
+    if (a.state === "requested" && to === "deposit") return true;
+    if (a.state === "requested" && to === "cancelled") return true;
+    if (a.state === "deposit" && to === "confirmed") return true;
+    if (a.state === "deposit" && to === "cancelled") return true;
+    if (a.state === "confirmed" && to === "done") return true;
+    if (a.state === "confirmed" && to === "no_show") return true;
+    if (a.state === "done" && to === "closed") return true;
+  }
+  return false;
+}
+const ACTIONS = {
+  requested: [["deposit", "درخواست بیعانه"], ["cancelled", "لغو", "danger"]],
+  deposit: [["confirmed", "بیعانه رسید", "pri"], ["cancelled", "لغو", "danger"]],
+  confirmed: [["done", "انجام شد", "pri"], ["no_show", "غایب"]],
+  done: [["closed", "بستن و کمیسیون", "pri"]],
+  closed: [], cancelled: [], no_show: []
+};
+function move(id, to, role = ROLE) {
+  const a = byId(id); if (!a) return;
+  if (!allowed(a, to, role)) return toast("این گذار مجاز نیست");
+  const from = a.state; a.state = to;
+  a.history.push({ at: Date.now(), by: role === "client" ? "مشتری" : role === "owner" ? "مدیر" : staffOf(a)?.n || "پذیرش", from, to });
+  if (to === "closed") DB.log.unshift({ at: Date.now(), t: `${staffOf(a)?.n} · کمیسیون ${money(svcOf(a)?.price * COMM)}`, who: "مالی" });
+  save(); draw(); if ($("#drawer").classList.contains("on")) openDrawer(id);
+}
+const toast = (t) => { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("on"), 2300); };
+const chip = (k, t) => `<span class="chip ${k}">${t}</span>`;
+const stChip = (a) => chip(ST[a.state].c, ST[a.state].t);
+function paintIcons(root = document) { $$("[data-ic]", root).forEach((el) => { if (!el.dataset.done) { el.innerHTML = icon(el.dataset.ic); el.dataset.done = "1"; } }); }
+const stats = () => {
+  const list = DB.appts, closed = list.filter((a) => a.state === "closed");
+  const rev = closed.reduce((s, a) => s + (svcOf(a)?.price || 0), 0);
+  return { count: list.length, closed: closed.length, rev, noshow: list.filter((a) => a.state === "no_show").length,
+    comm: Math.round(rev * COMM), occ: Math.round((list.filter((a) => ["confirmed", "done", "closed"].includes(a.state)).length / 12) * 100) };
+};
+
+function viewOwner() {
+  const s = stats();
+  const acts = [["requested", "تأیید درخواست", "بدون تأیید، صندلی نمی‌گیرد"], ["deposit", "بیعانه", "۳۰٪ مبلغ خدمت"], ["confirmed", "امروز انجام‌شده", "ثبت نتیجه"], ["no_show", "غیبت", "پیگیری"]];
+  const val = { requested: DB.appts.filter((a) => a.state === "requested").length, deposit: DB.appts.filter((a) => a.state === "deposit").length,
+    confirmed: DB.appts.filter((a) => a.state === "confirmed").length, no_show: s.noshow };
+  return `<section class="sl-kpis">
+    ${[["درآمد بسته‌شده", money(s.rev).replace(" تومان", ""), "تومان", "wallet"], ["نوبت", P(s.count), "امروز", "calendar"], ["اشغال", P(s.occ) + "٪", "از ۱۲ ظرفیت", "chart"], ["کمیسیون", money(s.comm).replace(" تومان", ""), "تومان", "users"]]
+      .map(([l, v, d, ic]) => `<article class="sl-k"><span class="l">${icon(ic)}${l}</span><b>${v}</b><span class="d">${d}</span></article>`).join("")}
+  </section>
+  <section class="sl-grid" style="margin-top:12px">
+    <article class="sl-card"><header class="sl-ch"><b>صندلی‌های امروز</b><small>هر نوبت روی یک صندلی</small></header><div class="sl-body"><div class="sl-chairs">
+      ${STAFF.map((st) => `<div class="sl-chair"><h4><i></i>${st.n}<small style="font-weight:400;color:var(--mute)">${st.role}</small></h4>
+        ${DB.appts.filter((a) => a.staffId === st.id).sort((a, b) => a.at.localeCompare(b.at)).map((a) => `<div class="sl-slot"><span>${fa(a.at)}</span><div class="bar"><i style="inset-inline-start:${(toMin(a.at) - 600) / 540 * 100}%;inline-size:${(svcOf(a)?.min || 30) / 540 * 100}%"></i></div></div>`).join("") || `<div class="sl-empty">خالی</div>`}
+        <div style="font-size:10px;color:var(--mute)">${P(DB.appts.filter((a) => a.staffId === st.id && ["confirmed", "done", "closed"].includes(a.state)).length)} نوبت فعال</div></div>`).join("")}
+    </div></div></article>
+    <article class="sl-card"><header class="sl-ch"><b>کارهای امروز</b><small>شمارش واقعی</small></header><div class="sl-body"><div class="sl-list">
+      ${acts.map(([k, t, h]) => `<div class="sl-it"><span class="tx"><b>${t}</b><small>${h}</small></span><span class="v">${P(val[k])}</span></div>`).join("")}</div></div></article>
+    <article class="sl-card" style="grid-column:1/-1"><header class="sl-ch"><b>کمیسیون این ماه</b><small>۳۰٪ هر خدمت</small></header><div class="sl-body"><div class="sl-list">
+      ${STAFF.map((st) => { const done = DB.appts.filter((a) => a.staffId === st.id && a.state === "closed"); const sum = done.reduce((x, a) => x + (svcOf(a)?.price || 0), 0);
+        return `<div class="sl-it"><span class="tx"><b>${st.n}</b><small>${P(done.length)} خدمت بسته‌شده</small></span><span class="v">${money(Math.round(sum * COMM))}</span></div>`; }).join("")}
+    </div></div></article>
+  </section>`;
+}
+function viewStaff() {
+  let list = DB.appts.filter((a) => !FILTER || a.state === FILTER);
+  if (Q) list = list.filter((a) => (a.name + a.phone).includes(Q));
+  list = [...list].sort((a, b) => a.at.localeCompare(b.at));
+  return `<section class="sl-grid">
+    <article class="sl-card"><header class="sl-ch"><b>صف امروز</b><small>${P(list.length)} نوبت</small><span class="sp"></span><span class="chip wait">${P(DB.appts.filter((a) => a.state === "deposit").length)} بیعانه</span></header>
+      <div class="sl-body"><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"><input id="q" placeholder="نام یا موبایل…" value="${Q}" style="flex:1;min-width:120px;height:33px;padding-inline:9px;border-radius:9px;border:1px solid var(--line);background:var(--bg-2);font-size:12px;outline:none">
+        <select id="flt" style="height:33px;padding-inline:9px;border-radius:9px;border:1px solid var(--line);background:var(--bg-2);font-size:12px"><option value="">همه</option>${Object.entries(ST).map(([k, v]) => `<option value="${k}" ${FILTER === k ? "selected" : ""}>${v.t}</option>`).join("")}</select></div>
+        ${list.length ? `<div class="sl-list">${list.map((a) => `<div class="sl-it" data-a="${a.id}" role="button" tabindex="0"><span class="v">${fa(a.at)}</span><span class="tx"><b>${a.name}</b><small>${svcOf(a)?.n} · ${staffOf(a)?.n}</small></span>${stChip(a)}</div>`).join("")}</div>` : `<div class="sl-empty">نوبتی نیست.</div>`}
+      </div></article>
+    <div style="display:grid;gap:12px">
+      <article class="sl-card"><header class="sl-ch"><b>قاعدهٔ صندلی</b></header><div class="sl-body"><div class="sl-note">دو نوبت روی یک صندلی و ساعت ممکن نیست؛ مدت خدمت هم حساب می‌شود. بیعانه ۳۰٪ پیش از تأیید. کمیسیون فقط پس از بستن خدمت ثبت می‌شود.</div></div></article>
+      <article class="sl-card"><header class="sl-ch"><b>امروز</b></header><div class="sl-body"><div class="sl-list">${[["درخواست", "requested"], ["بیعانه", "deposit"], ["تأیید", "confirmed"], ["انجام", "done"], ["غایب", "no_show"]].map(([t, k]) => `<div class="sl-it"><span class="tx"><b>${t}</b></span><span class="v">${P(DB.appts.filter((a) => a.state === k).length)}</span></div>`).join("")}</div></div></article>
+    </div></section>`;
+}
+function viewClient() {
+  const mine = MINE ? DB.appts.filter((a) => a.phone === MINE) : [];
+  const free = (staffId, at) => !overlap(null, at, 30, staffId, null);
+  const slots = ["۱۰:۰۰", "۱۰:۳۰", "۱۱:۰۰", "۱۱:۳۰", "۱۲:۰۰", "۱۲:۳۰", "۱۳:۰۰", "۱۴:۰۰", "۱۵:۰۰", "۱۶:۰۰"];
+  return `<section class="sl-grid">
+    <article class="sl-card"><header class="sl-ch"><b>رزرو</b><small>سه گام، بدون تماس</small></header><div class="sl-body">
+      <form class="sl-form" id="book"><div class="sl-2"><label>خدمت<select name="serviceId">${svc.map((s) => `<option value="${s.id}">${s.n} · ${money(s.price)}</option>`).join("")}</select></label>
+        <label>آرایشگر<select name="staffId" id="stf">${STAFF.map((s) => `<option value="${s.id}">${s.n}</option>`).join("")}</select></label></div>
+        <label>ساعت آزاد<div class="sl-slots" id="slots"></div></label>
+        <div class="sl-2"><label>نام و نام خانوادگی<input name="name" required minlength="3"></label><label>موبایل<input name="phone" required dir="ltr" placeholder="09xxxxxxxxx"></label></div>
+        <button class="sl-btn pri" type="submit" style="height:38px">ثبت درخواست</button>
+        <div class="sl-note">بیعانه ۳۰٪ بعد از تأیید پذیرش گرفته می‌شود. لغو تا پیش از تأیید رایگان است.</div></form>
+    </div></article>
+    <div style="display:grid;gap:12px">
+      <article class="sl-card"><header class="sl-ch"><b>نوبت‌های من</b><small>${P(mine.length)}</small></header><div class="sl-body">${mine.length ? `<div class="sl-list">${mine.map((a) => `<div class="sl-it" data-a="${a.id}" role="button" tabindex="0"><span class="tx"><b>${svcOf(a)?.n}</b><small>${fa(a.at)} · ${staffOf(a)?.n}</small></span>${stChip(a)}</div>`).join("")}</div>` : `<div class="sl-empty">هنوز نوبتی با این شماره نیست.</div>`}</div></article>
+      <article class="sl-card"><header class="sl-ch"><b>بیعانه</b></header><div class="sl-body"><div class="sl-note">برای خدمات بالای ۱ میلیون تومان، ۳۰٪ بیعانه گرفته می‌شود تا صندلی برایت بماند. مبلغ در همان نوبت ثبت می‌شود.</div></div></article>
+    </div></section>`;
+}
+function draw() {
+  sessionStorage.setItem("rkSalonRole", ROLE);
+  const V = { owner: viewOwner, staff: viewStaff, client: viewClient };
+  $("#view").innerHTML = V[ROLE]();
+  $("#sub").textContent = ROLE === "owner" ? "صاحب سالن · عدد، صندلی، کمیسیون" : ROLE === "staff" ? "پذیرش · صف امروز و گذار مجاز" : "پیش‌نمایش مشتری · رزرو و بیعانه";
+  paintIcons($("#view"));
+  if (ROLE === "staff") {
+    $("#q")?.addEventListener("input", (e) => { Q = e.target.value; draw(); });
+    $("#flt")?.addEventListener("change", (e) => { FILTER = e.target.value; draw(); });
+    $$("[data-a]").forEach((r) => { r.addEventListener("click", () => openDrawer(r.dataset.a)); r.addEventListener("keydown", (e) => { if (e.key === "Enter") openDrawer(r.dataset.a); }); });
+  }
+  if (ROLE === "client") {
+    const f = $("#book");
+    const paint = () => { $("#slots").innerHTML = slots.map((t) => { const ok = !overlap(null, t, 30, f.staffId.value, null); return `<button class="sl-slotb" type="button" data-slot="${t}" aria-pressed="false" ${ok ? "" : "disabled"}>${fa(t)}</button>`; }).join(""); };
+    f.staffId.addEventListener("change", paint); paint();
+    $("#slots").addEventListener("click", (e) => { const b = e.target.closest("[data-slot]"); if (!b || b.disabled) return; $$("#slots .sl-slotb").forEach((x) => x.setAttribute("aria-pressed", "false")); b.setAttribute("aria-pressed", "true"); });
+    f.addEventListener("submit", (e) => {
+      e.preventDefault(); const s = $("#slots [aria-pressed=true]"); if (!s) return toast("یک ساعت آزاد انتخاب کن");
+      if (!/^09\d{9}$/.test(f.phone.value.trim())) return toast("موبایل ۱۱ رقمی لازم است");
+      if (overlap(null, s.dataset.slot, 30, f.staffId.value, null)) return toast("این ساعت همین حالا پر شد");
+      const id = "S" + Date.now().toString().slice(-6);
+      DB.appts.push({ id, at: s.dataset.slot, serviceId: f.serviceId.value, staffId: f.staffId.value, name: f.name.value.trim(), phone: f.phone.value.trim(), state: "requested", note: "",
+        history: [{ at: Date.now(), by: "مشتری", from: "—", to: "requested" }] });
+      MINE = f.phone.value.trim(); save(); toast("درخواست ثبت شد"); draw();
+    });
+    $$("[data-a]").forEach((r) => r.addEventListener("click", () => openDrawer(r.dataset.a)));
+  }
+}
+function openDrawer(id) {
+  const a = byId(id); if (!a) return;
+  const acts = (ACTIONS[a.state] || []).filter(([to]) => allowed(a, to, ROLE));
+  $("#dTitle").textContent = `${a.name} · ${svcOf(a)?.n}`;
+  $("#dBody").innerHTML = `<div>${stChip(a)} <span style="font-size:10.5px;color:var(--mute);margin-inline-start:6px">${fa(a.at)}</span></div>
+    <dl class="sl-kv"><dt>خدمت</dt><dd>${svcOf(a)?.n} · ${money(svcOf(a)?.price)}</dd><dt>مدت</dt><dd>${P(svcOf(a)?.min)} دقیقه</dd>
+      <dt>آرایشگر</dt><dd>${staffOf(a)?.n}</dd><dt>موبایل</dt><dd><bdi>${a.phone}</bdi></dd>
+      <dt>بیعانه</dt><dd>${money(Math.round((svcOf(a)?.price || 0) * DEP))}</dd><dt>کمیسیون</dt><dd>${a.state === "closed" ? money(Math.round((svcOf(a)?.price || 0) * COMM)) : "پس از بستن"}</dd></dl>
+    ${acts.length ? `<div class="sl-actions">${acts.map(([to, label, kind]) => `<button class="sl-btn ${kind || ""}" data-go="${to}">${label}</button>`).join("")}</div>` : `<div class="sl-note">این نوبت بسته است یا نقش تو اجازه ندارد.</div>`}
+    <div><b style="font-size:11.5px">تاریخچه</b><div class="sl-hist">${a.history.map((h) => `<div class="h"><b>${h.from === "—" ? "ثبت" : ST[h.from]?.t} ← ${ST[h.to]?.t}</b><small>${h.by} · ${new Date(h.at).toLocaleString("fa-IR")}</small></div>`).join("")}</div></div>`;
+  $("#drawer").classList.add("on"); $("#scrim").classList.add("on"); paintIcons($("#dBody"));
+  $$("[data-go]", $("#dBody")).forEach((b) => b.addEventListener("click", () => move(id, b.dataset.go)));
+}
+function closeDrawer() { $("#drawer").classList.remove("on"); $("#scrim").classList.remove("on"); }
+$("#dX").addEventListener("click", closeDrawer); $("#scrim").addEventListener("click", closeDrawer);
+
+const saved = sessionStorage.getItem("rkSalonRole");
+if (["owner", "staff", "client"].includes(saved)) ROLE = saved;
+$("#tabs").innerHTML = [["owner", "صاحب سالن", "star"], ["staff", "پذیرش", "user"], ["client", "پیش‌نمایش مشتری", "eye"]]
+  .map(([id, n, ic]) => `<button type="button" role="tab" data-v="${id}">${icon(ic)}${n}</button>`).join("");
+$("#tabs").addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (b) { ROLE = b.dataset.v; closeDrawer(); draw(); } });
+superAdmin({ page: "سالن" });
+draw();
 </script>
+</body>
+</html>

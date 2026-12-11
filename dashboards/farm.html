@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light" data-palette="isfahan"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>گلخانه · کرت، رطوبت، برداشت</title>
+<link rel="icon" href="../brand/rasa-symbol-light.svg"><link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="../kit/rasa.css"><link rel="stylesheet" href="../kit/dash.css">
+<style>
+.fm{--gap:12px}.fm-tabs{display:flex;gap:4px;overflow:auto;scrollbar-width:none;padding:4px;border-radius:14px;border:1px solid var(--line);background:var(--bg-2)}
+.fm-tabs button{flex:none;height:36px;padding-inline:13px;border:0;border-radius:10px;background:none;color:var(--mute);font:inherit;font-size:12.5px;font-weight:900;cursor:pointer;white-space:nowrap}
+.fm-tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 10px -6px #0006}
+.fm-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}@media(max-width:900px){.fm-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fm-k{display:grid;gap:3px;padding:12px 13px;border-radius:14px;border:1px solid var(--line);background:var(--card);min-width:0}
+.fm-k .l{font-size:11.5px;font-weight:900;color:var(--mute);display:flex;gap:6px;align-items:center}.fm-k .l svg{width:14px;height:14px;color:var(--pri)}
+.fm-k b{font-size:21px;font-weight:900;font-variant-numeric:tabular-nums}.fm-k .d{font-size:10.5px;color:var(--mute);font-weight:800}
+.fm-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;align-items:start}@media(max-width:1000px){.fm-grid{grid-template-columns:1fr}}
+.fm-card{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;min-width:0}
+.fm-ch{display:flex;align-items:center;gap:8px;padding:11px 13px;border-block-end:1px solid var(--line);background:color-mix(in oklch,var(--bg-2) 70%,transparent)}
+.fm-ch b{font-size:12.5px;font-weight:900}.fm-ch small{font-size:10.5px;color:var(--mute)}.fm-ch .sp{flex:1}
+.fm-body{padding:12px}.fm-list{display:grid;gap:6px}
+.fm-it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 9px;border:1px solid var(--line);border-radius:10px;background:var(--bg-2);min-width:0}
+.fm-it .tx{display:grid;gap:0;min-width:0;line-height:1.4}.fm-it .tx b{font-size:11.5px;font-weight:900}.fm-it .tx small{font-size:10px;color:var(--mute)}
+.chip{display:inline-flex;align-items:center;height:21px;padding-inline:7px;border-radius:6px;font-size:10px;font-weight:900;white-space:nowrap}
+.chip.ok{background:color-mix(in oklch,var(--ok) 16%,transparent);color:var(--ok)}.chip.wait{background:color-mix(in oklch,var(--warn) 18%,transparent);color:var(--warn)}
+.chip.bad{background:color-mix(in oklch,var(--bad) 15%,transparent);color:var(--bad)}.chip.info{background:color-mix(in oklch,var(--pri) 14%,transparent);color:var(--pri)}
+.chip.mute{background:var(--bg-2);color:var(--mute);border:1px solid var(--line)}
+.fm-btn{height:34px;padding-inline:11px;border-radius:9px;border:1px solid var(--line);background:var(--bg-2);font-size:11.5px;font-weight:900}
+.fm-btn.pri{background:var(--grad-live);color:var(--pri-ink);border-color:transparent}.fm-btn:disabled{opacity:.4;cursor:not-allowed}
+.fm-note{font-size:10.5px;color:var(--mute);line-height:1.8}.fm-empty{padding:22px 8px;text-align:center;color:var(--mute);font-size:12px}
+.fm-drawer{position:fixed;inset-block:0;inset-inline-start:0;z-index:150;width:min(420px,100vw);display:flex;flex-direction:column;background:var(--card);border-inline-end:1px solid var(--line);box-shadow:40px 0 90px -50px #000c;translate:-102% 0;transition:translate .25s cubic-bezier(.23,1,.32,1);visibility:hidden}
+.fm-drawer.on{translate:0 0;visibility:visible}.fm-dh{display:flex;align-items:center;gap:8px;padding:12px 14px;border-block-end:1px solid var(--line);background:var(--bg-2)}.fm-dh b{font-size:13px}
+.fm-dh .x{margin-inline-start:auto;width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}.fm-dh .x svg{width:15px;height:15px}
+.fm-db{flex:1;overflow:auto;padding:12px 14px;display:grid;gap:10px;align-content:start}
+.fm-kv{display:grid;grid-template-columns:80px minmax(0,1fr);gap:5px 8px;font-size:12px}.fm-kv dt{color:var(--mute);font-weight:900}.fm-kv dd{margin:0}
+.fm-hist{display:grid;border-inline-start:1px dashed var(--line);padding-inline-start:10px;margin-inline-start:4px}.fm-hist .h{padding-block:4px;font-size:11px}.fm-hist .h small{display:block;color:var(--mute);font-size:10px}
+.fm-scrim{position:fixed;inset:0;z-index:140;background:#0007;opacity:0;pointer-events:none;transition:.2s}.fm-scrim.on{opacity:1;pointer-events:auto}
+.fm-toast{position:fixed;inset-block-end:18px;inset-inline-end:18px;z-index:200;padding:9px 13px;border-radius:11px;background:var(--ink);color:var(--bg);font-size:12px;font-weight:900;opacity:0;translate:0 8px;transition:.2s;pointer-events:none}.fm-toast.on{opacity:1;translate:0 0}
+.fm-moist{height:8px;border-radius:99px;background:var(--bg-2);overflow:hidden;border:1px solid var(--line)}
+.fm-moist i{display:block;height:100%;background:var(--grad-live)}
+.fm-form{display:grid;gap:8px}.fm-form label{display:grid;gap:3px;font-size:11px;font-weight:800;color:var(--mute)}
+.fm-form input{height:37px;padding-inline:9px;border-radius:9px;border:1px solid var(--line);background:var(--bg-2);font-size:12px;outline:none;color:var(--ink)}
+</style></head><body>
+<main class="rk-main rk-dash fm" data-dash>
+ <header class="rk-page-head"><div class="rk-page-title"><span class="rk-title-mark"><i data-ic="home"></i></span>
+  <div><h1><span data-brand>گلخانه رسا</span> <span class="rk-grad">کرت‌ها</span></h1><div class="rk-dash-sub"><i class="rk-dot"></i><span id="sub">رطوبت، آبیاری، برداشت</span></div></div></div></header>
+ <nav class="fm-tabs" role="tablist" id="tabs"></nav><div id="view" style="margin-top:12px"></div>
+</main>
+<div class="fm-scrim" id="scrim"></div><aside class="fm-drawer" id="drawer" aria-hidden="true"><div class="fm-dh"><b id="dTitle">کرت</b><button class="x" id="dX"><span data-ic="x"></span></button></div><div class="fm-db" id="dBody"></div></aside>
+<div class="fm-toast" id="toast"></div>
+<script type="module">
+import { register, num } from "../kit/i18n.js";import { shell, icon } from "../kit/layout.js";
+import { DASH_NAV, DASH_TABS } from "../kit/dash.js";import { brandScope, brand, setBrand, applyBrand, superAdmin } from "../kit/branding.js";
+register({ fa:{ "fm.brand":"گلخانه رسا" }, ar:{ "fm.brand":"بيت رسا" }, en:{ "fm.brand":"Rasa Farm" } });
+shell({ active:"farm", nav:DASH_NAV, tabs:DASH_TABS, home:"index.html" });
+brandScope("farm"); if(!brand().name)setBrand({name:"گلخانه رسا",tagline:"کرت و برداشت",mark:"گ"}); applyBrand();
+const $=(s)=>document.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const P=(n)=>num(n), fa=(s)=>String(s).replace(/[0-9]/g,(d)=>"۰۱۲۳۴۵۶۷۸۹"[+d]);
+const grp=(n)=>fa((Number(n)||0).toLocaleString("en-US").replace(/,/g,"٬")); const money=(n)=>grp(n)+" تومان";
+const ST={planted:{t:"کاشته",c:"mute"},growing:{t:"در رشد",c:"info"},ripe:{t:"رسیده",c:"ok"},harvested:{t:"برداشت",c:"wait"}};
+const NEXT={planted:["growing"],growing:["ripe"],ripe:["harvested"],harvested:[]};
+const KEY="rkFarmDesk";
+const seed=()=>[
+ {id:"F1",name:"کرت شمالی",crop:"گوجه",stage:"growing",moisture:22,last:"۲ روز پیش",kg:120,price:45000,history:[{at:Date.now()-20*864e5,by:"مالک",from:"—",to:"planted"},{at:Date.now()-10*864e5,by:"کارگر",from:"planted",to:"growing"}]},
+ {id:"F2",name:"کرت جنوبی",crop:"خیار",stage:"ripe",moisture:38,last:"دیروز",kg:80,price:38000,history:[{at:Date.now()-25*864e5,by:"مالک",from:"—",to:"planted"},{at:Date.now()-15*864e5,by:"کارگر",from:"planted",to:"growing"},{at:Date.now()-2*864e5,by:"کارگر",from:"growing",to:"ripe"}]},
+ {id:"F3",name:"کرت شرقی",crop:"توت‌فرنگی",stage:"harvested",moisture:41,last:"۳ روز پیش",kg:45,price:90000,history:[{at:Date.now()-30*864e5,by:"مالک",from:"—",to:"planted"},{at:Date.now()-5*864e5,by:"کارگر",from:"ripe",to:"harvested"}]}
+];
+const load=()=>{try{const v=JSON.parse(localStorage.getItem(KEY));return v&&v.plots?v:{plots:seed(),log:[]};}catch{return {plots:seed(),log:[]};}};
+const DB=load();const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB));}catch{}};
+let ROLE="owner";
+const toast=(t)=>{const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove("on"),2300);};
+const chip=(k,t)=>`<span class="chip ${k}">${t}</span>`;
+function paintIcons(root=document){$$("[data-ic]",root).forEach((el)=>{if(!el.dataset.done){el.innerHTML=icon(el.dataset.ic);el.dataset.done="1";}});}
+function move(id,to){const p=DB.plots.find((x)=>x.id===id);if(!p)return;if(!NEXT[p.stage].includes(to))return toast("این گذار مجاز نیست");
+ if(to==="harvested"&&p.stage!=="ripe")return toast("برداشت فقط از کرت رسیده");
+ const from=p.stage;p.stage=to;p.history.push({at:Date.now(),by:ROLE==="owner"?"مالک":"کارگر",from,to});
+ if(to==="harvested")DB.log.unshift({at:Date.now(),t:`${p.name} · برداشت ${P(p.kg)} کیلو`,who:"کارگر"});save();draw();if($("#drawer").classList.contains("on"))openPlot(id);}
+function irrigate(id){const p=DB.plots.find((x)=>x.id===id);if(!p)return;if(p.stage==="harvested")return toast("کرت برداشت‌شده آبیاری نمی‌خواهد");
+ if(p.moisture>=35)return toast("رطوبت کافی است؛ آبیاری لازم نیست");p.moisture=Math.min(60,p.moisture+25);p.last="همین حالا";p.history.push({at:Date.now(),by:ROLE==="owner"?"مالک":"کارگر",from:"آبیاری",to:"انجام"});p.history.shift();DB.log.unshift({at:Date.now(),t:`${p.name} · آبیاری (رطوبت ${P(p.moisture)}٪)`,who:"کارگر"});save();draw();toast("آبیاری ثبت شد");}
+const stats=()=>({plots:DB.plots.length,ripe:DB.plots.filter((p)=>p.stage==="ripe").length,water:DB.log.filter((l)=>l.t.includes("آبیاری")).length,value:DB.plots.filter((p)=>p.stage==="harvested").reduce((s,p)=>s+p.kg*p.price,0)});
+function viewOwner(){const s=stats();return `<section class="fm-kpis">${[["کرت",P(s.plots),"کل","home"],["رسیده",P(s.ripe),"آمادهٔ برداشت","check"],["آبیاری",P(s.water),"ثبت‌شده","refresh"],["ارزش برداشت",money(s.value).replace(" تومان",""),"تومان","wallet"]].map(([l,v,d,ic])=>`<article class="fm-k"><span class="l">${icon(ic)}${l}</span><b>${v}</b><span class="d">${d}</span></article>`).join("")}</section>
+ <section class="fm-grid" style="margin-top:12px"><article class="fm-card"><header class="fm-ch"><b>کرت‌ها</b><small>رطوبت و مرحله</small></header><div class="fm-body"><div class="fm-list">${DB.plots.map((p)=>`<div class="fm-it" data-p="${p.id}" role="button" tabindex="0"><span class="tx"><b>${p.name} · ${p.crop}</b><small>رطوبت ${P(p.moisture)}٪ · آخرین آبیاری ${p.last}</small></span>${chip(ST[p.stage].c,ST[p.stage].t)}</div>`).join("")}</div></div></article>
+ <article class="fm-card"><header class="fm-ch"><b>قاعده</b></header><div class="fm-body"><div class="fm-note">آبیاری فقط وقتی رطوبت زیر ۳۵٪ است و با ثبت همان عدد. برداشت فقط از کرت رسیده. هر تغییر در تاریخچهٔ کرت می‌ماند.</div></div></article></section>`;}
+function viewWorker(){return `<section class="fm-grid"><article class="fm-card"><header class="fm-ch"><b>کار امروز</b><small>رطوبت و آبیاری</small></header><div class="fm-body"><div class="fm-list">${DB.plots.map((p)=>`<div class="fm-it"><span class="tx"><b>${p.name} · ${p.crop}</b><div class="fm-moist" style="margin-top:3px"><i style="inline-size:${Math.min(100,p.moisture)}%"></i></div><small>رطوبت ${P(p.moisture)}٪</small></span>
+ <span style="display:flex;gap:4px"><button class="fm-btn" data-moist="${p.id}">ثبت رطوبت</button><button class="fm-btn ${p.moisture<35?"pri":""}" data-water="${p.id}" ${p.moisture>=35||p.stage==="harvested"?"disabled":""}>آبیاری</button></span></div>`).join("")}</div></div></article>
+ <article class="fm-card"><header class="fm-ch"><b>برداشت</b></header><div class="fm-body"><div class="fm-list">${DB.plots.filter((p)=>p.stage==="ripe").map((p)=>`<div class="fm-it"><span class="tx"><b>${p.name} · ${p.crop}</b><small>${P(p.kg)} کیلو آماده</small></span><button class="fm-btn pri" data-harv="${p.id}">برداشت</button></div>`).join("")||`<div class="fm-empty">کرت رسیده‌ای نیست.</div>`}</div></div></article></section>`;}
+function viewBuyer(){const list=DB.plots.filter((p)=>["ripe","harvested"].includes(p.stage));return `<section class="fm-grid"><article class="fm-card"><header class="fm-ch"><b>محصول تازه</b><small>${P(list.length)} کرت</small></header><div class="fm-body"><div class="fm-list">${list.map((p)=>`<div class="fm-it"><span class="tx"><b>${p.crop}</b><small>${ST[p.stage].t} · ${P(p.kg)} کیلو · ${money(p.price)} هر کیلو</small></span>${chip("ok","موجود")}</div>`).join("")||`<div class="fm-empty">فعلاً محصولی آماده نیست.</div>`}</div></div></article>
+ <article class="fm-card"><header class="fm-ch"><b>خرید عمده</b></header><div class="fm-body"><div class="fm-note">حداقل سفارش ۲۰ کیلو. قیمت هر کیلو در فهرست آمده. هماهنگی ارسال با گلخانه.</div></div></article></section>`;}
+function draw(){sessionStorage.setItem("rkFarmRole",ROLE);const V={owner:viewOwner,worker:viewWorker,buyer:viewBuyer};$("#view").innerHTML=V[ROLE]();
+ $("#sub").textContent=ROLE==="owner"?"مالک · کرت، آب، برداشت":ROLE==="worker"?"کارگر · رطوبت و آبیاری":"پیش‌نمایش خریدار · محصول آماده";paintIcons($("#view"));
+ if(ROLE==="owner")$$("[data-p]").forEach((r)=>{r.addEventListener("click",()=>openPlot(r.dataset.p));r.addEventListener("keydown",(e)=>{if(e.key==="Enter")openPlot(r.dataset.p);});});
+ if(ROLE==="worker"){
+  $$("[data-moist]").forEach((b)=>b.addEventListener("click",()=>{const p=DB.plots.find((x)=>x.id===b.dataset.moist);const v=prompt("رطوبت را چند درصد اندازه گرفتی؟","25");if(v===null)return;const n=Number(v);if(!Number.isFinite(n)||n<0||n>100)return toast("عدد بین ۰ تا ۱۰۰");p.moisture=Math.round(n);DB.log.unshift({at:Date.now(),t:`${p.name} · رطوبت ${P(p.moisture)}٪`,who:"کارگر"});save();draw();}));
+  $$("[data-water]").forEach((b)=>b.addEventListener("click",()=>irrigate(b.dataset.water)));
+  $$("[data-harv]").forEach((b)=>b.addEventListener("click",()=>move(b.dataset.harv,"harvested")));}
+}
+function openPlot(id){const p=DB.plots.find((x)=>x.id===id);if(!p)return;$("#dTitle").textContent=p.name;
+ $("#dBody").innerHTML=`<div>${chip(ST[p.stage].c,ST[p.stage].t)}</div><dl class="fm-kv"><dt>محصول</dt><dd>${p.crop}</dd><dt>رطوبت</dt><dd>${P(p.moisture)}٪</dd><dt>آخرین آب</dt><dd>${p.last}</dd><dt>مقدار</dt><dd>${P(p.kg)} کیلو</dd><dt>قیمت</dt><dd>${money(p.price)} / کیلو</dd></dl>
+ <div style="display:flex;gap:6px;flex-wrap:wrap">${(NEXT[p.stage]||[]).map((to)=>`<button class="fm-btn ${to==="harvested"?"pri":""}" data-go="${to}">${to==="harvested"?"برداشت":ST[to].t}</button>`).join("")}</div>
+ <div><b style="font-size:11.5px">تاریخچه</b><div class="fm-hist">${p.history.map((h)=>`<div class="h"><b>${h.from==="—"?"ثبت":h.from} ← ${h.to}</b><small>${h.by} · ${new Date(h.at).toLocaleString("fa-IR")}</small></div>`).join("")}</div></div>`;
+ $("#drawer").classList.add("on");$("#scrim").classList.add("on");paintIcons($("#dBody"));
+ $$("[data-go]",$("#dBody")).forEach((b)=>b.addEventListener("click",()=>move(id,b.dataset.go)));}
+function closeDrawer(){$("#drawer").classList.remove("on");$("#scrim").classList.remove("on");}
+$("#dX").addEventListener("click",closeDrawer);$("#scrim").addEventListener("click",closeDrawer);
+const saved=sessionStorage.getItem("rkFarmRole");if(["owner","worker","buyer"].includes(saved))ROLE=saved;
+$("#tabs").innerHTML=[["owner","مالک","star"],["worker","کارگر","user"],["buyer","پیش‌نمایش خریدار","eye"]].map(([id,n,ic])=>`<button type="button" role="tab" data-v="${id}">${icon(ic)}${n}</button>`).join("");
+$("#tabs").addEventListener("click",(e)=>{const b=e.target.closest("[data-v]");if(b){ROLE=b.dataset.v;closeDrawer();draw();}});
+superAdmin({page:"گلخانه"});draw();
+</script></body></html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light" data-palette="isfahan">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>کافه · میز، سفارش، تسویه</title>
+<link rel="icon" href="../brand/rasa-symbol-light.svg"><link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/rasa.css"><link rel="stylesheet" href="../kit/dash.css">
+<style>
+.cf{--gap:12px}
+.cf-tabs,.cf-tabs2{display:flex;gap:4px;overflow:auto;scrollbar-width:none;padding:4px;border-radius:14px;border:1px solid var(--line);background:var(--bg-2)}
+.cf-tabs button{flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding-inline:13px;border:0;border-radius:10px;background:none;color:var(--mute);font:inherit;font-size:12.5px;font-weight:900;cursor:pointer;white-space:nowrap}
+.cf-tabs button svg{width:15px;height:15px}.cf-tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 10px -6px #0006}
+.cf-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}@media(max-width:900px){.cf-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cf-k{display:grid;gap:3px;padding:12px 13px;border-radius:14px;border:1px solid var(--line);background:var(--card);min-width:0}
+.cf-k .l{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:900;color:var(--mute)}.cf-k .l svg{width:14px;height:14px;color:var(--pri)}
+.cf-k b{font-size:clamp(18px,2.2vw,24px);font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cf-k .d{font-size:10.5px;color:var(--mute);font-weight:800}
+.cf-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;align-items:start}@media(max-width:1000px){.cf-grid{grid-template-columns:1fr}}
+.cf-card{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;min-width:0}
+.cf-ch{display:flex;align-items:center;gap:8px;padding:11px 13px;border-block-end:1px solid var(--line);background:color-mix(in oklch,var(--bg-2) 70%,transparent)}
+.cf-ch b{font-size:12.5px;font-weight:900}.cf-ch small{font-size:10.5px;color:var(--mute)}.cf-ch .sp{flex:1}
+.cf-body{padding:12px}
+.cf-list{display:grid;gap:6px}
+.cf-it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 9px;border:1px solid var(--line);border-radius:10px;background:var(--bg-2);min-width:0}
+.cf-it .tx{display:grid;gap:0;min-width:0;line-height:1.4}.cf-it .tx b{font-size:11.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cf-it .tx small{font-size:10px;color:var(--mute)}
+.cf-it .v{font-size:10.5px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cf-it[role=button]{cursor:pointer}.cf-it[role=button]:hover{border-color:color-mix(in oklch,var(--pri) 45%,var(--line))}
+.chip{display:inline-flex;align-items:center;height:21px;padding-inline:7px;border-radius:6px;font-size:10px;font-weight:900;white-space:nowrap}
+.chip.ok{background:color-mix(in oklch,var(--ok) 16%,transparent);color:var(--ok)}.chip.wait{background:color-mix(in oklch,var(--warn) 18%,transparent);color:var(--warn)}
+.chip.bad{background:color-mix(in oklch,var(--bad) 15%,transparent);color:var(--bad)}.chip.info{background:color-mix(in oklch,var(--pri) 14%,transparent);color:var(--pri)}
+.chip.mute{background:var(--bg-2);color:var(--mute);border:1px solid var(--line)}
+.cf-tables{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:7px}
+.cf-t{border:1px solid var(--line);border-radius:12px;background:var(--bg-2);padding:9px;display:grid;gap:3px;min-width:0;cursor:pointer}
+.cf-t:hover{border-color:var(--pri)}.cf-t b{font-size:12px}.cf-t small{font-size:10px;color:var(--mute)}.cf-t .s{font-size:9.5px;font-weight:900}
+.cf-t.busy{background:color-mix(in oklch,var(--warn) 10%,transparent);border-color:color-mix(in oklch,var(--warn) 40%,var(--line))}
+.cf-drawer{position:fixed;inset-block:0;inset-inline-start:0;z-index:150;width:min(430px,100vw);display:flex;flex-direction:column;background:var(--card);border-inline-end:1px solid var(--line);box-shadow:40px 0 90px -50px #000c;translate:-102% 0;transition:translate .25s cubic-bezier(.23,1,.32,1);visibility:hidden}
+.cf-drawer.on{translate:0 0;visibility:visible}
+.cf-dh{display:flex;align-items:center;gap:8px;padding:12px 14px;border-block-end:1px solid var(--line);background:var(--bg-2)}.cf-dh b{font-size:13px}
+.cf-dh .x{margin-inline-start:auto;width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}.cf-dh .x svg{width:15px;height:15px}
+.cf-db{flex:1;overflow:auto;padding:12px 14px;display:grid;gap:10px;align-content:start}
+.cf-kv{display:grid;grid-template-columns:76px minmax(0,1fr);gap:5px 8px;font-size:12px}.cf-kv dt{color:var(--mute);font-weight:900}.cf-kv dd{margin:0}
+.cf-actions{display:flex;gap:6px;flex-wrap:wrap}
+.cf-btn{height:34px;padding-inline:11px;border-radius:9px;border:1px solid var(--line);background:var(--bg-2);font-size:11.5px;font-weight:900}
+.cf-btn.pri{background:var(--grad-live);color:var(--pri-ink);border-color:transparent}.cf-btn.danger{color:var(--bad);border-color:color-mix(in oklch,var(--bad) 40%,var(--line))}
+.cf-hist{display:grid;border-inline-start:1px dashed var(--line);padding-inline-start:10px;margin-inline-start:4px}.cf-hist .h{padding-block:4px;font-size:11px}.cf-hist .h small{display:block;color:var(--mute);font-size:10px}
+.cf-scrim{position:fixed;inset:0;z-index:140;background:#0007;opacity:0;pointer-events:none;transition:.2s}.cf-scrim.on{opacity:1;pointer-events:auto}
+.cf-toast{position:fixed;inset-block-end:18px;inset-inline-end:18px;z-index:200;padding:9px 13px;border-radius:11px;background:var(--ink);color:var(--bg);font-size:12px;font-weight:900;opacity:0;translate:0 8px;transition:.2s;pointer-events:none}.cf-toast.on{opacity:1;translate:0 0}
+.cf-form{display:grid;gap:8px}.cf-form label{display:grid;gap:3px;font-size:11px;font-weight:800;color:var(--mute)}
+.cf-form input,.cf-form select{height:37px;padding-inline:9px;border-radius:9px;border:1px solid var(--line);background:var(--bg-2);font-size:12px;outline:none;color:var(--ink)}
+.cf-2{display:grid;grid-template-columns:1fr 1fr;gap:7px}@media(max-width:520px){.cf-2{grid-template-columns:1fr}}
+.cf-note{font-size:10.5px;color:var(--mute);line-height:1.8}.cf-empty{padding:22px 8px;text-align:center;color:var(--mute);font-size:12px}
+</style></head>
+<body>
+<main class="rk-main rk-dash cf" data-dash>
+  <header class="rk-page-head"><div class="rk-page-title"><span class="rk-title-mark"><i data-ic="grid"></i></span>
+    <div><h1><span data-brand>کافه رسا</span> <span class="rk-grad">میزها</span></h1><div class="rk-dash-sub"><i class="rk-dot"></i><span id="sub">رزرو میز، سفارش، تسویه</span></div></div></div></header>
+  <nav class="cf-tabs" role="tablist" id="tabs"></nav><div id="view" style="margin-top:12px"></div>
+</main>
+<div class="cf-scrim" id="scrim"></div>
+<aside class="cf-drawer" id="drawer" aria-hidden="true"><div class="cf-dh"><b id="dTitle">میز</b><button class="x" id="dX"><span data-ic="x"></span></button></div><div class="cf-db" id="dBody"></div></aside>
+<div class="cf-toast" id="toast"></div>
+<script type="module">
+import { register, num } from "../kit/i18n.js";
+import { shell, icon } from "../kit/layout.js";
+import { DASH_NAV, DASH_TABS } from "../kit/dash.js";
+import { brandScope, brand, setBrand, applyBrand, superAdmin } from "../kit/branding.js";
+register({ fa:{ "cf.brand":"کافه رسا" }, ar:{ "cf.brand":"مقهى رسا" }, en:{ "cf.brand":"Rasa Cafe" } });
+shell({ active:"cafe", nav:DASH_NAV, tabs:DASH_TABS, home:"index.html" });
+brandScope("cafe"); if (!brand().name) setBrand({ name:"کافه رسا", tagline:"میز و سفارش", mark:"ک" }); applyBrand();
+const $=(s)=>document.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const P=(n)=>num(n), fa=(s)=>String(s).replace(/[0-9]/g,(d)=>"۰۱۲۳۴۵۶۷۸۹"[+d]);
+const grp=(n)=>fa((Number(n)||0).toLocaleString("en-US").replace(/,/g,"٬")); const money=(n)=>grp(n)+" تومان";
+const MENU=[{id:"m1",n:"اسپرسو",p:120000},{id:"m2",n:"لاته",p:180000},{id:"m3",n:"چای ماسالا",p:150000},{id:"m4",n:"کیک شکلات",p:220000},{id:"m5",n:"برگر",p:380000}];
+const TABLES=[{id:"t1",n:"میز ۱",cap:2},{id:"t2",n:"میز ۲",cap:2},{id:"t3",n:"میز ۳",cap:4},{id:"t4",n:"میز ۴",cap:4},{id:"t5",n:"میز ۵",cap:6},{id:"t6",n:"میز ۶",cap:6}];
+const ST={reserved:{t:"رزرو",c:"wait"},seated:{t:"نشسته",c:"info"},ordered:{t:"سفارش",c:"info"},served:{t:"سرو",c:"ok"},paid:{t:"تسویه",c:"mute"},cancelled:{t:"لغو",c:"mute"},no_show:{t:"غایب",c:"bad"}};
+const NEXT={reserved:["seated","no_show","cancelled"],seated:["ordered"],ordered:["served"],served:["paid"],paid:[],cancelled:[],no_show:[]};
+const KEY="rkCafeDesk";
+const seed=()=>[
+ {id:"C1",tableId:"t3",name:"مریم احمدی",phone:"09121000001",party:3,at:"۱۲:۳۰",state:"paid",items:[{id:"m2",q:2},{id:"m4",q:1}],history:[{at:Date.now()-7200e3,by:"گارسون",from:"—",to:"reserved"}]},
+ {id:"C2",tableId:"t5",name:"علی رضایی",phone:"09121000002",party:5,at:"۱۳:۰۰",state:"ordered",items:[{id:"m5",q:4},{id:"m1",q:4}],history:[{at:Date.now()-5400e3,by:"گارسون",from:"—",to:"reserved"}]},
+ {id:"C3",tableId:"t1",name:"سارا موسوی",phone:"09121000003",party:2,at:"۱۳:۳۰",state:"reserved",items:[],history:[{at:Date.now()-3600e3,by:"مشتری",from:"—",to:"reserved"}]},
+ {id:"C4",tableId:"t4",name:"نگار کریمی",phone:"09121000004",party:4,at:"۱۴:۰۰",state:"seated",items:[],history:[{at:Date.now()-1800e3,by:"گارسون",from:"—",to:"reserved"}]}
+];
+const load=()=>{try{const v=JSON.parse(localStorage.getItem(KEY));return v&&v.orders?v:{orders:seed(),log:[]};}catch{return {orders:seed(),log:[]};}};
+const DB=load(); const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB));}catch{}};
+let ROLE="owner",Q="",MINE="";
+const toast=(t)=>{const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove("on"),2300);};
+const chip=(k,t)=>`<span class="chip ${k}">${t}</span>`; const stChip=(o)=>chip(ST[o.state].c,ST[o.state].t);
+const tableOf=(o)=>TABLES.find((t)=>t.id===o.tableId); const itemOf=(id)=>MENU.find((m)=>m.id===id);
+const total=(o)=>o.items.reduce((s,i)=>s+(itemOf(i.id)?.p||0)*i.q,0);
+function paintIcons(root=document){$$("[data-ic]",root).forEach((el)=>{if(!el.dataset.done){el.innerHTML=icon(el.dataset.ic);el.dataset.done="1";}});}
+function move(id,to,role=ROLE){const o=DB.orders.find((x)=>x.id===id);if(!o)return;if(!NEXT[o.state].includes(to))return toast("این گذار مجاز نیست");
+ if(to==="ordered"&&!o.items.length)return toast("اول سفارش را ثبت کن"); if(to==="paid"&&o.state!=="served")return toast("تا سرو نشود، تسویه ممکن نیست");
+ const from=o.state;o.state=to;o.history.push({at:Date.now(),by:role==="owner"?"مدیر":"گارسون",from,to});
+ if(to==="paid"){DB.log.unshift({at:Date.now(),t:`${tableOf(o).n} · ${money(total(o))}`,who:"صندوق"});} save();draw();if($("#drawer").classList.contains("on"))openOrder(id);}
+const stats=()=>{const paid=DB.orders.filter((o)=>o.state==="paid");const rev=paid.reduce((s,o)=>s+total(o),0);const busy=DB.orders.filter((o)=>["seated","ordered","served"].includes(o.state)).length;
+ return {rev,paid:paid.length,busy,free:TABLES.length-busy};};
+function viewOwner(){const s=stats();const acts=[["reserved","رزروهای امروز","منتظر نشستن"],["ordered","سفارش‌های باز","آشپزخانه"],["served","منتظر تسویه","صندوق"],["no_show","غایب","پیگیری"]];const val={reserved:DB.orders.filter((o)=>o.state==="reserved").length,ordered:DB.orders.filter((o)=>o.state==="ordered").length,served:DB.orders.filter((o)=>o.state==="served").length,no_show:DB.orders.filter((o)=>o.state==="no_show").length};
+ return `<section class="cf-kpis">${[["فروش امروز",money(s.rev).replace(" تومان",""),"تومان","wallet"],["میز مشغول",P(s.busy),"از ۶","users"],["میز آزاد",P(s.free),"همین حالا","grid"],["تسویه",P(s.paid),"فاکتور","tag"]].map(([l,v,d,ic])=>`<article class="cf-k"><span class="l">${icon(ic)}${l}</span><b>${v}</b><span class="d">${d}</span></article>`).join("")}</section>
+ <section class="cf-grid" style="margin-top:12px"><article class="cf-card"><header class="cf-ch"><b>میزها</b><small>وضعیت زنده</small></header><div class="cf-body"><div class="cf-tables">${TABLES.map((t)=>{const o=DB.orders.find((x)=>x.tableId===t.id&&!["paid","cancelled","no_show"].includes(x.state));return `<div class="cf-t ${o?"busy":""}" data-t="${t.id}"><b>${t.n}</b><small>${P(t.cap)} نفر</small><span class="s" style="color:${o?"var(--warn)":"var(--ok)"}">${o?ST[o.state].t:"آزاد"}</span></div>`;}).join("")}</div></div></article>
+ <article class="cf-card"><header class="cf-ch"><b>کارهای امروز</b><small>شمارش واقعی</small></header><div class="cf-body"><div class="cf-list">${acts.map(([k,t,h])=>`<div class="cf-it"><span class="tx"><b>${t}</b><small>${h}</small></span><span class="v">${P(val[k])}</span></div>`).join("")}</div></div></article>
+ <article class="cf-card" style="grid-column:1/-1"><header class="cf-ch"><b>لاگ</b><small>صندوق و گارسون</small></header><div class="cf-body"><div class="cf-list">${DB.log.length?DB.log.slice(0,10).map((x)=>`<div class="cf-it"><span class="tx"><b>${x.t}</b><small>${new Date(x.at).toLocaleString("fa-IR")}</small></span><span class="v">${x.who}</span></div>`).join(""):`<div class="cf-empty">هنوز تسویه‌ای نیست</div>`}</div></div></article></section>`;}
+function viewStaff(){let list=DB.orders.filter((o)=>!Q||(o.name+o.phone).includes(Q));list=[...list].sort((a,b)=>a.at.localeCompare(b.at));
+ return `<section class="cf-grid"><article class="cf-card"><header class="cf-ch"><b>رزروها</b><small>${P(list.length)}</small><span class="sp"></span><span class="chip wait">${P(DB.orders.filter((o)=>o.state==="reserved").length)} منتظر</span></header><div class="cf-body">
+ <input id="q" placeholder="نام یا موبایل…" value="${Q}" style="width:100%;height:33px;padding-inline:9px;border-radius:9px;border:1px solid var(--line);background:var(--bg-2);font-size:12px;outline:none;margin-bottom:8px">
+ ${list.length?`<div class="cf-list">${list.map((o)=>`<div class="cf-it" data-o="${o.id}" role="button" tabindex="0"><span class="v">${fa(o.at)}</span><span class="tx"><b>${o.name} · ${tableOf(o)?.n}</b><small>${P(o.party)} نفر · ${o.state==="paid"?money(total(o)):ST[o.state].t}</small></span>${stChip(o)}</div>`).join("")}</div>`:`<div class="cf-empty">رزروی نیست.</div>`}
+ </div></article><div style="display:grid;gap:12px"><article class="cf-card"><header class="cf-ch"><b>قاعده</b></header><div class="cf-body"><div class="cf-note">میز هم‌زمان دو رزرو نمی‌گیرد. سفارش فقط پس از نشستن، سرو فقط پس از سفارش، و تسویه فقط پس از سرو. دکمهٔ غیرمجاز ساخته نمی‌شود.</div></div></article>
+ <article class="cf-card"><header class="cf-ch"><b>منو</b><small>${P(MENU.length)} آیتم</small></header><div class="cf-body"><div class="cf-list">${MENU.map((m)=>`<div class="cf-it"><span class="tx"><b>${m.n}</b></span><span class="v">${money(m.p)}</span></div>`).join("")}</div></div></article></div></section>`;}
+function freeTable(party,at,skip){return TABLES.find((t)=>t.cap>=party&&!DB.orders.some((o)=>o.id!==skip&&o.tableId===t.id&&o.at===at&&!["paid","cancelled","no_show"].includes(o.state)));}
+function viewClient(){const mine=MINE?DB.orders.filter((o)=>o.phone===MINE):[];
+ return `<section class="cf-grid"><article class="cf-card"><header class="cf-ch"><b>رزرو میز</b><small>بدون تماس</small></header><div class="cf-body"><form class="cf-form" id="book">
+ <div class="cf-2"><label>نام<input name="name" required minlength="3"></label><label>موبایل<input name="phone" required dir="ltr" placeholder="09xxxxxxxxx"></label></div>
+ <div class="cf-2"><label>تعداد نفرات<select name="party">${[1,2,3,4,5,6].map((n)=>`<option value="${n}">${P(n)} نفر</option>`).join("")}</select></label><label>ساعت<select name="at">${["۱۲:۰۰","۱۲:۳۰","۱۳:۰۰","۱۳:۳۰","۱۴:۰۰","۱۴:۳۰","۱۵:۰۰"].map((t)=>`<option>${t}</option>`).join("")}</select></label></div>
+ <button class="cf-btn pri" type="submit" style="height:38px">رزرو</button><div class="cf-note">میز مناسب ظرفیت به‌طور خودکار انتخاب می‌شود. اگر میز آزاد نباشد، رزرو ثبت نمی‌شود.</div></form></div></article>
+ <div style="display:grid;gap:12px"><article class="cf-card"><header class="cf-ch"><b>رزروهای من</b><small>${P(mine.length)}</small></header><div class="cf-body">${mine.length?`<div class="cf-list">${mine.map((o)=>`<div class="cf-it"><span class="tx"><b>${tableOf(o)?.n} · ${fa(o.at)}</b><small>${P(o.party)} نفر</small></span>${stChip(o)}</div>`).join("")}</div>`:`<div class="cf-empty">هنوز رزروی با این شماره نیست.</div>`}</div></article></div></section>`;}
+function draw(){sessionStorage.setItem("rkCafeRole",ROLE);const V={owner:viewOwner,staff:viewStaff,client:viewClient};$("#view").innerHTML=V[ROLE]();
+ $("#sub").textContent=ROLE==="owner"?"صاحب کافه · فروش و میز":ROLE==="staff"?"گارسون · رزرو، سفارش، تسویه":"پیش‌نمایش مشتری · رزرو میز";paintIcons($("#view"));
+ if(ROLE==="owner")$$("[data-t]").forEach((b)=>b.addEventListener("click",()=>{const o=DB.orders.find((x)=>x.tableId===b.dataset.t&&!["paid","cancelled","no_show"].includes(x.state));if(o)openOrder(o.id);else toast("این میز آزاد است");}));
+ if(ROLE==="staff"){$("#q")?.addEventListener("input",(e)=>{Q=e.target.value;draw();});$$("[data-o]").forEach((r)=>{r.addEventListener("click",()=>openOrder(r.dataset.o));r.addEventListener("keydown",(e)=>{if(e.key==="Enter")openOrder(r.dataset.o);});});}
+ if(ROLE==="client"){$("#book").addEventListener("submit",(e)=>{e.preventDefault();const f=new FormData(e.target);const party=Number(f.get("party")),at=String(f.get("at"));
+  if(!/^09\d{9}$/.test(String(f.get("phone"))))return toast("موبایل ۱۱ رقمی لازم است");
+  const t=freeTable(party,at,null);if(!t)return toast("برای این ساعت میز آزاد نیست");
+  DB.orders.push({id:"C"+Date.now().toString().slice(-6),tableId:t.id,name:String(f.get("name")).trim(),phone:String(f.get("phone")).trim(),party,at,state:"reserved",items:[],history:[{at:Date.now(),by:"مشتری",from:"—",to:"reserved"}]});
+  MINE=String(f.get("phone")).trim();save();toast("رزرو ثبت شد");draw();});}}
+function openOrder(id){const o=DB.orders.find((x)=>x.id===id);if(!o)return;const acts=NEXT[o.state]||[];
+ $("#dTitle").textContent=`${o.name} · ${tableOf(o)?.n}`;
+ $("#dBody").innerHTML=`<div>${stChip(o)} <span style="font-size:10.5px;color:var(--mute);margin-inline-start:6px">${fa(o.at)}</span></div>
+ <dl class="cf-kv"><dt>میز</dt><dd>${tableOf(o)?.n} · ${P(tableOf(o)?.cap)} نفر</dd><dt>مهمان</dt><dd>${P(o.party)} نفر</dd><dt>موبایل</dt><dd><bdi>${o.phone}</bdi></dd><dt>جمع</dt><dd>${money(total(o))}</dd></dl>
+ <div><b style="font-size:11.5px">سفارش</b><div class="cf-list" style="margin-top:4px">${o.items.length?o.items.map((i)=>`<div class="cf-it"><span class="tx"><b>${itemOf(i.id)?.n}</b><small>${P(i.q)} عدد</small></span><span class="v">${money((itemOf(i.id)?.p||0)*i.q)}</span></div>`).join(""):`<div class="cf-empty">هنوز سفارشی ثبت نشده</div>`}</div></div>
+ ${o.state==="seated"?`<div class="cf-actions">${MENU.map((m)=>`<button class="cf-btn" data-add="${m.id}">+ ${m.n}</button>`).join("")}</div>`:""}
+ ${acts.length?`<div class="cf-actions">${acts.map((to)=>`<button class="cf-btn ${to==="paid"?"pri":to==="cancelled"?"danger":""}" data-go="${to}">${ST[to].t}</button>`).join("")}</div>`:`<div class="cf-note">این سفارش بسته شده.</div>`}
+ <div><b style="font-size:11.5px">تاریخچه</b><div class="cf-hist">${o.history.map((h)=>`<div class="h"><b>${h.from==="—"?"ثبت":ST[h.from]?.t} ← ${ST[h.to]?.t}</b><small>${h.by} · ${new Date(h.at).toLocaleString("fa-IR")}</small></div>`).join("")}</div></div>`;
+ $("#drawer").classList.add("on");$("#scrim").classList.add("on");paintIcons($("#dBody"));
+ $$("[data-go]",$("#dBody")).forEach((b)=>b.addEventListener("click",()=>move(id,b.dataset.go)));
+ $$("[data-add]",$("#dBody")).forEach((b)=>b.addEventListener("click",()=>{const it=o.items.find((i)=>i.id===b.dataset.add);if(it)it.q++;else o.items.push({id:b.dataset.add,q:1});save();openOrder(id);}));}
+function closeDrawer(){$("#drawer").classList.remove("on");$("#scrim").classList.remove("on");}
+$("#dX").addEventListener("click",closeDrawer);$("#scrim").addEventListener("click",closeDrawer);
+const saved=sessionStorage.getItem("rkCafeRole");if(["owner","staff","client"].includes(saved))ROLE=saved;
+$("#tabs").innerHTML=[["owner","صاحب کافه","star"],["staff","گارسون","user"],["client","پیش‌نمایش مشتری","eye"]].map(([id,n,ic])=>`<button type="button" role="tab" data-v="${id}">${icon(ic)}${n}</button>`).join("");
+$("#tabs").addEventListener("click",(e)=>{const b=e.target.closest("[data-v]");if(b){ROLE=b.dataset.v;closeDrawer();draw();}});
+superAdmin({page:"کافه"});draw();
+</script></body></html>

@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark" data-palette="shiraz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>بلیط · گیشه و سالن</title>
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/rasa.css">
+<link rel="stylesheet" href="../kit/dash.css">
+<style>
+.tk{--gap:12px}
+.tk-tabs{display:flex;gap:4px;overflow:auto;scrollbar-width:none;padding:4px;border-radius:14px;border:1px solid var(--line);background:var(--bg-2)}
+.tk-tabs::-webkit-scrollbar{display:none}
+.tk-tabs button{flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding-inline:13px;border:0;border-radius:10px;background:none;color:var(--mute);font:inherit;font-size:12.5px;font-weight:900;cursor:pointer;white-space:nowrap}
+.tk-tabs button svg{width:15px;height:15px}
+.tk-tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 10px -6px #0006}
+.tk-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:900px){.tk-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tk-k{display:grid;gap:3px;padding:12px 13px;border-radius:14px;border:1px solid var(--line);background:var(--card);min-width:0}
+.tk-k .l{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:900;color:var(--mute)}
+.tk-k .l svg{width:14px;height:14px;color:var(--pri)}
+.tk-k b{font-size:clamp(18px,2.2vw,24px);font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk-k .d{font-size:10.5px;color:var(--mute);font-weight:800}
+.tk-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;align-items:start}
+@media (max-width:1000px){.tk-grid{grid-template-columns:1fr}}
+.tk-card{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;min-width:0}
+.tk-ch{display:flex;align-items:center;gap:8px;padding:11px 13px;border-block-end:1px solid var(--line);background:color-mix(in oklch,var(--bg-2) 70%,transparent)}
+.tk-ch b{font-size:12.5px;font-weight:900}.tk-ch small{font-size:10.5px;color:var(--mute)}.tk-ch .sp{flex:1}
+.tk-body{padding:12px}
+.tk-shows{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tk-show{display:grid;gap:1px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg-2);text-align:start;min-width:0}
+.tk-show b{font-size:11.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk-show small{font-size:10px;color:var(--mute)}
+.tk-show[aria-pressed=true]{border-color:var(--pri);background:color-mix(in oklch,var(--pri) 12%,transparent)}
+.tk-stage{margin:2px auto 10px;max-width:330px;text-align:center;font-size:9.5px;font-weight:900;color:var(--mute);
+  border-block-end:2px solid var(--line);padding-bottom:6px;letter-spacing:.18em}
+.tk-seats{display:grid;gap:4px;justify-content:center}
+.tk-row{display:flex;align-items:center;gap:4px;justify-content:center}
+.tk-row .rn{width:18px;font-size:9.5px;color:var(--mute);font-weight:900;text-align:center}
+.tk-seat{width:clamp(20px,3.4vw,28px);height:clamp(20px,3.4vw,28px);border-radius:6px;border:1px solid var(--line);background:var(--bg-2);font-size:9px;font-weight:900;color:var(--mute);display:grid;place-items:center;padding:0}
+.tk-seat.sold{background:color-mix(in oklch,var(--bad) 24%,var(--card));color:var(--bad);border-color:color-mix(in oklch,var(--bad) 40%,var(--line));cursor:not-allowed}
+.tk-seat.locked{background:color-mix(in oklch,var(--warn) 24%,var(--card));color:var(--warn);border-color:color-mix(in oklch,var(--warn) 40%,var(--line))}
+.tk-seat.mine{outline:2px solid var(--pri);outline-offset:1px}
+.tk-seat:not(:disabled):hover{border-color:var(--pri)}
+.tk-legend{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;font-size:10px;color:var(--mute);margin-top:8px}
+.tk-legend i{display:inline-block;width:11px;height:11px;border-radius:3px;border:1px solid var(--line);vertical-align:-1px;margin-inline-end:4px}
+.tk-lock{display:grid;gap:6px;padding:10px;border-radius:12px;border:1px dashed color-mix(in oklch,var(--warn) 50%,var(--line));background:color-mix(in oklch,var(--warn) 8%,transparent);margin-top:10px}
+.tk-lock .t{font-size:11.5px;font-weight:900}
+.tk-lock .t b{font-variant-numeric:tabular-nums;color:var(--warn)}
+.tk-lock .b{display:flex;gap:6px;flex-wrap:wrap}
+.tk-btn{height:34px;padding-inline:11px;border-radius:9px;border:1px solid var(--line);background:var(--bg-2);font-size:11.5px;font-weight:900}
+.tk-btn.pri{background:var(--grad-live);color:var(--pri-ink);border-color:transparent}
+.tk-btn.danger{color:var(--bad);border-color:color-mix(in oklch,var(--bad) 40%,var(--line))}
+.tk-list{display:grid;gap:6px}
+.tk-it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 9px;border:1px solid var(--line);border-radius:10px;background:var(--bg-2);min-width:0}
+.tk-it .tx{display:grid;gap:0;min-width:0;line-height:1.4}
+.tk-it .tx b{font-size:11.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk-it .tx small{font-size:10px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk-it .v{font-size:10.5px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;height:21px;padding-inline:7px;border-radius:6px;font-size:10px;font-weight:900;white-space:nowrap}
+.chip.ok{background:color-mix(in oklch,var(--ok) 16%,transparent);color:var(--ok)}
+.chip.wait{background:color-mix(in oklch,var(--warn) 18%,transparent);color:var(--warn)}
+.chip.bad{background:color-mix(in oklch,var(--bad) 15%,transparent);color:var(--bad)}
+.chip.info{background:color-mix(in oklch,var(--pri) 14%,transparent);color:var(--pri)}
+.chip.mute{background:var(--bg-2);color:var(--mute);border:1px solid var(--line)}
+.tk-scan{display:flex;gap:6px;margin-bottom:8px}
+.tk-scan input{flex:1;height:38px;padding-inline:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg-2);font-size:12px;outline:none;min-width:0;direction:ltr}
+.tk-qr{display:grid;place-items:center;gap:8px;padding:14px;border-radius:14px;border:1px solid var(--line);background:#fff;color:#0b0b0b;margin-top:8px}
+.tk-qr svg{width:148px;height:148px}
+.tk-qr code{direction:ltr;font-size:13px;font-weight:900;letter-spacing:.14em}
+.tk-qr small{font-size:9px;color:#666}
+.tk-empty{padding:22px 8px;text-align:center;color:var(--mute);font-size:12px}
+.tk-drawer{position:fixed;inset-block:0;inset-inline-start:0;z-index:150;width:min(420px,100vw);display:flex;flex-direction:column;background:var(--card);
+  border-inline-end:1px solid var(--line);box-shadow:40px 0 90px -50px #000c;translate:-102% 0;transition:translate .25s cubic-bezier(.23,1,.32,1);visibility:hidden}
+.tk-drawer.on{translate:0 0;visibility:visible}
+.tk-dh{display:flex;align-items:center;gap:8px;padding:12px 14px;border-block-end:1px solid var(--line);background:var(--bg-2)}
+.tk-dh b{font-size:13px}.tk-dh .x{margin-inline-start:auto;width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}
+.tk-dh .x svg{width:15px;height:15px}
+.tk-db{flex:1;overflow:auto;padding:12px 14px;display:grid;gap:10px;align-content:start}
+.tk-kv{display:grid;grid-template-columns:76px minmax(0,1fr);gap:5px 8px;font-size:12px}
+.tk-kv dt{color:var(--mute);font-weight:900}.tk-kv dd{margin:0}
+.tk-hist{display:grid;border-inline-start:1px dashed var(--line);padding-inline-start:10px;margin-inline-start:4px}
+.tk-hist .h{padding-block:4px;font-size:11px}.tk-hist .h small{display:block;color:var(--mute);font-size:10px}
+.tk-scrim{position:fixed;inset:0;z-index:140;background:#0007;opacity:0;pointer-events:none;transition:.2s}
+.tk-scrim.on{opacity:1;pointer-events:auto}
+.tk-toast{position:fixed;inset-block-end:18px;inset-inline-end:18px;z-index:200;padding:9px 13px;border-radius:11px;background:var(--ink);color:var(--bg);font-size:12px;font-weight:900;opacity:0;translate:0 8px;transition:.2s;pointer-events:none}
+.tk-toast.on{opacity:1;translate:0 0}
+.tk-note{font-size:10.5px;color:var(--mute);line-height:1.8}
+</style>
+</head>
+<body>
+<main class="rk-main rk-dash tk" data-dash>
+  <header class="rk-page-head">
+    <div class="rk-page-title"><span class="rk-title-mark"><i data-ic="tag"></i></span>
+      <div><h1><span data-brand>تئاتر شهر</span> <span class="rk-grad">گیشه</span></h1><div class="rk-dash-sub"><i class="rk-dot"></i><span id="sub">قفل ۱۰ دقیقه‌ای، QR یک‌بارمصرف</span></div></div></div>
+  </header>
+  <nav class="tk-tabs" role="tablist" id="tabs"></nav>
+  <div id="view" style="margin-top:12px"></div>
+</main>
+<div class="tk-scrim" id="scrim"></div>
+<aside class="tk-drawer" id="drawer" aria-hidden="true"><div class="tk-dh"><b id="dTitle">بلیط</b><button class="x" id="dX"><span data-ic="x"></span></button></div><div class="tk-db" id="dBody"></div></aside>
+<div class="tk-toast" id="toast"></div>
+<script type="module">
+import { register, num } from "../kit/i18n.js";
+import { shell, icon } from "../kit/layout.js";
+import { DASH_NAV, DASH_TABS } from "../kit/dash.js";
+import { brandScope, brand, setBrand, applyBrand, superAdmin } from "../kit/branding.js";
+
+register({ fa: { "tk.brand": "تئاتر شهر" }, ar: { "tk.brand": "مسرح رسا" }, en: { "tk.brand": "Rasa Theatre" } });
+shell({ active: "tickets", nav: DASH_NAV, tabs: DASH_TABS, home: "index.html" });
+brandScope("tickets");
+if (!brand().name) setBrand({ name: "تئاتر شهر", tagline: "گیشه و سالن", mark: "ت" });
+applyBrand();
+
+const $ = (s) => document.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const P = (n) => num(n);
+const fa = (s) => String(s).replace(/[0-9]/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]);
+const grp = (n) => fa((Number(n) || 0).toLocaleString("en-US").replace(/,/g, "٬"));
+const money = (n) => grp(n) + " تومان";
+const ROWS = ["A", "B", "C", "D", "E", "F"], COLS = 8;
+const SHOWS = [
+  { id: "s1", n: "شب طولانی", hall: "سالن اصلی", at: "۱۹:۳۰", price: 450000 },
+  { id: "s2", n: "مرغ دریایی", hall: "سالن دو", at: "۲۱:۰۰", price: 380000 }
+];
+const KEY = "rkTickets";
+const blank = () => Object.fromEntries(SHOWS.map((s) => [s.id, {}]));
+const seed = () => {
+  const m = blank();
+  let i = 0;
+  for (const s of SHOWS) for (const r of ROWS) for (let c = 1; c <= COLS; c++) {
+    i++;
+    if (i % 7 === 0) m[s.id][r + c] = { st: "sold", code: "TK-" + (1000 + i) };
+    else if (i % 11 === 0) m[s.id][r + c] = { st: "locked", until: Date.now() + 600e3 };
+  }
+  return m;
+};
+const load = () => { try { const v = JSON.parse(localStorage.getItem(KEY)); return v && v.seats ? v : { seats: seed(), tickets: [], log: [] }; } catch { return { seats: seed(), tickets: [], log: [] }; } };
+const DB = load();
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch {} };
+let ROLE = "owner", SHOW = "s1", LOCK = null, CHAT = [];
+// a lock survives a refresh: take back the seat this browser still holds
+for (const s of SHOWS) for (const [k, v] of Object.entries(DB.seats[s.id])) if (v.mine && v.st === "locked" && v.until > Date.now()) LOCK = { show: s.id, key: k, until: v.until };
+
+const seatKey = (r, c) => r + c;
+const seatOf = (show, r, c) => DB.seats[show][seatKey(r, c)];
+const showOf = (id) => SHOWS.find((s) => s.id === id);
+const stats = () => {
+  const s = SHOWS.map((x) => {
+    const seats = Object.values(DB.seats[x.id]);
+    return { id: x.id, sold: seats.filter((v) => v.st === "sold").length, locked: seats.filter((v) => v.st === "locked").length, total: ROWS.length * COLS };
+  });
+  const sold = s.reduce((a, x) => a + x.sold, 0);
+  return { s, sold, rev: s.reduce((a, x) => a + x.sold * (showOf(x.id)?.price || 0), 0), locked: s.reduce((a, x) => a + x.locked, 0), used: DB.tickets.filter((t) => t.used).length };
+};
+const toast = (t) => { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("on"), 2300); };
+const chip = (k, t) => `<span class="chip ${k}">${t}</span>`;
+function paintIcons(root = document) { $$("[data-ic]", root).forEach((el) => { if (!el.dataset.done) { el.innerHTML = icon(el.dataset.ic); el.dataset.done = "1"; } }); }
+function releaseExpired() {
+  let changed = false; const now = Date.now();
+  for (const s of SHOWS) for (const [k, v] of Object.entries(DB.seats[s.id])) if (v.st === "locked" && v.until && v.until < now) { delete DB.seats[s.id][k]; changed = true; }
+  if (LOCK && LOCK.until < now) { LOCK = null; changed = true; }
+  if (changed) save();
+}
+setInterval(() => { const before = JSON.stringify(DB.seats); releaseExpired(); if (before !== JSON.stringify(DB.seats)) draw(); }, 5000);
+
+/* ---------- actions ---------- */
+function lockSeat(show, r, c) {
+  releaseExpired();
+  const k = seatKey(r, c), s = seatOf(show, r, c);
+  if (s && s.st === "sold") return toast("این صندلی فروخته شده");
+  if (s && s.st === "locked") return toast("این صندلی در قفل دیگری است");
+  if (LOCK) delete DB.seats[LOCK.show][LOCK.key];
+  DB.seats[show][k] = { st: "locked", until: Date.now() + 10 * 60e3, mine: true };
+  LOCK = { show, key: k, until: Date.now() + 10 * 60e3 };
+  save(); draw();
+}
+function pay() {
+  if (!LOCK) return toast("اول یک صندلی انتخاب کن");
+  const s = showOf(LOCK.show);
+  const code = "TK-" + Math.floor(100000 + Math.random() * 899999);
+  DB.seats[LOCK.show][LOCK.key] = { st: "sold", code };
+  DB.tickets.unshift({ code, show: s.id, seat: LOCK.key, at: Date.now(), used: false, price: s.price });
+  DB.log.unshift({ at: Date.now(), t: `فروش ${LOCK.key} · ${s.n}`, who: "گیشه" });
+  LOCK = null; save(); draw(); toast("بلیط صادر شد");
+}
+const usedCodes = new Set();
+function scan(code) {
+  const t = DB.tickets.find((x) => x.code === code.trim().toUpperCase());
+  if (!t) return toast("این کد در سیستم نیست");
+  if (t.used) return toast("این بلیط قبلاً استفاده شده");
+  t.used = true; t.usedAt = Date.now();
+  DB.log.unshift({ at: Date.now(), t: `ورود ${t.code} · صندلی ${t.seat}`, who: "سالن‌دار" });
+  save(); draw();
+}
+
+/* ---------- QR ---------- */
+function qr(code) {
+  let h = 2166136261; for (const ch of code) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); }
+  const N = 21, cells = [];
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const finder = (x < 7 && y < 7) || (x > N - 8 && y < 7) || (x < 7 && y > N - 8);
+    let on = finder ? ((x % 6 === 0 || y % 6 === 0) || (x > 1 && x < 5 && y > 1 && y < 5) || (x > N - 6 && x < N - 2 && y > 1 && y < 5) || (x > 1 && x < 5 && y > N - 6 && y < N - 2)) : ((h >>> ((x * 7 + y * 3) % 31)) & 1) === 0;
+    if (on) cells.push(`<rect x="${x}" y="${y}" width="1" height="1"/>`);
+  }
+  return `<svg viewBox="0 0 ${N} ${N}" fill="#0b0b0b" shape-rendering="crispEdges" role="img" aria-label="کد ورود">${cells.join("")}</svg>`;
+}
+
+/* ---------- views ---------- */
+function viewOwner() {
+  const st = stats();
+  const acts = [
+    ["locked", "قفل‌های فعال", "منقضی می‌شوند", "clock"],
+    ["sold", "فروش امروز", "دو سانس", "tag"],
+    ["used", "ورود ثبت‌شده", "QR یک‌بارمصرف", "check"],
+    ["s1", "ظرفیت سانس اول", "از ۴۸ صندلی", "users"]
+  ];
+  const val = { locked: st.locked, sold: st.sold, used: st.used, s1: `${P(st.s[0].sold)}/۴۸` };
+  return `
+  <section class="tk-kpis">
+    ${[["فروش", money(st.rev).replace(" تومان", ""), "تومان", "wallet"], ["بلیط فروخته", P(st.sold), "دو سانس", "tag"], ["قفل فعال", P(st.locked), "۱۰ دقیقه", "clock"], ["ورود", P(st.used), "QR", "check"]]
+      .map(([l, v, d, ic]) => `<article class="tk-k"><span class="l">${icon(ic)}${l}</span><b>${v}</b><span class="d">${d}</span></article>`).join("")}
+  </section>
+  <section class="tk-grid" style="margin-top:12px">
+    <article class="tk-card"><header class="tk-ch"><b>سانس‌ها</b><small>پرشدگی</small></header><div class="tk-body">
+      <div class="tk-list">${st.s.map((x) => { const sh = showOf(x.id); return `<div class="tk-it"><span class="tx"><b>${sh.n}</b><small>${sh.hall} · ${sh.at}</small></span><span class="v">${P(Math.round((x.sold / x.total) * 100))}٪</span></div>`; }).join("")}</div></div></article>
+    <article class="tk-card"><header class="tk-ch"><b>کارهای امروز</b><small>فقط شمارش واقعی</small></header><div class="tk-body"><div class="tk-list">
+      ${acts.map(([k, t, h, ic]) => `<div class="tk-it"><span class="tx"><b>${t}</b><small>${h}</small></span><span class="v">${val[k]}</span></div>`).join("")}</div></div></article>
+    <article class="tk-card" style="grid-column:1/-1"><header class="tk-ch"><b>لاگ</b><small>چه کسی، چه زمانی</small></header><div class="tk-body"><div class="tk-list">
+      ${DB.log.length ? DB.log.slice(0, 12).map((x) => `<div class="tk-it"><span class="tx"><b>${x.t}</b><small>${new Date(x.at).toLocaleString("fa-IR")}</small></span><span class="v">${x.who}</span></div>`).join("") : `<div class="tk-empty">هنوز رویدادی نیست</div>`}
+    </div></div></article>
+  </section>`;
+}
+
+function seatMap(show) {
+  const s = showOf(show);
+  return `<div class="tk-stage">صحنه</div>
+    <div class="tk-seats">${ROWS.map((r) => `<div class="tk-row"><span class="rn">${r}</span>${Array.from({ length: COLS }, (_, i) => {
+      const c = i + 1, v = seatOf(show, r, c) || {};
+      const cls = v.st === "sold" ? "sold" : v.st === "locked" ? "locked" : "";
+      const mine = LOCK && LOCK.show === show && LOCK.key === seatKey(r, c) ? "mine" : "";
+      return `<button class="tk-seat ${cls} ${mine}" data-seat="${r}${c}" ${v.st === "sold" ? "disabled" : ""} aria-label="صندلی ${r}${c}">${c}</button>`;
+    }).join("")}</div>`).join("")}</div>
+    <div class="tk-legend"><span><i></i>آزاد</span><span><i style="background:color-mix(in oklch,var(--warn) 24%,var(--card));border-color:var(--warn)"></i>قفل</span><span><i style="background:color-mix(in oklch,var(--bad) 24%,var(--card));border-color:var(--bad)"></i>فروخته</span></div>
+    ${LOCK ? `<div class="tk-lock"><div class="t">صندلی <b>${LOCK.key}</b> برای تو نگه داشته شد · <b id="cd">۱۰:۰۰</b></div><div class="b"><button class="tk-btn pri" id="pay">پرداخت و صدور</button><button class="tk-btn" id="unlock">آزاد کردن</button></div></div>` : ""}`;
+}
+
+function viewBox() {
+  const mine = DB.tickets.slice(0, 4);
+  return `<section class="tk-grid">
+    <article class="tk-card"><header class="tk-ch"><b>انتخاب صندلی</b><small>قفل ۱۰ دقیقه‌ای</small><span class="sp"></span>${SHOWS.map((s) => `<button class="tk-show" data-show="${s.id}" aria-pressed="${SHOW === s.id}"><b>${s.n}</b><small>${s.at} · ${money(s.price)}</small></button>`).join("")}</header>
+      <div class="tk-body">${seatMap(SHOW)}</div></article>
+    <div style="display:grid;gap:12px">
+      <article class="tk-card"><header class="tk-ch"><b>بلیط‌های من</b><small>${P(mine.length)} مورد</small></header><div class="tk-body">
+        ${mine.length ? `<div class="tk-list">${mine.map((t) => `<div class="tk-it" data-t="${t.code}"><span class="tx"><b>${showOf(t.show)?.n}</b><small>صندلی ${t.seat} · ${t.code}</small></span>${chip(t.used ? "mute" : "ok", t.used ? "استفاده‌شده" : "معتبر")}</div>`).join("")}</div>` : `<div class="tk-empty">هنوز بلیطی نداری.</div>`}
+      </div></article>
+      <article class="tk-card"><header class="tk-ch"><b>قاعده</b></header><div class="tk-body"><div class="tk-note">صندلی ۱۰ دقیقه برای تو قفل می‌شود. بعد از پرداخت، QR صادر می‌شود که فقط یک بار در ورودی خوانده می‌شود. قفل منقضی خودکار آزاد می‌شود.</div></div></article>
+    </div></section>`;
+}
+
+function viewGate() {
+  return `<section class="tk-grid">
+    <article class="tk-card"><header class="tk-ch"><b>کنترل ورود</b><small>QR یک‌بارمصرف</small></header><div class="tk-body">
+      <div class="tk-scan"><input id="scanIn" placeholder="TK-123456" dir="ltr"><button class="tk-btn pri" id="scanGo">بررسی</button></div>
+      <div class="tk-note">کد را از صفحهٔ تماشاگر بخوان و این‌جا بزن. کد دوم رد می‌شود.</div>
+      <div class="tk-list" style="margin-top:10px">${DB.tickets.length ? DB.tickets.slice(0, 8).map((t) => `<div class="tk-it"><span class="tx"><b>${t.code}</b><small>${showOf(t.show)?.n} · ${t.seat}</small></span>${chip(t.used ? "mute" : "ok", t.used ? "ورود شده" : "معتبر")}</div>`).join("") : `<div class="tk-empty">بلیطی صادر نشده.</div>`}</div>
+    </div></article>
+    <article class="tk-card"><header class="tk-ch"><b>امشب</b><small>ورود</small></header><div class="tk-body"><div class="tk-kpis" style="grid-template-columns:1fr 1fr">
+      <article class="tk-k"><span class="l">${icon("check")}ورود</span><b>${P(DB.tickets.filter((t) => t.used).length)}</b><span class="d">از ${P(DB.tickets.length)}</span></article>
+      <article class="tk-k"><span class="l">${icon("tag")}فروش</span><b>${P(DB.tickets.length)}</b><span class="d">بلیط</span></article>
+    </div></div></article>
+  </section>`;
+}
+
+function draw() {
+  sessionStorage.setItem("rkTicketRole", ROLE);
+  const V = { owner: viewOwner, box: viewBox, gate: viewGate };
+  $("#view").innerHTML = V[ROLE]();
+  $("#sub").textContent = ROLE === "owner" ? "تهیه‌کننده · فروش و پرشدگی" : ROLE === "box" ? "گیشه · انتخاب صندلی و صدور" : "سالن‌دار · اسکن ورود";
+  paintIcons($("#view"));
+  if (ROLE === "box") {
+    $$("[data-show]").forEach((b) => b.addEventListener("click", () => { SHOW = b.dataset.show; draw(); }));
+    $$("[data-seat]").forEach((b) => b.addEventListener("click", () => { const r = b.dataset.seat[0], c = +b.dataset.seat.slice(1); lockSeat(SHOW, r, c); }));
+    $("#pay")?.addEventListener("click", pay);
+    $("#unlock")?.addEventListener("click", () => { if (LOCK) { delete DB.seats[LOCK.show][LOCK.key]; LOCK = null; save(); draw(); } });
+    $$("[data-t]").forEach((r) => r.addEventListener("click", () => openTicket(r.dataset.t)));
+    tick();
+  }
+  if (ROLE === "gate") $("#scanGo")?.addEventListener("click", () => { const v = $("#scanIn").value; if (v) scan(v); });
+  if (ROLE === "owner") { /* read-only */ }
+}
+function tick() {
+  clearInterval(tick._i);
+  if (!LOCK) return;
+  tick._i = setInterval(() => {
+    const left = Math.max(0, LOCK.until - Date.now());
+    const el = $("#cd"); if (!el) { clearInterval(tick._i); return; }
+    el.textContent = `${fa(String(Math.floor(left / 60000)).padStart(2, "0"))}:${fa(String(Math.floor((left % 60000) / 1000)).padStart(2, "0"))}`;
+    if (left <= 0) { releaseExpired(); draw(); }
+  }, 500);
+}
+function openTicket(code) {
+  const t = DB.tickets.find((x) => x.code === code); if (!t) return;
+  $("#dTitle").textContent = t.code;
+  $("#dBody").innerHTML = `<div>${chip(t.used ? "mute" : "ok", t.used ? "استفاده‌شده" : "معتبر")}</div>
+    <dl class="tk-kv"><dt>نمایش</dt><dd>${showOf(t.show)?.n}</dd><dt>سالن</dt><dd>${showOf(t.show)?.hall} · ${showOf(t.show)?.at}</dd><dt>صندلی</dt><dd><b>${t.seat}</b></dd><dt>مبلغ</dt><dd>${money(t.price)}</dd><dt>زمان</dt><dd>${new Date(t.at).toLocaleString("fa-IR")}</dd></dl>
+    <div class="tk-qr">${qr(t.code)}<code>${t.code}</code><small>نمونهٔ نمایشی · QR یک‌بارمصرف</small></div>`;
+  $("#drawer").classList.add("on"); $("#scrim").classList.add("on"); paintIcons($("#dBody"));
+}
+function closeDrawer() { $("#drawer").classList.remove("on"); $("#scrim").classList.remove("on"); }
+$("#dX").addEventListener("click", closeDrawer); $("#scrim").addEventListener("click", closeDrawer);
+
+const saved = sessionStorage.getItem("rkTicketRole");
+if (["owner", "box", "gate"].includes(saved)) ROLE = saved;
+$("#tabs").innerHTML = [["owner", "تهیه‌کننده", "chart"], ["box", "گیشه و تماشاگر", "tag"], ["gate", "سالن‌دار", "check"]]
+  .map(([id, n, ic]) => `<button type="button" role="tab" data-v="${id}">${icon(ic)}${n}</button>`).join("");
+$("#tabs").addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (b) { ROLE = b.dataset.v; closeDrawer(); draw(); } });
+superAdmin({ page: "بلیط" });
+draw();
+</script>
+</body>
+</html>

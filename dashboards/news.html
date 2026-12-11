@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light" data-palette="rasa"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>خبرگزاری · پیش‌نویس تا انتشار</title>
+<link rel="icon" href="../brand/rasa-symbol-light.svg"><link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="../kit/rasa.css"><link rel="stylesheet" href="../kit/dash.css">
+<style>
+.nw{--gap:12px}.nw-tabs{display:flex;gap:4px;overflow:auto;scrollbar-width:none;padding:4px;border-radius:14px;border:1px solid var(--line);background:var(--bg-2)}
+.nw-tabs button{flex:none;height:36px;padding-inline:13px;border:0;border-radius:10px;background:none;color:var(--mute);font:inherit;font-size:12.5px;font-weight:900;cursor:pointer;white-space:nowrap}
+.nw-tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 10px -6px #0006}
+.nw-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}@media(max-width:900px){.nw-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.nw-k{display:grid;gap:3px;padding:12px 13px;border-radius:14px;border:1px solid var(--line);background:var(--card);min-width:0}
+.nw-k .l{font-size:11.5px;font-weight:900;color:var(--mute);display:flex;gap:6px;align-items:center}.nw-k .l svg{width:14px;height:14px;color:var(--pri)}
+.nw-k b{font-size:21px;font-weight:900;font-variant-numeric:tabular-nums}.nw-k .d{font-size:10.5px;color:var(--mute);font-weight:800}
+.nw-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;align-items:start}@media(max-width:1000px){.nw-grid{grid-template-columns:1fr}}
+.nw-card{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;min-width:0}
+.nw-ch{display:flex;align-items:center;gap:8px;padding:11px 13px;border-block-end:1px solid var(--line);background:color-mix(in oklch,var(--bg-2) 70%,transparent)}
+.nw-ch b{font-size:12.5px;font-weight:900}.nw-ch small{font-size:10.5px;color:var(--mute)}.nw-ch .sp{flex:1}
+.nw-body{padding:12px}.nw-list{display:grid;gap:6px}
+.nw-it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 9px;border:1px solid var(--line);border-radius:10px;background:var(--bg-2);min-width:0}
+.nw-it .tx{display:grid;gap:0;min-width:0;line-height:1.4}.nw-it .tx b{font-size:11.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nw-it .tx small{font-size:10px;color:var(--mute)}
+.chip{display:inline-flex;align-items:center;height:21px;padding-inline:7px;border-radius:6px;font-size:10px;font-weight:900;white-space:nowrap}
+.chip.ok{background:color-mix(in oklch,var(--ok) 16%,transparent);color:var(--ok)}.chip.wait{background:color-mix(in oklch,var(--warn) 18%,transparent);color:var(--warn)}
+.chip.bad{background:color-mix(in oklch,var(--bad) 15%,transparent);color:var(--bad)}.chip.info{background:color-mix(in oklch,var(--pri) 14%,transparent);color:var(--pri)}
+.chip.mute{background:var(--bg-2);color:var(--mute);border:1px solid var(--line)}
+.nw-btn{height:34px;padding-inline:11px;border-radius:9px;border:1px solid var(--line);background:var(--bg-2);font-size:11.5px;font-weight:900}
+.nw-btn.pri{background:var(--grad-live);color:var(--pri-ink);border-color:transparent}.nw-btn.danger{color:var(--bad);border-color:color-mix(in oklch,var(--bad) 40%,var(--line))}
+.nw-note{font-size:10.5px;color:var(--mute);line-height:1.8}.nw-empty{padding:22px 8px;text-align:center;color:var(--mute);font-size:12px}
+.nw-drawer{position:fixed;inset-block:0;inset-inline-start:0;z-index:150;width:min(460px,100vw);display:flex;flex-direction:column;background:var(--card);border-inline-end:1px solid var(--line);box-shadow:40px 0 90px -50px #000c;translate:-102% 0;transition:translate .25s cubic-bezier(.23,1,.32,1);visibility:hidden}
+.nw-drawer.on{translate:0 0;visibility:visible}.nw-dh{display:flex;align-items:center;gap:8px;padding:12px 14px;border-block-end:1px solid var(--line);background:var(--bg-2)}.nw-dh b{font-size:13px}
+.nw-dh .x{margin-inline-start:auto;width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}.nw-dh .x svg{width:15px;height:15px}
+.nw-db{flex:1;overflow:auto;padding:12px 14px;display:grid;gap:10px;align-content:start}
+.nw-kv{display:grid;grid-template-columns:80px minmax(0,1fr);gap:5px 8px;font-size:12px}.nw-kv dt{color:var(--mute);font-weight:900}.nw-kv dd{margin:0}
+.nw-hist{display:grid;border-inline-start:1px dashed var(--line);padding-inline-start:10px;margin-inline-start:4px}.nw-hist .h{padding-block:4px;font-size:11px}.nw-hist .h small{display:block;color:var(--mute);font-size:10px}
+.nw-scrim{position:fixed;inset:0;z-index:140;background:#0007;opacity:0;pointer-events:none;transition:.2s}.nw-scrim.on{opacity:1;pointer-events:auto}
+.nw-toast{position:fixed;inset-block-end:18px;inset-inline-end:18px;z-index:200;padding:9px 13px;border-radius:11px;background:var(--ink);color:var(--bg);font-size:12px;font-weight:900;opacity:0;translate:0 8px;transition:.2s;pointer-events:none}.nw-toast.on{opacity:1;translate:0 0}
+.nw-form{display:grid;gap:8px}.nw-form label{display:grid;gap:3px;font-size:11px;font-weight:800;color:var(--mute)}
+.nw-form input,.nw-form textarea{height:37px;padding-inline:9px;border-radius:9px;border:1px solid var(--line);background:var(--bg-2);font-size:12px;outline:none;color:var(--ink)}
+.nw-form textarea{height:90px;padding-block:8px;resize:vertical}
+.nw-read{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px}
+.nw-read h2{margin:0 0 4px;font-size:17px;font-weight:900}.nw-read p{margin:8px 0 0;font-size:12.5px;line-height:2;color:var(--ink)}
+</style></head><body>
+<main class="rk-main rk-dash nw" data-dash>
+ <header class="rk-page-head"><div class="rk-page-title"><span class="rk-title-mark"><i data-ic="book"></i></span>
+  <div><h1><span data-brand>خبرگزاری رسا</span> <span class="rk-grad">تحریریه</span></h1><div class="rk-dash-sub"><i class="rk-dot"></i><span id="sub">پیش‌نویس، بازبینی، انتشار</span></div></div></div></header>
+ <nav class="nw-tabs" role="tablist" id="tabs"></nav><div id="view" style="margin-top:12px"></div>
+</main>
+<div class="nw-scrim" id="scrim"></div><aside class="nw-drawer" id="drawer" aria-hidden="true"><div class="nw-dh"><b id="dTitle">خبر</b><button class="x" id="dX"><span data-ic="x"></span></button></div><div class="nw-db" id="dBody"></div></aside>
+<div class="nw-toast" id="toast"></div>
+<script type="module">
+import { register, num } from "../kit/i18n.js";import { shell, icon } from "../kit/layout.js";
+import { DASH_NAV, DASH_TABS } from "../kit/dash.js";import { brandScope, brand, setBrand, applyBrand, superAdmin } from "../kit/branding.js";
+register({ fa:{ "nw.brand":"خبرگزاری رسا" }, ar:{ "nw.brand":"وكالة رسا" }, en:{ "nw.brand":"Rasa News" } });
+shell({ active:"news", nav:DASH_NAV, tabs:DASH_TABS, home:"index.html" });
+brandScope("news"); if(!brand().name)setBrand({name:"خبرگزاری رسا",tagline:"تحریریه",mark:"خ"}); applyBrand();
+const $=(s)=>document.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const P=(n)=>num(n), fa=(s)=>String(s).replace(/[0-9]/g,(d)=>"۰۱۲۳۴۵۶۷۸۹"[+d]);
+const ST={draft:{t:"پیش‌نویس",c:"mute"},review:{t:"بازبینی",c:"wait"},approved:{t:"تأیید",c:"info"},published:{t:"منتشر",c:"ok"},archived:{t:"آرشیو",c:"mute"}};
+const NEXT={draft:["review"],review:["approved","draft"],approved:["published"],published:["archived"],archived:[]};
+const KEY="rkNewsDesk";
+const seed=()=>[
+ {id:"N1",title:"رشد گردشگری پاییزی",author:"سارا موسوی",tag:"شهر",state:"published",body:"آمار نشان می‌دهد سفرهای پاییزی نسبت به سال قبل رشد کرده است.",history:[{at:Date.now()-4*864e5,by:"خبرنگار",from:"—",to:"draft"},{at:Date.now()-3*864e5,by:"سردبیر",from:"draft",to:"published"}]},
+ {id:"N2",title:"بازگشایی خط مترو",author:"علی رضایی",tag:"حمل‌ونقل",state:"review",body:"خط جدید پس از سه ماه تعمیر، هفتهٔ آینده بازگشایی می‌شود.",history:[{at:Date.now()-2*864e5,by:"خبرنگار",from:"—",to:"draft"},{at:Date.now()-1*864e5,by:"خبرنگار",from:"draft",to:"review"}]},
+ {id:"N3",title:"جشنوارهٔ غذای محلی",author:"نگار احمدی",tag:"فرهنگ",state:"draft",body:"جشنواره با حضور بیست غرفه در پارک مرکزی برگزار می‌شود.",history:[{at:Date.now()-6*36e5,by:"خبرنگار",from:"—",to:"draft"}]}
+];
+const load=()=>{try{const v=JSON.parse(localStorage.getItem(KEY));return v&&v.news?v:{news:seed(),log:[]};}catch{return {news:seed(),log:[]};}};
+const DB=load();const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB));}catch{}};
+let ROLE="owner";
+const toast=(t)=>{const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove("on"),2300);};
+const chip=(k,t)=>`<span class="chip ${k}">${t}</span>`;
+function paintIcons(root=document){$$("[data-ic]",root).forEach((el)=>{if(!el.dataset.done){el.innerHTML=icon(el.dataset.ic);el.dataset.done="1";}});}
+function move(id,to){const n=DB.news.find((x)=>x.id===id);if(!n)return;if(!NEXT[n.state].includes(to))return toast("این گذار مجاز نیست");
+ const from=n.state;n.state=to;n.history.push({at:Date.now(),by:ROLE==="owner"?"سردبیر":"خبرنگار",from,to});save();draw();if($("#drawer").classList.contains("on"))openNews(id);}
+const stats=()=>({all:DB.news.length,pub:DB.news.filter((n)=>n.state==="published").length,rev:DB.news.filter((n)=>n.state==="review").length,draft:DB.news.filter((n)=>n.state==="draft").length});
+function viewOwner(){const s=stats();return `<section class="nw-kpis">${[["خبر",P(s.all),"کل","book"],["منتشر",P(s.pub),"زنده","check"],["بازبینی",P(s.rev),"منتظر سردبیر","clock"],["پیش‌نویس",P(s.draft),"در دست نویسنده","edit"]].map(([l,v,d,ic])=>`<article class="nw-k"><span class="l">${icon(ic)}${l}</span><b>${v}</b><span class="d">${d}</span></article>`).join("")}</section>
+ <section class="nw-grid" style="margin-top:12px"><article class="nw-card"><header class="nw-ch"><b>جریان خبر</b><small>هر گذار با نقش</small></header><div class="nw-body"><div class="nw-list">${DB.news.map((n)=>`<div class="nw-it" data-n="${n.id}" role="button" tabindex="0"><span class="tx"><b>${n.title}</b><small>${n.author} · ${n.tag}</small></span>${chip(ST[n.state].c,ST[n.state].t)}</div>`).join("")}</div></div></article>
+ <article class="nw-card"><header class="nw-ch"><b>قاعده</b></header><div class="nw-body"><div class="nw-note">انتشار بدون تأیید سردبیر ممکن نیست. بازگشت از بازبینی به پیش‌نویس با سردبیر است. آرشیو فقط پس از انتشار.</div></div></article></section>`;}
+function viewWriter(){return `<section class="nw-grid"><article class="nw-card"><header class="nw-ch"><b>خبر تازه</b><small>پیش‌نویس</small></header><div class="nw-body"><form class="nw-form" id="nf"><label>عنوان<input name="title" required minlength="6"></label><label>دسته<input name="tag" required placeholder="شهر، فرهنگ…"></label><label>متن<textarea name="body" required minlength="20"></textarea></label><button class="nw-btn pri" type="submit" style="height:38px">ثبت پیش‌نویس</button></form></div></article>
+ <article class="nw-card"><header class="nw-ch"><b>خبرهای من</b></header><div class="nw-body"><div class="nw-list">${DB.news.map((n)=>`<div class="nw-it" data-n="${n.id}" role="button" tabindex="0"><span class="tx"><b>${n.title}</b><small>${ST[n.state].t}</small></span>${chip(ST[n.state].c,ST[n.state].t)}</div>`).join("")}</div></div></article></section>`;}
+function viewReader(){const list=DB.news.filter((n)=>n.state==="published");return `<section class="nw-grid"><article class="nw-card"><header class="nw-ch"><b>آخرین خبرها</b><small>${P(list.length)}</small></header><div class="nw-body"><div class="nw-list">${list.length?list.map((n)=>`<div class="nw-read" style="margin-bottom:8px"><h2>${n.title}</h2><small style="color:var(--mute);font-size:10.5px">${n.tag} · ${n.author}</small><p>${n.body}</p></div>`).join(""):`<div class="nw-empty">هنوز خبری منتشر نشده.</div>`}</div></div></article></section>`;}
+function draw(){sessionStorage.setItem("rkNewsRole",ROLE);const V={owner:viewOwner,writer:viewWriter,reader:viewReader};$("#view").innerHTML=V[ROLE]();
+ $("#sub").textContent=ROLE==="owner"?"سردبیر · تأیید و انتشار":ROLE==="writer"?"خبرنگار · پیش‌نویس و ارسال":"پیش‌نمایش خواننده · فقط منتشرشده";paintIcons($("#view"));
+ if(ROLE!=="reader")$$("[data-n]").forEach((r)=>{r.addEventListener("click",()=>openNews(r.dataset.n));r.addEventListener("keydown",(e)=>{if(e.key==="Enter")openNews(r.dataset.n);});});
+ if(ROLE==="writer")$("#nf").addEventListener("submit",(e)=>{e.preventDefault();const f=new FormData(e.target);
+  DB.news.unshift({id:"N"+Date.now().toString().slice(-5),title:String(f.get("title")).trim(),author:"خبرنگار",tag:String(f.get("tag")).trim(),state:"draft",body:String(f.get("body")).trim(),history:[{at:Date.now(),by:"خبرنگار",from:"—",to:"draft"}]});
+  save();toast("پیش‌نویس ثبت شد");draw();});}
+function openNews(id){const n=DB.news.find((x)=>x.id===id);if(!n)return;$("#dTitle").textContent=n.title;
+ $("#dBody").innerHTML=`<div>${chip(ST[n.state].c,ST[n.state].t)}</div><dl class="nw-kv"><dt>نویسنده</dt><dd>${n.author}</dd><dt>دسته</dt><dd>${n.tag}</dd></dl>
+ <p style="font-size:12.5px;line-height:2">${n.body}</p>
+ ${ROLE!=="reader"?`<div style="display:flex;gap:6px;flex-wrap:wrap">${(NEXT[n.state]||[]).map((to)=>`<button class="nw-btn ${to==="published"?"pri":to==="draft"?"danger":""}" data-go="${to}">${ST[to].t}</button>`).join("")}</div>`:""}
+ <div><b style="font-size:11.5px">تاریخچه</b><div class="nw-hist">${n.history.map((h)=>`<div class="h"><b>${h.from==="—"?"ثبت":ST[h.from]?.t} ← ${ST[h.to]?.t}</b><small>${h.by} · ${new Date(h.at).toLocaleString("fa-IR")}</small></div>`).join("")}</div></div>`;
+ $("#drawer").classList.add("on");$("#scrim").classList.add("on");paintIcons($("#dBody"));
+ $$("[data-go]",$("#dBody")).forEach((b)=>b.addEventListener("click",()=>move(id,b.dataset.go)));}
+function closeDrawer(){$("#drawer").classList.remove("on");$("#scrim").classList.remove("on");}
+$("#dX").addEventListener("click",closeDrawer);$("#scrim").addEventListener("click",closeDrawer);
+const saved=sessionStorage.getItem("rkNewsRole");if(["owner","writer","reader"].includes(saved))ROLE=saved;
+$("#tabs").innerHTML=[["owner","سردبیر","star"],["writer","خبرنگار","edit"],["reader","پیش‌نمایش خواننده","eye"]].map(([id,n,ic])=>`<button type="button" role="tab" data-v="${id}">${icon(ic)}${n}</button>`).join("");
+$("#tabs").addEventListener("click",(e)=>{const b=e.target.closest("[data-v]");if(b){ROLE=b.dataset.v;closeDrawer();draw();}});
+superAdmin({page:"خبرگزاری"});draw();
+</script></body></html>
