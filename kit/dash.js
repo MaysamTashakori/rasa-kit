@@ -116,7 +116,7 @@ export const DASH_NAV = [
     { id: "school", key: "d.nav.school", ic: "book", href: "school.html" },
     { id: "agentos", key: "d.nav.agentos", ic: "sparkle", href: "agentos.html" },
     { id: "automation", key: "d.nav.automation", ic: "zap", href: "automation.html" },
-    { id: "car", key: "d.nav.car", ic: "target", href: "car.html" },
+    { id: "car", key: "d.nav.car", ic: "target", href: "auto.html" },
     { id: "market", key: "d.nav.market", ic: "globe", href: "market.html" },
     { id: "student", key: "d.nav.student", ic: "book", href: "student.html" },
     { id: "map", key: "d.nav.map", ic: "globe", href: "map.html" },

@@ -123,25 +123,27 @@ const ST = {
   draft: { n: "پیش‌نویس", c: "s1" }, deal: { n: "قرارداد", c: "s2" }, settle: { n: "تسویه", c: "s3" }, lost: { n: "از دست رفت", c: "s4" },
 };
 const TR = {
-  lead: [["visit", "ثبت بازدید", "agent", "هماهنگی بازدید انجام شد"]],
-  visit: [["nego", "شروع مذاکره", "agent", "بازدید انجام و علاقه ثبت شد"], ["lost", "انصراف", "agent", "خریدار منصرف شد"]],
-  nego: [["draft", "پیش‌نویس", "agent", "توافق روی قیمت"], ["lost", "انصراف", "agent", "طرفین به توافق نرسیدند"]],
-  draft: [["deal", "قرارداد", "manager", "سند و کمیسیون بررسی شد"], ["lost", "رد پیش‌نویس", "agent", "یکی از طرفین رد کرد"]],
-  deal: [["settle", "تسویه", "manager", "پرداخت و تعویض سند ثبت شد"]],
+  lead: [["visit", "ثبت بازدید", "staff", "هماهنگی بازدید انجام شد"]],
+  visit: [["nego", "شروع مذاکره", "staff", "بازدید انجام و علاقه ثبت شد"], ["lost", "انصراف", "staff", "خریدار منصرف شد"]],
+  nego: [["draft", "پیش‌نویس", "staff", "توافق روی قیمت"], ["lost", "انصراف", "staff", "طرفین به توافق نرسیدند"]],
+  draft: [["deal", "قرارداد", "owner", "سند و کمیسیون بررسی شد"], ["lost", "رد پیش‌نویس", "staff", "یکی از طرفین رد کرد"]],
+  deal: [["settle", "تسویه", "owner", "پرداخت و تعویض سند ثبت شد"]],
   settle: [], lost: [],
 };
 const COMM = 0.005;   /* ۰٫۵٪ کمیسیون، نصف برای مشاور */
 
 /* ================= state ================= */
-const S = { role: "agent", who: "رضا امینی" };
-const ROLES = [["agent", "مشاور", "user"], ["manager", "مدیر", "shield"], ["client", "مشتری", "home"]];
+const S = { role: "owner", who: "رضا امینی" };
+/* the owner is the first user: the assistant, the storefront and the money are theirs.
+   staff sees only their queue; the client tab is a preview of what a customer sees. */
+const ROLES = [["owner", "صاحب کسب‌وکار", "shield"], ["staff", "کارمند", "user"], ["client", "پیش‌نمایش مشتری", "home"]];
 
 /* ================= helpers ================= */
 const fileOf = (c) => DB.files.find((f) => f.code === c);
 const log = (txt) => { DB.log.unshift({ t: txt, at: Date.now(), who: S.who, role: S.role }); DB.log = DB.log.slice(0, 60); save(); };
 function toast(m) { const el = $("#toast"); el.textContent = m; el.classList.add("on"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("on"), 2200); }
 const ago = (t) => { const d = Math.round((Date.now() - t) / 864e5); return d <= 0 ? "امروز" : d === 1 ? "دیروز" : `${P(d)} روز پیش`; };
-const myLeads = () => S.role === "manager" ? DB.leads : DB.leads.filter((l) => l.agent === S.who);
+const myLeads = () => S.role === "owner" ? DB.leads : DB.leads.filter((l) => l.agent === S.who);
 
 /* ================= views ================= */
 function kpis() {
@@ -160,7 +162,7 @@ function kpis() {
 
 function leadRow(l) {
   const f = fileOf(l.file);
-  const acts = (TR[l.state] || []).filter(([, , role]) => S.role === "manager" || S.role === role);
+  const acts = (TR[l.state] || []).filter(([, , role]) => S.role === "owner" || S.role === role);
   return `<div class="es-row">
     <span class="av">${l.name.slice(0, 1)}</span>
     <span class="tx"><b>${l.name} · ${l.need} ${f ? f.hood : ""}</b>
@@ -245,8 +247,8 @@ function clientView() {
 /* ================= render ================= */
 $("#roles").innerHTML = ROLES.map(([k, n, ic], i) => `<button type="button" role="tab" data-r="${k}" aria-selected="${i === 0}">${icon(ic)}${n}</button>`).join("");
 function draw() {
-  $("#sub").textContent = S.role === "agent" ? "مشاور · صف کار و بازدید" : S.role === "manager" ? "مدیر · قیف، عملکرد و لاگ" : "مشتری · ویترین و درخواست بازدید";
-  $("#view").innerHTML = S.role === "agent" ? agentView() : S.role === "manager" ? managerView() : clientView();
+  $("#sub").textContent = S.role === "owner" ? "دستیار، پرونده‌ها، قیف و کمیسیون — همه برای تو" : S.role === "staff" ? "کارمند · صف کار و بازدید" : "پیش‌نمایش · آنچه مشتری می‌بیند";
+  $("#view").innerHTML = S.role === "owner" ? managerView() : S.role === "staff" ? agentView() : clientView();
   $("#roles").querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.r === S.role)));
 }
 $("#roles").addEventListener("click", (e) => { const b = e.target.closest("[data-r]"); if (!b) return; S.role = b.dataset.r; draw(); });
@@ -258,7 +260,7 @@ $("#view").addEventListener("click", (e) => {
     const l = DB.leads.find((x) => x.id === +mv.dataset.move), to = mv.dataset.to;
     const rule = (TR[l.state] || []).find(([t]) => t === to);
     if (!rule) return toast("این گذار در این حالت مجاز نیست");
-    if (S.role !== "manager" && S.role !== rule[2]) return toast("نقش تو اجازهٔ این گذار را ندارد");
+    if (S.role !== "owner" && S.role !== rule[2]) return toast("نقش تو اجازهٔ این گذار را ندارد");
     l.history.push({ from: l.state, to, at: Date.now(), by: S.who });
     l.state = to; l.at = Date.now();
     log(`${l.name}: ${ST[rule[0]].n} — ${rule[3]}`);

@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark" data-palette="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>رسا خودرو · آگهی تا تحویل</title>
+<meta name="description" content="خدمت خودرو: آگهی، بازدید، کارشناسی، توافق، تعویض پلاک و تحویل — با تیم ایجنت و شرح وظیفه.">
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/rasa.css">
+<link rel="stylesheet" href="../kit/dash.css">
+<style>
+.ac{--gap:12px}
+.ac-roles{display:flex;gap:4px;padding:4px;border-radius:14px;border:1px solid var(--line);background:var(--bg-2);overflow:auto;scrollbar-width:none}
+.ac-roles::-webkit-scrollbar{display:none}
+.ac-roles button{flex:none;height:34px;padding-inline:13px;border:0;border-radius:10px;background:none;color:var(--mute);
+  font:inherit;font-size:12px;font-weight:900;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.ac-roles button svg{width:14px;height:14px}
+.ac-roles button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 10px -6px #0006}
+.ac-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+@media (max-width:900px){.ac-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ac-k{display:grid;gap:3px;padding:11px 12px;border-radius:13px;border:1px solid var(--line);background:var(--card);min-width:0}
+.ac-k .l{font-size:11px;font-weight:900;color:var(--mute)}
+.ac-k b{font-size:clamp(17px,2vw,22px);font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ac-k .d{font-size:10.5px;font-weight:900;color:var(--ok)}
+.ac-list{display:grid;gap:6px}
+.ac-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:9px;align-items:center;padding:9px 10px;border-radius:12px;
+  border:1px solid var(--line);background:var(--card);min-width:0}
+.ac-row .av{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;flex:none;
+  background:color-mix(in oklch,var(--pri) 14%,var(--card));color:var(--pri);font-size:11px;font-weight:900}
+.ac-row .tx{display:grid;gap:1px;min-width:0;line-height:1.4}
+.ac-row .tx b{font-size:12.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ac-row .tx small{font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ac-row .mt{display:flex;flex-direction:column;align-items:flex-end;gap:3px;white-space:nowrap}
+.ac-row .mt b{font-size:12px;font-weight:900;font-variant-numeric:tabular-nums}
+.chip{display:inline-flex;align-items:center;height:20px;padding-inline:7px;border-radius:5px;font-size:9.5px;font-weight:900}
+.chip.s0{background:color-mix(in oklch,var(--pri) 14%,transparent);color:var(--pri)}
+.chip.s1{background:color-mix(in oklch,var(--warn) 18%,transparent);color:var(--warn)}
+.chip.s2{background:color-mix(in oklch,var(--live-1) 16%,transparent);color:var(--live-1)}
+.chip.s3{background:color-mix(in oklch,var(--ok) 16%,transparent);color:var(--ok)}
+.chip.s4{background:color-mix(in oklch,var(--bad) 15%,transparent);color:var(--bad)}
+.ac-acts{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.ac-acts button{height:26px;padding-inline:8px;border-radius:7px;border:1px solid var(--line);background:none;color:var(--mute);
+  font:inherit;font-size:10.5px;font-weight:900;cursor:pointer;transition:.15s}
+.ac-acts button:hover{color:var(--ink);border-color:color-mix(in oklch,var(--pri) 44%,var(--line))}
+.ac-acts button.go{color:var(--ok);border-color:color-mix(in oklch,var(--ok) 40%,var(--line))}
+.ac-acts button.no{color:var(--bad);border-color:color-mix(in oklch,var(--bad) 36%,var(--line))}
+
+/* agents: the team behind the service, each with a job description */
+.ac-team{display:grid;gap:7px}
+.ac-agent{display:grid;gap:6px;padding:10px 11px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.ac-agent .top{display:flex;align-items:center;gap:8px}
+.ac-agent .av{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;flex:none;
+  background:color-mix(in oklch,var(--pri) 16%,var(--card));color:var(--pri);font-size:12px;font-weight:900}
+.ac-agent .id{display:grid;gap:0;min-width:0;line-height:1.3}
+.ac-agent .id b{font-size:12.5px;font-weight:900}
+.ac-agent .id small{font-size:10.5px;color:var(--mute)}
+.ac-agent .sw{position:relative;margin-inline-start:auto;width:36px;height:21px;border-radius:99px;border:1px solid var(--line);
+  background:var(--bg-2);cursor:pointer;flex:none;transition:.2s}
+.ac-agent .sw::after{content:"";position:absolute;inset-block:2px;inset-inline-start:2px;width:15px;height:15px;border-radius:50%;
+  background:var(--mute);transition:translate .2s,background .2s}
+.ac-agent .sw[aria-pressed=true]{background:color-mix(in oklch,var(--live-1) 28%,transparent);border-color:color-mix(in oklch,var(--live-1) 50%,var(--line))}
+.ac-agent .sw[aria-pressed=true]::after{translate:15px 0;background:var(--live-1)}
+.ac-agent dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 8px;margin:0;font-size:11px;line-height:1.6}
+.ac-agent dt{color:var(--mute);font-weight:900;white-space:nowrap}
+.ac-agent dd{margin:0;color:var(--ink)}
+.ac-agent .tags{display:flex;gap:4px;flex-wrap:wrap}
+.ac-agent .tags span{font-size:9.5px;font-weight:900;padding:2px 6px;border-radius:5px;border:1px solid var(--line);color:var(--mute)}
+.ac-agent .tags span.auto{color:var(--ok);border-color:color-mix(in oklch,var(--ok) 40%,var(--line))}
+
+.ac-check{display:grid;gap:4px}
+.ac-check label{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 8px;border-radius:9px;font-size:12px;cursor:pointer}
+.ac-check label:hover{background:var(--bg-2)}
+.ac-check input{appearance:none;width:16px;height:16px;border-radius:5px;border:1px solid var(--line);background:var(--bg-2);position:relative}
+.ac-check input:checked{background:var(--ok);border-color:var(--ok)}
+.ac-check input:checked::after{content:"";position:absolute;inset:3px;border-radius:2px;background:var(--on-live)}
+.ac-check .w{font-size:9.5px;font-weight:900;color:var(--mute);padding:1px 5px;border-radius:5px;border:1px solid var(--line)}
+.ac-form{display:grid;gap:6px;grid-template-columns:1fr 1fr}
+.ac-form label{display:grid;gap:3px;font-size:10.5px;font-weight:900;color:var(--mute)}
+.ac-form input,.ac-form select{height:34px;padding-inline:8px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:12px;outline:none;min-width:0}
+.ac-form .full{grid-column:1/-1}
+.ac-log{display:grid;gap:3px;max-height:240px;overflow:auto;font-size:11.5px}
+.ac-log .it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:7px;align-items:center;padding:5px 6px;border-radius:8px}
+.ac-log .it:hover{background:var(--bg-2)}
+.ac-log .d{width:6px;height:6px;border-radius:50%;background:var(--live-1)}
+.ac-log .t{font-size:9.5px;color:var(--mute);font-weight:800;white-space:nowrap}
+.ac-toast{position:fixed;inset-block-end:20px;inset-inline-start:50%;translate:-50% 0;z-index:2000;padding:10px 14px;border-radius:99px;
+  background:var(--ink);color:var(--bg);font-size:12.5px;font-weight:900;box-shadow:0 18px 40px -18px #000;opacity:0;pointer-events:none;transition:.2s}
+.ac-toast.on{opacity:1;translate:-50% -6px}
+</style>
+</head>
+<body>
+<main class="rk-main rk-dash ac" data-dash>
+  <header class="rk-page-head">
+    <div class="rk-page-title"><span class="rk-title-mark"><i data-ic="target"></i></span>
+      <div><h1><span data-brand>رسا خودرو</span> <span class="rk-grad">آگهی تا تحویل</span></h1>
+        <div class="rk-dash-sub"><i class="rk-dot"></i><span id="sub"></span></div></div></div>
+  </header>
+  <nav class="ac-roles" id="roles" role="tablist"></nav>
+  <div id="view" style="margin-top:10px"></div>
+</main>
+<div class="ac-toast" id="toast"></div>
+
+<script type="module">
+import { register, num } from "../kit/i18n.js";
+import { shell, icon } from "../kit/layout.js";
+import { DASH_NAV, DASH_TABS } from "../kit/dash.js";
+import { brandScope, brand, setBrand, applyBrand, superAdmin } from "../kit/branding.js";
+import { botDock } from "../kit/bot.js";
+import { faNum, money } from "../kit/money.js";
+
+register({ fa: { "ac.brand": "رسا خودرو" }, ar: { "ac.brand": "رسا سيارات" }, en: { "ac.brand": "Rasa Auto" } });
+shell({ active: "car", nav: DASH_NAV, tabs: DASH_TABS, home: "index.html" });
+const $ = (s) => document.querySelector(s);
+const P = (n) => faNum(n);
+const M = (n) => faNum(Number(n) / 1e6, 1) + " م";
+
+/* ================= model ================= */
+const LS = "rkAuto";
+const SEED = {
+  cars: [
+    { code: "A-207", model: "پژو ۲۰۷", year: 1400, km: 68_000, price: 845_000_000, fair: 812_000_000, city: "تهران", owner: "شخصی", state: "ad" },
+    { code: "A-114", model: "پژو پارس", year: 1399, km: 92_000, price: 712_000_000, fair: 736_000_000, city: "کرج", owner: "شخصی", state: "ad" },
+    { code: "A-301", model: "تارا", year: 1402, km: 24_000, price: 1_030_000_000, fair: 998_000_000, city: "شیراز", owner: "نمایشگاه", state: "visit" },
+    { code: "A-052", model: "کوییک", year: 1402, km: 31_000, price: 528_000_000, fair: 541_000_000, city: "اصفهان", owner: "شخصی", state: "insp" },
+    { code: "A-188", model: "سمند سورن", year: 1401, km: 54_000, price: 735_000_000, fair: 712_000_000, city: "تهران", owner: "شخصی", state: "agree" },
+  ],
+  insp: [{ code: "A-052", items: {}, score: 0, by: "—", at: 0 }],
+  log: [],
+};
+const DB = (() => { try { return JSON.parse(localStorage.getItem(LS)) || structuredClone(SEED); } catch { return structuredClone(SEED); } })();
+const save = () => { try { localStorage.setItem(LS, JSON.stringify(DB)); } catch {} };
+
+const ST = {
+  ad: { n: "آگهی", c: "s0" }, visit: { n: "بازدید", c: "s0" }, insp: { n: "کارشناسی", c: "s1" },
+  agree: { n: "توافق", c: "s1" }, plate: { n: "تعویض پلاک", c: "s2" }, hand: { n: "تحویل", c: "s3" }, no: { n: "منصرف", c: "s4" },
+};
+const TR = {
+  ad: [["visit", "ثبت بازدید", "staff", "تماس و هماهنگی انجام شد"], ["no", "منصرف", "staff", "۳۰ روز بدون بازدید"]],
+  visit: [["insp", "شروع کارشناسی", "staff", "بازدید اولیه انجام شد"], ["no", "منصرف", "staff", "ایراد جدی یا اختلاف قیمت"]],
+  insp: [["agree", "توافق قیمت", "staff", "گزارش کارشناسی بدون ایراد جدی"], ["no", "منصرف", "staff", "ایراد جدی"]],
+  agree: [["plate", "تعویض پلاک", "owner", "پرداخت و درخواست پلاک"], ["no", "منصرف", "staff", "انصراف خریدار"]],
+  plate: [["hand", "تحویل", "owner", "پلاک و سند به نام خریدار"]],
+  hand: [], no: [],
+};
+const CHECK = [["سند و اصالت", "الزامی"], ["شاسی و ستون", "الزامی"], ["رنگ با دستگاه", "مهم"], ["کارکرد واقعی", "مهم"],
+  ["گیربکس", "مهم"], ["بیمه و تخلف", "الزامی"], ["لاستیک", "عادی"], ["برق و کولر", "عادی"], ["تست جاده", "الزامی"]];
+const COMM = 0.01;
+
+/* ================= the agent team of this service ================= */
+const TEAM = [
+  { n: "آگهی‌یاب", r: "جست‌وجو و پایش آگهی", on: true, trig: "هر ۱۵ دقیقه", in: "مدل، بودجه، شهر", out: "آگهی تازه + امتیاز", guard: "فقط آگهی عمومی، بدون ورود", sla: "۱۵ دقیقه", auto: true },
+  { n: "قیمت‌سنج", r: "قیمت منصفانه", on: true, trig: "آگهی تازه", in: "هم‌مدل‌ها، کارکرد، سال", out: "بازهٔ منصفانه + دلیل", guard: "حداقل ۵ آگهی مشابه", sla: "فوری", auto: true },
+  { n: "هماهنگ‌کن", r: "بازدید و تقویم", on: true, trig: "درخواست بازدید", in: "زمان خریدار و فروشنده", out: "بازدید ثبت‌شده + یادآوری", guard: "تأیید دو طرف", sla: "۱ ساعت", auto: true },
+  { n: "کارشناس", r: "چک‌لیست بازدید", on: true, trig: "شروع کارشناسی", in: "۹ مورد چک‌لیست", out: "امتیاز و ایرادها", guard: "تأیید کارشناس انسانی", sla: "۲۴ ساعت", auto: false },
+  { n: "مذاکره‌گر", r: "متن و سقف قیمت", on: true, trig: "ورود به توافق", in: "قیمت منصفانه، آگهی", out: "متن مذاکره + سقف", guard: "سقف را مدیر تعیین می‌کند", sla: "فوری", auto: true },
+  { n: "پلاک‌پیگیر", r: "تعویض پلاک", on: true, trig: "توافق ثبت شد", in: "سند، بیمه، کد ملی", out: "نوبت و وضعیت پلاک", guard: "بدون پرداخت کامل اجرا نمی‌شود", sla: "روزانه", auto: true },
+];
+
+/* ================= state ================= */
+const S = { role: "owner", who: "کارشناس رضا" };
+/* the owner first: the agent team, the storefront and the money are theirs.
+   staff runs the queue; the client tab previews the buyer's view. */
+const ROLES = [["owner", "صاحب کسب‌وکار", "shield"], ["staff", "کارشناس", "user"], ["client", "پیش‌نمایش خریدار", "target"]];
+
+const log = (t) => { DB.log.unshift({ t, at: Date.now(), who: S.who }); DB.log = DB.log.slice(0, 60); save(); };
+function toast(m) { const el = $("#toast"); el.textContent = m; el.classList.add("on"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("on"), 2200); }
+const carOf = (c) => DB.cars.find((x) => x.code === c);
+const gap = (c) => Math.round(((c.price - c.fair) / c.fair) * 100);
+
+/* ================= views ================= */
+function kpis() {
+  const open = DB.cars.filter((c) => !["hand", "no"].includes(c.state)).length;
+  const done = DB.cars.filter((c) => c.state === "hand").length;
+  const vol = DB.cars.filter((c) => ["agree", "plate", "hand"].includes(c.state)).reduce((a, c) => a + c.price, 0);
+  return `<section class="ac-kpis">
+    <article class="ac-k"><span class="l">پروندهٔ باز</span><b>${P(open)}</b><span class="d">${P(DB.cars.length)} خودرو</span></article>
+    <article class="ac-k"><span class="l">تحویل‌شده</span><b>${P(done)}</b><span class="d">این ماه</span></article>
+    <article class="ac-k"><span class="l">حجم توافق</span><b>${M(vol)}</b><span class="d">قرارداد فعال</span></article>
+    <article class="ac-k"><span class="l">کمیسیون</span><b>${M(vol * COMM)}</b><span class="d">۱٪</span></article>
+  </section>`;
+}
+
+function carRow(c, withActions = true) {
+  const g = gap(c);
+  const acts = withActions ? (TR[c.state] || []).filter(([, , role]) => S.role === "owner" || S.role === role) : [];
+  return `<div class="ac-row">
+    <span class="av">${c.model.split(" ")[0]}</span>
+    <span class="tx"><b>${c.model} · ${P(c.year)}</b>
+      <small>${c.code} · ${P(c.km / 1000)} هزار کیلومتر · ${c.city} · ${c.owner}</small></span>
+    <span class="mt"><b>${M(c.price)}</b>
+      <span class="chip ${g < -5 ? "s3" : g > 5 ? "s4" : "s1"}">${g > 0 ? "+" : ""}${P(Math.abs(g))}٪ بازار</span>
+      ${withActions ? `<span class="ac-acts">${acts.map(([to, label, , guard]) =>
+        `<button type="button" class="${to === "no" ? "no" : "go"}" data-move="${c.code}" data-to="${to}" title="${guard}">${label}</button>`).join("")}</span>` : ""}</span>
+  </div>`;
+}
+
+function agentView() {
+  return `${kpis()}
+  <section class="rk-dash-bento" style="margin-top:10px">
+    <article class="rk-card rk-cell s7"><header class="rk-cell-head"><div class="t"><b>پرونده‌ها</b><small>گذار فقط با قاعده</small></div></header>
+      <div class="body" style="justify-content:flex-start"><div class="ac-list">${DB.cars.map((c) => carRow(c)).join("")}</div></div></article>
+    <article class="rk-card rk-cell s5"><header class="rk-cell-head"><div class="t"><b>چک‌لیست کارشناسی</b><small id="ckN"></small></div></header>
+      <div class="body" style="justify-content:flex-start">
+        <select id="ckCar" style="height:34px;padding-inline:8px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:12px;margin-bottom:6px">
+          ${DB.cars.map((c) => `<option value="${c.code}">${c.code} · ${c.model}</option>`).join("")}</select>
+        <div class="ac-check" id="ck"></div>
+        <button class="rk-btn primary" id="saveCk" style="height:34px;margin-top:6px">ثبت کارشناسی</button>
+      </div></article>
+    <article class="rk-card rk-cell s7"><header class="rk-cell-head"><div class="t"><b>تیم ایجنت این خدمت</b><small>۶ ایجنت · شرح وظیفه</small></div></header>
+      <div class="body" style="justify-content:flex-start"><div class="ac-team">${TEAM.map((a, i) => `<div class="ac-agent">
+        <div class="top"><span class="av">${a.n.slice(0, 1)}</span><span class="id"><b>${a.n}</b><small>${a.r}</small></span>
+          <button type="button" class="sw" role="switch" aria-pressed="${a.on}" data-t="${i}" aria-label="${a.n}"></button></div>
+        <dl><dt>محرک</dt><dd>${a.trig}</dd><dt>ورودی</dt><dd>${a.in}</dd><dt>خروجی</dt><dd>${a.out}</dd>
+          <dt>محدودیت</dt><dd>${a.guard}</dd><dt>مهلت</dt><dd>${a.sla}</dd></dl>
+        <div class="tags"><span class="${a.auto ? "auto" : ""}">${a.auto ? "خودکار" : "با تأیید انسان"}</span><span>${a.on ? "فعال" : "خاموش"}</span></div></div>`).join("")}</div></div></article>
+    <article class="rk-card rk-cell s5"><header class="rk-cell-head"><div class="t"><b>ثبت آگهی</b><small>فرم واقعی</small></div></header>
+      <div class="body" style="justify-content:flex-start"><div class="ac-form">
+        <label>مدل<input id="nModel" placeholder="پژو ۲۰۷"></label>
+        <label>سال<input id="nYear" type="number" value="1402"></label>
+        <label>کارکرد (هزار)<input id="nKm" type="number" value="40"></label>
+        <label>قیمت (میلیون)<input id="nPrice" type="number" value="800"></label>
+        <label class="full">شهر<select id="nCity"><option>تهران</option><option>کرج</option><option>اصفهان</option><option>مشهد</option><option>شیراز</option></select></label>
+        <button class="rk-btn primary full" id="addCar" style="height:36px">افزودن پرونده</button>
+      </div></div></article>
+    <article class="rk-card rk-cell s5"><header class="rk-cell-head"><div class="t"><b>لاگ</b><small>چه کسی، چه زمانی</small></div></header>
+      <div class="body" style="justify-content:flex-start"><div class="ac-log">${DB.log.length ? DB.log.map((x) => `<div class="it"><span class="d"></span><span>${x.t}</span>
+        <span class="t">${x.who} · ${new Date(x.at).toLocaleTimeString("fa-IR", { hour: "2-digit", minute: "2-digit" })}</span></div>`).join("")
+        : `<div style="padding:14px;text-align:center;color:var(--mute);font-size:12px">هنوز کاری ثبت نشده</div>`}</div></div></article>
+  </section>`;
+}
+
+function managerView() {
+  const by = Object.fromEntries(Object.keys(ST).map((k) => [k, DB.cars.filter((c) => c.state === k).length]));
+  const max = Math.max(1, ...Object.values(by));
+  return `${kpis()}
+  <section class="rk-dash-bento" style="margin-top:10px">
+    <article class="rk-card rk-cell s5"><header class="rk-cell-head"><div class="t"><b>قیف</b><small>آگهی تا تحویل</small></div></header>
+      <div class="body" style="justify-content:flex-start"><div style="display:grid;gap:6px">
+        ${["ad", "visit", "insp", "agree", "plate", "hand"].map((k) => `<div style="display:grid;grid-template-columns:84px minmax(0,1fr) 40px;gap:8px;align-items:center;font-size:11.5px">
+          <span style="color:var(--mute);font-weight:800">${ST[k].n}</span>
+          <div style="height:9px;border-radius:99px;background:color-mix(in oklch,var(--ink) 8%,transparent);overflow:hidden">
+            <i style="display:block;height:100%;border-radius:99px;background:var(--grad-live);inline-size:${(by[k] / max) * 100}%"></i></div>
+          <b style="text-align:end;font-variant-numeric:tabular-nums">${P(by[k])}</b></div>`).join("")}
+      </div></div></article>
+    <article class="rk-card rk-cell s7"><header class="rk-cell-head"><div class="t"><b>همهٔ پرونده‌ها</b><small>مدیر: همهٔ گذارها</small></div></header>
+      <div class="body" style="justify-content:flex-start"><div class="ac-list">${DB.cars.map((c) => carRow(c)).join("")}</div></div></article>
+    <article class="rk-card rk-cell s7"><header class="rk-cell-head"><div class="t"><b>عملکرد ایجنت‌ها</b><small>این ماه</small></div></header>
+      <div class="body" style="justify-content:flex-start"><div class="ac-list">${TEAM.map((a, i) => `<div class="ac-row">
+        <span class="av">${a.n.slice(0, 1)}</span><span class="tx"><b>${a.n}</b><small>${a.r} · ${a.trig}</small></span>
+        <span class="mt"><span class="chip ${a.on ? "s3" : "s4"}">${a.on ? "فعال" : "خاموش"}</span>
+          <small style="font-size:10px;color:var(--mute)">${a.auto ? "خودکار" : "با تأیید"}</small></span></div>`).join("")}</div></div></article>
+    <article class="rk-card rk-cell s5"><header class="rk-cell-head"><div class="t"><b>لاگ</b><small>همهٔ رویدادها</small></div></header>
+      <div class="body" style="justify-content:flex-start"><div class="ac-log">${DB.log.length ? DB.log.map((x) => `<div class="it"><span class="d"></span><span>${x.t}</span>
+        <span class="t">${x.who}</span></div>`).join("") : `<div style="padding:14px;text-align:center;color:var(--mute);font-size:12px">خالی</div>`}</div></div></article>
+    <article class="rk-card rk-cell s12"><header class="rk-cell-head"><div class="t"><b>دستیار تو · تیم ایجنت این خدمت</b><small>۶ ایجنت با شرح وظیفه</small></div></header>
+      <div class="body" style="justify-content:flex-start"><div class="ac-team">${TEAM.map((a, i) => `<div class="ac-agent">
+        <div class="top"><span class="av">${a.n.slice(0, 1)}</span><span class="id"><b>${a.n}</b><small>${a.r}</small></span>
+          <button type="button" class="sw" role="switch" aria-pressed="${a.on}" data-t="${i}" aria-label="${a.n}"></button></div>
+        <dl><dt>محرک</dt><dd>${a.trig}</dd><dt>ورودی</dt><dd>${a.in}</dd><dt>خروجی</dt><dd>${a.out}</dd>
+          <dt>محدودیت</dt><dd>${a.guard}</dd><dt>مهلت</dt><dd>${a.sla}</dd></dl>
+        <div class="tags"><span class="${a.auto ? "auto" : ""}">${a.auto ? "خودکار" : "با تأیید انسان"}</span><span>${a.on ? "فعال" : "خاموش"}</span></div></div>`).join("")}</div></div></article>
+  </section>`;
+}
+
+function clientView() {
+  return `${kpis()}
+  <section class="rk-card rk-cell" style="margin-top:10px"><header class="rk-cell-head"><div class="t"><b>ویترین خودرو</b><small>قیمت و فاصله از بازار</small></div></header>
+    <div class="body" style="justify-content:flex-start"><div class="ac-list">${DB.cars.filter((c) => c.state === "ad" || c.state === "visit").map((c) => carRow(c, false)).join("")
+      || `<div style="padding:16px;text-align:center;color:var(--mute);font-size:12px">فعلاً آگهی آزاد نیست</div>`}</div></div></section>`;
+}
+
+/* ================= render ================= */
+$("#roles").innerHTML = ROLES.map(([k, n, ic], i) => `<button type="button" role="tab" data-r="${k}" aria-selected="${i === 0}">${icon(ic)}${n}</button>`).join("");
+function drawCk() {
+  const code = $("#ckCar")?.value, rec = DB.insp.find((x) => x.code === code) || { items: {} };
+  $("#ck").innerHTML = CHECK.map(([n, w], i) => `<label><input type="checkbox" data-ci="${i}" ${rec.items[i] ? "checked" : ""}><span>${n}</span><span class="w">${w}</span></label>`).join("");
+  const done = Object.values(rec.items || {}).filter(Boolean).length;
+  $("#ckN").textContent = `${P(done)} از ${P(CHECK.length)}`;
+}
+function draw() {
+  $("#sub").textContent = S.role === "owner" ? "دستیار، پرونده‌ها، تیم ایجنت و کمیسیون — همه برای تو" : S.role === "staff" ? "کارشناس · پرونده و کارشناسی" : "پیش‌نمایش · آنچه خریدار می‌بیند";
+  $("#view").innerHTML = S.role === "owner" ? managerView() : S.role === "staff" ? agentView() : clientView();
+  $("#roles").querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.r === S.role)));
+  if (S.role === "staff") { drawCk(); $("#ckCar")?.addEventListener("change", drawCk); }
+}
+$("#roles").addEventListener("click", (e) => { const b = e.target.closest("[data-r]"); if (!b) return; S.role = b.dataset.r; draw(); });
+
+/* ================= actions ================= */
+$("#view").addEventListener("click", (e) => {
+  const mv = e.target.closest("[data-move]");
+  if (mv) {
+    const c = carOf(mv.dataset.move), to = mv.dataset.to, rule = (TR[c.state] || []).find(([t]) => t === to);
+    if (!rule) return toast("این گذار در این حالت مجاز نیست");
+    if (S.role !== "owner" && S.role !== rule[2]) return toast("نقش تو اجازهٔ این گذار را ندارد");
+    if (to === "agree") {
+      const rec = DB.insp.find((x) => x.code === c.code);
+      const done = rec ? Object.values(rec.items || {}).filter(Boolean).length : 0;
+      if (done < CHECK.length) return toast("کارشناسی کامل نیست؛ اول چک‌لیست را پر کن");
+    }
+    c.state = to; log(`${c.code} ${c.model}: ${ST[to].n} — ${rule[3]}`); save(); draw(); toast(`${c.model} → ${ST[to].n}`); return;
+  }
+  const t = e.target.closest("[data-t]");
+  if (t) { const a = TEAM[+t.dataset.t]; a.on = !a.on; save(); draw(); toast(a.on ? `«${a.n}» روشن شد` : `«${a.n}» خاموش شد`); return; }
+  if (e.target.closest("#saveCk")) {
+    const code = $("#ckCar").value;
+    const items = {}; $("#ck").querySelectorAll("input").forEach((i) => (items[i.dataset.ci] = i.checked));
+    const done = Object.values(items).filter(Boolean).length;
+    const rec = DB.insp.find((x) => x.code === code) || { code };
+    rec.items = items; rec.score = Math.round((done / CHECK.length) * 100); rec.by = S.who; rec.at = Date.now();
+    if (!DB.insp.includes(rec)) DB.insp.push(rec);
+    log(`کارشناسی ${code}: ${P(rec.score)}٪`); save(); draw(); toast(`کارشناسی ثبت شد · ${P(rec.score)}٪`); return;
+  }
+  if (e.target.closest("#addCar")) {
+    const model = $("#nModel").value.trim();
+    if (!model) return toast("مدل را بنویس");
+    const price = (+$("#nPrice").value || 0) * 1e6;
+    const code = "A-" + String(DB.cars.length + 1).padStart(3, "0");
+    DB.cars.push({ code, model, year: +$("#nYear").value || 1402, km: (+$("#nKm").value || 0) * 1000, price,
+      fair: Math.round(price * 0.96), city: $("#nCity").value, owner: "شخصی", state: "ad" });
+    log(`آگهی تازه: ${model}`); save(); draw(); toast("پرونده ساخته شد");
+  }
+});
+
+/* ================= branding + bot ================= */
+brandScope("auto");
+if (!brand().name) setBrand({ name: "رسا خودرو", tagline: "آگهی تا تحویل", mark: "خ" });
+applyBrand();
+try { const m = JSON.parse(localStorage.getItem("rkThemeCfg") || "{}").mode; document.documentElement.dataset.theme = m === "light" || m === "dark" ? m : "dark"; } catch { document.documentElement.dataset.theme = "dark"; }
+superAdmin({ page: "خودرو" });
+draw();
+
+botDock({
+  name: "رسا خودرو", tagline: "آگهی و کارشناسی",
+  menu: [["آگهی‌های آزاد", ""], ["قیمت منصفانه", ""], ["درخواست بازدید", ""], ["وضعیت پرونده", ""], ["تیم ایجنت", ""], ["چک‌لیست"]],
+  replies: {
+    "آگهی‌های آزاد": DB.cars.filter((c) => c.state === "ad").map((c) => `${c.model} ${P(c.year)} · ${M(c.price)}`).join("\n") || "فعلاً آگهی آزاد نیست.",
+    "قیمت منصفانه": DB.cars.slice(0, 3).map((c) => `${c.model}: منصفانه ${M(c.fair)} · آگهی ${M(c.price)}`).join("\n"),
+    "درخواست بازدید": "برای کدام خودرو؟ زمان پیشنهادی: پنجشنبه ۱۷:۰۰ یا جمعه ۱۱:۰۰.",
+    "وضعیت پرونده": DB.cars.map((c) => `${c.code}: ${ST[c.state].n}`).join("\n"),
+    "تیم ایجنت": TEAM.map((a) => `${a.n}: ${a.r} (${a.on ? "فعال" : "خاموش"})`).join("\n"),
+    "چک‌لیست": CHECK.map(([n, w], i) => `${P(i + 1)}. ${n} — ${w}`).join("\n"),
+  },
+  fallback: "این را به کارشناس سپردم. برای کارهای سریع، یکی از دکمه‌ها را بزن.",
+});
+</script>
+</body>
+</html>
