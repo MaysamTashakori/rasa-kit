@@ -67,6 +67,7 @@ register({
     "d.mapAttr": "© OpenStreetMap · ODbL · geoBoundaries", "d.map2d": "نقشه ساده", "d.hour": "ساعت {h}", "d.other": "سایر",
     "d.g.dash": "داشبوردها", "d.g.kit": "کیت", "d.nav.gallery": "همه داشبوردها", "d.nav.analytics": "تحلیل وب", "d.nav.sales": "فروش", "d.nav.crm": "مشتریان",
     "d.nav.finance": "مالی", "d.nav.salon": "سالن", "d.nav.observatory": "رصدخانه", "d.nav.kit": "صفحه اصلی کیت",
+    "d.nav.shop": "فروشگاه", "d.nav.clinic": "مطب", "d.nav.realestate": "املاک", "d.nav.school": "آموزش", "d.nav.agentos": "ایجنت‌ها", "d.nav.automation": "خودکارسازی",
     "d.st.ok": "سالم", "d.st.warn": "پیگیری", "d.st.bad": "هشدار", "d.st.info": "در جریان",
   },
   ar: {
@@ -79,6 +80,7 @@ register({
     "d.mapAttr": "© OpenStreetMap · ODbL · geoBoundaries", "d.map2d": "خريطة مبسطة", "d.hour": "الساعة {h}", "d.other": "أخرى",
     "d.g.dash": "لوحات القيادة", "d.g.kit": "الطقم", "d.nav.gallery": "كل اللوحات", "d.nav.analytics": "تحليلات الويب", "d.nav.sales": "المبيعات", "d.nav.crm": "العملاء",
     "d.nav.finance": "المالية", "d.nav.salon": "الصالون", "d.nav.observatory": "المرصد", "d.nav.kit": "الصفحة الرئيسية",
+    "d.nav.shop": "المتجر", "d.nav.clinic": "العيادة", "d.nav.realestate": "العقارات", "d.nav.school": "التعليم", "d.nav.agentos": "الإيجنت", "d.nav.automation": "الأتمتة",
     "d.st.ok": "سليم", "d.st.warn": "متابعة", "d.st.bad": "تنبيه", "d.st.info": "قيد التنفيذ",
   },
   en: {
@@ -91,6 +93,7 @@ register({
     "d.mapAttr": "© OpenStreetMap · ODbL · geoBoundaries", "d.map2d": "Flat map", "d.hour": "{h}:00", "d.other": "Other",
     "d.g.dash": "Dashboards", "d.g.kit": "Kit", "d.nav.gallery": "All dashboards", "d.nav.analytics": "Web analytics", "d.nav.sales": "Sales", "d.nav.crm": "Customers",
     "d.nav.finance": "Finance", "d.nav.salon": "Salon", "d.nav.observatory": "Observatory", "d.nav.kit": "Kit home",
+    "d.nav.shop": "Shop", "d.nav.clinic": "Clinic", "d.nav.realestate": "Real estate", "d.nav.school": "School", "d.nav.agentos": "Agents", "d.nav.automation": "Automation",
     "d.st.ok": "Healthy", "d.st.warn": "Follow up", "d.st.bad": "Alert", "d.st.info": "In progress",
   },
 });
@@ -104,6 +107,12 @@ export const DASH_NAV = [
     { id: "crm", key: "d.nav.crm", ic: "users", href: "crm.html" },
     { id: "finance", key: "d.nav.finance", ic: "wallet", href: "finance.html" },
     { id: "salon", key: "d.nav.salon", ic: "scissors", href: "salon.html" },
+    { id: "shop", key: "d.nav.shop", ic: "gift", href: "shop.html" },
+    { id: "clinic", key: "d.nav.clinic", ic: "plus", href: "clinic.html" },
+    { id: "realestate", key: "d.nav.realestate", ic: "home", href: "realestate.html" },
+    { id: "school", key: "d.nav.school", ic: "book", href: "school.html" },
+    { id: "agentos", key: "d.nav.agentos", ic: "sparkle", href: "agentos.html" },
+    { id: "automation", key: "d.nav.automation", ic: "zap", href: "automation.html" },
     { id: "observatory", key: "d.nav.observatory", ic: "globe", href: "observatory.html" }] },
   { group: "d.g.kit", items: [{ id: "kit", key: "d.nav.kit", ic: "home", href: "../index.html" }] },
 ];
@@ -641,6 +650,66 @@ export function goal(el, { value, target, label = "", fmt = (v) => num(v), pace 
 
 /* ------------------------------------------------------------------ ticker */
 /** one live line: push(html) slides the new line in */
+/* ------------------------------------------------------------------ day rail
+   A real timeline for one day: one row per person, an hour grid, status blocks and a live now line.
+     dayRail(el, [{key, name, sub, avatar, blocks:[{start, len, label, sub, tone:"done|ns|ghost"}]}],
+             {from:9, to:21, step:2, onPick(row, block)})
+   start/len are minutes from `from`; every label and number still goes through i18n and num().
+   A block that is too narrow for its label keeps the label as a tooltip only (data-w). */
+export function dayRail(el, rows, o = {}) {
+  const from = o.from ?? 9, to = o.to ?? 21, step = o.step ?? 2, span = (to - from) * 60;
+  const pph = o.pph ?? 190;
+  const pos = (m) => ((m / span) * 100).toFixed(3) + "%";
+  const now = new Date(), nm = (now.getHours() - from) * 60 + now.getMinutes();
+  const hm = (m) => dateFmt({ hour: "2-digit", minute: "2-digit" }).format(new Date(2026, 0, 1, from + Math.floor(m / 60), m % 60));
+  const width = (len) => { const px = (len * pph) / 60; return px >= 140 ? "l" : px >= 76 ? "m" : px >= 46 ? "s" : "xs"; };
+  el.classList.add("rk-dayrail");
+  el.style.setProperty("--cols", to - from);
+  el.style.setProperty("--w", (to - from) * pph + "px");
+  const ticks = Array.from({ length: Math.floor((to - from) / step) + 1 }, (_, i) => `<span style="inset-inline-start:${pos(i * step * 60)}">${num(from + i * step)}</span>`).join("");
+  el.innerHTML = `<div class="who-col"><div class="hd"></div>${rows.map((r) => `
+      <div class="who"><span class="av">${esc(r.avatar ?? [...String(r.name)][0])}</span>
+        <span class="nm"><b>${esc(r.name)}</b>${r.sub ? `<small>${esc(r.sub)}</small>` : ""}</span></div>`).join("")}
+    </div><div class="rail" tabindex="0" aria-label="${esc(o.label ?? "")}"><div class="hd tk">${ticks}</div>${rows.map((r, ri) => `
+      <div class="track">${(r.blocks || []).map((b, bi) => `<button type="button" class="bk${b.tone ? " " + b.tone : ""}" data-r="${ri}" data-b="${bi}" data-w="${width(b.len)}"
+        style="inset-inline-start:${pos(b.start)};inline-size:calc(${pos(b.len)} - 3px)"
+        title="${esc(b.label)} · ${hm(b.start)}${b.sub ? " · " + esc(b.sub) : ""}"><b>${esc(b.label)}</b>${b.sub ? `<small>${esc(b.sub)}</small>` : ""}</button>`).join("")}
+      ${nm > 0 && nm < span ? `<i class="now" data-t="${hm(nm)}" style="inset-inline-start:${pos(nm)}"></i>` : ""}</div>`).join("")}
+    </div>`;
+  if (o.onPick) el.onclick = (e) => { const b = e.target.closest(".bk"); if (!b) return; const r = rows[+b.dataset.r]; o.onPick(r, r.blocks[+b.dataset.b]); };
+  // start the rail at the live hour, not at 09:00
+  const rail = el.querySelector(".rail");
+  if (rail && nm > 60 && !o.noScroll) requestAnimationFrame(() => {
+    const total = rail.scrollWidth, frac = nm / span;
+    rail.scrollLeft = (rail.dir === "rtl" || getComputedStyle(rail).direction === "rtl" ? -1 : 1) * Math.max(0, total * frac - rail.clientWidth * 0.4);
+  });
+  return el;
+}
+
+/* ------------------------------------------------------------------ list rows
+   listRows(el, [{title, sub, value, meta, avatar, icon, tone:"ok|warn|bad"}], {onPick(item, i)}) */
+export function listRows(el, items, o = {}) {
+  el.classList.add("rk-list");
+  el.innerHTML = items.map((x, i) => `<li data-i="${i}" tabindex="0"${x.tone ? ` class="is-${x.tone}"` : ""}>
+    <span class="av">${x.icon ? ic(x.icon) : esc(x.avatar ?? [...String(x.title)][0])}</span>
+    <span class="tx"><b>${esc(x.title)}</b>${x.sub ? `<small>${esc(x.sub)}</small>` : ""}</span>
+    <span class="mt">${x.value != null ? `<b>${esc(String(x.value))}</b>` : ""}${x.meta ? `<small>${esc(x.meta)}</small>` : ""}</span></li>`).join("");
+  if (o.onPick) el.onclick = (e) => { const li = e.target.closest("[data-i]"); if (li) o.onPick(items[+li.dataset.i], +li.dataset.i); };
+  el.onkeydown = (e) => { if (e.key !== "Enter" && e.key !== " ") return; const li = e.target.closest("[data-i]"); if (!li) return; e.preventDefault(); o.onPick?.(items[+li.dataset.i], +li.dataset.i); };
+  return el;
+}
+
+/* ------------------------------------------------------------------ dossier
+   dossier(el, {name, sub, avatar, badge, fields:[{label, value, raw}], tags:[], actions:html}) */
+export function dossier(el, { name, sub = "", avatar, badge, fields = [], tags = [], actions = "" }) {
+  el.classList.add("rk-dossier");
+  el.innerHTML = `<div class="hd"><span class="av">${esc(avatar ?? [...String(name)][0])}${badge ? `<i class="bg">${esc(badge)}</i>` : ""}</span>
+      <span class="id"><b>${esc(name)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</span>${actions ? `<span class="acts">${actions}</span>` : ""}</div>
+    ${fields.length ? `<div class="kv">${fields.map((f) => `<div><small>${esc(f.label)}</small><b>${f.raw ?? esc(String(f.value))}</b></div>`).join("")}</div>` : ""}
+    ${tags.length ? `<div class="tags">${tags.map((x) => `<span class="rk-tag">${esc(x)}</span>`).join("")}</div>` : ""}`;
+  return el;
+}
+
 export function ticker(el) {
   el.classList.add("rk-ticker");
   el.innerHTML = `<i class="rk-dot"></i><span class="lv" data-i18n="d.live">${t("d.live")}</span><span class="win"></span>`;

@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark" data-palette="rasa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>رسا اپس · داشبوردهای زنده برای هر کسب‌وکار</title>
+<meta name="description" content="گالری فرانت‌اند رسا: داشبورد سالن، فروشگاه، مطب، املاک، آموزش، مرکز فرماندهی ایجنت‌ها، کاتالوگ تعاملی و فروش محصولات هوش مصنوعی.">
+<meta name="theme-color" content="#04130d">
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/rasa.css">
+<style>
+/* ============================================================
+   Rasa Apps — gallery.  Six effects, one page.
+   glass folders · warp carousel · tilted grid · liquid logo ·
+   peak chart · fuzzy critter footer
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:var(--lh);overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+.ax-wrap{max-width:1240px;margin-inline:auto;padding-inline:clamp(16px,4vw,40px)}
+.ax-eyebrow{display:inline-flex;align-items:center;gap:8px;height:32px;padding-inline:12px;border:1px solid var(--line);border-radius:var(--r-chip);
+  background:color-mix(in oklch,var(--card) 70%,transparent);font-size:13px;font-weight:800;color:var(--mute)}
+.ax-eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--live-1);box-shadow:0 0 0 4px color-mix(in oklch,var(--live-1) 22%,transparent)}
+h1,h2,h3{margin:0;line-height:var(--lh-tight);letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,40px);font-weight:900}
+h2 em{font-style:normal;background:linear-gradient(100deg,var(--live-1),var(--pri-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ax-lead{color:var(--mute);font-size:clamp(15px,1.6vw,18px);max-width:46em;margin:14px 0 0}
+.ax-sec{padding-block:clamp(56px,8vw,110px);position:relative}
+.ax-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:34px}
+.ax-count{font-size:13px;color:var(--mute);font-weight:800}
+.ax-count b{color:var(--ink);font-size:22px;font-variant-numeric:tabular-nums}
+
+/* ---------- nav ---------- */
+.ax-nav{position:sticky;top:0;z-index:60;backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);
+  background:color-mix(in oklch,var(--bg) 74%,transparent);border-bottom:1px solid var(--line)}
+.ax-nav .in{display:flex;align-items:center;gap:18px;height:64px}
+.ax-brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:15px;white-space:nowrap}
+.ax-brand img{width:30px;height:30px}
+.ax-brand small{display:block;font-size:11px;font-weight:700;color:var(--mute);line-height:1.2}
+.ax-links{display:flex;align-items:center;gap:4px;margin-inline-start:auto}
+.ax-links a{padding:8px 12px;border-radius:var(--r-chip);font-size:13.5px;font-weight:700;color:var(--mute);transition:color var(--t-fast),background var(--t-fast)}
+.ax-links a:hover,.ax-links a[aria-current]{color:var(--ink);background:color-mix(in oklch,var(--ink) 7%,transparent)}
+.ax-ico{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:none;cursor:pointer;color:var(--mute);transition:color var(--t-fast),border-color var(--t-fast)}
+.ax-ico:hover{color:var(--ink);border-color:color-mix(in oklch,var(--ink) 26%,transparent)}
+.ax-ico svg{width:18px;height:18px}
+.ax-cta{display:inline-flex;align-items:center;gap:8px;height:40px;padding-inline:16px;border-radius:var(--r-chip);background:var(--grad-live);color:var(--on-live);
+  font-size:13.5px;font-weight:900;white-space:nowrap}
+@media (max-width:860px){.ax-links{display:none}.ax-nav .in{height:58px}}
+
+/* ---------- hero: tilted grid + liquid logo ---------- */
+.ax-hero{position:relative;isolation:isolate;overflow:hidden;padding-block:clamp(40px,6vw,74px) clamp(60px,8vw,96px);
+  background:var(--grad-night);color:#fff}
+.ax-hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(60% 50% at 20% 0%,color-mix(in oklch,var(--live-1) 26%,transparent),transparent 70%),
+             radial-gradient(50% 45% at 90% 20%,color-mix(in oklch,var(--pri-2) 30%,transparent),transparent 70%)}
+.ax-hero .ax-wrap{display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:clamp(24px,5vw,64px);position:relative}
+.ax-hero h1{font-size:clamp(34px,5.4vw,68px);font-weight:900;letter-spacing:-.03em}
+.ax-hero h1 span{display:block}
+.ax-hero h1 .soft{color:color-mix(in oklch,#fff 62%,transparent);font-size:.42em;font-weight:800;letter-spacing:0;margin-top:14px;line-height:1.6}
+.ax-hero .lead{color:color-mix(in oklch,#fff 78%,transparent);font-size:clamp(15px,1.6vw,18px);max-width:34em;margin-top:20px}
+.ax-hero .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.ax-btn{display:inline-flex;align-items:center;gap:9px;height:50px;padding-inline:22px;border-radius:var(--r-chip);font-size:14.5px;font-weight:900;
+  background:var(--grad-live);color:var(--on-live);border:1px solid transparent;transition:transform var(--t-fast) var(--ease),box-shadow var(--t)}
+.ax-btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px -12px color-mix(in oklch,var(--live-1) 70%,transparent)}
+.ax-btn.ghost{background:color-mix(in oklch,#fff 7%,transparent);border-color:color-mix(in oklch,#fff 20%,transparent);color:#fff}
+.ax-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
+.ax-chips span{display:inline-flex;align-items:center;gap:7px;height:32px;padding-inline:11px;border-radius:var(--r-chip);
+  border:1px solid color-mix(in oklch,#fff 16%,transparent);background:color-mix(in oklch,#fff 6%,transparent);font-size:12.5px;font-weight:700;color:color-mix(in oklch,#fff 84%,transparent)}
+.ax-chips i{width:6px;height:6px;border-radius:50%;background:var(--live-1)}
+
+/* tilted grid */
+.ax-grid-stage{position:absolute;inset:-14% -10% -6% -10%;z-index:-1;pointer-events:none;overflow:hidden;
+  -webkit-mask:radial-gradient(75% 68% at 62% 38%,#000 22%,transparent 78%);mask:radial-gradient(75% 68% at 62% 38%,#000 22%,transparent 78%)}
+.ax-grid3d{position:absolute;left:50%;top:50%;width:1500px;height:1500px;translate:-50% -50%;
+  transform:perspective(1100px) rotateX(58deg) rotateZ(-24deg);
+  display:grid;grid-template-columns:repeat(9,1fr);grid-auto-rows:150px;gap:14px;opacity:.72;
+  transition:transform .6s var(--ease)}
+.ax-grid3d b{border:1px solid color-mix(in oklch,var(--live-1) 34%,transparent);border-radius:10px;
+  background:linear-gradient(160deg,color-mix(in oklch,var(--live-1) 14%,transparent),transparent 65%);animation:tile 7s ease-in-out infinite}
+.ax-grid3d b:nth-child(3n){animation-delay:-2.4s}
+.ax-grid3d b:nth-child(4n){animation-delay:-4.6s;background:linear-gradient(160deg,color-mix(in oklch,var(--accent) 12%,transparent),transparent 65%)}
+@keyframes tile{50%{opacity:.28;transform:scale(.96)}}
+
+/* liquid glass logo */
+.ax-logo-stage{display:grid;place-items:center;position:relative;min-height:min(58vw,430px)}
+.ax-orb{position:absolute;width:min(78%,340px);aspect-ratio:1;border-radius:50%;
+  background:conic-gradient(from 40deg,color-mix(in oklch,var(--live-1) 55%,transparent),color-mix(in oklch,var(--pri-2) 45%,transparent),color-mix(in oklch,var(--accent) 40%,transparent),color-mix(in oklch,var(--live-1) 55%,transparent));
+  filter:blur(38px);opacity:.55;animation:orb 14s linear infinite}
+@keyframes orb{to{rotate:1turn}}
+.ax-glass{position:relative;width:min(64%,278px);aspect-ratio:1;border-radius:34%;
+  display:grid;place-items:center;isolation:isolate;overflow:hidden;
+  background:linear-gradient(150deg,color-mix(in oklch,#fff 22%,transparent),color-mix(in oklch,#fff 4%,transparent) 48%,color-mix(in oklch,#fff 12%,transparent));
+  border:1px solid color-mix(in oklch,#fff 30%,transparent);
+  box-shadow:0 40px 90px -30px #000,inset 0 1px 0 color-mix(in oklch,#fff 45%,transparent),inset 0 -20px 40px -20px color-mix(in oklch,var(--live-1) 45%,transparent);
+  backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);
+  animation:glassIn 1.5s var(--ease) both}
+.ax-glass::before{content:"";position:absolute;inset:-40%;z-index:-1;
+  background:linear-gradient(115deg,transparent 38%,color-mix(in oklch,#fff 40%,transparent) 48%,transparent 58%);
+  translate:-60% 0;animation:shine 5.2s var(--ease) infinite}
+.ax-glass::after{content:"";position:absolute;inset:9%;border-radius:26%;border:1px solid color-mix(in oklch,#fff 16%,transparent)}
+@keyframes glassIn{from{opacity:0;transform:scale(.82) rotate(-7deg);filter:blur(16px)}to{opacity:1;transform:none;filter:none}}
+@keyframes shine{0%,70%{translate:-60% 0}100%{translate:80% 0}}
+.ax-glass img{width:56%;filter:drop-shadow(0 8px 24px color-mix(in oklch,var(--live-1) 55%,transparent));animation:logoIn 1.9s var(--ease) both .25s}
+@keyframes logoIn{from{opacity:0;transform:scale(.7);filter:blur(10px) drop-shadow(0 0 0 transparent)}to{opacity:1;transform:none}}
+.ax-logo-ring{position:absolute;width:min(86%,372px);aspect-ratio:1;border-radius:50%;border:1px dashed color-mix(in oklch,#fff 18%,transparent);animation:orb 60s linear infinite reverse}
+.ax-logo-ring::before,.ax-logo-ring::after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--accent);top:-4px;left:50%;box-shadow:0 0 14px 2px color-mix(in oklch,var(--accent) 70%,transparent)}
+.ax-logo-ring::after{top:auto;bottom:-4px;background:var(--live-1);box-shadow:0 0 14px 2px color-mix(in oklch,var(--live-1) 70%,transparent)}
+.ax-logo-cap{position:absolute;bottom:2%;display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:color-mix(in oklch,#fff 66%,transparent)}
+.ax-logo-cap i{width:7px;height:7px;border-radius:50%;background:var(--live-1);animation:beat 1.8s infinite}
+@keyframes beat{50%{opacity:.25;transform:scale(.7)}}
+@media (max-width:900px){
+  .ax-hero .ax-wrap{grid-template-columns:1fr}
+  .ax-logo-stage{order:-1;min-height:300px}
+  .ax-glass{width:min(44%,210px)}
+  .ax-hero h1{font-size:clamp(30px,8vw,44px)}
+}
+
+/* ---------- glassmorphism folder cards ---------- */
+.ax-folders{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media (max-width:1000px){.ax-folders{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.ax-folders{grid-template-columns:1fr}}
+.ax-folder{position:relative;display:flex;flex-direction:column;min-height:250px;padding:20px 20px 18px;margin-top:26px;
+  border-radius:18px 18px 20px 20px;cursor:pointer;
+  background:linear-gradient(160deg,color-mix(in oklch,var(--card) 88%,transparent),color-mix(in oklch,var(--bg-2) 92%,transparent));
+  border:1px solid var(--line);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:inset 0 1px 0 color-mix(in oklch,#fff 10%,transparent),0 18px 40px -26px #000;
+  transition:transform .4s var(--ease),border-color .3s,box-shadow .4s}
+.ax-folder::before{content:"";position:absolute;top:-14px;inset-inline-start:22px;width:44%;height:20px;border-radius:12px 12px 0 0;
+  background:linear-gradient(180deg,color-mix(in oklch,var(--fc,var(--pri)) 26%,var(--card)),color-mix(in oklch,var(--card) 92%,transparent));
+  border:1px solid var(--line);border-bottom:0}
+.ax-folder::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;
+  background:radial-gradient(420px 200px at var(--mx,50%) var(--my,0%),color-mix(in oklch,var(--fc,var(--pri)) 20%,transparent),transparent 70%)}
+.ax-folder:hover,.ax-folder:focus-visible{transform:translateY(-6px);border-color:color-mix(in oklch,var(--fc,var(--pri)) 40%,var(--line));outline:none;
+  box-shadow:inset 0 1px 0 color-mix(in oklch,#fff 14%,transparent),0 30px 60px -30px color-mix(in oklch,var(--fc,var(--pri)) 55%,#000)}
+.ax-folder:hover::after,.ax-folder:focus-visible::after{opacity:1}
+.ax-folder .top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.ax-folder .badge{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;flex:none;
+  background:color-mix(in oklch,var(--fc,var(--pri)) 18%,var(--card));border:1px solid color-mix(in oklch,var(--fc,var(--pri)) 34%,var(--line));color:var(--fc,var(--pri))}
+.ax-folder .badge svg{width:22px;height:22px}
+.ax-folder .tag{font-size:11.5px;font-weight:900;letter-spacing:.02em;color:var(--mute);border:1px solid var(--line);border-radius:var(--r-chip);padding:4px 9px;white-space:nowrap}
+.ax-folder h3{margin-top:16px;font-size:19px;font-weight:900}
+.ax-folder p{margin:6px 0 0;font-size:13.5px;color:var(--mute);line-height:1.75}
+.ax-folder .peek{margin-top:auto;padding-top:16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ax-folder .peek .mini{display:flex;align-items:flex-end;gap:4px;height:32px}
+.ax-folder .peek .mini i{width:7px;border-radius:3px;background:color-mix(in oklch,var(--fc,var(--pri)) 55%,transparent);transition:height .5s var(--ease)}
+.ax-folder:hover .peek .mini i{height:var(--h)!important}
+.ax-folder .go{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:900;color:var(--fc,var(--pri))}
+.ax-folder .go svg{width:15px;height:15px;transition:transform .3s var(--ease)}
+.ax-folder:hover .go svg{transform:translateX(-4px)}
+
+/* ---------- warp carousel ---------- */
+.ax-warp{position:relative;overflow:hidden;padding-block:10px;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ax-track{display:flex;gap:14px;width:max-content;will-change:transform}
+.ax-wcard{width:210px;flex:none;padding:16px;border-radius:16px;border:1px solid var(--line);
+  background:linear-gradient(165deg,color-mix(in oklch,var(--card) 92%,transparent),color-mix(in oklch,var(--bg-2) 88%,transparent));
+  transform-style:preserve-3d;will-change:transform;transition:border-color .3s}
+.ax-wcard:hover{border-color:color-mix(in oklch,var(--pri) 46%,var(--line))}
+.ax-wcard .k{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:20px}
+.ax-wcard .k svg{width:20px;height:20px;color:var(--pri-2)}
+.ax-wcard .k span{font-size:11px;font-weight:900;color:var(--mute);border:1px solid var(--line);padding:3px 8px;border-radius:var(--r-chip)}
+.ax-wcard b{display:block;font-size:14.5px;font-weight:900}
+.ax-wcard small{display:block;margin-top:4px;font-size:12px;color:var(--mute);line-height:1.6}
+.ax-wcard .bar{display:block;margin-top:14px;height:5px;border-radius:99px;background:color-mix(in oklch,var(--ink) 8%,transparent);overflow:hidden}
+.ax-wcard .bar i{display:block;height:5px;border-radius:inherit;background:var(--grad-live)}
+
+/* ---------- peak chart ---------- */
+.ax-peak{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(20px,4vw,48px);align-items:center}
+@media (max-width:900px){.ax-peak{grid-template-columns:1fr}}
+.ax-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+.ax-stat{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:color-mix(in oklch,var(--card) 70%,transparent)}
+.ax-stat b{display:block;font-size:24px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.ax-stat small{font-size:12px;color:var(--mute);font-weight:700}
+.ax-stat .up{color:var(--live-1);font-size:11.5px;font-weight:900}
+.ax-peakbox{position:relative;border:1px solid var(--line);border-radius:20px;padding:20px 18px 12px;
+  background:linear-gradient(170deg,color-mix(in oklch,var(--card) 92%,transparent),color-mix(in oklch,var(--bg-2) 86%,transparent));
+  box-shadow:0 30px 70px -40px #000}
+.ax-peakbox .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.ax-peakbox .hd b{font-size:13.5px}
+.ax-peakbox .hd span{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:900;color:var(--mute)}
+.ax-peakbox .hd span i{width:7px;height:7px;border-radius:50%;background:var(--live-1);animation:beat 1.8s infinite}
+.ax-peakbox svg{width:100%;height:auto;overflow:visible}
+.ax-peakbox .area{animation:rise 1.4s var(--ease) both}
+.ax-peakbox .line{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.1s var(--ease) .2s forwards}
+.ax-peakbox .dot{opacity:0;animation:fadeIn .5s ease .45s both}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes fadeIn{to{opacity:1}}
+.ax-peakbox .peak-tag{font-size:11.5px;font-weight:900;fill:var(--on-live)}
+
+/* ---------- AI products ---------- */
+.ax-plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media (max-width:980px){.ax-plans{grid-template-columns:1fr}}
+.ax-plan{position:relative;display:flex;flex-direction:column;padding:24px;border-radius:20px;border:1px solid var(--line);
+  background:linear-gradient(170deg,color-mix(in oklch,var(--card) 94%,transparent),color-mix(in oklch,var(--bg-2) 80%,transparent));
+  transition:transform .35s var(--ease),border-color .3s}
+.ax-plan:hover{transform:translateY(-4px);border-color:color-mix(in oklch,var(--pri) 40%,var(--line))}
+.ax-plan.hot{border-color:color-mix(in oklch,var(--pri) 60%,var(--line));box-shadow:0 26px 70px -40px color-mix(in oklch,var(--pri) 80%,#000)}
+.ax-plan .pill{position:absolute;top:-11px;inset-inline-start:22px;height:22px;padding-inline:10px;border-radius:var(--r-chip);
+  display:inline-flex;align-items:center;font-size:11px;font-weight:900;background:var(--grad-live);color:var(--on-live)}
+.ax-plan h3{font-size:17px;font-weight:900}
+.ax-plan .sub{font-size:12.5px;color:var(--mute);margin-top:5px}
+.ax-plan .price{display:flex;align-items:baseline;gap:6px;margin:18px 0 2px}
+.ax-plan .price b{font-size:30px;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.ax-plan .price small{font-size:12.5px;color:var(--mute);font-weight:700}
+.ax-plan ul{list-style:none;margin:16px 0 22px;padding:0;display:grid;gap:9px}
+.ax-plan li{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--mute);line-height:1.6}
+.ax-plan li svg{width:15px;height:15px;flex:none;margin-top:3px;color:var(--live-1)}
+.ax-plan .ax-btn{height:44px;justify-content:center;font-size:13.5px;margin-top:auto}
+.ax-plan .ax-btn.plain{background:none;border:1px solid var(--line);color:var(--ink)}
+
+/* ---------- platforms ---------- */
+.ax-platforms{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media (max-width:900px){.ax-platforms{grid-template-columns:1fr}}
+.ax-plat{position:relative;overflow:hidden;padding:24px;border-radius:20px;border:1px solid var(--line);min-height:220px;
+  background:linear-gradient(165deg,color-mix(in oklch,var(--card) 92%,transparent),color-mix(in oklch,var(--bg-2) 84%,transparent))}
+.ax-plat h3{font-size:17px;font-weight:900}
+.ax-plat p{font-size:13px;color:var(--mute);margin:6px 0 0;max-width:30em}
+.ax-plat .art{position:absolute;inset-inline-end:-10px;bottom:-16px;opacity:.9}
+.ax-plat .phone{width:96px;height:180px;border-radius:18px;border:1px solid color-mix(in oklch,var(--pri) 60%,var(--line));
+  background:color-mix(in oklch,var(--card) 88%,transparent);box-shadow:-14px 18px 40px -20px #000;padding:8px;rotate:-7deg}
+.ax-plat .phone i{display:block;height:6px;border-radius:99px;background:color-mix(in oklch,var(--pri) 40%,transparent);margin-bottom:6px}
+.ax-plat .phone i:nth-child(1){width:40%}.ax-plat .phone i:nth-child(2){width:88%}.ax-plat .phone i:nth-child(3){width:70%}
+.ax-plat .phone i:nth-child(4){height:56px;border-radius:10px;background:color-mix(in oklch,var(--pri) 26%,transparent);width:100%;margin-top:10px}
+.ax-plat .bot{display:grid;place-items:center;width:104px;height:104px;border-radius:32px;background:color-mix(in oklch,var(--pri) 14%,transparent);
+  border:1px solid color-mix(in oklch,var(--pri) 38%,var(--line));rotate:6deg;box-shadow:-12px 16px 40px -20px #000}
+.ax-plat .bot svg{width:48px;height:48px;color:var(--pri-2)}
+
+/* ---------- footer: fuzzy critters ---------- */
+.ax-foot{position:relative;overflow:hidden;border-top:1px solid var(--line);padding-top:clamp(50px,7vw,86px);margin-top:20px}
+.ax-foot .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:26px;position:relative;z-index:2}
+@media (max-width:860px){.ax-foot .cols{grid-template-columns:1fr 1fr}}
+.ax-foot h4{font-size:12.5px;font-weight:900;color:var(--mute);margin:0 0 12px;letter-spacing:.02em}
+.ax-foot ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.ax-foot a{font-size:13.5px;color:var(--mute);transition:color var(--t-fast)}
+.ax-foot a:hover{color:var(--ink)}
+.ax-foot .brandline{font-size:13px;color:var(--mute);max-width:28em;margin-top:10px}
+.ax-foot .bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-block:22px;margin-top:38px;
+  border-top:1px solid var(--line);font-size:12px;color:var(--mute);position:relative;z-index:2}
+.ax-critter{position:absolute;bottom:-24px;width:190px;height:150px;z-index:1;pointer-events:none;filter:blur(.4px)}
+.ax-critter.one{inset-inline-start:4%}
+.ax-critter.two{inset-inline-end:6%;width:150px;height:124px;bottom:-18px}
+.ax-critter .body{position:absolute;inset:auto 0 0 0;height:120px;border-radius:46% 54% 42% 58%/58% 46% 54% 42%;
+  background:radial-gradient(circle at 35% 30%,color-mix(in oklch,var(--live-1) 30%,var(--bg-2)),var(--bg-2) 70%);
+  border:1px solid var(--line);animation:wobble 9s ease-in-out infinite}
+.ax-critter.two .body{height:96px;border-radius:54% 46% 60% 40%/52% 60% 40% 48%;animation-delay:-3s;
+  background:radial-gradient(circle at 60% 30%,color-mix(in oklch,var(--accent) 26%,var(--bg-2)),var(--bg-2) 72%)}
+@keyframes wobble{50%{transform:scale(1.04,.965) translateY(-4px)}}
+.ax-critter .eye{position:absolute;top:44%;width:17px;height:17px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;animation:blink 6s infinite}
+.ax-critter .eye.l{inset-inline-start:34%}.ax-critter .eye.r{inset-inline-start:56%}
+.ax-critter .eye i{width:7px;height:7px;border-radius:50%;background:var(--ink);transition:transform .12s linear}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.ax-critter .mouth{position:absolute;top:64%;inset-inline-start:44%;width:20px;height:9px;border-radius:0 0 20px 20px;
+  border:2px solid var(--mute);border-top:0;opacity:.55}
+.ax-critter .wave{position:absolute;top:16%;inset-inline-start:8%;width:26px;height:16px;border-radius:12px 12px 0 0;background:none;
+  border:2px solid var(--mute);border-bottom:0;opacity:.35;rotate:-24deg;animation:hi 3.2s ease-in-out infinite}
+@keyframes hi{50%{rotate:-4deg;translate:0 -4px}}
+
+/* misc */
+.ax-note{font-size:12px;color:var(--mute)}
+.ax-hr{height:1px;background:var(--line);border:0;margin:0}
+.ax-fade{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.ax-fade.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .ax-fade{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="ax-nav">
+  <div class="ax-wrap in">
+    <a class="ax-brand" href="../index.html">
+      <img src="../brand/rasa-symbol-light.svg" alt="">
+      <span>رسا اپس<small>داشبورد زنده برای هر کسب‌وکار</small></span>
+    </a>
+    <div class="ax-links">
+      <a href="#apps" aria-current="page">اپلیکیشن‌ها</a>
+      <a href="#effects">طراحی</a>
+      <a href="#ai">فروش هوش مصنوعی</a>
+      <a href="#platforms">وب · اپ · ربات</a>
+      <a href="../dashboards/index.html">داشبوردها</a>
+    </div>
+    <button class="ax-ico" id="theme" aria-label="تغییر تم" title="روشن / تاریک">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <a class="ax-cta" href="../dashboards/index.html">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 17l6-6 4 4 8-8"/><path d="M3 21h18"/></svg>
+      دیدن دموها
+    </a>
+  </div>
+</nav>
+
+<header class="ax-hero">
+  <div class="ax-grid-stage" aria-hidden="true"><div class="ax-grid3d" id="grid3d"></div></div>
+  <div class="ax-wrap">
+    <div>
+      <span class="ax-eyebrow"><i></i> نسخهٔ ۰٫۹ · فرانت‌اند کامل، آفلاین</span>
+      <h1>
+        <span>هر کسب‌وکار،</span>
+        <span>یک داشبورد زنده.</span>
+        <span class="soft">سالن، فروشگاه، مطب، املاک، آموزش — با ایجنت‌هایی که کار می‌کنند، نه فقط حرف می‌زنند.</span>
+      </h1>
+      <p class="lead">ده محصول آمادهٔ نمایش: نوبت‌دهی، ویترین فروش، قیف معامله، حضور و غیاب، مرکز فرماندهی ایجنت‌ها، نقشهٔ کار، فاکتور و کاتالوگ تعاملی. همه فارسی، راست‌به‌چپ، تک‌فایل و بدون اینترنت.</p>
+      <div class="row">
+        <a class="ax-btn" href="#apps">اپلیکیشن‌ها را ببین
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        </a>
+        <a class="ax-btn ghost" href="../templates/command.html">مرکز فرماندهی ایجنت‌ها</a>
+      </div>
+      <div class="ax-chips">
+        <span><i></i> ۶ داشبورد صنفی</span>
+        <span><i></i> ۴۰+ قالب</span>
+        <span><i></i> تقویم شمسی</span>
+        <span><i></i> نمودار حرارتی</span>
+        <span><i></i> فاکتور و کاتالوگ</span>
+      </div>
+    </div>
+    <div class="ax-logo-stage" aria-label="نشان رسا">
+      <span class="ax-orb" aria-hidden="true"></span>
+      <span class="ax-logo-ring" aria-hidden="true"></span>
+      <div class="ax-glass"><img src="../brand/rasa-symbol-light.svg" alt="رسا"></div>
+      <span class="ax-logo-cap"><i></i> زنده · متصل به داده</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ============ apps ============ -->
+  <section class="ax-sec" id="apps">
+    <div class="ax-wrap">
+      <div class="ax-head ax-fade">
+        <div>
+          <span class="ax-eyebrow"><i></i> اپلیکیشن‌ها</span>
+          <h2 style="margin-top:14px">شش صنف، <em>یک زبان طراحی</em></h2>
+          <p class="ax-lead">هر کارت یک محصول کامل است: دادهٔ واقع‌نما، نمودار کلیک‌پذیر، تقویم شمسی و ایجنت اختصاصی همان کسب‌وکار.</p>
+        </div>
+        <div class="ax-count"><b>۶</b> داشبورد · <b>۴۰+</b> قالب</div>
+      </div>
+
+      <div class="ax-folders" id="folders"></div>
+    </div>
+  </section>
+
+  <hr class="ax-hr">
+
+  <!-- ============ warp carousel ============ -->
+  <section class="ax-sec" id="effects">
+    <div class="ax-wrap">
+      <div class="ax-head ax-fade">
+        <div>
+          <span class="ax-eyebrow"><i></i> کتابخانه</span>
+          <h2 style="margin-top:14px">قطعاتی که <em>گران به‌نظر می‌رسند</em></h2>
+          <p class="ax-lead">شیشه، عمق، حرکت. هر قطعه با CSS و SVG خالص ساخته شده — بدون کتابخانهٔ سنگین، بدون CDN.</p>
+        </div>
+      </div>
+    </div>
+    <div class="ax-warp" id="warp">
+      <div class="ax-track" id="track"></div>
+    </div>
+  </section>
+
+  <hr class="ax-hr">
+
+  <!-- ============ peak chart ============ -->
+  <section class="ax-sec">
+    <div class="ax-wrap">
+      <div class="ax-peak">
+        <div class="ax-fade">
+          <span class="ax-eyebrow"><i></i> لحظهٔ اوج</span>
+          <h2 style="margin-top:14px">عددی که <em>اوج را نشان می‌دهد</em></h2>
+          <p class="ax-lead">نمودار اوج، نقطهٔ بیشترین فروش را جدا می‌کند و همان لحظه را قابل کلیک می‌سازد؛ نه یک خط تزئینی.</p>
+          <div class="ax-stats">
+            <div class="ax-stat"><small>فروش امروز</small><b>۴۸٫۲ م</b><span class="up">▲ ۱۲٪</span></div>
+            <div class="ax-stat"><small>سفارش</small><b>۳۱۷</b><span class="up">▲ ۸٪</span></div>
+            <div class="ax-stat"><small>سبد میانگین</small><b>۱۵۲ هـ</b><span class="up">▲ ۳٪</span></div>
+            <div class="ax-stat"><small>نرخ تبدیل</small><b>۴٫۱٪</b><span class="up">▲ ۰٫۶</span></div>
+          </div>
+        </div>
+        <div class="ax-peakbox ax-fade">
+          <div class="hd"><b>فروش ساعت‌به‌ساعت</b><span><i></i> زنده</span></div>
+          <svg viewBox="0 0 520 250" role="img" aria-label="نمودار فروش با نقطهٔ اوج">
+            <defs>
+              <linearGradient id="pk" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="var(--live-1)" stop-opacity=".72"/>
+                <stop offset="1" stop-color="var(--live-1)" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <g stroke="var(--line)" stroke-dasharray="3 5" stroke-width="1">
+              <line x1="10" y1="50" x2="510" y2="50"/><line x1="10" y1="105" x2="510" y2="105"/>
+              <line x1="10" y1="160" x2="510" y2="160"/><line x1="10" y1="215" x2="510" y2="215"/>
+            </g>
+            <path class="area" fill="url(#pk)" d="M10,206 C55,190 70,168 110,166 C150,164 165,180 205,172 C245,164 258,120 300,112 C342,104 356,150 396,146 C436,142 452,80 490,60 L510,54 L510,215 L10,215 Z"/>
+            <path class="line" fill="none" stroke="var(--live-1)" stroke-width="3" stroke-linecap="round"
+              d="M10,206 C55,190 70,168 110,166 C150,164 165,180 205,172 C245,164 258,120 300,112 C342,104 356,150 396,146 C436,142 452,80 490,60 L510,54"/>
+            <g class="dot">
+              <circle cx="490" cy="60" r="18" fill="var(--live-1)" opacity=".18"/>
+              <circle cx="490" cy="60" r="7" fill="var(--live-1)" stroke="var(--bg)" stroke-width="3"/>
+              <g transform="translate(306,16)">
+                <rect width="140" height="32" rx="16" fill="var(--live-1)"/>
+                <text class="peak-tag" x="70" y="21" text-anchor="middle" direction="rtl">اوج · ساعت ۲۱</text>
+              </g>
+            </g>
+            <g fill="var(--mute)" font-size="10.5" font-weight="700">
+              <text x="10" y="238">۹</text><text x="120" y="238">۱۲</text><text x="240" y="238">۱۵</text>
+              <text x="350" y="238">۱۸</text><text x="470" y="238">۲۱</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="ax-hr">
+
+  <!-- ============ AI products ============ -->
+  <section class="ax-sec" id="ai">
+    <div class="ax-wrap">
+      <div class="ax-head ax-fade">
+        <div>
+          <span class="ax-eyebrow"><i></i> فروش محصولات هوش مصنوعی</span>
+          <h2 style="margin-top:14px">پرامپت، کد و <em>محتوای آماده</em></h2>
+          <p class="ax-lead">بسته‌های آمادهٔ فروش: پرامپت‌های فارسی، جزوه‌های تعاملی، کاتالوگ زنده و کتابخانهٔ کد. همه با لایسنس روشن و بدون وابستگی.</p>
+        </div>
+        <div class="ax-count"><b>۳</b> بستهٔ اصلی</div>
+      </div>
+      <div class="ax-plans" id="plans"></div>
+    </div>
+  </section>
+
+  <hr class="ax-hr">
+
+  <!-- ============ platforms ============ -->
+  <section class="ax-sec" id="platforms">
+    <div class="ax-wrap">
+      <div class="ax-head ax-fade">
+        <div>
+          <span class="ax-eyebrow"><i></i> یک محصول، سه سطح</span>
+          <h2 style="margin-top:14px">وب‌اپ، اپلیکیشن، <em>ربات</em></h2>
+          <p class="ax-lead">همان داده و همان طراحی، در مرورگر، روی گوشی و داخل تلگرام یا بله. بدون نسخهٔ دوم و بدون دوباره‌نویسی.</p>
+        </div>
+      </div>
+      <div class="ax-platforms">
+        <article class="ax-plat ax-fade">
+          <h3>وب‌اپ کامل</h3>
+          <p>داشبورد مدیر، پنل کارمند و صفحهٔ مشتری — همه در یک نشست، با تقویم و نمودار.</p>
+          <div class="art"><div class="phone" style="width:120px;height:190px"><i></i><i></i><i></i><i></i></div></div>
+        </article>
+        <article class="ax-plat ax-fade">
+          <h3>اپ موبایل</h3>
+          <p>یک ستون، انگشت‌محور، با نوار پایین و کارت‌های بزرگ؛ همان داشبورد، بدون اسکرول افقی.</p>
+          <div class="art"><div class="phone" style="width:96px;height:180px"><i></i><i></i><i></i><i></i></div></div>
+        </article>
+        <article class="ax-plat ax-fade">
+          <h3>ربات گفتگو</h3>
+          <p>نوبت‌گیری، پیگیری فاکتور و پاسخ به مشتری در تلگرام و بله، با همان ایجنت داشبورد.</p>
+          <div class="art"><div class="bot">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="18" height="12" rx="4"/><path d="M12 3v4M8 13h.01M16 13h.01M9 17h6"/></svg>
+          </div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ax-foot">
+  <div class="ax-wrap">
+    <div class="cols">
+      <div>
+        <a class="ax-brand" href="../index.html"><img src="../brand/rasa-symbol-light.svg" alt=""><span>رسا اپس<small>فرانت‌اند زندهٔ رسا</small></span></a>
+        <p class="brandline">ساخته‌شده با رسا کیت؛ فارسی، راست‌به‌چپ، تک‌فایل و آفلاین. داده‌ها نمونه و قطعی‌اند تا هر عدد قابل تکرار باشد.</p>
+      </div>
+      <div>
+        <h4>اپلیکیشن‌ها</h4>
+        <ul>
+          <li><a href="../dashboards/salon.html">سالن و زیبایی</a></li>
+          <li><a href="../dashboards/shop.html">فروشگاه آنلاین</a></li>
+          <li><a href="../dashboards/clinic.html">مطب پزشکان</a></li>
+          <li><a href="../dashboards/realestate.html">مشاور املاک</a></li>
+          <li><a href="../dashboards/school.html">دستیار معلم</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>ایجنت‌ها</h4>
+        <ul>
+          <li><a href="../templates/command.html">مرکز فرماندهی</a></li>
+          <li><a href="../templates/agents.html">فضای کار ایجنت</a></li>
+          <li><a href="../templates/map.html">نقشهٔ ایران</a></li>
+          <li><a href="../templates/bots.html">ربات‌ها</a></li>
+          <li><a href="../templates/prompts.html">پرامپت‌ها</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>محتوا و فروش</h4>
+        <ul>
+          <li><a href="../templates/agent-store.html">کاتالوگ ایجنت</a></li>
+          <li><a href="../templates/print.html">فاکتور و چاپ</a></li>
+          <li><a href="../templates/report.html">گزارش تعاملی</a></li>
+          <li><a href="../templates/store.html">ویترین فروشگاه</a></li>
+          <li><a href="../dashboards/index.html">همهٔ داشبوردها</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© ۱۴۰۵ رسا پردازش · MIT · فونت وزیرمتن (OFL)</span>
+      <span class="ax-note">بدون CDN · بدون ردیابی · آمادهٔ آرشیو و ارسال</span>
+    </div>
+  </div>
+  <div class="ax-critter one" aria-hidden="true">
+    <div class="body"></div>
+    <div class="eye l"><i data-eye></i></div><div class="eye r"><i data-eye></i></div>
+    <div class="mouth"></div><div class="wave"></div>
+  </div>
+  <div class="ax-critter two" aria-hidden="true">
+    <div class="body"></div>
+    <div class="eye l"><i data-eye></i></div><div class="eye r"><i data-eye></i></div>
+  </div>
+</footer>
+
+<script>
+/* ---------- data ---------- */
+const APPS = [
+  { id:"salon", name:"سالن و زیبایی", tag:"نوبت‌دهی", href:"../dashboards/salon.html", color:"var(--pri-2)",
+    desc:"صندلی‌های امروز، بیعانه، غیبت‌ها و ساعت‌های شلوغ — برای بانوان و آقایان با منو و تیم جدا.",
+    bars:[38,54,46,72,60,88,64],
+    ic:'<path d="M6 10V5a2 2 0 012-2h8a2 2 0 012 2v5M4 10h16v5H4zM6 15v6M18 15v6"/>' },
+  { id:"shop", name:"فروشگاه آنلاین", tag:"فروش", href:"../dashboards/shop.html", color:"var(--live-1)",
+    desc:"ویترین زنده، قیف خرید، سبد میانگین، پرفروش‌ها و سفارش‌هایی که همین حالا می‌رسند.",
+    bars:[50,66,44,78,92,58,84],
+    ic:'<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 002 1.6h8.6a2 2 0 002-1.6L22 7H6"/>' },
+  { id:"clinic", name:"مطب پزشکان", tag:"سلامت", href:"../dashboards/clinic.html", color:"var(--accent)",
+    desc:"نوبت پزشکان، اتاق‌ها، صف انتظار، پیگیری آزمایش و نسخه — با حرارتی از ساعت‌های پیک.",
+    bars:[42,58,70,52,66,90,74],
+    ic:'<path d="M12 5v14M5 12h14"/><rect x="3" y="3" width="18" height="18" rx="4"/>' },
+  { id:"realestate", name:"مشاور املاک", tag:"معامله", href:"../dashboards/realestate.html", color:"var(--live-2)",
+    desc:"فایل، لید داغ، بازدید، قیف تا قرارداد و کمیسیون — ایجنت تطبیق فایل و مشتری.",
+    bars:[34,48,62,58,76,70,92],
+    ic:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>' },
+  { id:"school", name:"دستیار معلم", tag:"آموزش", href:"../dashboards/school.html", color:"var(--motif-2)",
+    desc:"برنامهٔ کلاس، حضور و غیاب، تکالیف، توزیع نمره و دانش‌آموزانی که باید پیگیری شوند.",
+    bars:[60,52,74,66,48,80,70],
+    ic:'<path d="M3 7l9-4 9 4-9 4z"/><path d="M7 12v5c0 1.5 2.2 3 5 3s5-1.5 5-3v-5"/>' },
+  { id:"command", name:"مرکز فرماندهی", tag:"ایجنت‌ها", href:"../dashboards/agentos.html", color:"var(--pri)",
+    desc:"ایجنت‌ها زنده، نقشهٔ کار، صف وظایف، هزینه و فاکتور — یک صفحه برای همهٔ عملیات.",
+    bars:[70,86,62,94,78,88,96],
+    ic:'<circle cx="12" cy="12" r="2.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/>' },
+];
+
+const LIB = [
+  ["داشبورد مدیریت", "۱۲ کارت آماده با KPI متقارن", "dash", 86, "../templates/admin.html"],
+  ["ویترین رزرو", "انتخاب خدمت، آرایشگر و ساعت", "ven", 64, "../dashboards/salon.html"],
+  ["کاتالوگ ایجنت", "قیمت، مقایسه و خرید", "store", 78, "../templates/agent-store.html"],
+  ["ربات‌ها", "تلگرام، بله و واتساپ", "bot", 52, "../templates/bots.html"],
+  ["نقشهٔ ایران", "سه‌بعدی، کلیک‌پذیر", "map", 92, "../templates/map.html"],
+  ["پرامپت‌ها", "کتابخانهٔ فارسی", "prompt", 70, "../templates/prompts.html"],
+  ["فاکتور و چاپ", "A4، مبلغ به حروف", "print", 58, "../templates/print.html"],
+  ["گزارش تعاملی", "اسلاید، نمودار، PDF", "report", 88, "../templates/report.html"],
+  ["جدول هوشمند", "فیلتر، مرتب‌سازی، CSV", "table", 74, "../templates/blocks.html"],
+  ["فرم چندمرحله‌ای", "اعتبارسنجی و ذخیره", "form", 61, "../templates/forms.html"],
+];
+
+const PLANS = [
+  { name:"پک پرامپت فارسی", sub:"برای فروش و پشتیبانی", price:"۴۹۰", unit:"هزار تومان", hot:false,
+    feats:["۱۲۰ پرامپت دسته‌بندی‌شده","نسخهٔ Claude و GPT","راهنمای اصطلاحات فارسی"],
+    cta:"دیدن نمونه", href:"../templates/prompts.html", plain:true },
+  { name:"جزوهٔ تعاملی", sub:"درس‌نامهٔ آفلاین + PDF", price:"۱٫۲", unit:"میلیون تومان", hot:true,
+    feats:["اسلاید ۱۶:۹ و چاپ A4","آزمون و کارگاه درون‌فایل","ویرایشگر درون خروجی"],
+    cta:"یک جزوه ببین", href:"../pages/deck.html", plain:false },
+  { name:"کاتالوگ زنده", sub:"ویترین محصول، تک‌فایل", price:"۲٫۴", unit:"میلیون تومان", hot:false,
+    feats:["چندزبانه و آفلاین","قیمت زنده و QR","جست‌وجو، فیلتر، علاقه‌مندی"],
+    cta:"کاتالوگ نمونه", href:"../templates/store.html", plain:true },
+];
+
+/* ---------- render: folders ---------- */
+const ICO = (p) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const ARROW = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>`;
+
+document.getElementById("folders").innerHTML = APPS.map((a) => `
+  <a class="ax-folder" href="${a.href}" style="--fc:${a.color}">
+    <div class="top">
+      <span class="badge">${ICO(a.ic)}</span>
+      <span class="tag">${a.tag}</span>
+    </div>
+    <h3>${a.name}</h3>
+    <p>${a.desc}</p>
+    <div class="peek">
+      <span class="mini" aria-hidden="true">${a.bars.map((h) => `<i style="height:${Math.round(h * 0.24)}px;--h:${Math.round(h * 0.32)}px"></i>`).join("")}</span>
+      <span class="go">دیدن دمو ${ARROW}</span>
+    </div>
+  </a>`).join("");
+
+/* pointer glow on folders */
+document.querySelectorAll(".ax-folder").forEach((f) => {
+  f.addEventListener("pointermove", (e) => {
+    const r = f.getBoundingClientRect();
+    f.style.setProperty("--mx", ((e.clientX - r.left) / r.width) * 100 + "%");
+    f.style.setProperty("--my", ((e.clientY - r.top) / r.height) * 100 + "%");
+  });
+});
+
+/* ---------- render: warp carousel ---------- */
+const LIC = {
+  dash:'<rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/>',
+  ven:'<path d="M4 9h16l-2 11H6z"/><path d="M8 9V6a4 4 0 018 0v3"/>',
+  store:'<path d="M3 9l2-5h14l2 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/>',
+  bot:'<rect x="4" y="8" width="16" height="11" rx="4"/><path d="M12 4v4M8 13h.01M16 13h.01M9 16h6"/>',
+  map:'<path d="M9 3L3 6v15l6-3 6 3 6-3V3l-6 3z"/><path d="M9 3v15M15 6v15"/>',
+  prompt:'<path d="M8 9l-3 3 3 3M16 9l3 3-3 3"/><path d="M13 5l-2 14"/>',
+  print:'<path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 17h12v4H6z"/>',
+  report:'<path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/>',
+  table:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10M15 10v10"/>',
+  form:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h5M8 16h3"/>',
+};
+
+const track = document.getElementById("track");
+const cards = LIB.map(([n, s, k, v, href]) => `
+  <a class="ax-wcard" href="${href}">
+    <span class="k">${ICO(LIC[k] || LIC.dash)}<span>قالب</span></span>
+    <b>${n}</b><small>${s}</small>
+    <span class="bar"><i style="width:${v}%"></i></span>
+  </a>`).join("");
+track.innerHTML = cards + cards; /* seamless loop */
+
+/* warp: per-item perspective based on distance from center */
+const items = [...track.children];
+let tx = 0, paused = false, raf = 0, last = performance.now();
+const loop = (now) => {
+  const dt = Math.min(64, now - last); last = now;
+  if (!paused && !matchMedia("(prefers-reduced-motion: reduce)").matches) tx -= dt * 0.045;
+  const half = track.scrollWidth / 2 || 1;
+  if (tx <= -half) tx += half;
+  track.style.transform = `translate3d(${tx}px,0,0)`;
+  const mid = innerWidth / 2;
+  for (const el of items) {
+    const r = el.getBoundingClientRect();
+    const d = (r.left + r.width / 2 - mid) / mid;      /* -1 … 1 */
+    const a = Math.max(-22, Math.min(22, d * 17));
+    el.style.transform = `perspective(700px) rotateY(${a}deg) translateZ(${-Math.abs(d) * 54}px) scale(${1 - Math.abs(d) * 0.1})`;
+    el.style.opacity = String(1 - Math.min(.55, Math.abs(d) * 0.55));
+  }
+  raf = requestAnimationFrame(loop);
+};
+raf = requestAnimationFrame(loop);
+document.getElementById("warp").addEventListener("pointerenter", () => (paused = true));
+document.getElementById("warp").addEventListener("pointerleave", () => (paused = false));
+
+/* ---------- render: plans ---------- */
+document.getElementById("plans").innerHTML = PLANS.map((p) => `
+  <article class="ax-plan${p.hot ? " hot" : ""}">
+    ${p.hot ? '<span class="pill">پرفروش</span>' : ""}
+    <h3>${p.name}</h3>
+    <div class="sub">${p.sub}</div>
+    <div class="price"><b>${p.price}</b><small>${p.unit}</small></div>
+    <ul>${p.feats.map((f) => `<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 12l5 5L20 6"/></svg><span>${f}</span></li>`).join("")}</ul>
+    <a class="ax-btn${p.plain ? " plain" : ""}" href="${p.href}">${p.cta}</a>
+  </article>`).join("");
+
+/* ---------- tilted grid tiles ---------- */
+const g = document.getElementById("grid3d");
+g.innerHTML = Array.from({ length: 54 }, () => "<b></b>").join("");
+const stage = document.querySelector(".ax-grid-stage");
+addEventListener("pointermove", (e) => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const x = (e.clientX / innerWidth - .5), y = (e.clientY / innerHeight - .5);
+  g.style.transform = `perspective(1100px) rotateX(${58 + y * 5}deg) rotateZ(${-24 + x * 6}deg) translateY(${y * -12}px)`;
+}, { passive: true });
+
+/* ---------- critters: eyes follow the pointer ---------- */
+const eyes = [...document.querySelectorAll(".ax-critter .eye")];
+addEventListener("pointermove", (e) => {
+  for (const eye of eyes) {
+    const r = eye.getBoundingClientRect();
+    const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+    const d = Math.hypot(dx, dy) || 1, k = Math.min(4, d / 40);
+    eye.querySelector("i").style.transform = `translate(${(dx / d) * k}px,${(dy / d) * k}px)`;
+  }
+}, { passive: true });
+
+/* ---------- theme ---------- */
+const root = document.documentElement;
+const saved = localStorage.getItem("rkTheme");
+if (saved === "light" || saved === "dark") root.dataset.theme = saved;
+document.getElementById("theme").addEventListener("click", () => {
+  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  localStorage.setItem("rkTheme", root.dataset.theme);
+});
+
+/* ---------- reveal on scroll ---------- */
+const io = new IntersectionObserver((es) => es.forEach((e) => {
+  if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+}), { threshold: .12 });
+document.querySelectorAll(".ax-fade").forEach((e) => io.observe(e));
+</script>
+</body>
+</html>

@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-palette="rasa">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دستیار معلم · رسا کیت</title>
+<meta name="description" content="دستیار معلم · رسا کیت">
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="../kit/rasa.css">
+<link rel="stylesheet" href="../kit/dash.css">
+<script src="../vendor/echarts.min.js" defer></script>
+<style>
+  .sc-day{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0;justify-content:center}
+  .sc-slot{display:grid;grid-template-columns:60px 18px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;padding:7px 6px;border:0;border-radius:var(--r-tile);background:none;color:inherit;font:inherit;text-align:start;cursor:pointer;transition:background var(--t-fast) var(--ease)}
+  .sc-slot:hover{background:var(--bg-2)}
+  .sc-slot.is-live{background:color-mix(in oklch,var(--pri) 9%,transparent)}
+  .sc-t{display:flex;flex-direction:column;gap:1px;font-size:13px;font-weight:800;line-height:1.3;white-space:nowrap}
+  .sc-t small{font-size:11px;font-weight:600;color:var(--mute)}
+  .sc-slot.is-done .sc-t{color:var(--mute)}
+  .sc-spine{position:relative;align-self:stretch;display:grid;place-items:center;min-height:40px}
+  .sc-spine::before{content:"";position:absolute;inset-block:0;width:2px;border-radius:2px;background:var(--line)}
+  .sc-slot:first-child .sc-spine::before{inset-block-start:50%}
+  .sc-slot:last-child .sc-spine::before{inset-block-end:50%}
+  .sc-spine i{position:relative;z-index:1;width:10px;height:10px;border-radius:50%;background:var(--card);box-shadow:inset 0 0 0 2px var(--line)}
+  .sc-slot.is-done .sc-spine i{background:var(--pri);box-shadow:none}
+  .sc-slot.is-live .sc-spine i{background:var(--accent);box-shadow:0 0 0 4px color-mix(in oklch,var(--accent) 24%,transparent)}
+  .sc-m{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .sc-m b{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;min-width:0}
+  .sc-m b .rk-ic{flex:none;width:15px;height:15px;color:var(--pri)}
+  .sc-slot.is-done .sc-m b .rk-ic{color:var(--mute)}
+  .sc-m small{font-size:12px;color:var(--mute);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .sc-live{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;background:var(--grad-live);color:var(--on-live);font-size:11px;font-weight:800;white-space:nowrap}
+  .sc-live .rk-dot{background:currentColor}
+  .sc-next{font-size:11px;font-weight:800;color:var(--mute);white-space:nowrap}
+  .sc-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;font-size:12px;color:var(--mute)}
+  .sc-legend span{display:inline-flex;align-items:center;gap:5px}
+  .sc-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--pri)}
+  .sc-legend i.b2{background:var(--motif-2)}.sc-legend i.b3{background:var(--live-1)}.sc-legend i.b4{background:var(--motif-1)}
+  .sc-legend b{color:var(--ink);font-size:12px;font-weight:800}
+  @media (max-width:560px){
+    .sc-slot{grid-template-columns:52px 14px minmax(0,1fr) auto;gap:7px;padding:6px 4px}
+    .sc-m small{font-size:11px}
+  }
+</style>
+</head>
+<body>
+<main class="rk-main rk-dash" data-dash>
+  <header class="rk-page-head">
+    <div class="rk-page-title"><span class="rk-title-mark"><i data-ic="book"></i></span>
+      <div><h1><span data-brand>مدرسه رسا</span> <span class="rk-grad" data-i18n="sc.t2"></span></h1><div class="rk-dash-sub"><i class="rk-dot"></i><span data-today></span></div></div></div>
+    <div data-dash-tools></div>
+  </header>
+
+  <section class="rk-dash-kpis"><article id="kCls"></article><article id="kAtt"></article><article id="kHw"></article><article id="kAvg"></article></section>
+
+  <section class="rk-dash-bento">
+    <article class="rk-card rk-cell s8" data-cell="day"><header class="rk-cell-head"><div class="t"><b data-i18n="sc.today"></b><small><i class="rk-dot"></i> <span id="nowTxt"></span></small></div></header>
+      <div class="body"><div class="sc-day" id="day"></div></div></article>
+    <article class="rk-card rk-cell s4" data-cell="grades"><header class="rk-cell-head"><div class="t"><b data-i18n="sc.grade"></b><small data-i18n="sc.gradeSub"></small></div></header>
+      <div class="body"><div class="ch" id="cGrade" style="--h:230px"></div><div class="sc-legend" id="gLegend"></div></div></article>
+
+    <article class="rk-card rk-cell s7" data-cell="heat"><header class="rk-cell-head"><div class="t"><b data-i18n="sc.heat"></b><small data-i18n="sc.heatSub"></small></div></header>
+      <div class="body"><div class="ch" id="cHeat" style="--h:300px"></div></div></article>
+    <article class="rk-card rk-cell s5" data-cell="rank"><header class="rk-cell-head"><div class="t"><b data-i18n="sc.rank"></b><small data-i18n="sc.rankSub"></small></div></header>
+      <div class="body" style="justify-content:flex-start"><ol id="clRank"></ol></div></article>
+
+    <article class="rk-card rk-cell s6" data-cell="risk"><header class="rk-cell-head"><div class="t"><b data-i18n="sc.risk"></b><small data-i18n="sc.riskSub"></small></div></header>
+      <div class="body" style="justify-content:flex-start"><div id="risk"></div></div></article>
+    <article class="rk-card rk-cell s6" data-cell="assist"><header class="rk-cell-head"><div class="t"><b data-i18n="sc.assist"></b><small><i class="rk-dot"></i> <span data-i18n="d.live"></span></small></div></header>
+      <div class="body" style="justify-content:flex-start"><div id="hwGoal"></div><div id="feed"></div></div></article>
+
+    <article class="rk-card rk-cell s12" data-cell="trend"><header class="rk-cell-head"><div class="t"><b data-i18n="sc.trend"></b><small data-span></small></div></header>
+      <div class="body"><div class="ch" id="cTrend" style="--h:260px"></div></div></article>
+  </section>
+</main>
+
+<script type="module">
+import { register, t, num, lang, dateFmt } from "../kit/i18n.js";
+import { shell, icon } from "../kit/layout.js";
+import { dashboard, DASH_NAV, DASH_TABS, kpi, plot, trendOpt, heatOpt, donutOpt, ranked, alarms, feed, feedPush, goal,
+  pctText, person, L, gen, esc } from "../kit/dash.js";
+import { brandScope, brand, setBrand, applyBrand, superAdmin } from "../kit/branding.js";
+
+register({
+  fa: { "sc.t1": "دستیار", "sc.t2": "معلم", "sc.clsK": "کلاس‌های امروز", "sc.attK": "حضور امروز", "sc.hwK": "تکالیف تحویل‌شده", "sc.avgK": "میانگین نمره",
+    "sc.classUnit": "زنگ", "sc.sheet": "برگه", "sc.of20": "از ۲۰", "sc.today": "برنامه امروز", "sc.nowT": "ساعت {t}",
+    "sc.live": "در جریان", "sc.next": "بعدی", "sc.students": "{n} دانش‌آموز", "sc.heat": "حضور و غیاب هفتگی", "sc.heatSub": "٪ حضور در هر زنگ",
+    "sc.grade": "توزیع نمرات", "sc.gradeSub": "سهم هر بازه", "sc.mean": "میانگین", "sc.under": "زیر {n}", "sc.rank": "کلاس‌ها بر اساس میانگین", "sc.rankSub": "از ۲۰",
+    "sc.risk": "دانش‌آموزان در خطر", "sc.riskSub": "نیازمند پیگیری", "sc.assist": "دستیار معلم", "sc.correct": "تصحیح تکالیف", "sc.papers": "{n} برگه",
+    "sc.trend": "روند حضور و تکلیف", "sc.att": "حضور", "sc.hw": "تحویل تکالیف",
+    "sc.student": "دانش‌آموز", "sc.cls": "کلاس", "sc.state": "وضعیت", "sc.code": "کد", "sc.gradeCol": "نمره", "sc.hwCol": "تکلیف", "sc.day": "روز", "sc.time": "زمان", "sc.room": "کلاس",
+    "sc.present": "حاضر", "sc.late": "تأخیر", "sc.absent": "غایب", "sc.submitted": "تحویل شد", "sc.missing": "نرسیده",
+    "sc.days": "{n} روز", "sc.lessons": "{n} تکلیف", "sc.attTitle": "حضور و غیاب", "sc.gradesTitle": "نمرات کلاس", "sc.riskTitle": "دانش‌آموزان در خطر", "sc.dayTitle": "گزارش روز",
+    "sc.evCor": "تصحیح تکلیف {c}", "sc.evMsg": "پیام به والدین {c}", "sc.evQuiz": "آزمون {s} آماده شد",
+    "sc.fullAtt": "حضور کامل", "sc.hwUp": "تکالیف به‌روز",
+    "sc.w.0": "شنبه", "sc.w.1": "یکشنبه", "sc.w.2": "دوشنبه", "sc.w.3": "سه‌شنبه", "sc.w.4": "چهارشنبه", "sc.w.5": "پنجشنبه" },
+  ar: { "sc.t1": "مساعد", "sc.t2": "المعلّم", "sc.clsK": "حصص اليوم", "sc.attK": "حضور اليوم", "sc.hwK": "الواجبات المسلّمة", "sc.avgK": "متوسط الدرجات",
+    "sc.classUnit": "حصة", "sc.sheet": "ورقة", "sc.of20": "من ٢٠", "sc.today": "برنامج اليوم", "sc.nowT": "الساعة {t}",
+    "sc.live": "جارٍ", "sc.next": "التالية", "sc.students": "{n} طالبًا", "sc.heat": "الحضور الأسبوعي", "sc.heatSub": "٪ الحضور في كل حصة",
+    "sc.grade": "توزيع الدرجات", "sc.gradeSub": "نصيب كل فئة", "sc.mean": "المتوسط", "sc.under": "أقل من {n}", "sc.rank": "الصفوف حسب المتوسط", "sc.rankSub": "من ٢٠",
+    "sc.risk": "طلاب في خطر", "sc.riskSub": "يحتاجون متابعة", "sc.assist": "مساعد المعلّم", "sc.correct": "تصحيح الواجبات", "sc.papers": "{n} ورقة",
+    "sc.trend": "اتجاه الحضور والواجبات", "sc.att": "الحضور", "sc.hw": "تسليم الواجب",
+    "sc.student": "الطالب", "sc.cls": "الصف", "sc.state": "الحالة", "sc.code": "الرمز", "sc.gradeCol": "الدرجة", "sc.hwCol": "الواجب", "sc.day": "اليوم", "sc.time": "الوقت", "sc.room": "القاعة",
+    "sc.present": "حاضر", "sc.late": "متأخر", "sc.absent": "غائب", "sc.submitted": "سُلّم", "sc.missing": "ناقص",
+    "sc.days": "{n} يوم", "sc.lessons": "{n} واجب", "sc.attTitle": "الحضور والغياب", "sc.gradesTitle": "درجات الصف", "sc.riskTitle": "طلاب في خطر", "sc.dayTitle": "تقرير اليوم",
+    "sc.evCor": "تصحيح واجب {c}", "sc.evMsg": "رسالة إلى والد {c}", "sc.evQuiz": "اختبار {s} جاهز",
+    "sc.fullAtt": "حضور كامل", "sc.hwUp": "الواجبات محدّثة",
+    "sc.w.0": "السبت", "sc.w.1": "الأحد", "sc.w.2": "الاثنين", "sc.w.3": "الثلاثاء", "sc.w.4": "الأربعاء", "sc.w.5": "الخميس" },
+  en: { "sc.t1": "Teacher", "sc.t2": "assistant", "sc.clsK": "Lessons today", "sc.attK": "Attendance today", "sc.hwK": "Homework turned in", "sc.avgK": "Average grade",
+    "sc.classUnit": "lessons", "sc.sheet": "sheets", "sc.of20": "of 20", "sc.today": "Today's timetable", "sc.nowT": "{t}",
+    "sc.live": "Now", "sc.next": "Next", "sc.students": "{n} students", "sc.heat": "Weekly attendance", "sc.heatSub": "% present per lesson",
+    "sc.grade": "Grade spread", "sc.gradeSub": "Share per band", "sc.mean": "average", "sc.under": "under {n}", "sc.rank": "Classes by average", "sc.rankSub": "out of 20",
+    "sc.risk": "Students at risk", "sc.riskSub": "Need follow-up", "sc.assist": "Teacher assistant", "sc.correct": "Papers corrected", "sc.papers": "{n} sheets",
+    "sc.trend": "Attendance and homework", "sc.att": "Attendance", "sc.hw": "Homework in",
+    "sc.student": "Student", "sc.cls": "Class", "sc.state": "Status", "sc.code": "Code", "sc.gradeCol": "Grade", "sc.hwCol": "Homework", "sc.day": "Day", "sc.time": "Time", "sc.room": "Room",
+    "sc.present": "Present", "sc.late": "Late", "sc.absent": "Absent", "sc.submitted": "Turned in", "sc.missing": "Missing",
+    "sc.days": "{n} days", "sc.lessons": "{n} tasks", "sc.attTitle": "Attendance", "sc.gradesTitle": "Class grades", "sc.riskTitle": "Students at risk", "sc.dayTitle": "Day report",
+    "sc.evCor": "Marked {c}'s homework", "sc.evMsg": "Message to {c}'s parents", "sc.evQuiz": "{s} quiz is ready",
+    "sc.fullAtt": "Full attendance", "sc.hwUp": "Homework up to date",
+    "sc.w.0": "Sat", "sc.w.1": "Sun", "sc.w.2": "Mon", "sc.w.3": "Tue", "sc.w.4": "Wed", "sc.w.5": "Thu" },
+});
+shell({ active: "school", nav: DASH_NAV, tabs: DASH_TABS, home: "index.html" });
+const $ = (s) => document.querySelector(s);
+const d = dashboard({ seed: "school", period: "30d", palette: "rasa" });
+const PCT = lang() === "en" ? "%" : "٪";
+const N_ST = 24;
+
+/* one class = one bell of today's timetable (subject, room, minutes from midnight, base grade) */
+const SUBJ = [
+  { n: ["ریاضی", "الرياضيات", "Math"], room: ["کلاس ۲۰۴", "قاعة ٢٠٤", "Room 204"], ic: "chart", t0: 7 * 60 + 45, t1: 9 * 60 + 15, base: 16.2 },
+  { n: ["علوم", "العلوم", "Science"], room: ["آزمایشگاه", "المختبر", "Lab"], ic: "zap", t0: 9 * 60 + 30, t1: 11 * 60, base: 15.6 },
+  { n: ["فارسی", "الفارسية", "Persian"], room: ["کلاس ۲۰۴", "قاعة ٢٠٤", "Room 204"], ic: "book", t0: 11 * 60 + 15, t1: 12 * 60 + 45, base: 17.5 },
+  { n: ["اجتماعی", "الاجتماعيات", "Social studies"], room: ["کلاس ۲۰۶", "قاعة ٢٠٦", "Room 206"], ic: "globe", t0: 13 * 60 + 30, t1: 15 * 60, base: 16.4 },
+  { n: ["هنر", "الفنون", "Art"], room: ["کارگاه هنر", "ورشة الفنون", "Art room"], ic: "palette", t0: 15 * 60 + 15, t1: 16 * 60 + 45, base: 18.1 },
+];
+const FIRST = [["آرمین", "آرمين", "Armin"], ["یسنا", "يسنا", "Yasna"], ["پارسا", "بارسا", "Parsa"], ["رعنا", "رعنا", "Rana"], ["امیرعلی", "أمير علي", "Amirali"],
+  ["سوگند", "سوغند", "Sogand"], ["محمدطاها", "محمد طه", "Mohammad Taha"], ["آوا", "آوا", "Ava"], ["کیانا", "كيانا", "Kiana"], ["هومن", "هومن", "Hooman"],
+  ["نازنین", "نازنين", "Nazanin"], ["بردیا", "برديا", "Bardia"]];
+const stName = (i) => `${L(FIRST[i % FIRST.length])} ${person(i + 4).split(" ").pop()}`;
+const ST = { present: () => ({ tone: "ok", label: t("sc.present") }), late: () => ({ tone: "warn", label: t("sc.late") }), absent: () => ({ tone: "bad", label: t("sc.absent") }) };
+const HW = { ok: () => ({ tone: "ok", label: t("sc.submitted") }), no: () => ({ tone: "bad", label: t("sc.missing") }) };
+
+/* Persian week: 0 = Saturday … 5 = Thursday; each index maps to its most recent date */
+const pd = (new Date().getDay() + 1) % 7;
+const weekDate = (w) => { const x = new Date(); x.setHours(0, 0, 0, 0); return new Date(+x - (((pd - w + 7) % 7) * 864e5)); };
+const hm = (m) => dateFmt({ hour: "2-digit", minute: "2-digit" }).format(new Date(2026, 0, 1, Math.floor(m / 60), m % 60));
+
+/* the class roster: stable grade per subject, attendance / homework seeded per class and weekday */
+function roster(c, f = {}) {
+  const w = f.w ?? pd, day = f.day ?? weekDate(w), out = [];
+  SUBJ.forEach((s, si) => {
+    if (f.si != null && f.si !== si) return;
+    const gg = c.gen("sc-grade|" + si), gs = c.gen("sc-state|" + si + "|" + w);
+    for (let i = 0; i < N_ST; i++) {
+      const grade = Math.min(20, Math.max(4, Math.round((s.base + gg.float(-4.6, 3.2)) * 10) / 10));
+      const r = gs.r(), code = gg.code();
+      const st = r < 0.9 ? "present" : r < 0.95 ? "late" : "absent";
+      const hw = gs.r() < 0.87 ? "ok" : "no";
+      out.push({ code, name: stName(i), si, cls: L(s.n), grade, st, state: ST[st](), hw: HW[hw](), day });
+    }
+  });
+  return out;
+}
+const attOf = (c, si, w) => { const r = roster(c, { si, w }); return Math.round((r.filter((x) => x.st !== "absent").length / r.length) * 100); };
+const BANDS = [[18, 20], [15, 18], [12, 15], [0, 12]];
+const bandOf = (v) => (v >= 18 ? 0 : v >= 15 ? 1 : v >= 12 ? 2 : 3);
+const bandLabel = (i) => (i === 3 ? t("sc.under", { n: num(12) }) : `${num(BANDS[i][0])}–${num(BANDS[i][1])}`);
+const bandItems = (c) => { const n = [0, 0, 0, 0], r = roster(c); r.forEach((x) => n[bandOf(x.grade)]++);
+  return n.map((v, i) => ({ name: bandLabel(i), value: v, pct: (v / r.length) * 100, i })); };
+const classAvg = (c, si) => { const r = roster(c, { si }); return r.reduce((a, x) => a + x.grade, 0) / r.length; };
+
+const COLS = () => [{ key: "code", label: t("sc.code"), type: "code" }, { key: "name", label: t("sc.student") }, { key: "cls", label: t("sc.cls") },
+  { key: "state", label: t("sc.state"), type: "status" }, { key: "grade", label: t("sc.gradeCol"), type: "num", dec: 1 },
+  { key: "hw", label: t("sc.hwCol"), type: "status" }, { key: "day", label: t("sc.day"), type: "day" }];
+const open = (chip, rows, name, title = t("sc.attTitle")) => d.drill({ title, chip: [].concat(chip, d.ctx.span), cols: COLS(), rows, name });
+
+/* KPIs */
+d.add((c) => {
+  kpi($("#kCls"), { label: t("sc.clsK"), icon: "calendar", ...c.ratio("cls", SUBJ.length, 0.3, { dec: 0 }), dec: 0, unit: t("sc.classUnit"), cmp: c.cmp });
+  kpi($("#kAtt"), { label: t("sc.attK"), icon: "users", ...c.ratio("att", 93.4, 2.4), dec: 1, unit: PCT, cmp: c.cmp });
+  kpi($("#kHw"), { label: t("sc.hwK"), icon: "box", ...c.pair("hw", 78), unit: t("sc.sheet"), cmp: c.cmp });
+  kpi($("#kAvg"), { label: t("sc.avgK"), icon: "chart", ...c.ratio("avg", 16.4, 0.5), dec: 1, unit: t("sc.of20"), cmp: c.cmp });
+});
+
+/* today's timetable: a spine of 5 lessons with a live marker */
+const dayEl = $("#day");
+dayEl.addEventListener("click", (e) => { const b = e.target.closest("[data-i]"); if (b) { const si = +b.dataset.i; open([L(SUBJ[si].n), L(SUBJ[si].room)], roster(d.ctx, { si }), "attendance"); } });
+function drawDay(c) {
+  const now = new Date(), nm = now.getHours() * 60 + now.getMinutes();
+  const live = SUBJ.findIndex((s) => nm >= s.t0 && nm < s.t1), next = SUBJ.findIndex((s) => nm < s.t0);
+  $("#nowTxt").textContent = t("sc.nowT", { t: hm(nm) });
+  dayEl.innerHTML = SUBJ.map((s, i) => {
+    const done = nm >= s.t1, isLive = i === live;
+    return `<button type="button" class="sc-slot${done ? " is-done" : ""}${isLive ? " is-live" : ""}" data-i="${i}" title="${esc(L(s.n))}">
+      <span class="sc-t num">${hm(s.t0)}<small>${hm(s.t1)}</small></span>
+      <span class="sc-spine"><i></i></span>
+      <span class="sc-m"><b>${icon(s.ic)}${esc(L(s.n))}</b><small>${esc(L(s.room))} · ${t("sc.students", { n: num(N_ST) })} · ${pctText(attOf(c, i, pd), 0)}</small></span>
+      ${isLive ? `<span class="sc-live"><i class="rk-dot"></i>${t("sc.live")}</span>` : !isLive && i === next ? `<span class="sc-next">${t("sc.next")}</span>` : "<span></span>"}
+    </button>`;
+  }).join("");
+}
+d.add((c) => drawDay(c));
+d.every(60e3, (c) => drawDay(c));
+d.cell($("[data-cell=day]"), { name: "timetable", csv: () => ({ cols: [{ key: "t", label: t("sc.time") }, { key: "s", label: t("sc.cls") }, { key: "r", label: t("sc.room") }, { key: "a", label: t("sc.att") }],
+  rows: SUBJ.map((s, i) => ({ t: hm(s.t0), s: L(s.n), r: L(s.room), a: attOf(d.ctx, i, pd) })) }) });
+
+/* weekly attendance heat: lesson × weekday */
+const HEAT_W = [0, 1, 2, 3, 4, 5];
+const heatData = (c) => SUBJ.flatMap((_, si) => HEAT_W.map((w) => [w, si, attOf(c, si, w)]));
+const hc = plot($("#cHeat"), () => ({}), (p) => open([L(SUBJ[p.value[1]].n), t("sc.w." + p.value[0])], roster(d.ctx, { si: p.value[1], w: p.value[0] }), "attendance"));
+d.add((c) => hc.set((tk) => heatOpt(tk, SUBJ.map((s) => L(s.n)), HEAT_W.map((w) => t("sc.w." + w)), heatData(c), { fmt: (v) => pctText(v, 0), max: 100 })));
+d.cell($("[data-cell=heat]"), { chart: hc, name: "attendance-week", csv: () => ({ cols: [{ key: "c", label: t("sc.cls") }, { key: "w", label: t("sc.day") }, { key: "v", label: t("sc.att") }],
+  rows: HEAT_W.flatMap((w) => SUBJ.map((s, si) => ({ c: L(s.n), w: t("sc.w." + w), v: attOf(d.ctx, si, w) }))) }) });
+
+/* grade spread */
+const gr = plot($("#cGrade"), () => ({}), (p) => open(p.name, roster(d.ctx).filter((r) => bandOf(r.grade) === p.dataIndex), "grades", t("sc.gradesTitle")));
+d.add((c) => {
+  const it = bandItems(c), all = roster(c), avg = all.reduce((a, x) => a + x.grade, 0) / all.length;
+  gr.set((tk) => donutOpt(tk, it, { center: num(avg, 1), sub: t("sc.mean") }));
+  $("#gLegend").innerHTML = it.map((x, i) => `<span><i class="b${i + 1}"></i>${esc(x.name)} <b class="num">${pctText(x.pct, 0)}</b></span>`).join("");
+});
+d.cell($("[data-cell=grades]"), { chart: gr, name: "grades", csv: () => ({ cols: [{ key: "b", label: t("sc.gradeCol") }, { key: "n", label: "#" }, { key: "p", label: "%" }],
+  rows: bandItems(d.ctx).map((x) => ({ b: x.name, n: x.value, p: Math.round(x.pct) })) }) });
+
+/* class ranking by average */
+const rankRows = (c) => SUBJ.map((s, si) => ({ name: L(s.n), value: classAvg(c, si), sub: `${L(s.room)} · ${t("sc.students", { n: num(N_ST) })}`, si })).sort((a, b) => b.value - a.value);
+d.add((c) => ranked($("#clRank"), rankRows(c), { fmt: (v) => num(v, 1), onPick: (x) => open(x.name, roster(d.ctx, { si: x.si }), "grades", t("sc.gradesTitle")) }));
+d.cell($("[data-cell=rank]"), { name: "class-average", csv: () => ({ cols: [{ key: "c", label: t("sc.cls") }, { key: "r", label: "room" }, { key: "a", label: t("sc.gradeCol") }],
+  rows: rankRows(d.ctx).map((x) => ({ c: x.name, r: x.sub, a: Math.round(x.value * 10) / 10 })) }) });
+
+/* students at risk: absence streak, grade drop, missing homework */
+const riskItems = (c) => {
+  const g = c.gen("risk"), who = g.shuffle([...Array(N_ST).keys()]);
+  const plan = [["streak", 4, "bad", 46, 4], ["drop", 2.6, "bad", 41, 2.6], ["miss", 5, "bad", 37, 5],
+    ["streak", 3, "warn", 30, 3], ["drop", 1.5, "warn", 24, 1.5], ["miss", 3, "warn", 18, 3]];
+  return plan.map(([k, n, sev, w, wt], i) => {
+    const name = stName(who[i]);
+    return { sev, title: name, sub: k === "streak" ? t("sc.absent") : k === "drop" ? t("sc.gradeCol") : t("sc.hwCol"),
+      value: k === "streak" ? t("sc.days", { n: num(n) }) : k === "drop" ? `− ${num(n, 1)}` : t("sc.lessons", { n: num(n) }), weight: wt, name };
+  });
+};
+d.add((c) => {
+  const items = riskItems(c);
+  items.push({ sev: "ok", title: t("sc.fullAtt") }, { sev: "ok", title: t("sc.hwUp") });
+  alarms($("#risk"), items, { onPick: (x) => open(x.name, roster(d.ctx).filter((r) => r.name === x.name), "risk", t("sc.riskTitle")) });
+});
+d.cell($("[data-cell=risk]"), { name: "at-risk", csv: () => ({ cols: [{ key: "n", label: t("sc.student") }, { key: "r", label: "reason" }, { key: "v", label: "value" }, { key: "w", label: "weight" }],
+  rows: riskItems(d.ctx).map((x) => ({ n: x.title, r: x.sub, v: x.value, w: x.weight })) }) });
+
+/* teacher assistant: correction goal + live feed */
+const EV = [{ ic: "edit", k: "cor", w: 5 }, { ic: "message", k: "msg", w: 3 }, { ic: "book", k: "quiz", w: 2 }];
+const evFor = (g, at) => {
+  const e = g.weighted(EV.map((x) => ({ x, w: x.w }))).x, s = SUBJ[g.int(0, SUBJ.length - 1)], kid = stName(g.int(0, N_ST - 1));
+  if (e.k === "cor") return { at, icon: e.ic, title: t("sc.evCor", { c: kid }), sub: L(s.n), value: t("sc.papers", { n: num(g.int(2, 9)) }) };
+  if (e.k === "msg") return { at, icon: e.ic, title: t("sc.evMsg", { c: kid }), sub: L(s.n) };
+  return { at, icon: e.ic, title: t("sc.evQuiz", { s: L(s.n) }), sub: L(s.room) };
+};
+d.add((c) => {
+  const target = N_ST * SUBJ.length, value = target * gen("hw-goal").float(0.66, 0.88);
+  goal($("#hwGoal"), { value, target, label: t("sc.correct"), fmt: (v) => num(v), pace: 0.7 });
+  feed($("#feed"), Array.from({ length: 6 }, (_, i) => evFor(gen("sc-ev" + i), new Date(Date.now() - (i * i * 43 + 4) * 60e3))), { max: 4 });
+});
+const fg = gen("sc-live");
+d.every(12000, () => feedPush($("#feed"), evFor(fg, new Date())));
+
+/* attendance and homework trend */
+const attSeries = (c) => c.series("att-trend", 93, { noise: 0.02, trend: 0.01 });
+const hwSeries = (c) => c.series("hw-trend", 86, { noise: 0.05, trend: 0.03 });
+const dayRows = (c, i) => c.rows("day|" + i, 16, (g) => {
+  const si = g.int(0, SUBJ.length - 1), r = g.r();
+  const st = r < 0.88 ? "present" : r < 0.95 ? "late" : "absent";
+  return { code: g.code(), name: stName(g.int(0, N_ST - 1)), cls: L(SUBJ[si].n), st, state: ST[st](),
+    hw: HW[g.r() < 0.87 ? "ok" : "no"](), grade: Math.round(g.float(9, 20) * 10) / 10, day: c.dates[i] };
+}).sort((a, b) => b.grade - a.grade);
+const tr = plot($("#cTrend"), () => ({}), (p) => open(d.ctx.full(p.dataIndex), dayRows(d.ctx, p.dataIndex), "daily", t("sc.dayTitle")));
+d.add((c) => tr.set((tk) => trendOpt(tk, c, { lines: [{ name: t("sc.att"), data: attSeries(c), kind: "line" }, { name: t("sc.hw"), data: hwSeries(c), kind: "bar" }], prev: attSeries(c) })));
+d.cell($("[data-cell=trend]"), { chart: tr, name: "attendance-trend", csv: () => ({ cols: [{ key: "d", label: t("sc.day") }, { key: "a", label: t("sc.att") }, { key: "h", label: t("sc.hw") }],
+  rows: d.ctx.labels.map((_, i) => ({ d: d.ctx.full(i), a: attSeries(d.ctx)[i], h: hwSeries(d.ctx)[i] })) }) });
+/* ------------------------------------------------------------------ branding */
+brandScope("school");
+if (!brand().name) setBrand({ name: "مدرسه رسا", tagline: "کلاس، حضور و تکلیف", mark: "م" });
+applyBrand();
+try { const m = JSON.parse(localStorage.getItem("rkThemeCfg") || "{}").mode; document.documentElement.dataset.theme = m === "light" || m === "dark" ? m : "light"; } catch { document.documentElement.dataset.theme = "light"; }
+superAdmin({ page: t("sc.t2") });
+</script>

@@ -31,18 +31,22 @@ import { DASH_NAV, DASH_TABS, ic, esc } from "../kit/dash.js";
 
 register({
   fa: { "g.t1": "همه", "g.t2": "داشبوردها", "g.dash": "داشبورد", "g.theme": "تم", "g.lang": "زبان",
-    "g.analytics": "ترافیک و قیف", "g.sales": "فروشگاه آنلاین", "g.crm": "فروش سازمانی", "g.finance": "هلدینگ", "g.salon": "بانوان و آقایان", "g.observatory": "نقشه زنده ایران" },
+    "g.analytics": "ترافیک و قیف", "g.sales": "فروشگاه آنلاین", "g.crm": "فروش سازمانی", "g.finance": "هلدینگ", "g.salon": "بانوان و آقایان", "g.observatory": "نقشه زنده ایران",
+    "g.shop": "ویترین و سفارش زنده", "g.clinic": "نوبت و صف انتظار", "g.realestate": "لید و قرارداد", "g.school": "کلاس و حضور", "g.agentos": "ناوگان و جریان کار", "g.automation": "قواعد فایل و بهره‌وری" },
   ar: { "g.t1": "كل", "g.t2": "اللوحات", "g.dash": "لوحة", "g.theme": "سمة", "g.lang": "لغات",
-    "g.analytics": "الزيارات والقمع", "g.sales": "متجر إلكتروني", "g.crm": "مبيعات الشركات", "g.finance": "المجموعة", "g.salon": "سيدات ورجال", "g.observatory": "خريطة إيران الحية" },
+    "g.analytics": "الزيارات والقمع", "g.sales": "متجر إلكتروني", "g.crm": "مبيعات الشركات", "g.finance": "المجموعة", "g.salon": "سيدات ورجال", "g.observatory": "خريطة إيران الحية",
+    "g.shop": "الواجهة والطلبات", "g.clinic": "المواعيد والانتظار", "g.realestate": "العملاء والعقود", "g.school": "الصف والحضور", "g.agentos": "الأسطول وسير العمل", "g.automation": "قواعد الملفات والإنتاجية" },
   en: { "g.t1": "All", "g.t2": "dashboards", "g.dash": "dashboards", "g.theme": "themes", "g.lang": "languages",
-    "g.analytics": "Traffic and funnel", "g.sales": "Online store", "g.crm": "B2B pipeline", "g.finance": "Group finance", "g.salon": "Women and men", "g.observatory": "Live map of Iran" },
+    "g.analytics": "Traffic and funnel", "g.sales": "Online store", "g.crm": "B2B pipeline", "g.finance": "Group finance", "g.salon": "Women and men", "g.observatory": "Live map of Iran",
+    "g.shop": "Storefront and live orders", "g.clinic": "Appointments and queue", "g.realestate": "Leads and deals", "g.school": "Class and attendance", "g.agentos": "Fleet and workflow", "g.automation": "File rules and productivity" },
 });
 shell({ active: "gallery", nav: DASH_NAV, tabs: DASH_TABS, home: "index.html" });
 
-const PAGES = [["analytics", "chart", "isfahan"], ["sales", "tag", "rasa"], ["crm", "users", "firouzeh"], ["finance", "wallet", "nil"], ["salon", "scissors", "women"], ["observatory", "globe", "night"]];
+const PAGES = [["analytics", "chart", "isfahan"], ["sales", "tag", "rasa"], ["crm", "users", "firouzeh"], ["finance", "wallet", "nil"], ["salon", "scissors", "women"],
+  ["shop", "gift", "isfahan"], ["clinic", "plus", "lapis"], ["realestate", "home", "kerman"], ["school", "book", "rasa"], ["agentos", "sparkle", "night"], ["automation", "zap", "kerman"], ["observatory", "globe", "night"]];
 const gal = document.querySelector("#gal");
 const draw = () => {
-  document.querySelector("#facts").innerHTML = [[6, "g.dash"], [3, "g.lang"], [2, "g.theme"]].map(([n, k]) => `<span><b class="num">${num(n)}</b>${esc(t(k))}</span>`).join("");
+  document.querySelector("#facts").innerHTML = [[12, "g.dash"], [3, "g.lang"], [2, "g.theme"]].map(([n, k]) => `<span><b class="num">${num(n)}</b>${esc(t(k))}</span>`).join("");
   if (!gal.children.length) {
     gal.innerHTML = PAGES.map(([id, icn, pal]) => `<a href="${id}.html" data-palette="${pal}">
       <div class="thumb"><iframe loading="lazy" src="${id}.html?thumb=1" tabindex="-1" aria-hidden="true" title=""></iframe></div>

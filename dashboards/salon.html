@@ -24,7 +24,7 @@
 <main class="rk-main rk-dash" data-dash>
   <header class="rk-page-head">
     <div class="rk-page-title"><span class="rk-title-mark"><i data-ic="scissors"></i></span>
-      <div><h1><span data-i18n="sl.t1"></span> <span class="rk-grad" data-i18n="sl.t2"></span></h1><div class="rk-dash-sub"><i class="rk-dot"></i><span data-today></span></div></div></div>
+      <div><h1><span data-brand>سالن ماهرخ</span> <span class="rk-grad" data-i18n="sl.t2"></span></h1><div class="rk-dash-sub"><i class="rk-dot"></i><span data-today></span></div></div></div>
     <div class="sl-right">
       <div class="sl-kind" role="group" id="kind">
         <button type="button" data-k="women" aria-pressed="true"><i data-ic="flower"></i><span data-i18n="sl.women"></span></button>
@@ -63,6 +63,7 @@ import { register, t, num, lang, dateFmt } from "../kit/i18n.js";
 import { shell, icon } from "../kit/layout.js";
 import { dashboard, DASH_NAV, DASH_TABS, kpi, plot, trendOpt, heatOpt, roseOpt, healthRing, alarms, feed, feedPush, goal,
   moneyText, pctText, person, L, gen, esc, ic } from "../kit/dash.js";
+import { brandScope, brand, setBrand, applyBrand, superAdmin } from "../kit/branding.js";
 
 register({
   fa: { "sl.t1": "سالن", "sl.t2": "ماهرخ", "sl.women": "بانوان", "sl.men": "آقایان", "sl.book": "نوبت‌ها", "sl.rev": "درآمد", "sl.occ": "اشغال صندلی", "sl.depK": "بیعانه",
@@ -206,6 +207,10 @@ d.every(11000, () => feedPush($("#feed"), evFor(fg, new Date())));
 const tr = plot($("#cTrend"), () => ({}), (p) => open(d.ctx.full(p.dataIndex), { bucket: p.dataIndex }));
 d.add((c) => tr.set((tk) => trendOpt(tk, c, { lines: [{ name: t("sl.booked"), data: c.series("bk", 46), kind: "bar" }, { name: t("sl.done"), data: c.series("bk", 46).map((v) => Math.round(v * 0.93)), kind: "line" }], prev: c.series("bk", 46, { prev: true }) })));
 d.cell($("[data-cell=trend]"), { chart: tr, name: "bookings-trend", csv: () => ({ cols: [{ key: "l", label: t("col.at") }, { key: "v", label: t("sl.booked") }], rows: d.ctx.labels.map((_, i) => ({ l: d.ctx.full(i), v: d.ctx.series("bk", 46)[i] })) }) });
+/* ------------------------------------------------------------------ branding */
+brandScope("salon");
+if (!brand().name) setBrand({ name: "سالن ماهرخ", tagline: "نوبت، بیعانه و صندلی", mark: "م" });
+applyBrand();
+try { const m = JSON.parse(localStorage.getItem("rkThemeCfg") || "{}").mode; document.documentElement.dataset.theme = m === "light" || m === "dark" ? m : "dark"; } catch { document.documentElement.dataset.theme = "dark"; }
+superAdmin({ page: t("sl.t2") });
 </script>
-</body>
-</html>

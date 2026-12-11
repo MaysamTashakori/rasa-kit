@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark" data-palette="lapis">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مطب · رسا کیت</title>
+<meta name="description" content="داشبورد مطب پزشکان · رسا کیت">
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="../kit/rasa.css">
+<link rel="stylesheet" href="../kit/dash.css">
+<script src="../vendor/echarts.min.js" defer></script>
+<style>
+  .rk-page-head .cl-right{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:10px;min-width:0}
+  .cl-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;font-size:13px;color:var(--mute)}
+  .cl-legend i{display:inline-block;width:12px;height:8px;border-radius:3px;margin-inline-end:6px;vertical-align:middle;background:var(--grad-live)}
+  .cl-legend i.done{background:color-mix(in oklch,var(--pri) 30%,var(--bg-2))}
+  .cl-legend i.ns{background:var(--bg-2);box-shadow:inset 0 0 0 1px var(--line)}
+  .cl-wait{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;width:100%}
+  .cl-wait li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:8px;padding:6px;border-radius:var(--r-tile);cursor:pointer;transition:background var(--t-fast) var(--ease)}
+  .cl-wait li:hover{background:var(--bg-2)}
+  .cl-wait .av{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:color-mix(in oklch,var(--pri) 12%,transparent);color:var(--pri);font-size:12px;font-weight:800}
+  .cl-wait .nm{display:flex;flex-direction:column;min-width:0;line-height:1.35}
+  .cl-wait .nm b{font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cl-wait .nm small{font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cl-wait .mi{font-size:12px;font-weight:800;color:var(--pri);white-space:nowrap}
+</style>
+</head>
+<body>
+<main class="rk-main rk-dash" data-dash>
+  <header class="rk-page-head">
+    <div class="rk-page-title"><span class="rk-title-mark"><i data-ic="heart"></i></span>
+      <div><h1><span data-brand>کلینیک مهر</span> <span class="rk-grad" data-i18n="cl.t2"></span></h1><div class="rk-dash-sub"><i class="rk-dot"></i><span data-today></span></div></div></div>
+    <div class="cl-right"><div data-dash-tools></div></div>
+  </header>
+
+  <section class="rk-dash-kpis"><article id="kApr"></article><article id="kRev"></article><article id="kOcc"></article><article id="kNew"></article></section>
+
+  <section class="rk-card rk-cell" data-cell="plan"><header class="rk-cell-head"><div class="t"><b data-i18n="cl.today"></b><small><i class="rk-dot"></i> <span id="nowTxt"></span></small></div></header>
+    <div class="body" style="justify-content:flex-start"><div id="plan"></div>
+      <div class="cl-legend"><span><i></i><span data-i18n="cl.lgNext"></span></span><span><i class="done"></i><span data-i18n="cl.lgDone"></span></span><span><i class="ns"></i><span data-i18n="cl.lgNs"></span></span></div></div></section>
+
+  <section class="rk-dash-bento">
+    <article class="rk-card rk-cell s4" data-cell="queue"><header class="rk-cell-head"><div class="t"><b data-i18n="cl.queue"></b><small><i class="rk-dot"></i> <span data-i18n="d.live"></span></small></div></header>
+      <div class="body" style="justify-content:flex-start"><div id="ring"></div><ul class="cl-wait" id="waitList"></ul></div></article>
+
+    <article class="rk-card rk-cell s8" data-cell="heat"><header class="rk-cell-head"><div class="t"><b data-i18n="cl.heat"></b><small data-span></small></div></header>
+      <div class="body"><div class="ch" id="cHeat" style="--h:300px"></div></div></article>
+    <article class="rk-card rk-cell s5" data-cell="services"><header class="rk-cell-head"><div class="t"><b data-i18n="cl.mix"></b><small data-span></small></div></header>
+      <div class="body"><div class="ch" id="cMix" style="--h:300px"></div></div></article>
+
+    <article class="rk-card rk-cell s7" data-cell="follow"><header class="rk-cell-head"><div class="t"><b data-i18n="cl.follow"></b><small data-span></small></div></header>
+      <div class="body" style="justify-content:flex-start"><div id="follow"></div></div></article>
+    <article class="rk-card rk-cell s5" data-cell="feed"><header class="rk-cell-head"><div class="t"><b data-i18n="cl.feed"></b><small><i class="rk-dot"></i> <span data-i18n="d.live"></span></small></div></header>
+      <div class="body" style="justify-content:flex-start"><div id="feed"></div></div></article>
+
+    <article class="rk-card rk-cell s7" data-cell="trend"><header class="rk-cell-head"><div class="t"><b data-i18n="cl.trend"></b><small data-span></small></div></header>
+      <div class="body"><div class="ch" id="cTrend" style="--h:260px"></div></div></article>
+  </section>
+</main>
+
+<script type="module">
+import { register, t, num, lang, dateFmt } from "../kit/i18n.js";
+import { shell } from "../kit/layout.js";
+import { dashboard, DASH_NAV, DASH_TABS, kpi, plot, trendOpt, heatOpt, roseOpt, healthRing, alarms, feed, feedPush, dayRail,
+  moneyText, pctText, person, L, gen, esc } from "../kit/dash.js";
+import { brandScope, brand, setBrand, applyBrand, superAdmin } from "../kit/branding.js";
+
+register({
+  fa: { "cl.t1": "مطب", "cl.t2": "پزشکان", "cl.dr": "دکتر",
+    "cl.kApr": "نوبت‌های امروز", "cl.kRev": "درآمد ویزیت", "cl.kOcc": "اشغال اتاق‌ها", "cl.kNew": "بیماران جدید", "cl.vsAvg": "در برابر میانگین دوره",
+    "cl.today": "نوبت‌های امروز", "cl.now": "ساعت {t}", "cl.lgDone": "ویزیت شده", "cl.lgNext": "در انتظار", "cl.lgNs": "نیامده",
+    "cl.queue": "صف انتظار", "cl.waiting": "در انتظار", "cl.avgWait": "میانگین انتظار", "cl.freeRoom": "اتاق آزاد", "cl.visited": "ویزیت‌شده", "cl.leftToday": "باقی‌مانده امروز",
+    "cl.min": "{n} دقیقه", "cl.heat": "ساعت‌های شلوغ", "cl.mix": "ترکیب خدمات", "cl.follow": "پیگیری‌ها", "cl.feed": "جریان امروز", "cl.trend": "روند نوبت‌ها",
+    "cl.visits": "ویزیت", "cl.booked": "نوبت", "cl.apptsTitle": "نوبت‌های بیماران", "cl.followTitle": "پیگیری بیماران", "cl.roomN": "اتاق {n}", "cl.roomC": "اتاق",
+    "cl.labReady": "آزمایش آماده", "cl.nsFollow": "غیبت بدون تماس", "cl.rxReady": "نسخهٔ آماده", "cl.callBack": "تماس پیگیری", "cl.recheck": "ویزیت مجدد",
+    "cl.noFollow": "بدون پیگیری", "cl.allOk": "همه پیگیری‌ها انجام شد", "cl.inDays": "تا {n} روز", "cl.dueToday": "امروز", "cl.dueTomorrow": "فردا",
+    "cl.arrive": "ورود بیمار {c}", "cl.paid": "پرداخت {c}", "cl.lab": "نتیجه آزمایش {c}", "cl.called": "تماس با {c}", "cl.ready": "آماده",
+    "cl.code": "کد", "cl.patient": "بیمار", "cl.doctor": "پزشک", "cl.svc": "خدمت", "cl.at": "زمان", "cl.price": "مبلغ", "cl.state": "وضعیت", "cl.start": "شروع", "cl.len": "مدت",
+    "cl.s.ok": "ویزیت شد", "cl.s.wait": "در انتظار", "cl.s.ns": "نیامده",
+    "cl.w.0": "شنبه", "cl.w.1": "یکشنبه", "cl.w.2": "دوشنبه", "cl.w.3": "سه‌شنبه", "cl.w.4": "چهارشنبه", "cl.w.5": "پنجشنبه", "cl.w.6": "جمعه" },
+  ar: { "cl.t1": "عيادة", "cl.t2": "الأطباء", "cl.dr": "د.",
+    "cl.kApr": "مواعيد اليوم", "cl.kRev": "إيراد الزيارات", "cl.kOcc": "إشغال الغرف", "cl.kNew": "مرضى جدد", "cl.vsAvg": "مقابل متوسط الفترة",
+    "cl.today": "مواعيد اليوم", "cl.now": "الساعة {t}", "cl.lgDone": "تمت الزيارة", "cl.lgNext": "في الانتظار", "cl.lgNs": "لم يحضر",
+    "cl.queue": "قائمة الانتظار", "cl.waiting": "في الانتظار", "cl.avgWait": "متوسط الانتظار", "cl.freeRoom": "غرفة فارغة", "cl.visited": "زيارات مكتملة", "cl.leftToday": "المتبقي اليوم",
+    "cl.min": "{n} دقيقة", "cl.heat": "ساعات الذروة", "cl.mix": "توزيع الخدمات", "cl.follow": "المتابعات", "cl.feed": "حركة اليوم", "cl.trend": "اتجاه المواعيد",
+    "cl.visits": "زيارة", "cl.booked": "موعد", "cl.apptsTitle": "مواعيد المرضى", "cl.followTitle": "متابعة المرضى", "cl.roomN": "غرفة {n}", "cl.roomC": "الغرفة",
+    "cl.labReady": "تحليل جاهز", "cl.nsFollow": "غياب دون اتصال", "cl.rxReady": "وصفة جاهزة", "cl.callBack": "اتصال للمتابعة", "cl.recheck": "زيارة مراجعة",
+    "cl.noFollow": "دون متابعة", "cl.allOk": "كل المتابعات منجزة", "cl.inDays": "خلال {n} أيام", "cl.dueToday": "اليوم", "cl.dueTomorrow": "غدًا",
+    "cl.arrive": "دخول المريض {c}", "cl.paid": "دفعة {c}", "cl.lab": "نتيجة تحليل {c}", "cl.called": "اتصال مع {c}", "cl.ready": "جاهز",
+    "cl.code": "الرمز", "cl.patient": "المريض", "cl.doctor": "الطبيب", "cl.svc": "الخدمة", "cl.at": "الوقت", "cl.price": "المبلغ", "cl.state": "الحالة", "cl.start": "البداية", "cl.len": "المدة",
+    "cl.s.ok": "تمت الزيارة", "cl.s.wait": "في الانتظار", "cl.s.ns": "لم يحضر",
+    "cl.w.0": "السبت", "cl.w.1": "الأحد", "cl.w.2": "الاثنين", "cl.w.3": "الثلاثاء", "cl.w.4": "الأربعاء", "cl.w.5": "الخميس", "cl.w.6": "الجمعة" },
+  en: { "cl.t1": "Doctors’", "cl.t2": "clinic", "cl.dr": "Dr.",
+    "cl.kApr": "Appointments today", "cl.kRev": "Visit revenue", "cl.kOcc": "Room occupancy", "cl.kNew": "New patients", "cl.vsAvg": "vs period average",
+    "cl.today": "Today’s schedule", "cl.now": "{t}", "cl.lgDone": "Seen", "cl.lgNext": "Waiting", "cl.lgNs": "No-show",
+    "cl.queue": "Waiting room", "cl.waiting": "Waiting", "cl.avgWait": "Average wait", "cl.freeRoom": "Free rooms", "cl.visited": "Completed", "cl.leftToday": "Left today",
+    "cl.min": "{n} min", "cl.heat": "Busy hours", "cl.mix": "Service mix", "cl.follow": "Follow-ups", "cl.feed": "Today’s activity", "cl.trend": "Appointment trend",
+    "cl.visits": "Visits", "cl.booked": "Booked", "cl.apptsTitle": "Patient appointments", "cl.followTitle": "Patient follow-ups", "cl.roomN": "Room {n}", "cl.roomC": "Room",
+    "cl.labReady": "Lab result ready", "cl.nsFollow": "No-show, no call", "cl.rxReady": "Prescription ready", "cl.callBack": "Follow-up call", "cl.recheck": "Re-check visit",
+    "cl.noFollow": "No follow-up", "cl.allOk": "All follow-ups done", "cl.inDays": "in {n} days", "cl.dueToday": "Today", "cl.dueTomorrow": "Tomorrow",
+    "cl.arrive": "{c} checked in", "cl.paid": "Payment from {c}", "cl.lab": "Lab result for {c}", "cl.called": "Called {c}", "cl.ready": "Ready",
+    "cl.code": "Code", "cl.patient": "Patient", "cl.doctor": "Doctor", "cl.svc": "Service", "cl.at": "Time", "cl.price": "Price", "cl.state": "Status", "cl.start": "Start", "cl.len": "Length",
+    "cl.s.ok": "Seen", "cl.s.wait": "Waiting", "cl.s.ns": "No-show",
+    "cl.w.0": "Sat", "cl.w.1": "Sun", "cl.w.2": "Mon", "cl.w.3": "Tue", "cl.w.4": "Wed", "cl.w.5": "Thu", "cl.w.6": "Fri" },
+});
+shell({ active: "clinic", nav: DASH_NAV, tabs: DASH_TABS, home: "index.html" });
+const $ = (s) => document.querySelector(s);
+
+/* clinic: five doctors, their rooms, and the visit menu (price in toman, minutes) */
+const MENU = [
+  [["ویزیت عمومی", "زيارة عامة", "General visit"], 180e3, 15],
+  [["ویزیت تخصصی", "زيارة تخصصية", "Specialist visit"], 420e3, 25],
+  [["تزریقات", "حقن", "Injection"], 120e3, 10],
+  [["پانسمان", "تضميد", "Dressing"], 160e3, 15],
+  [["آزمایش", "تحليل", "Lab test"], 320e3, 10],
+  [["مشاوره", "استشارة", "Consultation"], 260e3, 20],
+];
+const DOCS = [0, 4, 12, 17, 9];
+const PATIENTS = [1, 2, 3, 5, 6, 8, 10, 11, 13, 14, 16, 18, 19];
+const H0 = 9, H1 = 19;
+const AP = 84, AVG = 255e3;
+const d = dashboard({ seed: "clinic", period: "30d", palette: "lapis" });
+
+const doctor = (i) => `${t("cl.dr")} ${person(i)}`;
+const patient = (g) => person(g.pick(PATIENTS));
+const svc = (i) => L(MENU[i][0]);
+const room = (n) => t("cl.roomN", { n: num(n) });
+const STATE = {
+  ok: () => ({ tone: "ok", label: t("cl.s.ok") }),
+  wait: () => ({ tone: "info", label: t("cl.s.wait") }),
+  ns: () => ({ tone: "bad", label: t("cl.s.ns") }),
+};
+const COLS = () => [{ key: "code", label: t("cl.code"), type: "code" }, { key: "patient", label: t("cl.patient") }, { key: "doctor", label: t("cl.doctor") },
+  { key: "svc", label: t("cl.svc") }, { key: "room", label: t("cl.roomC") }, { key: "at", label: t("cl.at"), type: "date" },
+  { key: "price", label: t("cl.price"), type: "money" }, { key: "state", label: t("cl.state"), type: "status" }];
+
+/* one patient visit, on a bucket, a weekday-hour or today */
+function appts(c, f = {}, n = 30) {
+  return c.rows("ap|" + JSON.stringify(f), n, (g) => {
+    const s = f.svc ?? g.pick([0, 0, 1, 1, 2, 3, 4, 5]);
+    let at;
+    if (f.bucket != null) at = c.at(g, f.bucket);
+    else if (f.day != null) {
+      const x = new Date(); x.setDate(x.getDate() - ((x.getDay() + 1) % 7) + f.day - g.int(0, 4) * 7);
+      x.setHours(f.hour ?? g.int(H0, H1 - 1), g.pick([0, 15, 30, 45]), 0, 0); at = x;
+    } else if (f.today) { const x = new Date(); x.setHours(g.int(H0, H1 - 1), g.pick([0, 15, 30, 45]), 0, 0); at = x; }
+    else at = c.at(g, g.int(0, c.n - 1));
+    const st = f.state ?? (at > Date.now() ? "wait" : g.chance(0.07) ? "ns" : "ok");
+    const di = f.doctor ?? g.pick(DOCS), ri = Math.max(0, DOCS.indexOf(di));
+    return { code: g.code(), patient: f.patient ?? patient(g), doctor: doctor(di), svc: svc(s), room: room(ri + 1), at, price: MENU[s][1], state: STATE[st](), s, di };
+  }).sort((a, b) => b.at - a.at);
+}
+const open = (chip, f, n = 30) => d.drill({ title: t("cl.apptsTitle"), chip: [].concat(chip, f.today ? t("cl.today") : d.ctx.span), cols: COLS(), rows: appts(d.ctx, f, n), name: "appointments" });
+
+/* KPIs: today's number, yesterday's for the arrow, the period for the sparkline */
+d.add((c) => {
+  const plan = docPlan(), apN = plan.reduce((a, r) => a + r.bks.length, 0), apRev = plan.reduce((a, r) => a + r.bks.reduce((x, b) => x + MENU[b.s][1], 0), 0);
+  const ap = c.series("ap", AP), rev = c.series("rev", AP * AVG), nw = c.series("nw", 12, { noise: 0.3 }), occ = c.ratio("occ", 76, 4);
+  const prevOf = (s, v) => (c.unit === "day" ? Math.round(s.reduce((a, x) => a + x, 0) / s.length) : Math.round(v * 0.96));
+  const last = (s) => s.at(-1) ?? 0;
+  kpi($("#kApr"), { label: t("cl.kApr"), icon: "calendar", value: apN, prev: prevOf(ap, apN), spark: ap, ends: c.ends, cmp: t("cl.vsAvg") });
+  kpi($("#kRev"), { label: t("cl.kRev"), icon: "wallet", money: true, value: apRev, prev: prevOf(rev, apRev), spark: rev, ends: c.ends, cmp: t("cl.vsAvg") });
+  kpi($("#kOcc"), { label: t("cl.kOcc"), icon: "activity", value: last(occ.spark), prev: prevOf(occ.spark, last(occ.spark)), spark: occ.spark, dec: 0, unit: lang() === "en" ? "%" : "٪", ends: c.ends, cmp: t("cl.vsAvg") });
+  kpi($("#kNew"), { label: t("cl.kNew"), icon: "users", value: Math.round(apN * 0.14), prev: Math.round(prevOf(ap, apN) * 0.14), spark: nw, ends: c.ends, cmp: t("cl.vsAvg") });
+});
+
+/* today's schedule: one row per doctor, 09:00 → 19:00, a live now line */
+const docPlan = () => {
+  const g = gen("clinic-plan" + new Date().toDateString()), span = (H1 - H0) * 60;
+  return DOCS.map((p, i) => {
+    const bks = []; let m = 15 + i * 12;
+    while (m < span - 30) {
+      const s = g.pick([0, 0, 1, 1, 2, 4, 5, 3]), len = Math.max(15, Math.round(MENU[s][2] / 15) * 15);
+      if (m + len > span) break;
+      if (g.chance(0.58)) bks.push({ s, start: m, len, ns: g.chance(0.06) });
+      m += len + g.pick([10, 15, 20, 25, 30, 45]);
+    }
+    return { p, room: i + 1, bks };
+  });
+};
+const planEl = $("#plan");
+function drawPlan() {
+  const rows = docPlan(), now = new Date(), nm = (now.getHours() - H0) * 60 + now.getMinutes();
+  $("#nowTxt").textContent = t("cl.now", { t: dateFmt({ hour: "2-digit", minute: "2-digit" }).format(now) });
+  const span = (H1 - H0) * 60;
+  dayRail(planEl, rows.map((r) => {
+    const busy = r.bks.reduce((a, b) => a + b.len, 0);
+    return {
+      key: r.p, name: doctor(r.p), sub: `${room(r.room)} · ${pctText((busy / span) * 100, 0)}`,
+      blocks: r.bks.map((b) => ({ s: b.s, start: b.start, len: b.len, label: svc(b.s), sub: t("cl.min", { n: num(MENU[b.s][2]) }),
+        tone: b.start + b.len < nm ? (b.ns ? "ns" : "done") : "" })),
+    };
+  }), { from: H0, to: H1, step: 2, onPick: (row, b) => open([row.name, b.label], { doctor: row.key, svc: b.s, today: true }) });
+  fitCard();
+}
+
+/* the rail is a scroll box, so the card is sized from its own parts instead of
+   letting the flex body stretch it (a stretched body left a tall empty band) */
+function fitCard() {
+  const card = $("[data-cell=plan]");
+  if (!card) return;
+  card.classList.remove("is-loading");
+  const head = card.querySelector(".rk-cell-head"), legend = card.querySelector(".cl-legend");
+  const h = head.offsetHeight + 8 + planEl.offsetHeight + 10 + legend.offsetHeight + 14;
+  card.style.height = h + "px";
+}
+d.add(drawPlan);
+d.every(60e3, drawPlan);
+d.cell($("[data-cell=plan]"), { name: "schedule-today", csv: () => ({ cols: [{ key: "doctor", label: t("cl.doctor") }, { key: "svc", label: t("cl.svc") }, { key: "start", label: t("cl.start") }, { key: "len", label: t("cl.len") }, { key: "room", label: t("cl.roomC") }],
+  rows: docPlan().flatMap((r) => r.bks.map((b) => ({ doctor: doctor(r.p), svc: svc(b.s), start: b.start, len: b.len, room: room(r.room) }))) }) });
+
+/* waiting room: live count, average wait and the next three patients */
+const qEl = $("#waitList");
+qEl.addEventListener("click", (e) => { const li = e.target.closest("[data-i]"); if (li && qEl._items) open(qEl._items[+li.dataset.i].name, { patient: qEl._items[+li.dataset.i].name }, 6); });
+function queueData() {
+  const g = gen("clinic-queue-" + Math.floor(Date.now() / 60000)), n = g.int(3, 7), now = new Date();
+  const list = Array.from({ length: n }, () => ({ name: person(g.pick(PATIENTS)), wait: g.int(4, 28), doctor: doctor(g.pick(DOCS)) })).sort((a, b) => b.wait - a.wait);
+  const total = docPlan().reduce((a, r) => a + r.bks.length, 0);
+  const part = Math.max(0, Math.min(1, (now.getHours() + now.getMinutes() / 60 - H0) / (H1 - H0))), done = Math.min(total, Math.round(total * part * g.float(0.92, 1.04)));
+  return { list, avg: Math.round(list.reduce((a, x) => a + x.wait, 0) / list.length), free: g.int(0, 2), done, left: Math.max(0, total - done) };
+}
+function drawQueue() {
+  const q = queueData();
+  healthRing($("#ring"), { value: q.list.length, max: 12, label: t("cl.waiting"), parts: [
+    { label: t("cl.avgWait"), value: q.avg, fmt: (v) => t("cl.min", { n: num(v) }), pct: (q.avg / 40) * 100 },
+    { label: t("cl.freeRoom"), value: q.free, pct: (q.free / 5) * 100 },
+    { label: t("cl.visited"), value: q.done, pct: (q.done / 40) * 100 },
+    { label: t("cl.leftToday"), value: q.left, pct: (q.left / 40) * 100 }] });
+  qEl._items = q.list;
+  qEl.innerHTML = q.list.slice(0, 3).map((x, i) => `<li data-i="${i}" title="${esc(x.doctor)}"><span class="av">${esc(x.name.slice(0, 1))}</span>
+    <span class="nm"><b>${esc(x.name)}</b><small>${esc(x.doctor)}</small></span><span class="mi">${t("cl.min", { n: num(x.wait) })}</span></li>`).join("");
+}
+d.add(drawQueue);
+d.every(60e3, drawQueue);
+d.cell($("[data-cell=queue]"), { name: "waiting-room", csv: () => ({ cols: [{ key: "patient", label: t("cl.patient") }, { key: "wait", label: t("cl.avgWait") }, { key: "doctor", label: t("cl.doctor") }],
+  rows: queueData().list.map((x) => ({ patient: x.name, wait: x.wait, doctor: x.doctor })) }) });
+
+/* busy hours: hour × weekday, Friday closed */
+const HRS = Array.from({ length: H1 - H0 }, (_, i) => H0 + i);
+const heat = (c) => { const g = c.gen("heat"); return HRS.flatMap((h, x) => [0, 1, 2, 3, 4, 5, 6].map((w) => {
+  const peak = Math.exp(-((h - 10.5) ** 2) / 5) * 0.78 + Math.exp(-((h - 17) ** 2) / 4) * 1;
+  const day = [1.05, 0.95, 0.9, 0.95, 1.0, 0.78, 0.12][w];
+  return [x, w, Math.max(0, Math.min(100, Math.round(peak * day * 78 + g.float(-5, 5))))]; })); };
+const hc = plot($("#cHeat"), () => ({}), (p) => open([t("cl.w." + p.value[1]), t("d.hour", { h: num(HRS[p.value[0]]) })], { day: p.value[1], hour: HRS[p.value[0]] }));
+d.add((c) => hc.set((tk) => heatOpt(tk, [0, 1, 2, 3, 4, 5, 6].map((w) => t("cl.w." + w)), HRS.map((h) => num(h)), heat(c), { fmt: (v) => pctText(v, 0), max: 100 })));
+d.cell($("[data-cell=heat]"), { chart: hc, name: "busy-hours", csv: () => ({ cols: [{ key: "w", label: "day" }, { key: "h", label: "hour" }, { key: "v", label: "%" }],
+  rows: heat(d.ctx).map(([x, w, v]) => ({ w: t("cl.w." + w), h: HRS[x], v })) }) });
+
+/* service mix by revenue */
+const mix = (c) => { const g = c.gen("mix"), tot = c.pair("rev", AP * AVG).value, share = [0.34, 0.24, 0.1, 0.08, 0.14, 0.1];
+  return MENU.map((m, i) => ({ name: L(m[0]), value: Math.round((tot * share[i] * g.float(0.9, 1.1)) / 1000) * 1000, i })).sort((a, b) => b.value - a.value); };
+const mx = plot($("#cMix"), () => ({}), (p) => open(p.name, { svc: p.data.i }));
+d.add((c) => mx.set((tk) => roseOpt(tk, mix(c), { money: true })));
+d.cell($("[data-cell=services]"), { chart: mx, name: "service-mix", csv: () => ({ cols: [{ key: "name", label: t("cl.svc") }, { key: "value", label: t("cl.price") }], rows: mix(d.ctx) }) });
+
+/* follow-ups: lab results, prescriptions and calls the desk still owes patients */
+d.add((c) => {
+  const g = c.gen("fu"), who = g.shuffle([...PATIENTS]), kinds = ["labReady", "nsFollow", "rxReady", "callBack", "recheck", "labReady"];
+  const items = Array.from({ length: 6 }, (_, i) => {
+    const sev = i === 0 || i === 1 ? "bad" : i < 4 ? "warn" : "info", p = person(who[i % who.length]);
+    const due = i === 0 ? t("cl.dueToday") : i === 1 ? t("cl.dueTomorrow") : t("cl.inDays", { n: num(i) });
+    return { sev, title: p, sub: t("cl." + kinds[i]) + " · " + doctor(g.pick(DOCS)), value: due, weight: (6 - i) * 10 + g.int(0, 9), cl: p };
+  });
+  items.push({ sev: "ok", title: t("cl.noFollow") }, { sev: "ok", title: t("cl.allOk") });
+  alarms($("#follow"), items, { onPick: (x) => open(x.cl, { patient: x.cl }, 6) });
+});
+
+/* live feed: check-ins, payments, lab results */
+const evFor = (g, at) => {
+  const k = g.weighted([{ w: 5, k: "arrive" }, { w: 3, k: "paid" }, { w: 2, k: "lab" }, { w: 1, k: "call" }]).k;
+  const p = person(g.pick(PATIENTS)), s = g.pick([0, 0, 1, 2, 4, 5]);
+  if (k === "paid") return { at, icon: "card", title: t("cl.paid", { c: p }), sub: svc(s), value: moneyText(MENU[s][1]) };
+  if (k === "lab") return { at, icon: "activity", title: t("cl.lab", { c: p }), sub: svc(4), value: t("cl.ready") };
+  if (k === "call") return { at, icon: "phone", title: t("cl.called", { c: p }), sub: doctor(g.pick(DOCS)) };
+  return { at, icon: "user", title: t("cl.arrive", { c: p }), sub: doctor(g.pick(DOCS)) + " · " + room(g.int(1, 5)) };
+};
+const startEvents = () => Array.from({ length: 6 }, (_, i) => evFor(gen("cl-ev" + i), new Date(Date.now() - (i * i * 41 + 5) * 60e3)));
+d.add(() => feed($("#feed"), startEvents(), { max: 4 }));
+const fg = gen("cl-live");
+d.every(12000, () => feedPush($("#feed"), evFor(fg, new Date())));
+d.cell($("[data-cell=feed]"), { name: "activity", csv: () => ({ cols: [{ key: "at", label: t("cl.at") }, { key: "title", label: t("cl.feed") }, { key: "sub", label: t("cl.svc") }, { key: "value", label: t("cl.price") }],
+  rows: startEvents().map((x) => ({ at: x.at, title: x.title, sub: x.sub, value: x.value ?? "" })) }) });
+
+/* visits vs appointments */
+const tr = plot($("#cTrend"), () => ({}), (p) => open(d.ctx.full(p.dataIndex), { bucket: p.dataIndex }));
+d.add((c) => { const ap = c.series("ap", AP);
+  tr.set((tk) => trendOpt(tk, c, { lines: [{ name: t("cl.booked"), data: ap, kind: "bar" }, { name: t("cl.visits"), data: ap.map((v) => Math.round(v * 0.92)), kind: "line" }], prev: c.series("ap", AP, { prev: true }) })); });
+d.cell($("[data-cell=trend]"), { chart: tr, name: "appointments-trend", csv: () => ({ cols: [{ key: "l", label: t("cl.at") }, { key: "v", label: t("cl.booked") }],
+  rows: d.ctx.labels.map((_, i) => ({ l: d.ctx.full(i), v: d.ctx.series("ap", AP)[i] })) }) });
+
+/* ------------------------------------------------------------------ branding
+   Every section keeps its own identity: name, tagline, mark, palette, theme, font,
+   corners and density. The dock writes to localStorage under this page's scope only,
+   so a clinic and a salon on the same device never overwrite each other. */
+brandScope("clinic");
+if (!brand().name) setBrand({ name: "کلینیک مهر", tagline: "نوبت، ویزیت و پیگیری", mark: "م" });
+applyBrand();
+/* the dock may store a theme; otherwise this page keeps its own night look */
+try {
+  const m = JSON.parse(localStorage.getItem("rkThemeCfg") || "{}").mode;
+  document.documentElement.dataset.theme = m === "light" || m === "dark" ? m : "dark";
+} catch { document.documentElement.dataset.theme = "dark"; }
+superAdmin({ page: t("cl.t2") });
+</script>
+</body>
+</html>

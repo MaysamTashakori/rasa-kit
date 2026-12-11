@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark" data-palette="kerman">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>کارگاه خودکارسازی · رسا</title>
+<meta name="description" content="قواعد خودکار برای فایل‌ها: مرتب‌سازی، حذف تکراری، تغییر نام دسته‌ای، ایندکس و جست‌وجوی سریع — با گزارش زمان آزادشده.">
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/rasa.css">
+<link rel="stylesheet" href="../kit/dash.css">
+<style>
+.au{--gap:12px}
+.au-hero{position:relative;overflow:clip;isolation:isolate;border-radius:var(--r-hero);padding:18px 20px;color:#fff;
+  background:var(--grad-night);border:1px solid color-mix(in oklch,#fff 12%,transparent)}
+.au-hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.55;pointer-events:none;
+  background:radial-gradient(60% 120% at 12% 0%,color-mix(in oklch,var(--pri) 46%,transparent),transparent 62%),
+             radial-gradient(50% 110% at 92% 100%,color-mix(in oklch,var(--accent) 34%,transparent),transparent 60%)}
+.au-hero h2{margin:8px 0 0;font-size:clamp(20px,2.6vw,28px);font-weight:900}
+.au-hero p{margin:6px 0 0;font-size:13.5px;color:color-mix(in oklch,#fff 76%,transparent);max-width:46em}
+.au-nums{display:flex;gap:20px;flex-wrap:wrap;margin-top:14px}
+.au-nums div{display:grid;gap:1px}
+.au-nums b{font-size:clamp(20px,2.4vw,26px);font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.au-nums small{font-size:11.5px;color:color-mix(in oklch,#fff 66%,transparent);font-weight:700}
+.au-pill{display:inline-flex;align-items:center;gap:7px;height:26px;padding-inline:10px;border-radius:99px;
+  border:1px solid color-mix(in oklch,#fff 20%,transparent);background:color-mix(in oklch,#fff 8%,transparent);
+  font-size:11.5px;font-weight:900}
+.au-pill i{width:7px;height:7px;border-radius:50%;background:var(--live-1);box-shadow:0 0 0 4px color-mix(in oklch,var(--live-1) 22%,transparent);animation:auBeat 1.8s infinite}
+@keyframes auBeat{50%{opacity:.35;transform:scale(.72)}}
+
+/* rules */
+.au-rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:10px}
+.au-rule{display:grid;gap:8px;padding:12px;border-radius:14px;border:1px solid var(--line);
+  background:linear-gradient(165deg,color-mix(in oklch,var(--card) 96%,transparent),color-mix(in oklch,var(--bg-2) 70%,transparent));
+  transition:border-color .2s,transform .2s var(--ease)}
+.au-rule:hover{border-color:color-mix(in oklch,var(--pri) 40%,var(--line));transform:translateY(-2px)}
+.au-rule .top{display:flex;align-items:center;gap:8px}
+.au-rule .ic{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;flex:none;
+  background:color-mix(in oklch,var(--pri) 14%,var(--card));color:var(--pri)}
+.au-rule .ic svg{width:16px;height:16px}
+.au-rule .id{display:grid;gap:0;min-width:0;line-height:1.35}
+.au-rule .id b{font-size:13px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.au-rule .id small{font-size:11.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.au-rule .sw{margin-inline-start:auto;position:relative;width:38px;height:22px;border-radius:99px;border:1px solid var(--line);
+  background:var(--bg-2);cursor:pointer;flex:none;transition:background .2s,border-color .2s}
+.au-rule .sw::after{content:"";position:absolute;inset-block:2px;inset-inline-start:2px;width:16px;height:16px;border-radius:50%;
+  background:var(--mute);transition:translate .2s var(--ease),background .2s}
+.au-rule .sw[aria-pressed=true]{background:color-mix(in oklch,var(--live-1) 28%,transparent);border-color:color-mix(in oklch,var(--live-1) 50%,var(--line))}
+.au-rule .sw[aria-pressed=true]::after{translate:16px 0;background:var(--live-1)}
+.au-rule .meta{display:flex;gap:5px;flex-wrap:wrap;font-size:10.5px;font-weight:900;color:var(--mute)}
+.au-rule .meta span{padding:2px 6px;border-radius:6px;border:1px solid var(--line)}
+.au-rule .last{font-size:11.5px;color:var(--mute)}
+
+/* found files */
+.au-search{display:flex;align-items:center;gap:8px;height:38px;padding-inline:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg-2)}
+.au-search input{flex:1;min-width:0;border:0;background:none;color:var(--ink);font:inherit;font-size:13px;outline:none}
+.au-search svg{width:15px;height:15px;color:var(--mute);flex:none}
+.au-files{list-style:none;margin:0;padding:0;display:grid;gap:2px;max-height:340px;overflow:auto}
+.au-file{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:9px;align-items:center;padding:7px 8px;border-radius:10px;cursor:pointer;
+  transition:background .15s}
+.au-file:hover{background:var(--bg-2)}
+.au-file .ext{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;font-size:9.5px;font-weight:900;
+  background:color-mix(in oklch,var(--pri) 12%,transparent);color:var(--pri);text-transform:uppercase}
+.au-file .ext.img{background:color-mix(in oklch,var(--accent) 20%,transparent);color:var(--accent)}
+.au-file .ext.doc{background:color-mix(in oklch,var(--live-1) 18%,transparent);color:var(--live-1)}
+.au-file .ext.pdf{background:color-mix(in oklch,var(--bad) 16%,transparent);color:var(--bad)}
+.au-file .tx{display:grid;gap:0;min-width:0;line-height:1.4}
+.au-file .tx b{font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr;unicode-bidi:isolate;text-align:start}
+.au-file .tx small{font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.au-file .mt{font-size:11px;color:var(--mute);font-weight:800;white-space:nowrap}
+.au-empty{padding:20px;text-align:center;color:var(--mute);font-size:12.5px}
+
+/* hours saved */
+.au-bars{display:flex;align-items:flex-end;gap:8px;height:150px;padding-block-end:6px}
+.au-bars .b{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;height:100%}
+.au-bars .b i{width:100%;border-radius:6px 6px 3px 3px;background:var(--grad-live);min-height:4px;transition:block-size .9s var(--ease)}
+.au-bars .b small{font-size:10.5px;color:var(--mute);font-weight:800}
+.au-bars .b b{font-size:11px;font-weight:900;font-variant-numeric:tabular-nums}
+
+/* run log */
+.au-log{display:grid;gap:6px;max-height:300px;overflow:auto}
+.au-ev{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 8px;border-radius:10px;background:var(--bg-2)}
+.au-ev .dot{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.au-ev.warn .dot{background:var(--warn)}
+.au-ev .tx{font-size:12px;line-height:1.5;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.au-ev .tm{font-size:10.5px;color:var(--mute);font-weight:800;font-variant-numeric:tabular-nums}
+.au-toast{position:fixed;inset-block-end:20px;inset-inline-start:50%;translate:-50% 0;z-index:200;display:flex;align-items:center;gap:8px;
+  padding:10px 14px;border-radius:99px;background:var(--ink);color:var(--bg);font-size:12.5px;font-weight:900;
+  box-shadow:0 18px 40px -18px #000;opacity:0;pointer-events:none;transition:opacity .2s,translate .2s}
+.au-toast.on{opacity:1;translate:-50% -6px}
+</style>
+</head>
+<body>
+<main class="rk-main rk-dash au" data-dash>
+  <header class="rk-page-head">
+    <div class="rk-page-title"><span class="rk-title-mark"><i data-ic="zap"></i></span>
+      <div><h1><span data-brand>رسا خودکار</span> <span class="rk-grad">کارگاه</span></h1>
+        <div class="rk-dash-sub"><i class="rk-dot"></i><span>فایل‌ها، مرتب می‌شوند؛ تو فقط تأیید می‌کنی</span></div></div></div>
+  </header>
+
+  <section class="au-hero">
+    <span class="au-pill"><i></i> ۶ قاعده فعال</span>
+    <h2>کاری که هر هفته تکرار می‌شود، نباید دستی بماند</h2>
+    <p>پوشهٔ دانلود، اسناد مشتری، فایل‌های پروژه: مرتب‌سازی، حذف تکراری، تغییر نام دسته‌ای و ایندکس جست‌وجو. هر قاعده پیش از اجرا پیش‌نمایش می‌دهد و پیش از حذف، تأیید می‌گیرد.</p>
+    <div class="au-nums">
+      <div><b class="num" id="nFiles">۰</b><small>فایل پردازش‌شده</small></div>
+      <div><b class="num" id="nSaved">۰</b><small>ساعت آزادشده (ماه)</small></div>
+      <div><b class="num" id="nDup">۰</b><small>تکراری حذف‌شده</small></div>
+      <div><b class="num" id="nRules">۰</b><small>قاعدهٔ فعال</small></div>
+    </div>
+  </section>
+
+  <section class="rk-dash-bento">
+    <article class="rk-card rk-cell s8"><header class="rk-cell-head"><div class="t"><b>قواعد خودکار</b><small>روشن / خاموش</small></div></header>
+      <div class="body" style="justify-content:flex-start"><div class="au-rules" id="rules"></div></div></article>
+
+    <article class="rk-card rk-cell s4"><header class="rk-cell-head"><div class="t"><b>زمان آزادشده</b><small>۶ هفتهٔ اخیر</small></div></header>
+      <div class="body" style="justify-content:flex-start"><div class="au-bars" id="bars"></div></div></article>
+
+    <article class="rk-card rk-cell s7"><header class="rk-cell-head"><div class="t"><b>فایل‌های پیدا‌شده</b><small id="fCount"></small></div></header>
+      <div class="body" style="justify-content:flex-start">
+        <label class="au-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="جست‌وجو در نام، برچسب یا مشتری…"></label>
+        <ul class="au-files" id="files"></ul></div></article>
+
+    <article class="rk-card rk-cell s5"><header class="rk-cell-head"><div class="t"><b>گزارش اجرا</b><small>زنده</small></div></header>
+      <div class="body" style="justify-content:flex-start"><div class="au-log" id="log"></div></div></article>
+  </section>
+</main>
+
+<div class="au-toast" id="toast"></div>
+
+<script type="module">
+import { register, t, num } from "../kit/i18n.js";
+import { shell, icon } from "../kit/layout.js";
+import { DASH_NAV, DASH_TABS } from "../kit/dash.js";
+import { brandScope, brand, setBrand, applyBrand, superAdmin } from "../kit/branding.js";
+
+register({ fa: { "au.brand": "رسا خودکار" }, ar: { "au.brand": "رسا أوتوماتيك" }, en: { "au.brand": "Rasa Auto" } });
+shell({ active: "automation", nav: DASH_NAV, tabs: DASH_TABS, home: "index.html" });
+
+const $ = (s) => document.querySelector(s);
+const P = (n) => num(n);
+
+/* ---------------- the six rules ---------------- */
+const RULES = [
+  { id: "sort", ic: "layers", n: "مرتب‌سازی دانلودها", s: "به پوشهٔ سال / ماه / نوع", on: true, runs: 1842, last: "۳ دقیقه پیش", tag: ["فایل", "پوشه"] },
+  { id: "dup", ic: "shield", n: "حذف فایل تکراری", s: "هش محتوا، نه نام", on: true, runs: 268, last: "۲۱ دقیقه پیش", tag: ["امن", "بکاپ"] },
+  { id: "rename", ic: "edit", n: "تغییر نام دسته‌ای", s: "الگوی «تاریخ_مشتری_نوع»", on: true, runs: 941, last: "۱ ساعت پیش", tag: ["الگو"] },
+  { id: "index", ic: "search", n: "ایندکس اسناد", s: "متن PDF و Word برای جست‌وجو", on: true, runs: 3120, last: "همین حالا", tag: ["OCR", "متن"] },
+  { id: "backup", ic: "download", n: "پشتیبان شبانه", s: "ساعت ۲ بامداد، سه نسخه", on: true, runs: 96, last: "دیشب ۰۲:۰۰", tag: ["بکاپ"] },
+  { id: "shred", ic: "lock", n: "امحای امن", s: "فقط با تأیید دو مرحله‌ای", on: false, runs: 0, last: "هرگز", tag: ["حساس"] },
+];
+let active = RULES.filter((r) => r.on).length;
+
+const rulesEl = $("#rules");
+const drawRules = () => {
+  rulesEl.innerHTML = RULES.map((r, i) => `<article class="au-rule">
+    <div class="top"><span class="ic">${icon(r.ic)}</span>
+      <span class="id"><b>${r.n}</b><small>${r.s}</small></span>
+      <button type="button" class="sw" role="switch" aria-pressed="${r.on}" data-i="${i}" aria-label="${r.n}"></button></div>
+    <div class="meta">${r.tag.map((x) => `<span>${x}</span>`).join("")}<span>${P(r.runs)} اجرا</span></div>
+    <div class="last">آخرین اجرا: ${r.last}</div></article>`).join("");
+  $("#nRules").textContent = P(active);
+};
+drawRules();
+rulesEl.addEventListener("click", (e) => {
+  const b = e.target.closest(".sw"); if (!b) return;
+  const r = RULES[+b.dataset.i];
+  r.on = !r.on; active += r.on ? 1 : -1;
+  drawRules();
+  toast(r.on ? `«${r.n}» روشن شد` : `«${r.n}» خاموش شد`);
+  push(r.on ? "ok" : "warn", r.on ? `قاعدهٔ «${r.n}» فعال شد` : `قاعدهٔ «${r.n}» متوقف شد`);
+});
+
+/* ---------------- headline numbers ---------------- */
+$("#nFiles").textContent = P(RULES.reduce((a, r) => a + r.runs, 0));
+$("#nSaved").textContent = P(37);
+$("#nDup").textContent = P(268);
+$("#nRules").textContent = P(active);
+
+/* ---------------- hours saved ---------------- */
+const WEEKS = [["هفته ۱", 4.5], ["هفته ۲", 6], ["هفته ۳", 5.2], ["هفته ۴", 8.4], ["هفته ۵", 7.1], ["این هفته", 9.3]];
+const max = Math.max(...WEEKS.map((w) => w[1]));
+$("#bars").innerHTML = WEEKS.map(([l, v]) => `<div class="b" title="${l}: ${P(v)} ساعت">
+  <b class="num">${P(v)}</b><i style="block-size:${(v / max) * 100}%"></i><small>${l}</small></div>`).join("");
+
+/* ---------------- found files ---------------- */
+const FILES = [
+  { n: "gharardad-1405-03-12.pdf", c: "املاک رسا · قرارداد", k: "pdf", s: "۲٫۴ مگابایت", d: "۳ دقیقه پیش" },
+  { n: "factor-8421.pdf", c: "فروشگاه رسا · فاکتور", k: "pdf", s: "۱۸۴ کیلوبایت", d: "۲۱ دقیقه پیش" },
+  { n: "salon-report-farvardin.xlsx", c: "سالن ماهرخ · گزارش", k: "doc", s: "۹۲۰ کیلوبایت", d: "۱ ساعت پیش" },
+  { n: "clinic-lab-ahmadi.jpg", c: "کلینیک مهر · آزمایش", k: "img", s: "۱٫۱ مگابایت", d: "۲ ساعت پیش" },
+  { n: "catalog-autumn-v3.pdf", c: "رسا کیت · کاتالوگ", k: "pdf", s: "۸٫۶ مگابایت", d: "۳ ساعت پیش" },
+  { n: "contract-rasa-studio.docx", c: "رسا استودیو · قرارداد", k: "doc", s: "۲۴۰ کیلوبایت", d: "دیروز" },
+  { n: "school-attendance.xlsx", c: "مدرسه رسا · حضور", k: "doc", s: "۴۱۰ کیلوبایت", d: "دیروز" },
+  { n: "agent-flow.png", c: "رسا ایجنت · نمودار", k: "img", s: "۷۶۰ کیلوبایت", d: "۲ روز پیش" },
+  { n: "backup-2026-12-10.zip", c: "پشتیبان · آرشیو", k: "zip", s: "۲٫۱ گیگابایت", d: "۲ روز پیش" },
+  { n: "lead-list-tehran.csv", c: "فروش · لید", k: "doc", s: "۹۸ کیلوبایت", d: "۳ روز پیش" },
+];
+const filesEl = $("#files");
+function drawFiles(q = "") {
+  const s = q.trim().toLowerCase();
+  const list = FILES.filter((f) => !s || (f.n + " " + f.c).toLowerCase().includes(s));
+  $("#fCount").textContent = `${P(list.length)} از ${P(FILES.length)} فایل`;
+  filesEl.innerHTML = list.length ? list.map((f) => `<li class="au-file">
+    <span class="ext ${f.k}">${f.n.split(".").pop()}</span>
+    <span class="tx"><b>${f.n}</b><small>${f.c}</small></span>
+    <span class="mt">${f.d}</span></li>`).join("") : `<li class="au-empty">چیزی پیدا نشد</li>`;
+}
+drawFiles();
+$("#q").addEventListener("input", (e) => drawFiles(e.target.value));
+
+/* ---------------- run log ---------------- */
+const logEl = $("#log");
+const LOG = [
+  ["ok", "ایندکس ۱۴ سند جدید کامل شد"],
+  ["ok", "۱۲ فایل به پوشهٔ ۱۴۰۵/آذر منتقل شد"],
+  ["warn", "۳ فایل تکراری برای تأیید نشست"],
+  ["ok", "پشتیبان شبانه ساخته شد · ۲٫۱ گیگ"],
+  ["ok", "نام ۸ فاکتور اصلاح شد"],
+  ["warn", "یک فایل قفل بود؛ دوباره تلاش می‌شود"],
+];
+const now = new Date();
+function push(kind, text) {
+  const d = new Date();
+  const tm = `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+  LOG.unshift([kind, text, tm]);
+  drawLog();
+}
+function drawLog() {
+  logEl.innerHTML = LOG.slice(0, 12).map(([k, x, tm], i) => `<div class="au-ev ${k}">
+    <span class="dot"></span><span class="tx">${x}</span><span class="tm">${tm ?? "الان"}</span></div>`).join("");
+}
+LOG.forEach((x, i) => (x[2] = `${String((now.getHours() - i + 24) % 24).padStart(2, "0")}:${String((now.getMinutes() - i * 7 + 60) % 60).padStart(2, "0")}`));
+drawLog();
+
+/* a rule fires every few seconds, so the room feels alive */
+const TICKS = [
+  "ایندکس: ۲ سند تازه اضافه شد",
+  "مرتب‌سازی: ۵ فایل به پوشهٔ آذر رفت",
+  "تغییر نام: ۳ فاکتور استاندارد شد",
+  "پشتیبان: نسخهٔ سوم ساخته شد",
+  "حذف تکراری: ۲ فایل یکسان پیدا شد",
+];
+let ti = 0;
+setInterval(() => { if (document.hidden) return; push(ti % 4 === 3 ? "warn" : "ok", TICKS[ti++ % TICKS.length]); }, 6500);
+
+/* ---------------- toast ---------------- */
+let tmr;
+function toast(msg) {
+  const el = $("#toast");
+  el.textContent = msg; el.classList.add("on");
+  clearTimeout(tmr); tmr = setTimeout(() => el.classList.remove("on"), 2200);
+}
+
+/* ---------------- branding ---------------- */
+brandScope("automation");
+if (!brand().name) setBrand({ name: "رسا خودکار", tagline: "قواعد فایل و بهره‌وری", mark: "خ" });
+applyBrand();
+try { const m = JSON.parse(localStorage.getItem("rkThemeCfg") || "{}").mode; document.documentElement.dataset.theme = m === "light" || m === "dark" ? m : "dark"; } catch { document.documentElement.dataset.theme = "dark"; }
+superAdmin({ page: "خودکارسازی" });
+</script>
+</body>
+</html>

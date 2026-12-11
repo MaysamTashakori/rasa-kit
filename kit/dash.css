@@ -333,3 +333,122 @@ html.rk-thumb body{padding-bottom:0!important;overflow:hidden}
 .rk-dash .ch,.rk-drawer .ch{direction:ltr}
 .rk-dash .ch svg text{unicode-bidi:plaintext}
 .rk-drill-q[hidden]{display:none}
+
+/* ------------------------------------------------------------------ day rail
+   One row per person, a scrollable hour grid (130px per hour, so a 15-minute
+   visit still has room for its label), a live now line and status blocks.  */
+.rk-dayrail{--who:150px;--h:46px;--pph:130px;--cols:10;display:grid;grid-template-columns:var(--who) minmax(0,1fr);gap:0 10px;min-width:0}
+.rk-dayrail .who-col,.rk-dayrail .rail{display:flex;flex-direction:column;gap:6px;min-width:0}
+.rk-dayrail .rail{overflow-x:auto;overflow-y:hidden;padding-block-end:2px;scrollbar-width:thin;overscroll-behavior-x:contain}
+.rk-dayrail .rail::-webkit-scrollbar{height:6px}
+.rk-dayrail .rail::-webkit-scrollbar-thumb{background:color-mix(in oklch,var(--mute) 40%,transparent);border-radius:9px}
+.rk-dayrail .hd{height:16px}
+.rk-dayrail .rail .hd,.rk-dayrail .track{width:var(--w,100%);min-width:100%;flex:none}
+.rk-dayrail .hd.tk{position:relative;font-size:11.5px;font-weight:800;color:var(--mute);font-variant-numeric:tabular-nums}
+.rk-dayrail .hd.tk span{position:absolute;translate:-50% 0;white-space:nowrap}
+html[dir=rtl] .rk-dayrail .hd.tk span{translate:50% 0}
+.rk-dayrail .who{display:flex;align-items:center;gap:8px;min-width:0;height:var(--h)}
+.rk-dayrail .who .av{position:relative;display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:10px;
+  background:linear-gradient(150deg,color-mix(in oklch,var(--pri) 24%,var(--card)),color-mix(in oklch,var(--pri) 8%,var(--card)));
+  color:var(--pri);font-size:12.5px;font-weight:900;box-shadow:inset 0 0 0 1px color-mix(in oklch,var(--pri) 24%,transparent)}
+.rk-dayrail .who .nm{display:flex;flex-direction:column;min-width:0;line-height:1.35}
+.rk-dayrail .who .nm b{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk-dayrail .who .nm small{font-size:11.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.rk-dayrail .track{position:relative;height:var(--h);border-radius:12px;background:var(--bg-2);
+  box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;isolation:isolate}
+.rk-dayrail .track::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:repeating-linear-gradient(to right,transparent 0 calc(100% / var(--cols) - 1px),
+    color-mix(in oklch,var(--line) 85%,transparent) calc(100% / var(--cols) - 1px) calc(100% / var(--cols)))}
+.rk-dayrail .bk{position:absolute;top:5px;bottom:5px;display:flex;flex-direction:column;justify-content:center;gap:1px;
+  padding-inline:8px;border:0;border-radius:9px;text-align:start;overflow:hidden;cursor:pointer;font:inherit;color:var(--on-live);
+  background:var(--grad-live);box-shadow:inset 0 1px 0 color-mix(in oklch,#fff 24%,transparent),0 8px 18px -14px var(--glow);
+  transition:transform var(--t-fast) var(--ease),filter var(--t-fast),box-shadow var(--t-fast)}
+.rk-dayrail .bk::before{content:"";position:absolute;inset-block:6px;inset-inline-start:3px;width:2px;border-radius:2px;
+  background:color-mix(in oklch,#fff 60%,transparent)}
+.rk-dayrail .bk b{font-size:12px;font-weight:900;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk-dayrail .bk small{font-size:10.5px;font-weight:700;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.rk-dayrail .bk[data-w=m] small,.rk-dayrail .bk[data-w=s] small{display:none}
+.rk-dayrail .bk[data-w=s] b{font-size:11px}
+.rk-dayrail .bk[data-w=xs]{padding-inline:0;justify-content:center;align-items:center}
+.rk-dayrail .bk[data-w=xs] b,.rk-dayrail .bk[data-w=xs] small{display:none}
+.rk-dayrail .bk[data-w=xs]::before{inset-block:auto;inset-inline-start:50%;translate:-50% 0;width:5px;height:5px;border-radius:50%;
+  background:currentColor;opacity:.9}
+.rk-dayrail .bk:hover{transform:translateY(-1px);filter:brightness(1.07);box-shadow:inset 0 1px 0 color-mix(in oklch,#fff 28%,transparent),0 14px 24px -16px var(--glow)}
+.rk-dayrail .bk:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.rk-dayrail .bk.done{background:color-mix(in oklch,var(--pri) 10%,var(--card));color:var(--ink);
+  box-shadow:inset 0 0 0 1px color-mix(in oklch,var(--pri) 26%,var(--line))}
+.rk-dayrail .bk.done::before{background:color-mix(in oklch,var(--pri) 60%,transparent)}
+.rk-dayrail .bk.done small{color:var(--mute)}
+.rk-dayrail .bk.ns{background:repeating-linear-gradient(135deg,color-mix(in oklch,var(--bad) 12%,var(--card)) 0 6px,var(--card) 6px 12px);
+  color:var(--mute);box-shadow:inset 0 0 0 1px color-mix(in oklch,var(--bad) 34%,var(--line))}
+.rk-dayrail .bk.ns::before{background:color-mix(in oklch,var(--bad) 70%,transparent)}
+.rk-dayrail .bk.ghost{background:color-mix(in oklch,var(--ink) 4%,transparent);color:var(--mute);box-shadow:inset 0 0 0 1px var(--line)}
+.rk-dayrail .now{position:absolute;inset-block:-2px;width:2px;border-radius:2px;background:var(--accent);z-index:3;
+  box-shadow:0 0 0 3px color-mix(in oklch,var(--accent) 18%,transparent)}
+.rk-dayrail .now::before{content:"";position:absolute;top:-4px;inset-inline-start:-3px;width:8px;height:8px;border-radius:50%;
+  background:var(--accent);box-shadow:0 0 0 3px color-mix(in oklch,var(--accent) 22%,transparent)}
+.rk-dayrail .now::after{content:attr(data-t);position:absolute;top:-21px;inset-inline-start:50%;translate:-50% 0;
+  padding:1px 7px;border-radius:99px;background:var(--accent);color:var(--accent-ink);font-size:10.5px;font-weight:900;
+  white-space:nowrap;font-variant-numeric:tabular-nums}
+.rk-dayrail .lg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-block-start:8px;font-size:12px;color:var(--mute)}
+.rk-dayrail .lg span{display:inline-flex;align-items:center;gap:6px}
+.rk-dayrail .lg i{width:12px;height:8px;border-radius:3px;background:var(--grad-live)}
+.rk-dayrail .lg i.done{background:color-mix(in oklch,var(--pri) 18%,var(--card));box-shadow:inset 0 0 0 1px color-mix(in oklch,var(--pri) 30%,var(--line))}
+.rk-dayrail .lg i.ns{background:repeating-linear-gradient(135deg,color-mix(in oklch,var(--bad) 22%,var(--card)) 0 3px,var(--card) 3px 6px);box-shadow:inset 0 0 0 1px color-mix(in oklch,var(--bad) 30%,var(--line))}
+@media (max-width:760px){
+  .rk-dayrail{--who:96px;--h:42px;--pph:110px}
+  .rk-dayrail .bk b{font-size:11px}
+  .rk-dayrail .bk small{display:none}
+  .rk-dayrail .who .nm small{display:none}
+}
+
+/* ------------------------------------------------------------------ list rows
+   A quiet list: avatar, title, subtitle, a right-hand figure.  <ul class="rk-list">  */
+.rk-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;min-width:0;width:100%}
+.rk-list>li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 10px;
+  border-radius:12px;cursor:pointer;outline:none;
+  transition:background var(--t-fast) var(--ease),box-shadow var(--t-fast) var(--ease),transform var(--t-fast) var(--ease)}
+.rk-list>li:hover,.rk-list>li:focus-visible{background:var(--bg-2);box-shadow:inset 0 0 0 1px var(--line)}
+.rk-list>li:active{transform:scale(.995)}
+.rk-list .av{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:11px;
+  background:color-mix(in oklch,var(--pri) 12%,transparent);color:var(--pri);font-size:13px;font-weight:900;overflow:hidden}
+.rk-list .av .rk-ic{width:16px;height:16px}
+.rk-list .tx{display:flex;flex-direction:column;min-width:0;line-height:1.45}
+.rk-list .tx b{font-size:13.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk-list .tx small{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk-list .mt{display:flex;flex-direction:column;align-items:flex-end;gap:1px;text-align:end;white-space:nowrap}
+.rk-list .mt b{font-size:13px;font-weight:900;font-variant-numeric:tabular-nums}
+.rk-list .mt small{font-size:11.5px;color:var(--mute);font-weight:700}
+.rk-list .mt .up{color:var(--ok)}
+.rk-list .mt .down{color:var(--bad)}
+.rk-list>li.is-bad .av{background:color-mix(in oklch,var(--bad) 14%,transparent);color:var(--bad)}
+.rk-list>li.is-warn .av{background:color-mix(in oklch,var(--warn) 16%,transparent);color:var(--warn)}
+.rk-list>li.is-ok .av{background:color-mix(in oklch,var(--ok) 14%,transparent);color:var(--ok)}
+
+/* ------------------------------------------------------------------ dossier
+   One record on a card: identity, a field grid and tags.  <article class="rk-dossier">  */
+.rk-dossier{display:grid;gap:12px;padding:14px;border-radius:var(--r-card);border:1px solid var(--line);
+  background:var(--card);min-width:0;transition:border-color var(--t-fast),box-shadow var(--t-fast)}
+.rk-dossier:hover{border-color:color-mix(in oklch,var(--pri) 34%,var(--line));box-shadow:0 18px 40px -34px #000}
+.rk-dossier .hd{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}
+.rk-dossier .av{position:relative;display:grid;place-items:center;width:46px;height:46px;border-radius:15px;
+  background:var(--grad-live);color:var(--on-live);font-size:16px;font-weight:900;box-shadow:0 10px 22px -18px var(--glow)}
+.rk-dossier .av .bg{position:absolute;inset-block-end:-5px;inset-inline-end:-5px;min-width:20px;height:20px;padding-inline:5px;
+  border-radius:10px;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font-size:10.5px;
+  font-weight:900;border:2px solid var(--card);font-style:normal}
+.rk-dossier .id{display:grid;gap:1px;min-width:0;line-height:1.4}
+.rk-dossier .id b{font-size:15px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk-dossier .id small{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk-dossier .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:6px}
+.rk-dossier .kv div{display:grid;gap:1px;padding:7px 9px;border-radius:10px;background:var(--bg-2);box-shadow:inset 0 0 0 1px var(--line)}
+.rk-dossier .kv small{font-size:11px;color:var(--mute);font-weight:700}
+.rk-dossier .kv b{font-size:13px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk-dossier .tags{display:flex;flex-wrap:wrap;gap:5px}
+.rk-dossier .acts{display:flex;gap:5px}
+.rk-dossier .acts .rk-btn{height:32px;padding-inline:11px;font-size:12.5px}
+@media (max-width:560px){.rk-dossier .hd{grid-template-columns:auto minmax(0,1fr)}.rk-dossier .acts{grid-column:1 / -1}}
+
+/* the bento keeps every card inside its own column, whatever the content */
+.rk-dash-bento>*{min-width:0;width:100%}
+/* rows size to their content; never stretch a short card to fill a tall neighbour */
+.rk-dash-bento{align-content:start}

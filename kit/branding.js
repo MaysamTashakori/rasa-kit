@@ -12,7 +12,15 @@ import { themeReveal } from "./motion.js";
 import { icon } from "./layout.js";
 import { applyTheme, setTheme, themeCfg, resetTheme, downloadThemeCss, THEME_PRESETS, ACCENT_PRESETS } from "./theme.js";
 
-const KEY = "rkBrand", LOCK = "rkAdminLock";
+let KEY = "rkBrand";
+const LOCK = "rkAdminLock";
+
+/**
+ * One saved brand per section, so a salon and a clinic on the same device keep their own identity.
+ * Call it before brand() / applyBrand() / superAdmin(); "" goes back to the shared key.
+ *   brandScope("clinic")  →  localStorage "rkBrand:clinic"
+ */
+export function brandScope(scope = "") { KEY = scope ? "rkBrand:" + scope : "rkBrand"; }
 const html = document.documentElement;
 
 /** the 15 palettes the dock offers, with the two brand colours shown in the picker */

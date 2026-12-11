@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-palette="kerman">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دستیار مشاور املاک · رسا کیت</title>
+<meta name="description" content="دستیار مشاور املاک · رسا کیت">
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="../kit/rasa.css">
+<link rel="stylesheet" href="../kit/dash.css">
+<script src="../vendor/echarts.min.js" defer></script>
+<style>
+  .re-sep{opacity:.55}
+  .re-note{font-size:12px;color:var(--mute);text-align:center;margin:0;line-height:1.5}
+  .re-price-top{display:flex;justify-content:center;align-items:baseline;gap:6px;text-align:center}
+  .re-price-top b{font-size:clamp(21px,2.5vw,29px);line-height:1.2;letter-spacing:-.01em}
+  .re-price-d{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--mute)}
+  .re-price-d b{color:var(--pri);font-weight:900}
+  .re-price .ch{margin-block:2px}
+  .re-trio .rk-stat b{font-size:18px}
+  [data-cell=hoods] .rk-rank .v{font-size:12px;font-weight:800;color:var(--mute)}
+  [data-cell=hoods] .rk-rank .nm small{font-size:12px}
+  @media (max-width:560px){.re-price-top b{font-size:22px}}
+</style>
+</head>
+<body>
+<main class="rk-main rk-dash" data-dash>
+  <header class="rk-page-head">
+    <div class="rk-page-title"><span class="rk-title-mark"><i data-ic="home"></i></span>
+      <div><h1><span data-brand>املاک رسا</span> <span class="rk-grad" data-i18n="re.t2"></span></h1>
+        <div class="rk-dash-sub"><i class="rk-dot"></i><span data-today></span><span class="re-sep" aria-hidden="true">·</span><span data-i18n="re.scope"></span></div></div></div>
+    <div data-dash-tools></div>
+  </header>
+
+  <section class="rk-dash-kpis"><article id="kFiles"></article><article id="kVisits"></article><article id="kDeals"></article><article id="kComm"></article></section>
+
+  <section class="rk-dash-bento">
+    <article class="rk-card rk-cell s8" data-cell="funnel"><header class="rk-cell-head"><div class="t"><b data-i18n="re.funnel"></b><small data-span></small></div></header>
+      <div class="body"><div class="ch" id="cFunnel" style="--h:320px"></div></div></article>
+    <article class="rk-card rk-cell s4" data-cell="rate"><header class="rk-cell-head"><div class="t"><b data-i18n="re.conv"></b><small data-i18n="re.convSub"></small></div></header>
+      <div class="body"><div id="cRate"></div><p class="re-note" id="rateNote"></p></div></article>
+
+    <article class="rk-card rk-cell s7" data-cell="heat"><header class="rk-cell-head"><div class="t"><b data-i18n="re.heat"></b><small data-span></small></div></header>
+      <div class="body"><div class="ch" id="cHeat" style="--h:300px"></div></div></article>
+    <article class="rk-card rk-cell s5" data-cell="hoods"><header class="rk-cell-head"><div class="t"><b data-i18n="re.hoods"></b><small data-i18n="re.hoodsSub"></small></div></header>
+      <div class="body" style="justify-content:flex-start"><ol id="hoods"></ol></div></article>
+
+    <article class="rk-card rk-cell s7" data-cell="agent"><header class="rk-cell-head"><div class="t"><b data-i18n="re.agent"></b><small><i class="rk-dot"></i> <span data-i18n="d.live"></span></small></div></header>
+      <div class="body" style="justify-content:flex-start"><div id="agentGoal"></div><div class="rk-trio re-trio" id="agentStats"></div><div id="agentFeed"></div></div></article>
+    <article class="rk-card rk-cell s5" data-cell="hot"><header class="rk-cell-head"><div class="t"><b data-i18n="re.hot"></b><small data-i18n="re.hotSub"></small></div></header>
+      <div class="body" style="justify-content:flex-start"><div id="hot"></div></div></article>
+
+    <article class="rk-card rk-cell s8" data-cell="trend"><header class="rk-cell-head"><div class="t"><b data-i18n="re.trend"></b><small data-span></small></div></header>
+      <div class="body"><div class="ch" id="cTrend" style="--h:260px"></div></div></article>
+    <article class="rk-card rk-cell s4" data-cell="price"><header class="rk-cell-head"><div class="t"><b data-i18n="re.price"></b><small data-i18n="re.priceSub"></small></div></header>
+      <div class="body re-price"><div class="re-price-top"><b class="num" id="pAvg"></b></div><div class="re-price-d" id="pDelta"></div>
+        <div class="ch" id="cPrice" style="--h:128px"></div><p class="re-note" data-i18n="re.note"></p></div></article>
+  </section>
+</main>
+
+<script type="module">
+import { register, t, num, lang, dateFmt } from "../kit/i18n.js";
+import { shell } from "../kit/layout.js";
+import { dashboard, DASH_NAV, DASH_TABS, kpi, plot, trendOpt, heatOpt, funnelOpt, ranked, healthRing, alarms, feed, feedPush, goal,
+  moneyText, pctText, person, L, gen, esc } from "../kit/dash.js";
+import { brandScope, brand, setBrand, applyBrand, superAdmin } from "../kit/branding.js";
+
+register({
+  fa: { "re.t1": "دستیار مشاور", "re.t2": "املاک", "re.scope": "تهران · ۸ محله",
+    "re.files": "فایل فعال", "re.visits": "بازدید این ماه", "re.deals": "قرارداد بسته‌شده", "re.comm": "کمیسیون",
+    "re.funnel": "قیف معامله", "re.conv": "نرخ تبدیل", "re.convSub": "لید تا قرارداد", "re.cycle": "میانگین {n} روز تا قرارداد",
+    "re.heat": "بهترین ساعت تماس", "re.hoods": "محله‌ها", "re.hoodsSub": "بر اساس ارزش فایل‌ها",
+    "re.hot": "لیدهای داغ", "re.hotSub": "نیاز فوری · امتیاز بالا", "re.agent": "دستیار ایجنت", "re.goal": "هدف کمیسیون ماه",
+    "re.trend": "بازدید و قرارداد", "re.price": "میانگین قیمت هر متر", "re.priceSub": "این ماه", "re.note": "میانگین وزنی محله‌ها", "re.vs": "نسبت به ماه قبل",
+    "re.listings": "فایل‌ها", "re.leads": "لیدها",
+    "re.f1": "تماس", "re.f2": "بازدید", "re.f3": "مذاکره", "re.f4": "پیش‌نویس", "re.f5": "قرارداد",
+    "re.w.0": "شنبه", "re.w.1": "یکشنبه", "re.w.2": "دوشنبه", "re.w.3": "سه‌شنبه", "re.w.4": "چهارشنبه", "re.w.5": "پنجشنبه", "re.w.6": "جمعه",
+    "re.s.active": "فعال", "re.s.res": "رزرو", "re.s.sold": "معامله شد", "re.s.exp": "منقضی",
+    "re.v.done": "انجام شد", "re.v.next": "پیش رو", "re.v.cancel": "لغو شد",
+    "re.need.buy": "خرید", "re.need.sell": "فروش", "re.need.rent": "رهن و اجاره",
+    "re.co.code": "کد", "re.co.title": "ملک", "re.co.hood": "محله", "re.co.size": "متراژ", "re.co.price": "قیمت", "re.co.agent": "مشاور",
+    "re.co.state": "وضعیت", "re.co.at": "تاریخ", "re.co.name": "متقاضی", "re.co.need": "نیاز", "re.co.budget": "بودجه", "re.co.score": "امتیاز",
+    "re.co.time": "زمان", "re.co.file": "فایل", "re.filesN": "{n} فایل", "re.perM": "میلیون/متر", "re.col.count": "تعداد", "re.col.value": "مقدار",
+    "re.st.calls": "تماس امروز", "re.st.match": "تطبیق فایل", "re.st.msgs": "پیام ارسالی",
+    "re.a.call": "تماس پیگیری با {c}", "re.a.msg": "پیام واتساپ برای {c}", "re.a.match": "تطبیق فایل برای {c}",
+    "re.a.visit": "هماهنگی بازدید {c}", "re.a.send": "ارسال فایل {code} برای {c}", "re.a.draft": "پیش‌نویس قرارداد {c}",
+    "re.a.min": "{n} دقیقه", "re.a.files": "{n} فایل", "re.a.hour": "ساعت {n}",
+    "re.ok1": "بدون پیگیری عقب‌افتاده", "re.ok2": "همه لیدها پاسخ داده شد" },
+  ar: { "re.t1": "مساعد", "re.t2": "الوسيط العقاري", "re.scope": "طهران · ٨ أحياء",
+    "re.files": "ملف نشط", "re.visits": "زيارات هذا الشهر", "re.deals": "عقود مبرمة", "re.comm": "العمولة",
+    "re.funnel": "قمع الصفقة", "re.conv": "معدل التحويل", "re.convSub": "من عميل إلى عقد", "re.cycle": "بمتوسط {n} يومًا حتى العقد",
+    "re.heat": "أفضل ساعات الاتصال", "re.hoods": "الأحياء", "re.hoodsSub": "حسب قيمة الملفات",
+    "re.hot": "عملاء ساخنون", "re.hotSub": "حاجة عاجلة · درجة عالية", "re.agent": "مساعد الوكيل", "re.goal": "هدف عمولة الشهر",
+    "re.trend": "الزيارات والعقود", "re.price": "متوسط سعر المتر", "re.priceSub": "هذا الشهر", "re.note": "متوسط موزون للأحياء", "re.vs": "مقابل الشهر السابق",
+    "re.listings": "الملفات", "re.leads": "العملاء المحتملون",
+    "re.f1": "اتصال", "re.f2": "زيارة", "re.f3": "تفاوض", "re.f4": "مسودة", "re.f5": "عقد",
+    "re.w.0": "السبت", "re.w.1": "الأحد", "re.w.2": "الاثنين", "re.w.3": "الثلاثاء", "re.w.4": "الأربعاء", "re.w.5": "الخميس", "re.w.6": "الجمعة",
+    "re.s.active": "نشط", "re.s.res": "محجوز", "re.s.sold": "تم البيع", "re.s.exp": "منتهي",
+    "re.v.done": "تم", "re.v.next": "قادم", "re.v.cancel": "ملغى",
+    "re.need.buy": "شراء", "re.need.sell": "بيع", "re.need.rent": "إيجار",
+    "re.co.code": "الرمز", "re.co.title": "العقار", "re.co.hood": "الحي", "re.co.size": "المساحة", "re.co.price": "السعر", "re.co.agent": "الوسيط",
+    "re.co.state": "الحالة", "re.co.at": "التاريخ", "re.co.name": "المتقدم", "re.co.need": "الحاجة", "re.co.budget": "الميزانية", "re.co.score": "الدرجة",
+    "re.co.time": "الوقت", "re.co.file": "الملف", "re.filesN": "{n} ملف", "re.perM": "مليون/متر", "re.col.count": "العدد", "re.col.value": "القيمة",
+    "re.st.calls": "مكالمات اليوم", "re.st.match": "ملفات مطابقة", "re.st.msgs": "رسائل مرسلة",
+    "re.a.call": "مكالمة متابعة مع {c}", "re.a.msg": "رسالة واتساب إلى {c}", "re.a.match": "مطابقة ملفات لـ {c}",
+    "re.a.visit": "تنسيق زيارة {c}", "re.a.send": "إرسال الملف {code} إلى {c}", "re.a.draft": "مسودة عقد {c}",
+    "re.a.min": "{n} دقيقة", "re.a.files": "{n} ملف", "re.a.hour": "الساعة {n}",
+    "re.ok1": "لا متابعات متأخرة", "re.ok2": "تم الرد على كل العملاء" },
+  en: { "re.t1": "Real-estate", "re.t2": "assistant", "re.scope": "Tehran · 8 districts",
+    "re.files": "Active listings", "re.visits": "Viewings this month", "re.deals": "Deals closed", "re.comm": "Commission",
+    "re.funnel": "Deal funnel", "re.conv": "Conversion", "re.convSub": "lead → contract", "re.cycle": "{n} days to contract on average",
+    "re.heat": "Best call hours", "re.hoods": "Districts", "re.hoodsSub": "By listing value",
+    "re.hot": "Hot leads", "re.hotSub": "Urgent · high score", "re.agent": "Agent assistant", "re.goal": "Monthly commission goal",
+    "re.trend": "Viewings & deals", "re.price": "Average price per m²", "re.priceSub": "This month", "re.note": "Weighted district average", "re.vs": "vs last month",
+    "re.listings": "Listings", "re.leads": "Leads",
+    "re.f1": "Contact", "re.f2": "Viewing", "re.f3": "Negotiation", "re.f4": "Draft", "re.f5": "Contract",
+    "re.w.0": "Sat", "re.w.1": "Sun", "re.w.2": "Mon", "re.w.3": "Tue", "re.w.4": "Wed", "re.w.5": "Thu", "re.w.6": "Fri",
+    "re.s.active": "Active", "re.s.res": "Reserved", "re.s.sold": "Sold", "re.s.exp": "Expired",
+    "re.v.done": "Done", "re.v.next": "Upcoming", "re.v.cancel": "Cancelled",
+    "re.need.buy": "Buy", "re.need.sell": "Sell", "re.need.rent": "Rent",
+    "re.co.code": "Code", "re.co.title": "Property", "re.co.hood": "District", "re.co.size": "Size", "re.co.price": "Price", "re.co.agent": "Agent",
+    "re.co.state": "Status", "re.co.at": "Date", "re.co.name": "Applicant", "re.co.need": "Need", "re.co.budget": "Budget", "re.co.score": "Score",
+    "re.co.time": "Time", "re.co.file": "Listing", "re.filesN": "{n} listings", "re.perM": "M/m²", "re.col.count": "Count", "re.col.value": "Value",
+    "re.st.calls": "Calls today", "re.st.match": "Matched", "re.st.msgs": "Messages sent",
+    "re.a.call": "Follow-up call with {c}", "re.a.msg": "WhatsApp message to {c}", "re.a.match": "Listing match for {c}",
+    "re.a.visit": "Viewing booked with {c}", "re.a.send": "Sent listing {code} to {c}", "re.a.draft": "Draft contract for {c}",
+    "re.a.min": "{n} min", "re.a.files": "{n} files", "re.a.hour": "{n}:00",
+    "re.ok1": "No overdue follow-ups", "re.ok2": "Every lead answered" },
+});
+shell({ active: "realestate", nav: DASH_NAV, tabs: DASH_TABS, home: "index.html" });
+const $ = (s) => document.querySelector(s);
+const d = dashboard({ seed: "realestate", period: "30d", palette: "kerman" });
+
+/* Tehran districts: [names, price per m², average size, listing weight] */
+const NEIGH = [
+  [["زعفرانیه", "الزعفرانية", "Zafaraniyeh"], 245e6, 215, 1.0],
+  [["نیاوران", "نياوران", "Niavaran"], 198e6, 190, 1.1],
+  [["سعادت‌آباد", "سعادت آباد", "Saadatabad"], 142e6, 132, 1.5],
+  [["جنت‌آباد", "جنت آباد", "Jannatabad"], 108e6, 118, 1.6],
+  [["پونک", "بونك", "Punak"], 92e6, 105, 1.4],
+  [["اکباتان", "إكباتان", "Ekbatan"], 84e6, 96, 1.2],
+  [["شهرک غرب", "مدينة الغرب", "Shahrak Gharb"], 168e6, 145, 1.0],
+  [["ونک", "ونك", "Vanak"], 176e6, 128, 0.9],
+];
+const NEIGH_W = NEIGH.reduce((a, x) => a + x[3], 0);
+const TYPES = [["آپارتمان", "شقة", "Apartment"], ["برج", "برج", "Tower"], ["ویلایی", "فيلا", "Villa"], ["اداری", "مكتبي", "Office"], ["زمین", "أرض", "Land"]];
+const TYPE_W = [55, 15, 12, 12, 6];
+const AGENTS = [0, 1, 3, 5, 9, 13, 15, 17];
+const ST = { active: "ok", res: "warn", sold: "info", exp: "bad" };
+const VS = { done: "ok", next: "info", cancel: "bad" };
+const M = (fa, ar, en) => (lang() === "en" ? en : lang() === "ar" ? ar : fa);
+const m2 = () => M(" متر", " متر", " m²");
+
+const hoodPick = (g) => g.weighted(NEIGH.map((x, i) => ({ i, w: x[3] }))).i;
+const sizeOf = (g, sz) => Math.max(30, Math.round((sz * g.float(0.55, 1.55)) / 5) * 5);
+const propTitle = (ty, size) => `${L(TYPES[ty][0])} ${num(size)}${m2()}`;
+
+/* ---------- rows ---------- */
+const LS_COLS = () => [{ key: "code", label: t("re.co.code"), type: "code" }, { key: "title", label: t("re.co.title") }, { key: "hood", label: t("re.co.hood") },
+  { key: "size", label: t("re.co.size"), type: "num" }, { key: "price", label: t("re.co.price"), type: "money" }, { key: "agent", label: t("re.co.agent") },
+  { key: "state", label: t("re.co.state"), type: "status" }, { key: "at", label: t("re.co.at"), type: "date" }];
+const LD_COLS = () => [{ key: "code", label: t("re.co.code"), type: "code" }, { key: "name", label: t("re.co.name") }, { key: "need", label: t("re.co.need") },
+  { key: "hood", label: t("re.co.hood") }, { key: "budget", label: t("re.co.budget"), type: "money" }, { key: "score", label: t("re.co.score"), type: "num" },
+  { key: "at", label: t("re.co.at"), type: "date" }];
+const VS_COLS = () => [{ key: "code", label: t("re.co.code"), type: "code" }, { key: "file", label: t("re.co.file") }, { key: "client", label: t("re.co.name") },
+  { key: "hood", label: t("re.co.hood") }, { key: "agent", label: t("re.co.agent") }, { key: "state", label: t("re.co.state"), type: "status" },
+  { key: "at", label: t("re.co.time"), type: "date" }];
+
+function listRows(c, f = {}, n = 36) {
+  return c.rows("ls|" + JSON.stringify(f), n, (g) => {
+    const hi = f.hood ?? hoodPick(g), [nm, px, sz] = NEIGH[hi], ty = f.type ?? g.weighted(TYPES.map((x, i) => ({ i, w: TYPE_W[i] }))).i;
+    const size = sizeOf(g, sz), price = Math.round((px * size * g.float(0.92, 1.09)) / 1e6) * 1e6;
+    const st = f.state || g.weighted([{ k: "active", w: 56 }, { k: "res", w: 12 }, { k: "sold", w: 20 }, { k: "exp", w: 12 }]).k;
+    return { code: g.code(), title: propTitle(ty, size), hood: L(nm), size, price, agent: person(g.pick(AGENTS)),
+      state: { tone: ST[st], label: t("re.s." + st) }, at: c.at(g, f.bucket) };
+  }).sort((a, b) => b.at - a.at);
+}
+function leadRows(c, f = {}, n = 30) {
+  return c.rows("ld|" + JSON.stringify(f), n, (g) => {
+    const hi = f.hood ?? hoodPick(g), [nm, px, sz] = NEIGH[hi];
+    const stage = f.stage ?? g.weighted([{ k: 0, w: 100 }, { k: 1, w: 40 }, { k: 2, w: 18 }, { k: 3, w: 9 }, { k: 4, w: 7 }]).k;
+    const need = g.weighted([{ k: "buy", w: 55 }, { k: "rent", w: 30 }, { k: "sell", w: 15 }]).k;
+    return { code: g.code(), name: person(g.int(0, 19)), need: t("re.need." + need), hood: L(nm),
+      budget: Math.round((px * sizeOf(g, sz) * g.float(0.6, 1.5)) / 1e6) * 1e6, score: g.int(52, 98), stage, at: c.at(g, f.bucket) };
+  }).sort((a, b) => b.score - a.score);
+}
+function visitRows(c, f = {}, n = 30) {
+  return c.rows("vs|" + JSON.stringify(f), n, (g) => {
+    let at;
+    if (f.day != null) {
+      const x = new Date();
+      x.setDate(x.getDate() - ((x.getDay() + 1) % 7) + f.day - g.int(0, 3) * 7);
+      x.setHours(f.hour ?? g.int(9, 20), g.pick([0, 15, 30, 45]), 0, 0);
+      if (+x > Date.now()) x.setDate(x.getDate() - 7);
+      at = x;
+    } else at = c.at(g, f.bucket);
+    const hi = f.hood ?? hoodPick(g), ty = g.int(0, 4), st = g.chance(0.07) ? "cancel" : at > Date.now() ? "next" : "done";
+    return { code: g.code(), file: propTitle(ty, sizeOf(g, NEIGH[hi][2])), client: person(g.int(0, 19)), hood: L(NEIGH[hi][0]),
+      agent: person(g.pick(AGENTS)), state: { tone: VS[st], label: t("re.v." + st) }, at };
+  }).sort((a, b) => b.at - a.at);
+}
+
+/* ---------- drills ---------- */
+const openListings = (chip, f = {}) => d.drill({ title: t("re.listings"), chip: [].concat(chip, d.ctx.span), cols: LS_COLS(), rows: listRows(d.ctx, f), name: "listings" });
+const openLeads = (chip, f = {}) => d.drill({ title: t("re.leads"), chip: [].concat(chip, d.ctx.span), cols: LD_COLS(), rows: leadRows(d.ctx, f), name: "leads" });
+const openVisits = (chip, f = {}) => d.drill({ title: t("re.visits"), chip: [].concat(chip, d.ctx.span), cols: VS_COLS(), rows: visitRows(d.ctx, f), name: "viewings" });
+
+/* ---------- KPIs (one shared funnel base keeps every number consistent) ---------- */
+const RATIO = [1, 0.4, 0.18, 0.092, 0.067];
+const core = (c) => { const l = c.pair("leads", 24); return { l, s: RATIO.map((r) => Math.round(l.value * r)) }; };
+const AVG_COMM = 68e6;
+d.add((c) => {
+  const { l, s } = core(c), f = c.pair("files", 6.4);
+  const vSpark = l.spark.map((x) => Math.round(x * 0.4)), dSpark = l.spark.map((x) => Math.round(x * 0.067));
+  kpi($("#kFiles"), { label: t("re.files"), icon: "home", ...f, cmp: c.cmp });
+  kpi($("#kVisits"), { label: t("re.visits"), icon: "calendar", value: s[1], prev: Math.round(l.prev * 0.4), spark: vSpark, ends: l.ends, cmp: c.cmp });
+  kpi($("#kDeals"), { label: t("re.deals"), icon: "check", value: s[4], prev: Math.round(l.prev * 0.067), spark: dSpark, ends: l.ends, cmp: c.cmp });
+  kpi($("#kComm"), { label: t("re.comm"), icon: "wallet", money: true, value: s[4] * AVG_COMM, prev: Math.round(l.prev * 0.067) * AVG_COMM,
+    spark: dSpark.map((x) => x * AVG_COMM), ends: l.ends, cmp: c.cmp });
+});
+
+/* funnel: contact → viewing → negotiation → draft → contract */
+const frog = (c) => core(c).s.map((v, i) => ({ name: t("re.f" + (i + 1)), value: v }));
+const fun = plot($("#cFunnel"), () => ({}), (p) => openLeads([t("re.f" + (p.dataIndex + 1))], { stage: p.dataIndex }));
+d.add((c) => fun.set((tk) => funnelOpt(tk, frog(c))));
+d.cell($("[data-cell=funnel]"), { chart: fun, name: "deal-funnel", csv: () => ({ cols: [{ key: "name", label: t("re.funnel") }, { key: "value", label: t("re.col.count") }], rows: frog(d.ctx) }) });
+
+/* conversion ring + cycle time */
+d.add((c) => {
+  const { s } = core(c), conv = (s[4] / s[0]) * 100;
+  healthRing($("#cRate"), { value: conv, label: t("re.conv"), unit: M("٪", "٪", "%"), dec: 1, parts: [
+    { label: t("re.f1"), value: s[0], pct: 100 }, { label: t("re.f2"), value: s[1], pct: (s[1] / s[0]) * 100 },
+    { label: t("re.f3"), value: s[2], pct: (s[2] / s[0]) * 100 }, { label: t("re.f5"), value: s[4], pct: (s[4] / s[0]) * 100 }] });
+  $("#rateNote").textContent = t("re.cycle", { n: num(21 + Math.round(c.gen("cycle").float(-3, 4))) });
+});
+d.cell($("[data-cell=rate]"), { name: "conversion", csv: () => { const { s } = core(d.ctx); return { cols: [{ key: "name", label: t("re.funnel") }, { key: "value", label: t("re.col.count") }],
+  rows: s.map((v, i) => ({ name: t("re.f" + (i + 1)), value: v })) }; } });
+
+/* best call / viewing hours: hour × weekday */
+const H0 = 9, H1 = 21, HRS = Array.from({ length: H1 - H0 }, (_, i) => H0 + i);
+const heat = (c) => { const g = c.gen("heat"); return HRS.flatMap((h, x) => [0, 1, 2, 3, 4, 5, 6].map((w) => {
+  const peak = Math.exp(-((h - 11.5) ** 2) / 5.5) * 0.62 + Math.exp(-((h - 18) ** 2) / 7) * 0.92, day = [1.14, 1.02, 0.96, 0.99, 1.07, 1.16, 0.34][w];
+  return [x, w, Math.round(Math.min(100, Math.max(0, peak * day * 78 + g.float(-5, 5))))]; })); };
+const hc = plot($("#cHeat"), () => ({}), (p) => openVisits([t("re.w." + p.value[1]), t("d.hour", { h: num(HRS[p.value[0]]) })], { day: p.value[1], hour: HRS[p.value[0]] }));
+d.add((c) => hc.set((tk) => heatOpt(tk, [0, 1, 2, 3, 4, 5, 6].map((w) => t("re.w." + w)), HRS.map((h) => num(h)), heat(c), { fmt: (v) => pctText(v, 0), max: 100 })));
+d.cell($("[data-cell=heat]"), { chart: hc, name: "call-hours", csv: () => ({ cols: [{ key: "w", label: t("re.co.at") }, { key: "h", label: t("re.co.time") }, { key: "v", label: "%" }],
+  rows: heat(d.ctx).map(([x, w, v]) => ({ w: t("re.w." + w), h: HRS[x], v })) }) });
+
+/* districts ranked by total listing value */
+const hoodRows = (c) => { const g = c.gen("hoods"), total = c.pair("files", 6.4).value;
+  return NEIGH.map(([nm, px, sz, w], i) => { const cnt = Math.max(4, Math.round((total * w) / NEIGH_W * g.float(0.86, 1.14)));
+    return { name: L(nm), value: cnt * px * sz, cnt, px, i }; }).sort((a, b) => b.value - a.value); };
+d.add((c) => ranked($("#hoods"), hoodRows(c).map((x) => ({ ...x, sub: `${t("re.filesN", { n: num(x.cnt) })} · ${num(x.px / 1e6)} ${t("re.perM")}` })),
+  { fmt: moneyText, onPick: (x) => openListings([x.name], { hood: x.i }) }));
+d.cell($("[data-cell=hoods]"), { name: "districts", csv: () => ({ cols: [{ key: "name", label: t("re.co.hood") }, { key: "cnt", label: t("re.files") }, { key: "value", label: t("re.co.price") }],
+  rows: hoodRows(d.ctx) }) });
+
+/* hot leads: urgent need + high score */
+const hotRows = (c) => { const g = c.gen("hot"), pool = g.shuffle(Array.from({ length: 20 }, (_, i) => i)).slice(0, 6);
+  return pool.map((pi, i) => { const hi = g.int(0, NEIGH.length - 1), need = g.weighted([{ k: "buy", w: 60 }, { k: "rent", w: 25 }, { k: "sell", w: 15 }]).k;
+    const score = Math.max(60, [96, 93, 89, 86, 82, 78][i] - g.int(0, 2));
+    return { name: person(pi), need: t("re.need." + need), hood: L(NEIGH[hi][0]), hi, score, sev: score >= 90 ? "bad" : score >= 84 ? "warn" : "info", weight: score }; }); };
+d.add(() => {
+  const items = hotRows(d.ctx).map((x) => ({ sev: x.sev, title: x.name, sub: `${x.need} · ${x.hood}`, value: num(x.score), weight: x.weight, hi: x.hi, hood: x.hood }));
+  items.push({ sev: "ok", title: t("re.ok1") }, { sev: "ok", title: t("re.ok2") });
+  alarms($("#hot"), items, { onPick: (x) => openLeads([x.title, x.hood], { hood: x.hi }) });
+});
+d.cell($("[data-cell=hot]"), { name: "hot-leads", csv: () => ({ cols: [{ key: "name", label: t("re.co.name") }, { key: "need", label: t("re.co.need") },
+  { key: "hood", label: t("re.co.hood") }, { key: "score", label: t("re.co.score") }], rows: hotRows(d.ctx) }) });
+
+/* agent assistant: month goal, today's counters, live activity */
+const evFor = (g, at) => {
+  const hi = g.int(0, NEIGH.length - 1), who = person(g.int(0, 19)), code = g.code();
+  const k = g.weighted([{ k: "call", w: 30 }, { k: "match", w: 22 }, { k: "msg", w: 20 }, { k: "visit", w: 14 }, { k: "send", w: 8 }, { k: "draft", w: 6 }]).k;
+  const hood = L(NEIGH[hi][0]);
+  const map = {
+    call: { icon: "phone", title: t("re.a.call", { c: who }), sub: hood, value: t("re.a.min", { n: num(g.int(2, 9)) }) },
+    match: { icon: "target", title: t("re.a.match", { c: who }), sub: hood, value: t("re.a.files", { n: num(g.int(2, 5)) }) },
+    msg: { icon: "message", title: t("re.a.msg", { c: who }), sub: hood, value: t("re.a.files", { n: num(g.int(1, 3)) }) },
+    visit: { icon: "calendar", title: t("re.a.visit", { c: who }), sub: `${hood} · ${t("re.w." + g.int(0, 5))}`, value: t("re.a.hour", { n: num(g.int(10, 19)) }) },
+    send: { icon: "send", title: t("re.a.send", { code, c: who }), sub: hood, value: "" },
+    draft: { icon: "check", title: t("re.a.draft", { c: who }), sub: hood, value: t("re.a.files", { n: num(g.int(1, 2)) }) },
+  };
+  return { at, ...map[k] };
+};
+let agentEvents = [];
+const pushAgent = (ev) => { agentEvents = [ev, ...agentEvents].slice(0, 40); feedPush($("#agentFeed"), ev); };
+d.add((c) => {
+  const now = new Date(), dim = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate(), pace = now.getDate() / dim, target = 3.8e9;
+  goal($("#agentGoal"), { value: target * pace * c.gen("goal").float(0.84, 1.08), target, pace, label: t("re.goal"), fmt: moneyText });
+  const g = c.gen("today");
+  $("#agentStats").innerHTML = [[t("re.st.calls"), g.int(14, 26)], [t("re.st.match"), g.int(22, 40)], [t("re.st.msgs"), g.int(9, 18)]]
+    .map(([l, v]) => `<div class="rk-stat"><small>${esc(l)}</small><b class="num">${num(v)}</b></div>`).join("");
+  agentEvents = Array.from({ length: 6 }, (_, i) => evFor(gen("re-agent" + i), new Date(Date.now() - (i * i * 43 + 4) * 60e3)));
+  feed($("#agentFeed"), agentEvents, { max: 4 });
+});
+const fg = gen("re-live");
+d.every(12000, () => pushAgent(evFor(fg, new Date())));
+d.cell($("[data-cell=agent]"), { name: "agent-activity", csv: () => ({ cols: [{ key: "at", label: t("re.co.time") }, { key: "title", label: t("re.agent") },
+  { key: "sub", label: t("re.co.hood") }, { key: "value", label: t("re.col.value") }],
+  rows: agentEvents.map((e) => ({ at: dateFmt({ day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(e.at), title: e.title, sub: e.sub || "", value: e.value || "" })) }) });
+
+/* viewings vs contracts */
+const tr = plot($("#cTrend"), () => ({}), (p) => openVisits([d.ctx.full(p.dataIndex)], { bucket: p.dataIndex }));
+d.add((c) => { const { l } = core(c);
+  tr.set((tk) => trendOpt(tk, c, { lines: [
+    { name: t("re.visits"), data: l.spark.map((x) => Math.round(x * 0.4)), kind: "bar" },
+    { name: t("re.deals"), data: l.spark.map((x) => Math.round(x * 0.067)), kind: "line" }],
+    prev: c.series("leads", 24, { prev: true }).map((x) => Math.round(x * 0.4)) })); });
+d.cell($("[data-cell=trend]"), { chart: tr, name: "viewings-deals", csv: () => { const { l } = core(d.ctx);
+  return { cols: [{ key: "l", label: t("re.co.at") }, { key: "v", label: t("re.visits") }, { key: "d", label: t("re.deals") }],
+    rows: d.ctx.labels.map((_, i) => ({ l: d.ctx.full(i), v: Math.round(l.spark[i] * 0.4), d: Math.round(l.spark[i] * 0.067) })) }; } });
+
+/* average price per m² with a sparkline */
+const miniOpt = (tk, labels, data) => ({
+  grid: { left: 4, right: 4, top: 8, bottom: 4, containLabel: true },
+  tooltip: { trigger: "axis", backgroundColor: tk.card, borderColor: tk.line, textStyle: { color: tk.ink, fontFamily: tk.font, fontSize: 12 },
+    axisPointer: { type: "line", lineStyle: { color: tk.line } }, valueFormatter: (v) => moneyText(v) },
+  xAxis: { type: "category", inverse: document.documentElement.dir === "rtl", data: labels, boundaryGap: false,
+    axisLine: { show: false }, axisTick: { show: false }, axisLabel: { show: false } },
+  yAxis: { type: "value", show: false, scale: true },
+  series: [{ type: "line", data, smooth: 0.35, symbol: "none", lineStyle: { width: 2, color: tk.pri },
+    areaStyle: { color: tk.pri, opacity: 0.16 } }],
+});
+const pc = plot($("#cPrice"), () => ({}), (p) => openListings([d.ctx.full(p.dataIndex)], { bucket: p.dataIndex }));
+d.add((c) => {
+  const r = c.ratio("px", 145e6, 6e6), ch = ((r.value - r.prev) / Math.abs(r.prev)) * 100;
+  $("#pAvg").textContent = moneyText(r.value);
+  $("#pDelta").innerHTML = `<b>${ch >= 0 ? "▲" : "▼"} ${pctText(Math.abs(ch), 1)}</b> <small>${esc(t("re.vs"))}</small>`;
+  pc.set((tk) => miniOpt(tk, c.labels, r.spark));
+});
+d.cell($("[data-cell=price]"), { chart: pc, name: "avg-price", csv: () => ({ cols: [{ key: "l", label: t("re.co.at") }, { key: "v", label: t("re.price") }],
+  rows: d.ctx.labels.map((_, i) => ({ l: d.ctx.full(i), v: d.ctx.ratio("px", 145e6, 6e6).spark[i] })) }) });
+/* ------------------------------------------------------------------ branding */
+brandScope("realestate");
+if (!brand().name) setBrand({ name: "املاک رسا", tagline: "فایل، لید و قرارداد", mark: "ا" });
+applyBrand();
+try { const m = JSON.parse(localStorage.getItem("rkThemeCfg") || "{}").mode; document.documentElement.dataset.theme = m === "light" || m === "dark" ? m : "light"; } catch { document.documentElement.dataset.theme = "light"; }
+superAdmin({ page: t("re.t2") });
+</script>
