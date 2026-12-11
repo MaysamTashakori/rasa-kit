@@ -208,7 +208,7 @@ function agentView() {
         <div class="ac-check" id="ck"></div>
         <button class="rk-btn primary" id="saveCk" style="height:34px;margin-top:6px">ثبت کارشناسی</button>
       </div></article>
-    <article class="rk-card rk-cell s7"><header class="rk-cell-head"><div class="t"><b>تیم ایجنت این خدمت</b><small>۶ ایجنت · شرح وظیفه</small></div></header>
+    <article class="rk-card rk-cell s7"><header class="rk-cell-head"><div class="t"><b>تیم ایجنت این خدمت</b><small>۶ کارت نمونه · ویترین</small></div></header>
       <div class="body" style="justify-content:flex-start"><div class="ac-team">${TEAM.map((a, i) => `<div class="ac-agent">
         <div class="top"><span class="av">${a.n.slice(0, 1)}</span><span class="id"><b>${a.n}</b><small>${a.r}</small></span>
           <button type="button" class="sw" role="switch" aria-pressed="${a.on}" data-t="${i}" aria-label="${a.n}"></button></div>
@@ -254,7 +254,7 @@ function managerView() {
     <article class="rk-card rk-cell s5"><header class="rk-cell-head"><div class="t"><b>لاگ</b><small>همهٔ رویدادها</small></div></header>
       <div class="body" style="justify-content:flex-start"><div class="ac-log">${DB.log.length ? DB.log.map((x) => `<div class="it"><span class="d"></span><span>${x.t}</span>
         <span class="t">${x.who}</span></div>`).join("") : `<div style="padding:14px;text-align:center;color:var(--mute);font-size:12px">خالی</div>`}</div></div></article>
-    <article class="rk-card rk-cell s12"><header class="rk-cell-head"><div class="t"><b>دستیار تو · تیم ایجنت این خدمت</b><small>۶ ایجنت با شرح وظیفه</small></div></header>
+    <article class="rk-card rk-cell s12"><header class="rk-cell-head"><div class="t"><b>دستیار تو · تیم ایجنت این خدمت</b><small>۶ کارت نمونه · تیم زنده در استودیو ساخته نشده</small></div></header>
       <div class="body" style="justify-content:flex-start"><div class="ac-team">${TEAM.map((a, i) => `<div class="ac-agent">
         <div class="top"><span class="av">${a.n.slice(0, 1)}</span><span class="id"><b>${a.n}</b><small>${a.r}</small></span>
           <button type="button" class="sw" role="switch" aria-pressed="${a.on}" data-t="${i}" aria-label="${a.n}"></button></div>

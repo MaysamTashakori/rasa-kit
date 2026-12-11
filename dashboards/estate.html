@@ -159,7 +159,7 @@ const TEAM = [
   { n: "لیدساز", r: "جذب و امتیازدهی لید", on: true, trig: "لید تازه از آگهی یا سایت", in: "نام، بودجه، محله، منبع", out: "لید با امتیاز ۰–۱۰۰", guard: "بدون تماس خودکار؛ فقط پیشنهاد", sla: "۵ دقیقه", auto: true },
   { n: "تطبیق‌ده", r: "فایل مناسب را پیدا می‌کند", on: true, trig: "لید امتیاز بالای ۶۰", in: "بودجه، متراژ، محله", out: "۳ فایل + دلیل تطبیق", guard: "فقط فایل‌های فعال و آزاد", sla: "فوری", auto: true },
   { n: "هماهنگ‌کن", r: "تقویم بازدید", on: true, trig: "درخواست بازدید", in: "زمان خریدار و فروشنده", out: "بازدید ثبت‌شده + یادآوری", guard: "تأیید دو طرف", sla: "۱ ساعت", auto: true },
-  { n: "سندسنج", r: "بررسی سند و بازداشت", on: true, trig: "ورود به پیش‌نویس", in: "سند، بازداشت، کمیسیون", out: "چک‌لیست حقوقی + هشدار", guard: "تأیید حقوقی انسانی", sla: "۲۴ ساعت", auto: false },
+  { n: "سندسنج", r: "بررسی سند و بازداشت", on: true, trig: "ورود به پیش‌نویس", in: "سند، بازداشت، کمیسیون", out: "چک‌لیست حقوقی + هشدار", guard: "نمونه؛ در محصول زنده کد ندارد", sla: "۲۴ ساعت", auto: false, sample: true },
   { n: "کمیسیون‌کار", r: "محاسبه و پیگیری", on: true, trig: "ثبت قرارداد", in: "قیمت قرارداد، سهم مشاور", out: "کمیسیون + سررسید", guard: "فقط با قرارداد امضاشده", sla: "فوری", auto: true },
 ];
 const TEAM_ON = () => JSON.parse(localStorage.getItem("rkEstateTeam") || "null") || TEAM.map((a) => a.on);
@@ -260,13 +260,13 @@ function managerView() {
       <div class="body" style="justify-content:flex-start"><div class="es-log" id="log">${DB.log.length ? DB.log.map((x) => `<div class="it"><span class="d"></span>
         <span>${x.t}</span><span class="t">${x.who} · ${new Date(x.at).toLocaleTimeString("fa-IR", { hour: "2-digit", minute: "2-digit" })}</span></div>`).join("")
         : `<div style="padding:14px;text-align:center;color:var(--mute);font-size:12px">هنوز کاری ثبت نشده</div>`}</div></div></article>
-    <article class="rk-card rk-cell s12"><header class="rk-cell-head"><div class="t"><b>دستیار تو · تیم ایجنت ملک</b><small>۵ ایجنت با شرح وظیفه</small></div></header>
+    <article class="rk-card rk-cell s12"><header class="rk-cell-head"><div class="t"><b>دستیار تو · تیم ایجنت ملک</b><small>۵ کارت نمونه · تیم زندهٔ محصول ۱۳ ایجنت است</small></div></header>
       <div class="body" style="justify-content:flex-start"><div class="es-team">${TEAM.map((a, i) => `<div class="es-agent">
         <div class="top"><span class="av">${a.n.slice(0, 1)}</span><span class="id"><b>${a.n}</b><small>${a.r}</small></span>
           <button type="button" class="sw" role="switch" aria-pressed="${TEAMST[i]}" data-team="${i}" aria-label="${a.n}"></button></div>
         <dl><dt>محرک</dt><dd>${a.trig}</dd><dt>ورودی</dt><dd>${a.in}</dd><dt>خروجی</dt><dd>${a.out}</dd>
           <dt>محدودیت</dt><dd>${a.guard}</dd><dt>مهلت</dt><dd>${a.sla}</dd></dl>
-        <div class="tags"><span class="${a.auto ? "auto" : ""}">${a.auto ? "خودکار" : "با تأیید انسان"}</span><span>${TEAMST[i] ? "فعال" : "خاموش"}</span></div></div>`).join("")}</div></div></article>
+        <div class="tags"><span class="${a.auto ? "auto" : ""}">${a.auto ? "خودکار" : "با تأیید انسان"}</span>${a.sample ? "<span>نمونه، بدون کد</span>" : ""}<span>${TEAMST[i] ? "فعال" : "خاموش"}</span></div></div>`).join("")}</div></div></article>
   </section>`;
 }
 
