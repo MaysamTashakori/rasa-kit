@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark" data-palette="rasa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>راهنمای رسا · همهٔ خدمات و صفحه‌ها</title>
+<meta name="description" content="فهرست کامل خدمات رسا: هر صفحه برای چه کسی است و چه کاری انجام می‌دهد.">
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/rasa.css">
+<link rel="stylesheet" href="../kit/dash.css">
+<style>
+.hp{--gap:12px}
+.hp-hero{position:relative;overflow:clip;isolation:isolate;border-radius:var(--r-hero);padding:18px 20px;color:#fff;
+  background:var(--grad-night);border:1px solid color-mix(in oklch,#fff 12%,transparent)}
+.hp-hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.55;pointer-events:none;
+  background:radial-gradient(60% 120% at 12% 0%,color-mix(in oklch,var(--pri) 44%,transparent),transparent 62%),
+             radial-gradient(50% 110% at 92% 100%,color-mix(in oklch,var(--accent) 28%,transparent),transparent 60%)}
+.hp-hero h2{margin:6px 0 0;font-size:clamp(19px,2.4vw,26px);font-weight:900}
+.hp-hero p{margin:5px 0 0;font-size:13px;color:color-mix(in oklch,#fff 76%,transparent);max-width:48em}
+.hp-sec{display:grid;gap:8px}
+.hp-sec h3{margin:0;font-size:12px;font-weight:900;color:var(--mute);letter-spacing:.02em}
+.hp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:9px}
+@media (max-width:560px){.hp-grid{grid-template-columns:1fr}}
+.hp-card{display:grid;gap:6px;padding:12px;border-radius:13px;border:1px solid var(--line);background:var(--card);
+  text-decoration:none;color:inherit;transition:.18s}
+.hp-card:hover{border-color:color-mix(in oklch,var(--pri) 46%,var(--line));transform:translateY(-2px)}
+.hp-card .top{display:flex;align-items:center;gap:8px}
+.hp-card .av{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;flex:none;
+  background:color-mix(in oklch,var(--pri) 14%,var(--card));color:var(--pri)}
+.hp-card .av svg{width:16px;height:16px}
+.hp-card .id{display:grid;gap:0;min-width:0;line-height:1.35}
+.hp-card .id b{font-size:13px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hp-card .id small{font-size:10.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hp-card p{margin:0;font-size:11.5px;line-height:1.75;color:var(--mute);min-height:2.6em}
+.hp-card .who{display:flex;gap:4px;flex-wrap:wrap}
+.hp-card .who span{font-size:9.5px;font-weight:900;padding:2px 6px;border-radius:5px;border:1px solid var(--line);color:var(--mute)}
+.hp-card .who span.own{color:var(--ok);border-color:color-mix(in oklch,var(--ok) 40%,var(--line))}
+.hp-card .go{font-size:11px;font-weight:900;color:var(--pri)}
+.hp-note{display:grid;gap:4px;padding:10px 12px;border-radius:12px;border:1px dashed var(--line);background:var(--bg-2);
+  font-size:11.5px;line-height:1.8;color:var(--mute)}
+.hp-note b{color:var(--ink)}
+</style>
+</head>
+<body>
+<main class="rk-main rk-dash hp" data-dash>
+  <header class="rk-page-head">
+    <div class="rk-page-title"><span class="rk-title-mark"><i data-ic="book"></i></span>
+      <div><h1><span data-brand>رسا</span> <span class="rk-grad">راهنما</span></h1>
+        <div class="rk-dash-sub"><i class="rk-dot"></i><span>هر صفحه برای چه کسی است و چه کاری می‌کند</span></div></div></div>
+  </header>
+
+  <section class="hp-hero">
+    <h2>یک بسته، یک مالک</h2>
+    <p>هر خدمت برای <b>صاحب کسب‌وکار</b> ساخته شده: دستیار، ویترین و عددها مال اوست. کارمند صف کار خودش را می‌بیند و تب «پیش‌نمایش» همان چیزی است که مشتری می‌بیند.</p>
+  </section>
+
+  <div class="hp-note" style="margin-top:10px">
+    <b>وضعیت:</b> بعضی صفحه‌ها زنجیرهٔ کامل دارند (فروشگاه، ملک، خودرو) و بعضی ویترین با دادهٔ نمونه‌اند.
+    روی هر کارت، برچسب «کامل» یا «ویترین» را ببین. دادهٔ همه در همین دستگاه ذخیره می‌شود؛ سرور و پرداخت واقعی وصل نیست.
+  </div>
+
+  <div id="sections" style="display:grid;gap:14px;margin-top:12px"></div>
+</main>
+
+<script type="module">
+import { register } from "../kit/i18n.js";
+import { shell, icon } from "../kit/layout.js";
+import { DASH_NAV, DASH_TABS } from "../kit/dash.js";
+import { brandScope, brand, setBrand, applyBrand, superAdmin } from "../kit/branding.js";
+
+register({ fa: { "hp.brand": "رسا" }, ar: { "hp.brand": "رسا" }, en: { "hp.brand": "Rasa" } });
+shell({ active: "help", nav: DASH_NAV, tabs: DASH_TABS, home: "index.html" });
+
+const S = [
+  ["خدمات با زنجیرهٔ کامل", [
+    ["estate.html", "رسا ملک", "پرونده، بازدید، قرارداد", "grid", ["صاحب کسب‌وکار", "کارمند", "پیش‌نمایش مشتری"], "کامل",
+      "لید تا تسویه با گذارهای قفل‌شده؛ کمیسیون ۰٫۵٪؛ تاریخچهٔ هر لید."],
+    ["auto.html", "رسا خودرو", "آگهی تا تحویل", "target", ["صاحب کسب‌وکار", "کارشناس", "پیش‌نمایش خریدار"], "کامل",
+      "۶ ایجنت با شرح وظیفه؛ چک‌لیست کارشناسی گذار «توافق» را قفل می‌کند."],
+    ["shop.html", "فروشگاه", "سوییت شش‌بخشی", "tag", ["صاحب کسب‌وکار", "انبار", "پیش‌نمایش خریدار"], "کامل",
+      "سبد، تخفیف، مالیات، ارسال، ثبت سفارش و کاهش موجودی؛ سفارش‌ها ذخیره می‌شوند."],
+  ]],
+  ["دستیار و خودکارسازی", [
+    ["agentos.html", "اتاق فرمان ایجنت‌ها", "۱۳ ایجنت · ۵ تیم", "sparkle", ["صاحب کسب‌وکار"], "کامل",
+      "ناوگان ایجنت، صف تأیید انسانی، جریان کار، ربات‌ها و بهره‌وری."],
+    ["automation.html", "کارگاه خودکارسازی", "قواعد فایل", "zap", ["صاحب کسب‌وکار"], "کامل",
+      "شش قاعدهٔ فایل، جست‌وجوی ایندکس، زمان آزادشده و گزارش اجرا."],
+    ["scraper.html", "کارگاه اسکرپ", "۹ منبع", "download", ["صاحب کسب‌وکار", "توسعه‌دهنده"], "ویترین",
+      "روش اتصال هر منبع (MCP/API/HTML)، محدودیت نرخ، پیش‌نمایش و قواعد."],
+  ]],
+  ["بازار و نقشه", [
+    ["map.html", "رسا نقشه", "مرزهای واقعی + مسیریابی", "globe", ["صاحب کسب‌وکار", "مشتری"], "کامل",
+      "Leaflet + OpenStreetMap، ۳۱ مرز واقعی استان، مسیریابی OSRM، جریان و پخش زمان."],
+    ["market.html", "رسا سنج", "طلا، دلار، خودرو، مسکن", "chart", ["صاحب کسب‌وکار"], "ویترین",
+      "سبد بازار، حجم آگهی، هشدار قیمت و مبدل ارز (تومان/دلار/یورو/درهم/لیر)."],
+    ["car.html", "جست‌وجوی خودرو", "آگهی و قیمت منصفانه", "target", ["خریدار"], "ویترین",
+      "جست‌وجو در منابع، بازهٔ منصفانه، امتیاز معامله و متن مذاکره."],
+  ]],
+  ["صنف‌ها", [
+    ["clinic.html", "کلینیک", "نوبت و پیگیری", "plus", ["پذیرش", "پزشک"], "ویترین", "نوبت، صف، ساعت پیک، پیگیری و جریان زنده."],
+    ["salon.html", "سالن", "نوبت و بیعانه", "scissors", ["پذیرش", "آرایشگر"], "ویترین", "صندلی‌های امروز، بیعانه، غیبت و پرشدگی."],
+    ["school.html", "مدرسه", "برنامه و حضور", "book", ["معلم", "دانش‌آموز"], "ویترین", "برنامه، حضور، تکالیف و دانش‌آموزان در خطر."],
+    ["student.html", "دانش‌آموز", "مرور و آزمون", "book", ["دانش‌آموز"], "ویترین", "برنامهٔ امروز، مرور فاصله‌دار، پیشرفت و دستیار حل تمرین."],
+    ["verticals.html", "بستهٔ صنف‌ها", "۶ صنف، یک موتور", "layers", ["صاحب کسب‌وکار"], "ویترین", "خبرگزاری، هنر، ورزش، بلیط، کافه، گلخانه — با پالت و برند جدا."],
+    ["realestate.html", "املاک (نسخهٔ اول)", "داشبورد", "home", ["مشاور"], "ویترین", "نسخهٔ قبلی؛ نسخهٔ کامل در رسا ملک است."],
+  ]],
+  ["سیستم", [
+    ["process.html", "طراحی فرایندها", "حالت و گذار", "flow", ["تیم محصول"], "مرجع", "مدل فرایند ۶ خدمت: نقش، قاعده، مهلت، خودکار/دستی."],
+    ["dashboards/index.html", "گالری داشبوردها", "۱۸ صفحه", "grid", ["همه"], "فهرست", "همهٔ صفحه‌ها با پیش‌نمایش زنده."],
+    ["apps/index.html", "رسا اپس", "گالری محصول", "sparkle", ["همه"], "ویترین", "گالری افکت‌ها و محصولات."],
+  ]],
+];
+
+const el = document.querySelector("#sections");
+el.innerHTML = S.map(([title, items]) => `<section class="hp-sec">
+  <h3>${title}</h3>
+  <div class="hp-grid">${items.map(([href, name, sub, ic, who, badge, desc]) => `<a class="hp-card" href="${href}">
+    <div class="top"><span class="av">${icon(ic)}</span><span class="id"><b>${name}</b><small>${sub}</small></span></div>
+    <p>${desc}</p>
+    <div class="who">${who.map((w, i) => `<span class="${i === 0 ? "own" : ""}">${w}</span>`).join("")}<span>${badge}</span></div>
+    <span class="go">بازکردن ←</span></a>`).join("")}</div></section>`).join("");
+
+brandScope("help");
+if (!brand().name) setBrand({ name: "رسا", tagline: "راهنمای خدمات", mark: "ر" });
+applyBrand();
+try { const m = JSON.parse(localStorage.getItem("rkThemeCfg") || "{}").mode; document.documentElement.dataset.theme = m === "light" || m === "dark" ? m : "dark"; } catch { document.documentElement.dataset.theme = "dark"; }
+superAdmin({ page: "راهنما" });
+</script>
+</body>
+</html>
