@@ -62,6 +62,28 @@
 .es-toast{position:fixed;inset-block-end:20px;inset-inline-start:50%;translate:-50% 0;z-index:2000;padding:10px 14px;border-radius:99px;
   background:var(--ink);color:var(--bg);font-size:12.5px;font-weight:900;box-shadow:0 18px 40px -18px #000;opacity:0;pointer-events:none;transition:.2s}
 .es-toast.on{opacity:1;translate:-50% -6px}
+/* the owner's assistant: five agents, each with a job description */
+.es-team{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:8px}
+@media (max-width:560px){.es-team{grid-template-columns:1fr}}
+.es-agent{display:grid;gap:6px;padding:10px 11px;border-radius:12px;border:1px solid var(--line);background:var(--card);min-width:0}
+.es-agent .top{display:flex;align-items:center;gap:8px;min-width:0}
+.es-agent .av{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;flex:none;
+  background:color-mix(in oklch,var(--pri) 16%,var(--card));color:var(--pri);font-size:12px;font-weight:900}
+.es-agent .id{display:grid;gap:0;min-width:0;line-height:1.3}
+.es-agent .id b{font-size:12.5px;font-weight:900}
+.es-agent .id small{font-size:10.5px;color:var(--mute)}
+.es-agent .sw{position:relative;margin-inline-start:auto;width:36px;height:21px;border-radius:99px;border:1px solid var(--line);
+  background:var(--bg-2);cursor:pointer;flex:none;transition:.2s}
+.es-agent .sw::after{content:"";position:absolute;inset-block:2px;inset-inline-start:2px;width:15px;height:15px;border-radius:50%;
+  background:var(--mute);transition:background .2s}
+.es-agent .sw[aria-pressed=true]{background:color-mix(in oklch,var(--live-1) 28%,transparent);border-color:color-mix(in oklch,var(--live-1) 50%,var(--line))}
+.es-agent .sw[aria-pressed=true]::after{inset-inline-start:auto;inset-inline-end:2px;background:var(--live-1)}
+.es-agent dl{display:grid;grid-template-columns:56px minmax(0,1fr);gap:2px 7px;margin:0;font-size:11px;line-height:1.65}
+.es-agent dt{color:var(--mute);font-weight:900;white-space:nowrap}
+.es-agent dd{margin:0;color:var(--ink);min-width:0}
+.es-agent .tags{display:flex;gap:4px;flex-wrap:wrap}
+.es-agent .tags span{font-size:9.5px;font-weight:900;padding:2px 6px;border-radius:5px;border:1px solid var(--line);color:var(--mute)}
+.es-agent .tags span.auto{color:var(--ok);border-color:color-mix(in oklch,var(--ok) 40%,var(--line))}
 </style>
 </head>
 <body>
@@ -131,6 +153,17 @@ const TR = {
   settle: [], lost: [],
 };
 const COMM = 0.005;   /* ۰٫۵٪ کمیسیون، نصف برای مشاور */
+
+/* the owner's assistant: what each agent does, when, with what guardrail */
+const TEAM = [
+  { n: "لیدساز", r: "جذب و امتیازدهی لید", on: true, trig: "لید تازه از آگهی یا سایت", in: "نام، بودجه، محله، منبع", out: "لید با امتیاز ۰–۱۰۰", guard: "بدون تماس خودکار؛ فقط پیشنهاد", sla: "۵ دقیقه", auto: true },
+  { n: "تطبیق‌ده", r: "فایل مناسب را پیدا می‌کند", on: true, trig: "لید امتیاز بالای ۶۰", in: "بودجه، متراژ، محله", out: "۳ فایل + دلیل تطبیق", guard: "فقط فایل‌های فعال و آزاد", sla: "فوری", auto: true },
+  { n: "هماهنگ‌کن", r: "تقویم بازدید", on: true, trig: "درخواست بازدید", in: "زمان خریدار و فروشنده", out: "بازدید ثبت‌شده + یادآوری", guard: "تأیید دو طرف", sla: "۱ ساعت", auto: true },
+  { n: "سندسنج", r: "بررسی سند و بازداشت", on: true, trig: "ورود به پیش‌نویس", in: "سند، بازداشت، کمیسیون", out: "چک‌لیست حقوقی + هشدار", guard: "تأیید حقوقی انسانی", sla: "۲۴ ساعت", auto: false },
+  { n: "کمیسیون‌کار", r: "محاسبه و پیگیری", on: true, trig: "ثبت قرارداد", in: "قیمت قرارداد، سهم مشاور", out: "کمیسیون + سررسید", guard: "فقط با قرارداد امضاشده", sla: "فوری", auto: true },
+];
+const TEAM_ON = () => JSON.parse(localStorage.getItem("rkEstateTeam") || "null") || TEAM.map((a) => a.on);
+let TEAMST = TEAM_ON();
 
 /* ================= state ================= */
 const S = { role: "owner", who: "رضا امینی" };
@@ -227,6 +260,13 @@ function managerView() {
       <div class="body" style="justify-content:flex-start"><div class="es-log" id="log">${DB.log.length ? DB.log.map((x) => `<div class="it"><span class="d"></span>
         <span>${x.t}</span><span class="t">${x.who} · ${new Date(x.at).toLocaleTimeString("fa-IR", { hour: "2-digit", minute: "2-digit" })}</span></div>`).join("")
         : `<div style="padding:14px;text-align:center;color:var(--mute);font-size:12px">هنوز کاری ثبت نشده</div>`}</div></div></article>
+    <article class="rk-card rk-cell s12"><header class="rk-cell-head"><div class="t"><b>دستیار تو · تیم ایجنت ملک</b><small>۵ ایجنت با شرح وظیفه</small></div></header>
+      <div class="body" style="justify-content:flex-start"><div class="es-team">${TEAM.map((a, i) => `<div class="es-agent">
+        <div class="top"><span class="av">${a.n.slice(0, 1)}</span><span class="id"><b>${a.n}</b><small>${a.r}</small></span>
+          <button type="button" class="sw" role="switch" aria-pressed="${TEAMST[i]}" data-team="${i}" aria-label="${a.n}"></button></div>
+        <dl><dt>محرک</dt><dd>${a.trig}</dd><dt>ورودی</dt><dd>${a.in}</dd><dt>خروجی</dt><dd>${a.out}</dd>
+          <dt>محدودیت</dt><dd>${a.guard}</dd><dt>مهلت</dt><dd>${a.sla}</dd></dl>
+        <div class="tags"><span class="${a.auto ? "auto" : ""}">${a.auto ? "خودکار" : "با تأیید انسان"}</span><span>${TEAMST[i] ? "فعال" : "خاموش"}</span></div></div>`).join("")}</div></div></article>
   </section>`;
 }
 
@@ -273,6 +313,14 @@ $("#view").addEventListener("click", (e) => {
     const id = DB.visits.length + 1;
     DB.visits.push({ id, lead: 0, file: rq.dataset.visitReq, at: Date.now() + 864e5 * 2, result: "در انتظار" });
     log(`درخواست بازدید مشتری برای ${rq.dataset.visitReq}`); save(); draw(); toast("درخواست بازدید ثبت شد · تا ۲۴ ساعت تماس"); return;
+  }
+  const t = e.target.closest("[data-team]");
+  if (t) {
+    const i = +t.dataset.team;
+    TEAMST[i] = !TEAMST[i];
+    try { localStorage.setItem("rkEstateTeam", JSON.stringify(TEAMST)); } catch {}
+    log(`ایجنت «${TEAM[i].n}» ${TEAMST[i] ? "روشن" : "خاموش"} شد`);
+    draw(); toast(TEAMST[i] ? `«${TEAM[i].n}» روشن شد` : `«${TEAM[i].n}» خاموش شد`); return;
   }
   if (e.target.closest("#addLead")) {
     const name = $("#nName").value.trim(), phone = $("#nPhone").value.trim();
