@@ -68,7 +68,7 @@ register({
     "d.g.dash": "داشبوردها", "d.g.kit": "کیت", "d.nav.gallery": "همه داشبوردها", "d.nav.analytics": "تحلیل وب", "d.nav.sales": "فروش", "d.nav.crm": "مشتریان",
     "d.nav.finance": "مالی", "d.nav.salon": "سالن", "d.nav.observatory": "رصدخانه", "d.nav.kit": "صفحه اصلی کیت",
     "d.nav.shop": "فروشگاه", "d.nav.clinic": "مطب", "d.nav.realestate": "املاک", "d.nav.school": "آموزش", "d.nav.agentos": "ایجنت‌ها", "d.nav.automation": "خودکارسازی",
-    "d.nav.car": "خودرو", "d.nav.market": "بازار", "d.nav.student": "دانش‌آموز", "d.nav.map": "نقشه", "d.nav.scraper": "اسکرپ", "d.nav.verticals": "صنف‌ها",
+    "d.nav.car": "خودرو", "d.nav.market": "بازار", "d.nav.student": "دانش‌آموز", "d.nav.map": "نقشه", "d.nav.scraper": "اسکرپ", "d.nav.verticals": "صنف‌ها", "d.nav.process": "فرایندها",
     "d.st.ok": "سالم", "d.st.warn": "پیگیری", "d.st.bad": "هشدار", "d.st.info": "در جریان",
   },
   ar: {
@@ -82,7 +82,7 @@ register({
     "d.g.dash": "لوحات القيادة", "d.g.kit": "الطقم", "d.nav.gallery": "كل اللوحات", "d.nav.analytics": "تحليلات الويب", "d.nav.sales": "المبيعات", "d.nav.crm": "العملاء",
     "d.nav.finance": "المالية", "d.nav.salon": "الصالون", "d.nav.observatory": "المرصد", "d.nav.kit": "الصفحة الرئيسية",
     "d.nav.shop": "المتجر", "d.nav.clinic": "العيادة", "d.nav.realestate": "العقارات", "d.nav.school": "التعليم", "d.nav.agentos": "الإيجنت", "d.nav.automation": "الأتمتة",
-    "d.nav.car": "السيارات", "d.nav.market": "السوق", "d.nav.student": "الطالب", "d.nav.map": "الخريطة", "d.nav.scraper": "الاستخراج", "d.nav.verticals": "القطاعات",
+    "d.nav.car": "السيارات", "d.nav.market": "السوق", "d.nav.student": "الطالب", "d.nav.map": "الخريطة", "d.nav.scraper": "الاستخراج", "d.nav.verticals": "القطاعات", "d.nav.process": "العمليات",
     "d.st.ok": "سليم", "d.st.warn": "متابعة", "d.st.bad": "تنبيه", "d.st.info": "قيد التنفيذ",
   },
   en: {
@@ -96,7 +96,7 @@ register({
     "d.g.dash": "Dashboards", "d.g.kit": "Kit", "d.nav.gallery": "All dashboards", "d.nav.analytics": "Web analytics", "d.nav.sales": "Sales", "d.nav.crm": "Customers",
     "d.nav.finance": "Finance", "d.nav.salon": "Salon", "d.nav.observatory": "Observatory", "d.nav.kit": "Kit home",
     "d.nav.shop": "Shop", "d.nav.clinic": "Clinic", "d.nav.realestate": "Real estate", "d.nav.school": "School", "d.nav.agentos": "Agents", "d.nav.automation": "Automation",
-    "d.nav.car": "Cars", "d.nav.market": "Market", "d.nav.student": "Student", "d.nav.map": "Map", "d.nav.scraper": "Scraper", "d.nav.verticals": "Verticals",
+    "d.nav.car": "Cars", "d.nav.market": "Market", "d.nav.student": "Student", "d.nav.map": "Map", "d.nav.scraper": "Scraper", "d.nav.verticals": "Verticals", "d.nav.process": "Processes",
     "d.st.ok": "Healthy", "d.st.warn": "Follow up", "d.st.bad": "Alert", "d.st.info": "In progress",
   },
 });
@@ -122,6 +122,7 @@ export const DASH_NAV = [
     { id: "map", key: "d.nav.map", ic: "globe", href: "map.html" },
     { id: "scraper", key: "d.nav.scraper", ic: "download", href: "scraper.html" },
     { id: "verticals", key: "d.nav.verticals", ic: "layers", href: "verticals.html" },
+    { id: "process", key: "d.nav.process", ic: "flow", href: "process.html" },
     { id: "observatory", key: "d.nav.observatory", ic: "globe", href: "observatory.html" }] },
   { group: "d.g.kit", items: [{ id: "kit", key: "d.nav.kit", ic: "home", href: "../index.html" }] },
 ];

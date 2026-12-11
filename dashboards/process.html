@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark" data-palette="rasa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>طراحی فرایندها · رسا</title>
+<meta name="description" content="مدل فرایند هر خدمت: حالت‌ها، گذارها، نقش، قاعده، مهلت و خودکارسازی — یک مرجع قابل بازبینی.">
+<link rel="icon" href="../brand/rasa-symbol-light.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../kit/rasa.css">
+<link rel="stylesheet" href="../kit/dash.css">
+<style>
+.pr{--gap:12px}
+.pr-note{display:grid;gap:4px;padding:10px 12px;border-radius:12px;border:1px dashed var(--line);background:var(--bg-2);
+  font-size:11.5px;line-height:1.8;color:var(--mute)}
+.pr-note b{color:var(--ink)}
+.pr-tabs{display:flex;gap:4px;overflow:auto;scrollbar-width:none;padding:4px;border-radius:14px;border:1px solid var(--line);background:var(--bg-2)}
+.pr-tabs::-webkit-scrollbar{display:none}
+.pr-tabs button{flex:none;height:34px;padding-inline:12px;border:0;border-radius:10px;background:none;color:var(--mute);
+  font:inherit;font-size:12px;font-weight:900;cursor:pointer;white-space:nowrap}
+.pr-tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 10px -6px #0006}
+
+/* the flow rail */
+.pr-flow{display:flex;gap:0;overflow-x:auto;padding:6px 2px 10px;scrollbar-width:thin}
+.pr-state{position:relative;flex:none;display:grid;gap:2px;justify-items:center;min-width:112px;padding:10px 8px;border-radius:12px;
+  border:1px solid var(--line);background:var(--card);cursor:pointer;transition:.18s}
+.pr-state:hover{border-color:color-mix(in oklch,var(--pri) 44%,var(--line))}
+.pr-state[aria-pressed=true]{border-color:var(--pri);background:color-mix(in oklch,var(--pri) 12%,var(--card));box-shadow:0 0 0 3px color-mix(in oklch,var(--pri) 14%,transparent)}
+.pr-state b{font-size:12px;font-weight:900;text-align:center;line-height:1.3}
+.pr-state small{font-size:9.5px;font-weight:800;color:var(--mute)}
+.pr-state i{width:7px;height:7px;border-radius:50%;background:var(--mute)}
+.pr-state[data-k=start] i{background:var(--pri)}
+.pr-state[data-k=end] i{background:var(--ok)}
+.pr-state[data-k=bad] i{background:var(--bad)}
+.pr-state[data-k=wait] i{background:var(--warn)}
+.pr-arrow{flex:none;display:grid;place-items:center;width:26px;color:var(--mute);font-size:14px}
+
+/* transitions */
+.pr-tb{width:100%;border-collapse:collapse;font-size:11.5px;min-width:640px}
+.pr-tb th{position:sticky;top:0;background:var(--bg-2);color:var(--mute);font-size:10px;font-weight:900;text-align:start;
+  padding:7px 9px;border-block-end:1px solid var(--line);white-space:nowrap}
+.pr-tb td{padding:7px 9px;border-block-end:1px solid color-mix(in oklch,var(--line) 60%,transparent);white-space:nowrap}
+.pr-tb tr.on{background:color-mix(in oklch,var(--pri) 8%,transparent)}
+.pr-tb tr:last-child td{border-block-end:0}
+.pr-tw{overflow-x:auto;border-radius:11px;border:1px solid var(--line);background:var(--card)}
+.tag{display:inline-flex;align-items:center;height:20px;padding-inline:7px;border-radius:5px;font-size:9.5px;font-weight:900}
+.tag.sys{background:color-mix(in oklch,var(--pri) 14%,transparent);color:var(--pri)}
+.tag.staff{background:color-mix(in oklch,var(--live-1) 16%,transparent);color:var(--live-1)}
+.tag.client{background:color-mix(in oklch,var(--accent) 20%,transparent);color:var(--accent)}
+.tag.auto{background:color-mix(in oklch,var(--ok) 16%,transparent);color:var(--ok)}
+.tag.man{background:color-mix(in oklch,var(--mute) 16%,transparent);color:var(--mute)}
+.pr-kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px}
+.pr-kv div{padding:8px 10px;border-radius:10px;background:var(--bg-2);border:1px solid var(--line)}
+.pr-kv small{display:block;font-size:10px;color:var(--mute);font-weight:800}
+.pr-kv b{font-size:12.5px;font-weight:900}
+</style>
+</head>
+<body>
+<main class="rk-main rk-dash pr" data-dash>
+  <header class="rk-page-head">
+    <div class="rk-page-title"><span class="rk-title-mark"><i data-ic="flow"></i></span>
+      <div><h1><span data-brand>رسا</span> <span class="rk-grad">طراحی فرایندها</span></h1>
+        <div class="rk-dash-sub"><i class="rk-dot"></i><span>حالت‌ها، گذارها، نقش، قاعده و مهلت — نه حدس</span></div></div></div>
+  </header>
+
+  <div class="pr-note">
+    <b>این صفحه مرجع است، نه دمو.</b> هر گذار یک قاعده دارد: چه کسی می‌تواند، با چه شرطی، در چه مهلتی.
+    کد باید فقط همین گذارها را اجازه بدهد؛ هر تغییر در فرایند اول اینجا اصلاح می‌شود، بعد در کد.
+  </div>
+
+  <nav class="pr-tabs" id="tabs" role="tablist"></nav>
+
+  <section class="rk-card rk-cell" style="margin-top:10px">
+    <header class="rk-cell-head"><div class="t"><b id="pName"></b><small id="pMeta"></small></div></header>
+    <div class="body" style="justify-content:flex-start">
+      <div class="pr-flow" id="flow"></div>
+      <div class="pr-kv" id="kv" style="margin:8px 0"></div>
+      <div class="pr-tw"><table class="pr-tb"><thead><tr><th>#</th><th>از</th><th>به</th><th>نقش</th><th>قاعده</th><th>مهلت</th><th>اجرا</th></tr></thead><tbody id="tb"></tbody></table></div>
+    </div>
+  </section>
+</main>
+
+<script type="module">
+import { register, num } from "../kit/i18n.js";
+import { shell } from "../kit/layout.js";
+import { DASH_NAV, DASH_TABS } from "../kit/dash.js";
+import { brandScope, brand, setBrand, applyBrand, superAdmin } from "../kit/branding.js";
+
+register({ fa: { "pr.brand": "رسا" }, ar: { "pr.brand": "رسا" }, en: { "pr.brand": "Rasa" } });
+shell({ active: "process", nav: DASH_NAV, tabs: DASH_TABS, home: "index.html" });
+const $ = (s) => document.querySelector(s);
+const P = (n) => num(n);
+
+/* ================= the process model =================
+   state: [key, label, kind] kind = start | wait | end | bad
+   step:  [from, to, role, guard, sla, auto]
+   role:  sys | staff | client      auto: true | false                                  */
+const P2 = [
+  {
+    id: "shop", n: "سفارش فروشگاه", meta: "۶ حالت · ۸ گذار · مالک: فروش",
+    states: [["new", "ثبت شد", "start"], ["paid", "پرداخت‌شده", "wait"], ["pack", "آماده‌سازی", "wait"],
+      ["ship", "ارسال", "wait"], ["done", "تحویل", "end"], ["ret", "مرجوع", "bad"]],
+    steps: [
+      ["new", "paid", "client", "پرداخت موفق درگاه یا کیف پول", "۱۵ دقیقه", true],
+      ["new", "bad", "sys", "عدم پرداخت تا ۱۵ دقیقه → لغو خودکار", "۱۵ دقیقه", true],
+      ["paid", "pack", "sys", "موجودی هر قلم ≥ ۱ پس از رزرو", "۲ ساعت", true],
+      ["pack", "ship", "staff", "بسته‌بندی و ثبت کد رهگیری", "۲۴ ساعت", false],
+      ["ship", "done", "sys", "تأیید تحویل پست یا امضای مشتری", "۳ روز", true],
+      ["done", "ret", "client", "درخواست مرجوع تا ۷ روز و کالای سالم", "۷ روز", false],
+      ["ret", "paid", "staff", "بررسی و تأیید مرجوع، بازگشت به انبار", "۴۸ ساعت", false],
+      ["pack", "bad", "staff", "کالا ناموجود شد → لغو و بازپرداخت", "۲ ساعت", false],
+    ],
+    kpi: [["میانگین چرخه", "۲٫۴ روز"], ["خودکار", "۵ از ۸"], ["نرخ مرجوع", "۳٫۱٪"], ["لغو پرداخت", "۱٫۸٪"]],
+  },
+  {
+    id: "clinic", n: "نوبت کلینیک", meta: "۷ حالت · ۹ گذار · مالک: پذیرش",
+    states: [["req", "درخواست", "start"], ["ok", "تأیید", "wait"], ["dep", "بیعانه", "wait"], ["in", "حضور", "wait"],
+      ["seen", "ویزیت", "wait"], ["fu", "پیگیری", "wait"], ["close", "بسته", "end"], ["ns", "نیامده", "bad"]],
+    steps: [
+      ["req", "ok", "staff", "ظرفیت پزشک و اتاق آزاد", "۲ ساعت", false],
+      ["ok", "dep", "sys", "لینک بیعانه ارسال شد", "۲۴ ساعت", true],
+      ["dep", "in", "client", "پرداخت بیعانه و تأیید ساعت", "تا روز نوبت", true],
+      ["in", "seen", "staff", "ورود بیمار و ثبت در صف", "۳۰ دقیقه", false],
+      ["seen", "fu", "sys", "نسخه یا آزمایش صادر شد", "۱ ساعت", true],
+      ["fu", "close", "sys", "نتیجه اعلام و پیگیری بسته شد", "۱۴ روز", true],
+      ["ok", "ns", "sys", "عدم حضور تا ۳۰ دقیقه بعد از ساعت نوبت", "۳۰ دقیقه", true],
+      ["ns", "close", "staff", "ثبت غیبت و آزادسازی صندلی", "۱ روز", false],
+      ["dep", "bad", "sys", "انصراف مشتری → بازگشت بیعانه", "۷۲ ساعت", true],
+    ],
+    kpi: [["میانگین انتظار", "۱۳ دقیقه"], ["غیبت", "۶٪"], ["خودکار", "۶ از ۹"], ["پرشدگی", "۷۴٪"]],
+  },
+  {
+    id: "salon", n: "رزرو سالن", meta: "۵ حالت · ۶ گذار · مالک: پذیرش",
+    states: [["req", "درخواست", "start"], ["dep", "بیعانه", "wait"], ["ok", "تأیید", "wait"], ["done", "انجام", "end"], ["cancel", "لغو", "bad"]],
+    steps: [
+      ["req", "dep", "sys", "صندلی و آرایشگر آزاد است", "۱۰ دقیقه", true],
+      ["dep", "ok", "client", "پرداخت بیعانه (۳۰٪)", "۲ ساعت", true],
+      ["ok", "done", "staff", "خدمت انجام و تسویه باقی‌مانده", "تا پایان روز", false],
+      ["req", "cancel", "sys", "عدم پرداخت بیعانه تا ۲ ساعت", "۲ ساعت", true],
+      ["ok", "cancel", "client", "لغو تا ۲۴ ساعت قبل، بیعانه برمی‌گردد", "۲۴ ساعت", true],
+      ["dep", "cancel", "staff", "انصراف سالن → بازگشت کامل", "۲۴ ساعت", false],
+    ],
+    kpi: [["غیبت", "۴٪"], ["بیعانه", "۲۲٪ درآمد"], ["خودکار", "۴ از ۶"], ["پرشدگی", "۸۱٪"]],
+  },
+  {
+    id: "estate", n: "معامله ملک", meta: "۷ حالت · ۸ گذار · مالک: مشاور",
+    states: [["lead", "لید", "start"], ["visit", "بازدید", "wait"], ["nego", "مذاکره", "wait"], ["draft", "پیش‌نویس", "wait"],
+      ["deal", "قرارداد", "wait"], ["settle", "تسویه", "end"], ["lost", "از دست رفت", "bad"]],
+    steps: [
+      ["lead", "visit", "staff", "تماس و هماهنگی زمان بازدید", "۴۸ ساعت", false],
+      ["visit", "nego", "client", "بازدید انجام و علاقه ثبت شد", "۳ روز", false],
+      ["nego", "draft", "staff", "توافق روی قیمت و شرایط", "۷ روز", false],
+      ["draft", "deal", "staff", "بررسی سند، بازداشت و کمیسیون", "۱۴ روز", false],
+      ["deal", "settle", "sys", "پرداخت و تعویض سند ثبت شد", "۳۰ روز", true],
+      ["lead", "lost", "sys", "۴۵ روز بدون فعالیت", "۴۵ روز", true],
+      ["nego", "lost", "client", "انصراف خریدار یا فروشنده", "—", false],
+      ["draft", "lost", "staff", "رد پیش‌نویس توسط یکی از طرفین", "—", false],
+    ],
+    kpi: [["تبدیل لید", "۹٪"], ["میانگین معامله", "۵۲ روز"], ["خودکار", "۲ از ۸"], ["کمیسیون", "۰٫۵٪"]],
+  },
+  {
+    id: "car", n: "معامله خودرو", meta: "۶ حالت · ۷ گذار · مالک: کارشناس",
+    states: [["ad", "آگهی", "start"], ["visit", "بازدید", "wait"], ["insp", "کارشناسی", "wait"], ["agree", "توافق", "wait"],
+      ["plate", "تعویض پلاک", "wait"], ["hand", "تحویل", "end"], ["no", "منصرف", "bad"]],
+    steps: [
+      ["ad", "visit", "client", "تماس و هماهنگی بازدید", "۴۸ ساعت", false],
+      ["visit", "insp", "staff", "بازدید اولیه و پذیرش کارشناسی", "۳ روز", false],
+      ["insp", "agree", "staff", "گزارش کارشناسی بدون ایراد جدی", "۱ روز", false],
+      ["agree", "plate", "sys", "پرداخت و ثبت درخواست تعویض پلاک", "۷ روز", true],
+      ["plate", "hand", "staff", "پلاک و سند به نام خریدار", "۱۴ روز", false],
+      ["ad", "no", "sys", "۳۰ روز بدون بازدید", "۳۰ روز", true],
+      ["insp", "no", "client", "ایراد جدی یا اختلاف قیمت", "—", false],
+    ],
+    kpi: [["تبدیل آگهی", "۱۲٪"], ["اختلاف با قیمت منصفانه", "−۴٪"], ["خودکار", "۲ از ۷"], ["میانگین چرخه", "۹ روز"]],
+  },
+  {
+    id: "ticket", n: "بلیط تئاتر", meta: "۶ حالت · ۷ گذار · مالک: گیشه",
+    states: [["pick", "انتخاب صندلی", "start"], ["lock", "قفل صندلی", "wait"], ["paid", "پرداخت", "wait"], ["qr", "بلیط QR", "end"],
+      ["in", "ورود", "end"], ["cancel", "لغو", "bad"]],
+    steps: [
+      ["pick", "lock", "sys", "صندلی آزاد و سالن باز", "۱۰ دقیقه", true],
+      ["lock", "paid", "client", "پرداخت داخل مهلت قفل", "۱۰ دقیقه", true],
+      ["lock", "cancel", "sys", "پایان مهلت بدون پرداخت", "۱۰ دقیقه", true],
+      ["paid", "qr", "sys", "صدور بلیط دیجیتال و QR", "۱ دقیقه", true],
+      ["qr", "in", "staff", "اسکن QR در ورودی", "تا شروع", true],
+      ["paid", "cancel", "client", "لغو تا ۲۴ ساعت قبل", "۲۴ ساعت", true],
+      ["cancel", "pick", "sys", "آزادسازی صندلی", "فوری", true],
+    ],
+    kpi: [["پرشدگی سالن", "۸۷٪"], ["لغو", "۲٪"], ["خودکار", "۶ از ۷"], ["ورود با QR", "۹۲٪"]],
+  },
+];
+
+/* ================= render ================= */
+let cur = P2[0], sel = null;
+const tabs = $("#tabs");
+tabs.innerHTML = P2.map((p, i) => `<button type="button" data-i="${i}" role="tab" aria-selected="${i === 0}">${p.n}</button>`).join("");
+
+function draw() {
+  const p = cur;
+  $("#pName").textContent = p.n;
+  $("#pMeta").textContent = p.meta;
+  const kind = Object.fromEntries(p.states.map(([k, , kd]) => [k, kd]));
+  $("#flow").innerHTML = p.states.map(([k, label, kd], i) => `${i ? '<span class="pr-arrow">←</span>' : ""}
+    <button type="button" class="pr-state" data-k="${kd}" data-s="${k}" aria-pressed="${sel === k}">
+      <i></i><b>${label}</b><small>${p.steps.filter((s) => s[0] === k).length} خروجی</small></button>`).join("");
+  $("#kv").innerHTML = p.kpi.map(([k, v]) => `<div><small>${k}</small><b>${v}</b></div>`).join("");
+  $("#tb").innerHTML = p.steps.map(([a, b, role, guard, sla, auto], i) => {
+    const on = sel && (a === sel || b === sel);
+    return `<tr class="${on ? "on" : ""}"><td>${P(i + 1)}</td><td>${label(p, a)}</td><td>${label(p, b)}</td>
+      <td><span class="tag ${role}">${role === "sys" ? "سیستم" : role === "staff" ? "کارمند" : "مشتری"}</span></td>
+      <td>${guard}</td><td>${sla}</td>
+      <td><span class="tag ${auto ? "auto" : "man"}">${auto ? "خودکار" : "دستی"}</span></td></tr>`;
+  }).join("");
+}
+const label = (p, k) => p.states.find((s) => s[0] === k)?.[1] || k;
+
+tabs.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-i]"); if (!b) return;
+  cur = P2[+b.dataset.i]; sel = null;
+  tabs.querySelectorAll("button").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
+  draw();
+});
+$("#flow").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-s]"); if (!b) return;
+  sel = sel === b.dataset.s ? null : b.dataset.s; draw();
+});
+
+/* ================= branding ================= */
+brandScope("process");
+if (!brand().name) setBrand({ name: "رسا", tagline: "طراحی فرایند", mark: "ر" });
+applyBrand();
+try { const m = JSON.parse(localStorage.getItem("rkThemeCfg") || "{}").mode; document.documentElement.dataset.theme = m === "light" || m === "dark" ? m : "dark"; } catch { document.documentElement.dataset.theme = "dark"; }
+superAdmin({ page: "فرایندها" });
+draw();
+</script>
+</body>
+</html>
